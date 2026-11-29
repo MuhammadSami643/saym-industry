@@ -459,3 +459,8 @@ export const STREETWEAR_FAQS: FaqItem[] = INITIAL_FAQS_DATA.streetwear;
 export const BOXING_WEAR_FAQS: FaqItem[] = INITIAL_FAQS_DATA['boxing-wear'];
 export const TRACKSUITS_FAQS: FaqItem[] = INITIAL_FAQS_DATA.tracksuits;
 export const JEANS_DENIM_FAQS: FaqItem[] = INITIAL_FAQS_DATA.jeans;
+export const COMPRESSION_WEAR_FAQS: FaqItem[] = INITIAL_FAQS_DATA['compression-wear'];
+
+export function getFaqsForPage(pageKey: string): FaqItem[] {
+  return INITIAL_FAQS_DATA[pageKey] || [];
+}
