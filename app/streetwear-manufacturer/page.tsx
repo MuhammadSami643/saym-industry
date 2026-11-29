@@ -34,9 +34,84 @@ export const metadata: Metadata = {
     title: "Streetwear Manufacturer | Bin Rasool Enterprises",
     description: "Factory direct cut-and-sew heavyweight streetwear, acid wash tees, cargo pants and oversized hoodies.",
     url: "/streetwear-manufacturer",
-    images: [{ url: "/images/categories/1789894942_streetwear.webp", width: 1200, height: 630 }],
+    images: [{ url: "/images/categories/custom-streetwear-craftsmanship.jpg", width: 1024, height: 682 }],
   },
 };
+
+const STREETWEAR_CATEGORIES = [
+  {
+    title: "280 GSM Heavyweight Boxy T-Shirt",
+    description: "280 GSM 100% combed ringspun cotton in washed vintage black with a structured boxy drop-shoulder cut, 1-inch thick neck ribbing, and twin-needle hems.",
+    image: "/images/catalog/streetwear/280gsm-heavyweight-boxy-tee-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=280%20GSM%20Heavyweight%20Boxy%20T-Shirt",
+  },
+  {
+    title: "Vintage Acid Wash Oversized Tee",
+    description: "260 GSM artisan enzyme mineral wash with custom faded charcoal texture, distressed micro-frayed neck collar, and relaxed streetwear drape.",
+    image: "/images/catalog/streetwear/vintage-acid-wash-oversized-tee-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=Vintage%20Acid%20Wash%20Oversized%20Tee",
+  },
+  {
+    title: "Heavyweight Boxy Mockneck Long-Sleeve",
+    description: "290 GSM compact cotton jersey featuring a structured 1.5-inch ribbed mock neck collar, snug rib-knit cuffs, and clean minimal aesthetic.",
+    image: "/images/catalog/streetwear/heavyweight-boxy-mockneck-longsleeve-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=Heavyweight%20Boxy%20Mockneck%20Long-Sleeve",
+  },
+  {
+    title: "Heavyweight Multi-Pocket Cargo Sweatpants",
+    description: "450 GSM French Terry sweatpants with dual bellowed 3D cargo side pockets, hidden snap flaps, extended ecru drawstrings, and metal hardware.",
+    image: "/images/catalog/streetwear/heavyweight-multipocket-cargo-sweatpants-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=Heavyweight%20Multi-Pocket%20Cargo%20Sweatpants",
+  },
+  {
+    title: "Relaxed Ripstop Parachute Cargo Pants",
+    description: "Technical military olive-drab diamond ripstop with articulated pleated knees, deep cargo utility pockets, and adjustable bungee toggle cuffs.",
+    image: "/images/catalog/streetwear/ripstop-parachute-cargo-pants-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=Relaxed%20Ripstop%20Parachute%20Cargo%20Pants",
+  },
+  {
+    title: "Heavy French Terry Street Cargo Shorts",
+    description: "420 GSM washed faded black cotton fleece with pleated side cargo pockets, chunky flat ecru drawstrings, and 7-inch streetwear knee drop.",
+    image: "/images/catalog/streetwear/french-terry-street-cargo-shorts-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=Heavy%20French%20Terry%20Street%20Cargo%20Shorts",
+  },
+  {
+    title: "Melton Wool & Leather Varsity Jacket",
+    description: "26 oz deep navy Melton wool body with genuine full-grain cream cowhide leather sleeves, striped varsity ribbing, and quilted satin lining.",
+    image: "/images/catalog/streetwear/wool-leather-varsity-jacket-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=Melton%20Wool%20%26%20Leather%20Varsity%20Jacket",
+  },
+  {
+    title: "Luxury Matte Nylon Puffer Down Jacket",
+    description: "Water-resistant matte black high-density micro-ripstop shell with horizontal baffle quilting, stand insulated storm collar, and concealed storm flap.",
+    image: "/images/catalog/streetwear/matte-nylon-puffer-down-jacket-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=Luxury%20Matte%20Nylon%20Puffer%20Down%20Jacket",
+  },
+  {
+    title: "Technical Micro-Ripstop Windbreaker Anorak",
+    description: "Two-tone charcoal & jet-black water-repellent windbreaker with waterproof quarter-zip, oversized kangaroo flap utility pocket, and bungee cinch hood.",
+    image: "/images/catalog/streetwear/technical-ripstop-windbreaker-anorak-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=Technical%20Micro-Ripstop%20Windbreaker%20Anorak",
+  },
+  {
+    title: "Heavy Twill Streetwear Coach Snap Jacket",
+    description: "Heavyweight 100% cotton canvas twill in deep forest green featuring matte tonal snap buttons, clean fold-down collar, and adjustable hem drawcord.",
+    image: "/images/catalog/streetwear/heavy-twill-coach-snap-jacket-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=Heavy%20Twill%20Streetwear%20Coach%20Snap%20Jacket",
+  },
+  {
+    title: "Textured Deep-Pile Sherpa Fleece Zip Jacket",
+    description: "High-loft 360 GSM cream sherpa fleece with black contrast taslan nylon chest zip pocket, high stand collar, and breathable micro-mesh lining.",
+    image: "/images/catalog/streetwear/deep-pile-sherpa-fleece-zip-jacket-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=Textured%20Deep-Pile%20Sherpa%20Fleece%20Zip%20Jacket",
+  },
+  {
+    title: "Vintage Distressed Waffle Thermal Long-Sleeve",
+    description: "320 GSM heavyweight textured waffle-knit cotton in stone-washed slate grey with subtle micro-distressed hems, drop shoulders, and ribbed cuffs.",
+    image: "/images/catalog/streetwear/distressed-waffle-thermal-longsleeve-flatlay.jpg",
+    link: "/contact-us?category=Streetwear%20%26%20Outerwear&product=Vintage%20Distressed%20Waffle%20Thermal%20Long-Sleeve",
+  },
+];
 
 const RELATED_SERVICES = [
   { name: "Hoodies Manufacturer", href: "/hoodies-manufacturer" },
@@ -72,7 +147,7 @@ export default function StreetwearPage() {
                 450+ GSM heavyweight French Terry hoodies, vintage acid wash oversized tees, baggy cargo sweatpants, wool-leather varsity jackets and luxury streetwear collections crafted with puff print, distressed hems and high-density embroidery.
               </p>
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '26px' }}>
-                <Link href="/contact" className="btn btn-primary">
+                <Link href="/contact-us" className="btn btn-primary">
                   Request Streetwear Quote
                 </Link>
                 <Link href="/products" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
@@ -108,14 +183,14 @@ export default function StreetwearPage() {
                 <li><strong>Water-Resistant Technical Windbreakers &amp; Puffers</strong> – Bonded ripstop shells with concealed storm zippers.</li>
                 <li><strong>Acid Wash, Mineral Wash &amp; Enzyme Distress</strong> – Authentic vintage fade and unique artisan wash effects.</li>
               </ul>
-              <Link href="/contact" className="btn btn-primary">
+              <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Streetwear Production
               </Link>
             </div>
 
             <div className="card" style={{ padding: '0', overflow: 'hidden', boxShadow: 'var(--shadow-lg)', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
               <img
-                src="/images/categories/1789894942_streetwear.webp"
+                src="/images/categories/custom-streetwear-craftsmanship.jpg"
                 alt="Heavyweight Streetwear Production"
                 style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
               />
@@ -127,6 +202,38 @@ export default function StreetwearPage() {
                 </p>
               </div>
             </div>
+          </div>
+
+          {/* Section: Core Streetwear & Outerwear Showcase Grid */}
+          <div style={{ marginTop: '72px', marginBottom: '36px' }}>
+            <span className="pl-label">Product Showcase</span>
+            <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 10px' }}>
+              Core Streetwear &amp; Outerwear Styles
+            </h2>
+            <p style={{ color: '#475569', fontSize: '15.5px', margin: 0 }}>
+              Customizable with your brand fits, vintage wash recipes, custom hardware, puff printing, chenille patches and private label packaging.
+            </p>
+          </div>
+
+          <div className="sw-category-grid">
+            {STREETWEAR_CATEGORIES.map((cat, idx) => (
+              <article key={idx} className="sw-category-card">
+                <img
+                  src={cat.image}
+                  alt={cat.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="sw-category-card-body">
+                  <h3>{cat.title}</h3>
+                  <p>{cat.description}</p>
+                  <Link href={cat.link} className="sw-category-card-btn">
+                    <span>Get Factory Quote</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
 
           {/* Related Collections Section */}
@@ -153,7 +260,7 @@ export default function StreetwearPage() {
               Send your tech packs, sketches or reference garment photos. Our merchandising team will confirm custom fabric weights, wash treatments and deliver transparent factory pricing within 24 hours.
             </p>
             <div>
-              <Link href="/contact" className="sw-btn-primary" style={{ padding: '16px 36px', fontSize: '16px' }}>
+              <Link href="/contact-us" className="sw-btn-primary" style={{ padding: '16px 36px', fontSize: '16px' }}>
                 Request Streetwear Quote
               </Link>
             </div>

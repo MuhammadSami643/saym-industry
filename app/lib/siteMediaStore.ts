@@ -103,7 +103,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
       id: "cat-streetwear",
       title: "Streetwear & Hoodies",
       description: "Cut-and-sew heavyweight luxury streetwear, acid wash tees and drop-shoulder hoodies for fashion labels.",
-      image_url: "/images/categories/1789894942_streetwear.webp",
+      image_url: "/images/categories/custom-streetwear-craftsmanship.jpg",
       link: "/streetwear",
       alt: "Bin Rasool Enterprises branded oversized hoodie, baggy sweatpants and varsity jacket",
       tags: ["380–500 GSM French Terry", "100% Combed Cotton", "High-Density 3D Puff"],
