@@ -310,6 +310,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </span>
           </Link>
 
+          <Link href="/admin/faqs" style={navItemClass('/admin/faqs')}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
+              <span style={{ color: isActive('/admin/faqs') ? '#00e599' : '#94a3b8' }}>💬</span> FAQs Control
+            </span>
+          </Link>
+
           <Link href="/admin/analytics" style={navItemClass('/admin/analytics')}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
               <span style={{ color: isActive('/admin/analytics') ? '#00e599' : '#94a3b8' }}>📊</span> Export Analytics
