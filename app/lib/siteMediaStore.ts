@@ -48,24 +48,38 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
     },
     {
       id: "slide-2",
-      title: "Streetwear & Heavyweight Hoodies",
-      subtitle: "Cut-and-sew French terry and custom oversized silhouettes",
-      image_url: "/images/site/hero-slide-streetwear-hoodies.webp",
-      alt: "Custom streetwear and heavyweight hoodies manufacturer"
+      title: "Pro Boxing Gloves & Fight Gear",
+      subtitle: "Handcrafted A-grade cowhide leather gloves, sparring gear and fight apparel",
+      image_url: "/images/categories/custom-boxing-gear-craftsmanship.jpg",
+      alt: "Custom boxing gear and combat fight equipment manufacturing Sialkot"
     },
     {
       id: "slide-3",
-      title: "Athletic & Performance Tracksuits",
-      subtitle: "Engineered technical fabrics, flatlock stitching and athletic fit",
-      image_url: "/images/site/hero-slide-athletic-tracksuits.webp",
-      alt: "Athletic tracksuits and performance gym wear production"
+      title: "Heavyweight Hoodies & Streetwear",
+      subtitle: "450–500 GSM luxury French terry, custom oversized cuts and streetwear drops",
+      image_url: "/images/categories/custom-hoodies-craftsmanship.jpg",
+      alt: "Custom streetwear and heavyweight fleece hoodies manufacturer"
     },
     {
       id: "slide-4",
-      title: "Boxing & Combat Fight Gear",
-      subtitle: "Full-grain genuine leather gloves, headguards and fight apparel",
-      image_url: "/images/site/hero-slide-boxing-combat-gear.webp",
-      alt: "Custom boxing gear and combat fight kits manufacturing"
+      title: "Sportswear & Sublimated Teamwear",
+      subtitle: "Professional digital sublimation match kits, club uniforms and tracksuits",
+      image_url: "/images/categories/custom-sportswear-craftsmanship.jpg",
+      alt: "Custom sublimated teamwear and soccer uniform manufacturing"
+    },
+    {
+      id: "slide-5",
+      title: "Turnkey Private Label Trims & Packaging",
+      subtitle: "50D woven neck labels, 600 GSM foil hangtags, frosted EVA polybags from 50 pcs MOQ",
+      image_url: "/images/categories/custom-private-label-trims-craftsmanship.jpg",
+      alt: "Private label trims, woven labels, hang tags and custom frosted polybags"
+    },
+    {
+      id: "slide-6",
+      title: "Custom Denim & Selvedge Jeans",
+      subtitle: "14.5 oz raw selvedge, vintage enzyme washes, carpenter denim and custom hardware",
+      image_url: "/images/categories/custom-denim-jeans-craftsmanship.jpg",
+      alt: "Custom jeans and selvedge denim manufacturing Sialkot"
     }
   ],
   category_cards: [
