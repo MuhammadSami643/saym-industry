@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import FaqSection from '../components/FaqSection';
+import { getFaqsForPage } from '../lib/faqs';
 import { ArrowRightIcon } from '../components/AdminIcons';
 import type { Metadata } from 'next';
 
@@ -101,6 +102,7 @@ const MANUFACTURING_FAQS = [
 ];
 
 export default function ManufacturingPage() {
+    const faqs = getFaqsForPage('manufacturing-process');
     return (
         <div className="manufacturing-page">
             <script
@@ -183,7 +185,7 @@ export default function ManufacturingPage() {
                         <div className="mfg-workflow-grid">
                             <article className="mfg-workflow-card">
                                 <div className="mfg-workflow-media">
-                                    <img src="/images/site/1776612585_manufacturing-designing-image.webp" alt="Requirement Review & Design Direction for sportswear manufacturing" />
+                                    <img src="/images/factory/factory-cad-pattern-making-tech-pack.jpg" alt="Requirement Review, CAD Pattern Making & Tech Pack Engineering for apparel manufacturing" />
                                 </div>
                                 <div className="mfg-workflow-body">
                                     <div className="mfg-flow-step-bar">
@@ -442,7 +444,7 @@ export default function ManufacturingPage() {
                 <FaqSection
                     title="Manufacturing Capabilities & Quality FAQs"
                     subtitle="Commercial specifications, lead times, production minimums and export logistics for apparel buyers."
-                    items={MANUFACTURING_FAQS}
+                    items={faqs}
                     categoryBadge="Sialkot Factory Floor"
                 />
 

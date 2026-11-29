@@ -3450,7 +3450,8 @@ a.trust-card:first-child .muted {
 .tracksuits-page .container,
 .compression-page .container,
 .jeans-page .container,
-.private-label-page .container {
+.private-label-page .container,
+.manufacturing-page .container {
     max-width: 1360px;
     padding-left: 24px;
     padding-right: 24px;
