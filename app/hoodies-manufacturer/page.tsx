@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: "Hoodies Manufacturer | Bin Rasool Enterprises",
     description: "Custom oversized luxury French Terry 450 GSM & brushed fleece hoodies manufacturer. Custom puff printing, embroidery & acid wash.",
     url: "/hoodies-manufacturer",
-    images: [{ url: "/images/categories/1789894942_streetwear.webp", width: 1200, height: 630 }],
+    images: [{ url: "/images/categories/custom-hoodies-craftsmanship.jpg", width: 1024, height: 682 }],
   },
 };
 
@@ -172,9 +172,9 @@ export default function HoodiesPage() {
         <div className="container">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px', alignItems: 'center' }}>
             <div>
-              <span className="pl-label">Heavyweight Craftsmanship</span>
+              <span className="pl-label">Custom Hoodies Craftsmanship</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                Engineered for Luxury Streetwear &amp; Gym Lifestyle
+                Precision Engineered Custom Hoodies &amp; Heavyweight Fleece
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
                 From oversized drop-shoulder pullovers to YKK metal two-way zip hoodies, we knit, cut, dye and sew premium hoodies with custom-dyed 2x2 ribbed cuffs, deep kangaroo pockets and high-density branding.
@@ -193,13 +193,13 @@ export default function HoodiesPage() {
 
             <div className="card" style={{ padding: '0', overflow: 'hidden', boxShadow: 'var(--shadow-lg)', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
               <img
-                src="/images/categories/1789894942_streetwear.webp"
-                alt="Custom Hoodies Manufacturing"
+                src="/images/categories/custom-hoodies-craftsmanship.jpg"
+                alt="Custom Hoodies Manufacturing & Printing"
                 style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
               />
               <div style={{ padding: '24px', background: '#fff' }}>
                 <span className="card-tag">Low MOQ from 50 pcs</span>
-                <h3 style={{ margin: '8px 0 6px', color: '#0f172a' }}>Pre-Shrunk Luxury Fleece</h3>
+                <h3 style={{ margin: '8px 0 6px', color: '#0f172a' }}>Pre-Shrunk Luxury Fleece &amp; Custom Branding</h3>
                 <p className="muted" style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
                   Tested within +/- 3% dimensional shrinkage tolerance after machine wash and commercial drying.
                 </p>
