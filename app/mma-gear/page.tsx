@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "Custom MMA Gear & BJJ Gi Manufacturer Pakistan | Bin Rasool Enterprises",
     description: "Export combat apparel: Pearl weave BJJ gis, custom rashguards with Italian sublimation ink, MMA flex crotch shorts, grappling spats and Muay Thai shorts.",
     url: "/mma-gear",
-    images: [{ url: "/images/categories/1776540301_boxing-wear.webp", width: 1200, height: 630 }],
+    images: [{ url: "/images/categories/custom-boxing-gear-craftsmanship.jpg", width: 1024, height: 682 }],
   },
 };
 
@@ -119,7 +119,7 @@ export default function MmaGearPage() {
 
             <div className="card" style={{ padding: '0', overflow: 'hidden', boxShadow: 'var(--shadow-lg)' }}>
               <img
-                src="/images/categories/1776540301_boxing-wear.webp"
+                src="/images/categories/custom-boxing-gear-craftsmanship.jpg"
                 alt="MMA gear manufacturer Pakistan BJJ gi and sublimated rashguards"
                 style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
               />

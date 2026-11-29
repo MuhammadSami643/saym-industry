@@ -93,7 +93,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
       id: "cat-boxing",
       title: "Boxing & Combat Gear",
       description: "Competition sparring gloves, trunks, rashguards and custom fight kits tested for impact resistance.",
-      image_url: "/images/categories/1776540301_boxing-wear.webp",
+      image_url: "/images/categories/custom-boxing-gear-craftsmanship.jpg",
       link: "/boxing-gear",
       alt: "Custom boxing wear and fight gear manufacturer in Sialkot Pakistan",
       tags: ["1.2mm Full-Grain Leather", "Multi-Layer Latex Foam", "Anatomical Thumb Lock"],

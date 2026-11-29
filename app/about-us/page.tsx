@@ -293,7 +293,7 @@ export default function AboutPage() {
                                   >
                                     <div style={{ width: '100%', height: '210px', overflow: 'hidden', background: '#0f172a' }}>
                                       <img
-                                        src="/images/categories/1776540301_boxing-wear.webp"
+                                        src="/images/categories/custom-boxing-gear-craftsmanship.jpg"
                                         alt="Boxing Wear Fight Gear Workshop"
                                         loading="lazy"
                                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}

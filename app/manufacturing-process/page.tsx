@@ -372,7 +372,7 @@ export default function ManufacturingPage() {
                                 </div>
                             </Link>
                             <Link href="/boxing-gear-manufacturer-bulk" className="category-mfg-card">
-                                <img src="/images/categories/1776540301_boxing-wear.webp" alt="Boxing Wear Manufacturing Sialkot" className="category-mfg-img" />
+                                <img src="/images/categories/custom-boxing-gear-craftsmanship.jpg" alt="Boxing Wear Manufacturing Sialkot" className="category-mfg-img" />
                                 <div className="category-mfg-body">
                                     <h3>Boxing &amp; Combat Fightwear</h3>
                                     <p>Heavy satin boxing trunks, BJJ rash guards, MMA fight shorts, corner walkout robes and combat training accessories.</p>

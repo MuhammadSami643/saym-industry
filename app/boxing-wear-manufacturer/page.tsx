@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Boxing Wear & Fight Gear Manufacturer | Bin Rasool Enterprises",
     description: "Export manufacturer for custom satin boxing trunks, walkout robes, corner jackets and sublimated rash guards from Sialkot.",
     url: "/boxing-wear-manufacturer",
-    images: [{ url: "/images/categories/1776540301_boxing-wear.webp", width: 1200, height: 630 }],
+    images: [{ url: "/images/categories/custom-boxing-gear-craftsmanship.jpg", width: 1024, height: 682 }],
   },
 };
 
