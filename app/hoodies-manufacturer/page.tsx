@@ -41,6 +41,81 @@ export const metadata: Metadata = {
   },
 };
 
+const HOODIES_CATEGORIES = [
+  {
+    title: "500 GSM Boxy Pullover Hoodie",
+    description: "100% combed cotton brushed fleece with double-layer structured crossover hood, drop shoulders, and seamless kangaroo pocket.",
+    image: "/images/catalog/hoodies/500gsm-boxy-pullover-hoodie-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=500%20GSM%20Boxy%20Pullover%20Hoodie",
+  },
+  {
+    title: "450 GSM French Terry Oversized Hoodie",
+    description: "Loopback unbrushed cotton French Terry with round braided drawstrings, custom gunmetal aglets, and 2x2 ribbed trims.",
+    image: "/images/catalog/hoodies/450gsm-french-terry-oversized-hoodie-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=450%20GSM%20French%20Terry%20Oversized%20Hoodie",
+  },
+  {
+    title: "Heavyweight Two-Way Full-Zip Hoodie",
+    description: "460 GSM brushed fleece featuring heavy-duty silver 2-way metal YKK zipper, split pouch pockets, and reinforced seams.",
+    image: "/images/catalog/hoodies/heavyweight-twoway-fullzip-hoodie-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Heavyweight%20Two-Way%20Full-Zip%20Hoodie",
+  },
+  {
+    title: "Vintage Acid Wash Heavyweight Hoodie",
+    description: "Artisanal mineral acid-wash fade on 450 GSM fleece with high-low charcoal fading and softly distressed ribbed hems.",
+    image: "/images/catalog/hoodies/vintage-acid-wash-heavyweight-hoodie-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Vintage%20Acid%20Wash%20Heavyweight%20Hoodie",
+  },
+  {
+    title: "Quarter-Zip Stand-Collar Fleece Pullover",
+    description: "420 GSM brushed fleece in deep forest green with cadet stand collar, antique silver quarter-zip, and concealed pockets.",
+    image: "/images/catalog/hoodies/quarterzip-stand-collar-fleece-pullover-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Quarter-Zip%20Stand-Collar%20Fleece%20Pullover",
+  },
+  {
+    title: "Classic 400 GSM Heavyweight Crewneck",
+    description: "Athletic navy blue brushed fleece with authentic V-stitch triangular neck insert and heavy double-needle ribbed trims.",
+    image: "/images/catalog/hoodies/400gsm-heavyweight-crewneck-sweatshirt-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Classic%20400%20GSM%20Heavyweight%20Crewneck",
+  },
+  {
+    title: "Heavyweight French Terry Cuffed Joggers",
+    description: "450 GSM French Terry sweatpants with extended ecru drawstrings, metal aglets, zippered pockets, and snug ribbed ankle cuffs.",
+    image: "/images/catalog/hoodies/heavyweight-french-terry-cuffed-joggers-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Heavyweight%20French%20Terry%20Cuffed%20Joggers",
+  },
+  {
+    title: "Open-Hem Wide-Leg Heavy Sweatpants",
+    description: "420 GSM ultra-soft brushed fleece with clean un-cuffed open hems, relaxed straight-leg drape, and tonal drawstrings.",
+    image: "/images/catalog/hoodies/wide-leg-heavy-fleece-sweatpants-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Open-Hem%20Wide-Leg%20Heavy%20Sweatpants",
+  },
+  {
+    title: "Raw-Edge Sleeveless Heavy Gym Hoodie",
+    description: "400 GSM loopback cotton pump cover with raw-cut sleeveless armholes, stay-stitch reinforcement, and 3-panel crossover hood.",
+    image: "/images/catalog/hoodies/raw-edge-sleeveless-french-terry-hoodie-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Raw-Edge%20Sleeveless%20Heavy%20Gym%20Hoodie",
+  },
+  {
+    title: "Thermal Waffle-Lined Winter Zip Hoodie",
+    description: "Sub-zero cold-weather 480 GSM olive fleece fully lined with 220 GSM waffle-knit thermal cotton and antique brass zipper.",
+    image: "/images/catalog/hoodies/thermal-waffle-lined-winter-zip-hoodie-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Thermal%20Waffle-Lined%20Winter%20Zip%20Hoodie",
+  },
+  {
+    title: "Heavyweight French Terry Sweat Shorts",
+    description: "400 GSM loopback French Terry in athletic heather grey with 6-inch inseam, deep welt pockets, and knotted drawstrings.",
+    image: "/images/catalog/hoodies/heavyweight-french-terry-sweat-shorts-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Heavyweight%20French%20Terry%20Sweat%20Shorts",
+  },
+  {
+    title: "3D High-Density Puff-Printed Hoodie",
+    description: "Tactile raised 3D matte cream silicone puff print across center chest on 450 GSM jet-black luxury combed cotton fleece.",
+    image: "/images/catalog/hoodies/3d-puff-print-heavyweight-hoodie-flatlay.jpg",
+    link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=3D%20High-Density%20Puff-Printed%20Hoodie",
+  },
+];
+
 const RELATED_SERVICES = [
   { name: "Streetwear Manufacturer", href: "/streetwear-manufacturer" },
   { name: "Jeans & Denim Factory", href: "/jeans-manufacturer" },
@@ -75,7 +150,7 @@ export default function HoodiesPage() {
                 Specializing in 380 GSM to 500+ GSM luxury 100% cotton French Terry, double-layered structured hoods, custom laser-engraved metal aglets, vintage acid wash and pre-shrunk fleece engineered for high-end streetwear and premium fitness labels.
               </p>
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '26px' }}>
-                <Link href="/contact" className="btn btn-primary">
+                <Link href="/contact-us" className="btn btn-primary">
                   Request Hoodies Quote
                 </Link>
                 <Link href="/products" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
@@ -111,7 +186,7 @@ export default function HoodiesPage() {
                 <li><strong>Double-Layer 3-Panel Hood</strong> – Sits erect and structured without flopping flat.</li>
                 <li><strong>3D Puff Print &amp; Chenille Patches</strong> – High-density raised tactile branding.</li>
               </ul>
-              <Link href="/contact" className="btn btn-primary">
+              <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Custom Hoodies
               </Link>
             </div>
@@ -130,6 +205,40 @@ export default function HoodiesPage() {
                 </p>
               </div>
             </div>
+          </div>
+
+          {/* Section: Core Hoodies & Fleece Showcase Grid */}
+          <div style={{ marginTop: '72px', marginBottom: '36px' }}>
+            <span className="pl-label">Product Showcase</span>
+            <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 10px' }}>
+              Core Heavyweight Hoodies &amp; Fleece Styles
+            </h2>
+            <p style={{ color: '#475569', fontSize: '15.5px', margin: 0 }}>
+              Customizable with your brand measurements, bespoke color lab dips, luxury aglets, puff printing and private label packaging.
+            </p>
+          </div>
+
+          <div className="sw-category-grid">
+            {HOODIES_CATEGORIES.map((cat, idx) => (
+              <article key={idx} className="sw-category-card">
+                <img
+                  src={cat.image}
+                  alt={cat.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="sw-category-card-body">
+                  <h3>{cat.title}</h3>
+                  <p>{cat.description}</p>
+                  <Link href={cat.link} className="sw-category-link">
+                    <span>Get Factory Quote</span>
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path fillRule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                    </svg>
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
 
           {/* Related Collections Section */}
@@ -156,7 +265,7 @@ export default function HoodiesPage() {
               Send your tech pack, reference garment or vector artwork. Our merchandising team will confirm fabric weights, color lab dips and provide transparent manufacturing pricing within 24 hours.
             </p>
             <div>
-              <Link href="/contact" className="sw-btn-primary" style={{ padding: '16px 36px', fontSize: '16px' }}>
+              <Link href="/contact-us" className="sw-btn-primary" style={{ padding: '16px 36px', fontSize: '16px' }}>
                 Request Hoodies Quote
               </Link>
             </div>
