@@ -100,7 +100,7 @@ const nextConfig: NextConfig = {
       { source: '/fitness-wear', destination: '/fitness-wear-manufacturer' },
       { source: '/activewear', destination: '/fitness-wear-manufacturer' },
       { source: '/sportswear', destination: '/sportswear-manufacturer' },
-      { source: '/tracksuits', destination: '/sportswear-manufacturer' },
+      { source: '/tracksuits', destination: '/tracksuits-manufacturer' },
       { source: '/low-moq-activewear-manufacturer', destination: '/private-label-manufacturing' },
       { source: '/private-label-activewear-manufacturer', destination: '/private-label-manufacturing' },
       { source: '/custom-activewear-manufacturer', destination: '/fitness-wear-manufacturer' },
@@ -133,10 +133,10 @@ const nextConfig: NextConfig = {
       { source: '/mma-shorts-manufacturer', destination: '/mma-gear' },
 
       // 2. Custom Tracksuits & Warmups
-      { source: '/tracksuits-manufacturer-pakistan', destination: '/sportswear-manufacturer' },
-      { source: '/custom-tracksuits', destination: '/sportswear-manufacturer' },
-      { source: '/fleece-tracksuits-manufacturer', destination: '/sportswear-manufacturer' },
-      { source: '/poly-tricot-warmup-manufacturer', destination: '/sportswear-manufacturer' },
+      { source: '/tracksuits-manufacturer-pakistan', destination: '/tracksuits-manufacturer' },
+      { source: '/custom-tracksuits', destination: '/tracksuits-manufacturer' },
+      { source: '/fleece-tracksuits-manufacturer', destination: '/tracksuits-manufacturer' },
+      { source: '/poly-tricot-warmup-manufacturer', destination: '/tracksuits-manufacturer' },
 
       // 3. Compression & Baselayers
       { source: '/compression-wear-manufacturer-pakistan', destination: '/compression-wear' },

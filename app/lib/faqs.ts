@@ -155,4 +155,24 @@ export const BOXING_GEAR_BULK_FAQS: FaqItem[] = [
   }
 ];
 
+export const TRACKSUITS_FAQS: FaqItem[] = [
+  {
+    question: "What fabrics do you offer for custom tracksuits and warmups?",
+    answer: "We offer high-density poly-tricot, 380–450 GSM combed cotton French Terry and brushed fleece, lightweight crinkle taslan nylon, 4-way stretch poly-spandex double-knits, and plush luxury velour/velvet."
+  },
+  {
+    question: "Can tracksuits be customized with team colors, piping, and zippers?",
+    answer: "Yes. We offer custom yarn dye color-matching, athletic shoulder/leg piping, 3M reflective trims, custom ankle zippers (reverse-coil or nylon), and custom branded metal zipper pulls."
+  },
+  {
+    question: "What is your MOQ for custom private label tracksuits?",
+    answer: "Our standard minimum order quantity starts from 50 sets per style/colorway with flexible size breakdowns from XS to 3XL, including physical pre-production sampling delivered via express DHL."
+  },
+  {
+    question: "Do you supply separate track jackets and pants or full matching sets?",
+    answer: "We produce both complete matching 2-piece tracksuit sets as well as standalone athletic track jackets and tapered zip-cuff track pants tailored to your brand's tech pack specifications."
+  }
+];
+
+
 

@@ -3446,7 +3446,8 @@ a.trust-card:first-child .muted {
 .boxing-gear-page .container,
 .hoodies-page .container,
 .streetwear-page .container,
-.mma-gear-page .container {
+.mma-gear-page .container,
+.tracksuits-page .container {
     max-width: 1360px;
     padding-left: 24px;
     padding-right: 24px;
