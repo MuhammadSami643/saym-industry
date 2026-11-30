@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
 import LogoutButton from '../components/LogoutButton';
 import {
   ExternalLinkIcon,
@@ -19,6 +18,9 @@ import {
   PhotoIcon,
   ChatBubbleIcon,
   PaperAirplaneIcon,
+  SearchIcon,
+  SparklesIcon,
+  BellIcon,
 } from '@/app/components/AdminIcons';
 import BrandLogo from '@/app/components/BrandLogo';
 
@@ -259,7 +261,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {/* Brand Header (Sticky & Scrollbar-free) */}
         <div
           style={{
-            padding: '18px 16px',
+            height: '64px',
+            boxSizing: 'border-box',
+            padding: '0 16px',
+            display: 'flex',
+            alignItems: 'center',
             borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
             flexShrink: 0,
             background: 'rgba(11, 17, 21, 0.85)',
@@ -270,13 +276,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             zIndex: 10,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%' }}>
             <BrandLogo size={32} theme="dark" />
             <div style={{ minWidth: 0, flex: 1 }}>
               <div style={{ fontSize: '14px', fontWeight: 800, color: '#fff', letterSpacing: '-0.01em', lineHeight: 1.2 }}>
                 Bin Rasool
               </div>
-              <div style={{ fontSize: '11px', color: '#34d399', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div style={{ fontSize: '11px', color: '#00e599', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 Director Command &bull; HQ
               </div>
             </div>
@@ -574,7 +580,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {/* Top Navigation Bar from Reel (Glassmorphic) */}
         <header
           style={{
-            height: '60px',
+            height: '64px',
+            boxSizing: 'border-box',
             flexShrink: 0,
             background: 'rgba(11, 17, 21, 0.72)',
             backdropFilter: 'blur(20px)',
@@ -605,7 +612,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.2)',
             }}
           >
-            <span style={{ color: '#64748b', fontSize: '13px' }}>🔍</span>
+            <SearchIcon size={15} style={{ color: '#64748b' }} />
             <input
               type="text"
               placeholder="Search orders, buyer RFQs, batch IDs or styles..."
@@ -654,11 +661,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 display: 'grid',
                 placeItems: 'center',
                 color: '#00e599',
-                fontSize: '14px',
                 cursor: 'pointer',
               }}
             >
-              ✨
+              <SparklesIcon size={15} style={{ color: '#00e599' }} />
             </div>
 
             {/* Notification Bell */}
@@ -674,11 +680,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   display: 'grid',
                   placeItems: 'center',
-                  fontSize: '13px',
                   color: newInquiriesCount > 0 ? '#00e599' : '#94a3b8',
                 }}
               >
-                🔔
+                <BellIcon size={15} style={{ color: newInquiriesCount > 0 ? '#00e599' : '#94a3b8' }} />
               </div>
               {newInquiriesCount > 0 && (
                 <span
@@ -729,18 +734,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
         {/* 4. SCROLLABLE CONTENT CANVAS (Transparent so radial backdrop refracts through glass cards) */}
         <main style={{ flex: 1, overflowY: 'auto', padding: '24px 28px', background: 'transparent' }}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={pathname}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.28, ease: "easeOut" }}
-              style={{ maxWidth: '1440px', margin: '0 auto' }}
-            >
-              {children}
-            </motion.div>
-          </AnimatePresence>
+          <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
+            {children}
+          </div>
         </main>
       </div>
     </div>

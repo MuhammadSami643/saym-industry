@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Inquiry } from '../../actions';
 import AnimatedCounter from '../../components/AnimatedCounter';
-import { ExternalLinkIcon, MailIcon, PhoneIcon, FileTextIcon, WhatsAppIcon, VideoIcon, FolderIcon, DownloadIcon, TrashIcon } from '../../components/AdminIcons';
+import { ExternalLinkIcon, MailIcon, PhoneIcon, FileTextIcon, WhatsAppIcon, VideoIcon, FolderIcon, DownloadIcon, TrashIcon, SearchIcon } from '../../components/AdminIcons';
 
 function parseInquiryAttachments(details: string) {
   let cleanDetails = details || '';
@@ -557,7 +557,7 @@ WhatsApp: +92 313 3599241`
               width: '240px',
             }}
           >
-            <span style={{ color: '#64748b', fontSize: '12px' }}>🔍</span>
+            <SearchIcon size={14} style={{ color: '#64748b' }} />
             <input
               type="text"
               placeholder="Search RFQs, buyer, email..."

@@ -5,7 +5,7 @@ import { Product } from '../../actions';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import AnimatedCounter from '../../components/AnimatedCounter';
-import { PlusIcon, TrashIcon } from '../../components/AdminIcons';
+import { PlusIcon, TrashIcon, SearchIcon } from '../../components/AdminIcons';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -159,7 +159,7 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
             <span>✕ Cancel</span>
           ) : (
             <>
-              <PlusIcon size={13} style={{ color: '#34d399' }} />
+              <PlusIcon size={13} style={{ color: '#00e599' }} />
               <span>Add New Style</span>
             </>
           )}
@@ -385,9 +385,9 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
               key={cat}
               onClick={() => setSelectedCategory(cat)}
               style={{
-                background: selectedCategory === cat ? 'rgba(52, 211, 153, 0.14)' : 'rgba(17, 23, 26, 0.65)',
-                color: selectedCategory === cat ? '#34d399' : '#94a3b8',
-                border: selectedCategory === cat ? '1px solid rgba(52, 211, 153, 0.32)' : '1px solid rgba(255, 255, 255, 0.08)',
+                background: selectedCategory === cat ? 'rgba(0, 229, 153, 0.15)' : 'rgba(17, 23, 26, 0.65)',
+                color: selectedCategory === cat ? '#00e599' : '#94a3b8',
+                border: selectedCategory === cat ? '1px solid rgba(0, 229, 153, 0.35)' : '1px solid rgba(255, 255, 255, 0.08)',
                 fontSize: '12px',
                 fontWeight: 700,
                 padding: '6px 14px',
@@ -419,9 +419,7 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
               outline: 'none',
             }}
           />
-          <span style={{ position: 'absolute', left: '11px', top: '50%', transform: 'translateY(-50%)', color: '#64748b', fontSize: '13px' }}>
-            🔍
-          </span>
+          <SearchIcon size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
         </div>
       </motion.div>
 
@@ -442,7 +440,7 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
               <tr style={{ background: '#0d1316', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', color: '#94a3b8' }}>
                 <th style={{ padding: '14px 18px', fontWeight: 800, fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>PREVIEW</th>
                 <th style={{ padding: '14px 18px', fontWeight: 800, fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>PRODUCT TITLE</th>
-                <th style={{ padding: '14px 18px', fontWeight: 800, fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>CATEGORY</th>
+                <th style={{ padding: '14px 18px', fontWeight: 800, fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#00e599' }}>CATEGORY</th>
                 <th style={{ padding: '14px 18px', fontWeight: 800, fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>SPECIFICATION &amp; FABRIC</th>
                 <th style={{ padding: '14px 18px', fontWeight: 800, fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em', textAlign: 'right' }}>ACTIONS</th>
               </tr>

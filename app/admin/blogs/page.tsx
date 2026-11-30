@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BLOG_POSTS, BLOG_DRAFTS, BlogPost } from '../../lib/blogs';
 import AnimatedCounter from '../../components/AnimatedCounter';
-import { PlusIcon, ExternalLinkIcon, ArrowRightIcon, TrashIcon } from '../../components/AdminIcons';
+import { PlusIcon, ExternalLinkIcon, ArrowRightIcon, TrashIcon, SearchIcon } from '../../components/AdminIcons';
 
 const TOP_PERFORMING_ARTICLES: Array<{
   rank: number;
@@ -769,7 +769,7 @@ export default function AdminBlogsPage() {
       {/* Filter and Search Bar */}
       <div style={{ background: 'rgba(14, 21, 26, 0.65)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '14px', padding: '14px 18px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '10px', padding: '8px 14px', width: '360px', maxWidth: '100%' }}>
-          <span style={{ color: '#94a3b8', fontSize: '14px' }}>🔍</span>
+          <SearchIcon size={14} style={{ color: '#94a3b8' }} />
           <input
             type="text"
             value={search}

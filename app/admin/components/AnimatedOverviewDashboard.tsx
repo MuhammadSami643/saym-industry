@@ -4,8 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import AnimatedCounter from '../../components/AnimatedCounter';
-import { ArrowRightIcon, PlusIcon } from '../../components/AdminIcons';
-import { LiveWebTrafficMonitorChart, TrafficAcquisitionChannels, CategoryDonutChart } from '../../components/AdminCharts';
+import { ArrowRightIcon, PlusIcon, SparklesIcon } from '../../components/AdminIcons';
+import { LiveWebTrafficMonitorChart } from '../../components/AdminCharts';
 
 interface Props {
   inquiries: any[];
@@ -599,18 +599,6 @@ export default function AnimatedOverviewDashboard({ inquiries, products }: Props
         <LiveWebTrafficMonitorChart />
       </motion.div>
 
-      {/* Traffic Acquisition Channels & Category Distribution Breakdown */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.45, ease: "easeOut" as const }}
-        style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.4fr) minmax(0, 1fr)', gap: '16px', marginBottom: '24px' }}
-      >
-        <TrafficAcquisitionChannels />
-        <CategoryDonutChart />
-      </motion.div>
-
       {/* 4. Bottom Operational Queues & Live Inquiries (65% / 35% Split) */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
@@ -725,7 +713,7 @@ export default function AnimatedOverviewDashboard({ inquiries, products }: Props
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ fontSize: '16px' }}>✨</span>
+                    <SparklesIcon size={16} style={{ color: '#00e599' }} />
                     <div>
                       <div style={{ fontSize: '13px', fontWeight: 800, color: '#ffffff' }}>
                         Sialkot Operations AI

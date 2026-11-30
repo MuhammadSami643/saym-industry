@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import AnimatedCounter from '../../components/AnimatedCounter';
-import { ArrowRightIcon, ExternalLinkIcon } from '../../components/AdminIcons';
+import { ArrowRightIcon, ExternalLinkIcon, SearchIcon } from '../../components/AdminIcons';
 
 interface BatchOrder {
   id: string;
@@ -472,7 +472,7 @@ function ProductionFloorInner() {
       {/* Search & Filter Bar */}
       <div style={{ background: '#11171a', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '14px', padding: '14px 18px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: '260px' }}>
-          <span style={{ color: '#64748b', fontSize: '13px' }}>🔍</span>
+          <SearchIcon size={14} style={{ color: '#64748b' }} />
           <input
             type="text"
             value={search}

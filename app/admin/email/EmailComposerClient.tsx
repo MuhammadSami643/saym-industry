@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { ArrowRightIcon, MailIcon, SendIcon } from '@/app/components/AdminIcons';
+import { ArrowRightIcon, MailIcon, SendIcon, SparklesIcon } from '@/app/components/AdminIcons';
 
 export interface BuyerContact {
   id?: string;
@@ -349,7 +349,9 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
             </h2>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '11px', color: '#34d399', fontWeight: 700 }}>✨ Presets:</span>
+              <span style={{ fontSize: '11px', color: '#00e599', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <SparklesIcon size={12} style={{ color: '#00e599' }} /> Presets:
+              </span>
               {PRESETS.map((p) => (
                 <button
                   key={p.name}

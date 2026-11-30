@@ -359,10 +359,9 @@ export function CategoryDonutChart() {
         boxShadow: '0 8px 32px rgba(0, 0, 0, 0.36)',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between',
       }}
     >
-      <div style={{ marginBottom: '18px' }}>
+      <div style={{ marginBottom: '16px' }}>
         <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', color: '#00e599', letterSpacing: '0.08em' }}>
           PRODUCTION BREAKDOWN
         </div>
@@ -371,9 +370,22 @@ export function CategoryDonutChart() {
         </h3>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '24px' }}>
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexWrap: 'wrap',
+          gap: '28px',
+          padding: '12px 0',
+        }}
+      >
         {/* Donut Graphic */}
-        <div style={{ position: 'relative', width: `${size}px`, height: `${size}px`, margin: '0 auto', flexShrink: 0 }}>
+        <div
+          style={{ position: 'relative', width: `${size}px`, height: `${size}px`, flexShrink: 0 }}
+          onMouseLeave={() => setActiveIdx(null)}
+        >
           <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
             <circle
               cx={size / 2}
@@ -384,7 +396,9 @@ export function CategoryDonutChart() {
               strokeWidth={strokeWidth}
             />
             {categories.map((cat, idx) => {
-              const dashLength = totalCount > 0 ? (cat.share / 100) * circumference : 0;
+              if (totalCount === 0 || cat.share === 0) return null;
+
+              const dashLength = (cat.share / 100) * circumference;
               const dashOffset = -cumulativeOffset;
               cumulativeOffset += dashLength;
 
@@ -438,7 +452,10 @@ export function CategoryDonutChart() {
         </div>
 
         {/* Legend — dot + name left, RFQ count + % badge right, no collision */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1, minWidth: 0 }}>
+        <div
+          style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1, minWidth: '220px' }}
+          onMouseLeave={() => setActiveIdx(null)}
+        >
           {categories.map((cat, idx) => (
             <div
               key={cat.name}
