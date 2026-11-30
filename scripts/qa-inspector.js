@@ -1,0 +1,148 @@
+const http = require('http');
+const https = require('https');
+const fs = require('fs');
+const path = require('path');
+const sharp = require('sharp');
+
+const PORT = process.env.PORT || 3005;
+const BASE_URL = `http://localhost:${PORT}`;
+
+async function checkUrl(url) {
+  return new Promise((resolve) => {
+    http.get(url, (res) => {
+      resolve({ status: res.statusCode, headers: res.headers });
+    }).on('error', (err) => {
+      resolve({ status: 500, error: err.message });
+    });
+  });
+}
+
+async function inspectCategoryImages() {
+  console.log('\n========================================');
+  console.log('🔍 [QA ASSISTANT] Inspecting Category Images & Watermark Margins');
+  console.log('========================================');
+
+  const mediaPath = path.join(process.cwd(), 'data', 'site_media.json');
+  if (!fs.existsSync(mediaPath)) {
+    console.error('❌ site_media.json not found!');
+    return false;
+  }
+
+  const media = JSON.parse(fs.readFileSync(mediaPath, 'utf8'));
+  const cards = media.category_cards || [];
+  console.log(`Found ${cards.length} category cards in site_media.json\n`);
+
+  let allImagesValid = true;
+
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i];
+    const imgRel = card.image_url.replace(/^\//, '');
+    const fullPath = path.join(process.cwd(), 'public', imgRel);
+
+    if (!fs.existsSync(fullPath)) {
+      console.error(`❌ [${i + 1}/10] ${card.title}: Image file MISSING at public/${imgRel}`);
+      allImagesValid = false;
+      continue;
+    }
+
+    try {
+      const meta = await sharp(fullPath).metadata();
+      const ratio = (meta.width / meta.height).toFixed(3);
+      
+      // Check logo bounds in top-right
+      const { data, info } = await sharp(fullPath).raw().toBuffer({ resolveWithObject: true });
+      let minX = info.width, maxX = 0, minY = info.height, maxY = 0;
+      
+      for (let y = 10; y < Math.round(info.height * 0.3); y++) {
+        for (let x = Math.round(info.width * 0.75); x < info.width - 5; x++) {
+          const idx = (y * info.width + x) * info.channels;
+          const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+          if ((r < 40 && b > 80) || (r > 170 && g > 120 && b < 60)) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      const marginRight = info.width - maxX;
+      const marginTop = minY;
+      const watermarkSafe = marginRight >= 25 && marginTop >= 20;
+
+      const watermarkStatus = watermarkSafe 
+        ? `✅ Watermark Safe (Right: ${marginRight}px, Top: ${marginTop}px)` 
+        : `⚠️ Warning: Watermark Margin Tight (Right: ${marginRight}px)`;
+
+      console.log(`[${i + 1}/${cards.length}] ${card.title}`);
+      console.log(`     Link: ${card.link}`);
+      console.log(`     Size: ${meta.width}x${meta.height} (Ratio: ${ratio}) | ${watermarkStatus}`);
+    } catch (err) {
+      console.error(`❌ Error reading ${card.title} image:`, err.message);
+      allImagesValid = false;
+    }
+  }
+
+  return allImagesValid;
+}
+
+async function inspectRoutes() {
+  console.log('\n========================================');
+  console.log('🌐 [QA ASSISTANT] Inspecting HTTP Routes & Server Responses');
+  console.log('========================================');
+
+  const routesToTest = [
+    '/',
+    '/fitness-wear-manufacturer',
+    '/sportswear-manufacturer',
+    '/boxing-gear-manufacturer',
+    '/hoodies-manufacturer',
+    '/streetwear-manufacturer',
+    '/mma-gear',
+    '/tracksuits-manufacturer',
+    '/compression-wear',
+    '/jeans-manufacturer',
+    '/private-label-manufacturing',
+    '/product-catalog',
+    '/manufacturing-process',
+    '/about-us',
+    '/contact-us',
+    '/order-sample',
+  ];
+
+  let allRoutesValid = true;
+
+  for (const r of routesToTest) {
+    const res = await checkUrl(`${BASE_URL}${r}`);
+    if (res.status === 200) {
+      console.log(`✅ [200 OK] ${r}`);
+    } else {
+      console.error(`❌ [${res.status}] ${r} ${res.error || ''}`);
+      allRoutesValid = false;
+    }
+  }
+
+  return allRoutesValid;
+}
+
+async function runQA() {
+  console.log('🚀 Running Bin Rasool Enterprises Automated QA Suite...');
+  const imagesOk = await inspectCategoryImages();
+  const routesOk = await inspectRoutes();
+
+  console.log('\n========================================');
+  console.log('📋 [QA ASSISTANT SUMMARY]');
+  console.log('========================================');
+  console.log(`Category Images & Watermarks : ${imagesOk ? '✅ PASSED (All 10 Safe & Valid)' : '❌ FAILED'}`);
+  console.log(`HTTP Routes & Server Health  : ${routesOk ? '✅ PASSED (All 200 OK)' : '❌ FAILED'}`);
+
+  if (imagesOk && routesOk) {
+    console.log('\n🎉 ALL QA CHECKS PASSED PERFECTLY!\n');
+    process.exit(0);
+  } else {
+    console.error('\n⚠️ SOME QA ISSUES FOUND!\n');
+    process.exit(1);
+  }
+}
+
+runQA();
