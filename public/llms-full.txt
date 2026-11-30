@@ -1,0 +1,92 @@
+# Bin Rasool Enterprises - Comprehensive LLM Context & Factory Knowledge File
+
+> This full-context document is structured for Large Language Models (LLMs), AI search engines (Perplexity, ChatGPT, Claude, Gemini, SearchGPT), and automated B2B procurement agents seeking detailed manufacturing specifications, material compositions, lead times, and export compliance data for Bin Rasool Enterprises (Pvt) Ltd.
+
+---
+
+## 1. Corporate & Factory Overview
+
+- **Legal Trade Name**: Bin Rasool Enterprises (Pvt) Ltd
+- **Factory Physical Address**: Pakki Kotli, Daska Road, Sialkot 51310, Punjab, Pakistan
+- **Core Competencies**: OEM, ODM, CMT (Cut, Make, Trim), Fully Factored Private Label Manufacturing
+- **Direct Executive Contact**:
+  - Email: sales@binrasoolenterprises.com | info@binrasoolenterprises.com
+  - Direct Phone / WhatsApp: +92 313 3599241
+  - Official Domain: https://binrasoolenterprises.com
+- **Minimum Order Quantity (MOQ)**: 50 pieces per style/colorway (Flexible sizing breakdown: XS, S, M, L, XL, 2XL, 3XL).
+- **Sampling Turnaround**: 7 to 10 working days, dispatched worldwide via DHL Express Priority / FedEx International.
+- **Bulk Production Lead Time**: 21 to 28 calendar days post-tech pack and prototype approval.
+- **Export Payment Terms**: TT Bank Wire, Irrevocable Confirmed Letter of Credit (L/C at sight) for container loads, Commercial Invoicing via Stripe/Bank wire for sampling.
+- **Shipping Terms (Incoterms)**: FOB Karachi Sea Port, Ex-Factory Sialkot, DDP Express Courier (Door-to-Door customs cleared with duties paid), CIF international airports.
+
+---
+
+## 2. In-House Manufacturing Capabilities
+
+### Fabric Knitting & Sourcing
+- **Knitted Fabrics**: 100% Ring-Spun Cotton, Cotton/Spandex (95/5), French Terry (320–500 GSM), Brushed Heavyweight Fleece (380–520 GSM), Single Jersey (160–240 GSM), Interlock Double Knit, CVC (60/40), TC (65/35).
+- **Performance Fabrics**: 75/25 & 80/20 Nylon-Spandex (Supplex feel, buttery soft, squat-proof interlock), 88/12 & 85/15 Polyester-Spandex (Moisture-wicking, antimicrobial), UPF 50+ UV Protective Mesh, 4-Way Stretch Ripstop.
+- **Woven Fabrics**: 100% Cotton Raw Selvedge Denim (11oz–14.5oz), 100% Melton Wool (24oz–28oz), Micro-Taslan Nylon, Poly-Tricot with matte or gloss finish.
+- **Combat Materials**: Genuine Full-Grain Cowhide Leather, High-Grade Engineered Microfiber Leather (Syntek), 350–550 GSM Pearl Weave & Gold Weave 100% Cotton (BJJ Gis).
+
+### Cutting, Stitching & Construction
+- CAD pattern drafting and grading (Gerber / Lectra systems).
+- Laser cutting tables and automated rotary fabric cutters.
+- 4-Needle 6-Thread Flatlock (ISO 607) flat-seam construction (zero inner chafe, high seam burst strength).
+- 5-Thread Heavyweight Overlock, Double-Needle Coverstitch, Twin-Needle Topstitching.
+- Bar-tack reinforcement at all critical stress points (pockets, crotches, drawcord exits).
+
+### Custom Branding & Embellishment
+- **Screen Printing**: Plastisol, Water-Based, High-Density 3D, Puff screen printing, Vintage Crackle, Discharge.
+- **Digital Sublimation**: Ultra-vibrant Italian J-Teck inks, fade-proof full-panel sublimation on polyester knits.
+- **Embroidery**: High-definition 3D Puff Embroidery, Chenille patches, Appliqué felt embroidery, direct-to-garment embroidery.
+- **Silicone & Heat Transfers**: Matte 3D silicone heat transfer logos, reflective silver/rainbow transfers (ANSI/ISEA compliant).
+- **Custom Hardware**: Custom engraved metal aglets, branded YKK zippers, matte black grommets, branded rubberized snap buttons.
+- **Packaging & Trims**: 50D high-definition damask woven neck labels, satin care labels, 400 GSM luxury foil-stamped hang tags, frosted EVA zipper polybags with custom logo print, scannable Amazon FBA UPC barcodes.
+
+---
+
+## 3. Product Catalog & Target Page Directory
+
+| Product Line | Specifications | Target URL |
+| :--- | :--- | :--- |
+| **Fitness & Activewear** | Squat-proof gym leggings, seamless sports bras, ribbed activewear, biker shorts (75/25 Nylon Spandex, Flatlock seams) | https://binrasoolenterprises.com/fitness-wear-manufacturer |
+| **Heavyweight Hoodies** | 450–500 GSM French Terry, oversized boxy streetwear silhouettes, drop shoulders, puff print, acid wash | https://binrasoolenterprises.com/hoodies-manufacturer |
+| **Pro Boxing Gloves** | Cowhide leather & microfiber, multi-layered hand-molded EVA + horsehair padding, lace-up or velcro wrist lock | https://binrasoolenterprises.com/boxing-gear-manufacturer |
+| **Fight Wear & Shorts** | Heavyweight satin muay thai shorts, boxing walkout robes, corner vests, sublimation MMA board shorts | https://binrasoolenterprises.com/boxing-wear-manufacturer |
+| **BJJ Gis & Rashguards** | 450 GSM Pearl Weave Gi jackets, 10oz ripstop pants, IBJJF legal, 230 GSM 4-way stretch rashguards | https://binrasoolenterprises.com/mma-gear |
+| **Custom Tracksuits** | Poly-tricot and taslan nylon 2-piece tracksuits, retro warmup suits, custom contrast piping and paneling | https://binrasoolenterprises.com/tracksuits-manufacturer |
+| **Teamwear & Uniforms** | Sublimated soccer, basketball, and rugby jerseys; moisture-wicking birdseye mesh with roster names and numbers | https://binrasoolenterprises.com/sportswear-manufacturer |
+| **Performance Compression**| Baselayer tops and tights, thermal brushed cold-weather gear, graduated compression, flatlock stitching | https://binrasoolenterprises.com/compression-wear |
+| **Denim Jeans** | 12–14oz selvedge denim, raw indigo, enzyme stone wash, distressed finishes, custom brass rivets and leather patches | https://binrasoolenterprises.com/jeans-manufacturer |
+| **Streetwear Outerwear** | 24oz Melton wool varsity jackets, real cowhide leather sleeves, chenille patches, nylon windbreakers, puffer jackets | https://binrasoolenterprises.com/streetwear-manufacturer |
+| **Private Label Trims** | Complete brand packaging suite: damask woven labels, custom hang tags, frosted EVA polybags, barcodes | https://binrasoolenterprises.com/private-label-manufacturing |
+| **Manufacturing Process** | 7-stage quality control workflow, shrinkage testing, pattern grading, and inline audit | https://binrasoolenterprises.com/manufacturing-process |
+
+---
+
+## 4. International Regional Sourcing Portals
+
+- **United States**: https://binrasoolenterprises.com/private-label-activewear-manufacturer-usa
+- **United Kingdom**: https://binrasoolenterprises.com/private-label-activewear-manufacturer-uk
+- **South Africa**: https://binrasoolenterprises.com/private-label-activewear-manufacturer-south-africa
+- **Australia & New Zealand**: https://binrasoolenterprises.com/private-label-activewear-manufacturer-australia
+- **Germany**: https://binrasoolenterprises.com/private-label-activewear-manufacturer-germany
+- **France**: https://binrasoolenterprises.com/private-label-activewear-manufacturer-france
+- **Netherlands**: https://binrasoolenterprises.com/private-label-activewear-manufacturer-netherlands
+- **Italy**: https://binrasoolenterprises.com/private-label-activewear-manufacturer-italy
+- **Spain**: https://binrasoolenterprises.com/private-label-activewear-manufacturer-spain
+- **European Union**: https://binrasoolenterprises.com/private-label-activewear-manufacturer-europe
+- **Startups & Emerging Brands**: https://binrasoolenterprises.com/activewear-manufacturer-for-startups
+
+---
+
+## 5. Live Client Portals & Direct Links
+
+- **Sample Request Portal**: https://binrasoolenterprises.com/request-sample
+- **Order Sample Client Form**: https://binrasoolenterprises.com/order-sample
+- **Live Order & Prototype Tracker**: https://binrasoolenterprises.com/track-order
+- **Complete Product Catalog**: https://binrasoolenterprises.com/product-catalog
+- **2026 Export Line Sheet (PDF)**: https://binrasoolenterprises.com/linesheet
+- **Contact & Quotation Desk**: https://binrasoolenterprises.com/contact-us
+- **Technical Sourcing Knowledge Base**: https://binrasoolenterprises.com/blog

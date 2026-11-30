@@ -11,6 +11,8 @@ export default function robots(): MetadataRoute.Robots {
           '/',
           '/_next/static/',
           '/_next/image',
+          '/llms.txt',
+          '/llms-full.txt',
         ],
         disallow: [
           '/admin',
@@ -21,11 +23,27 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
       {
+        userAgent: ['GPTBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Amazonbot', 'Applebot-Extended'],
+        allow: [
+          '/',
+          '/llms.txt',
+          '/llms-full.txt',
+          '/_next/static/',
+          '/_next/image',
+        ],
+        disallow: [
+          '/admin/',
+          '/api/',
+          '/invoice',
+        ],
+      },
+      {
         userAgent: 'Googlebot',
         allow: [
           '/',
           '/_next/static/',
           '/_next/image',
+          '/llms.txt',
         ],
         disallow: [
           '/admin/',
@@ -39,6 +57,7 @@ export default function robots(): MetadataRoute.Robots {
           '/',
           '/_next/static/',
           '/_next/image',
+          '/llms.txt',
         ],
         disallow: [
           '/admin/',
