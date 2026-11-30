@@ -514,7 +514,7 @@ export default function Footer() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))',
                 gap: '16px',
               }}
             >
@@ -666,7 +666,7 @@ export default function Footer() {
         </section>
       )}
 
-      <div className="container footer-shell" style={{ maxWidth: '1360px', padding: '58px 20px 24px' }}>
+      <div className="container footer-shell">
         <div className="footer-main">
           <div className="footer-brand-column">
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>

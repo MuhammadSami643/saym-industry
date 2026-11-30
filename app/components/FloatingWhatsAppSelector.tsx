@@ -51,15 +51,7 @@ export default function FloatingWhatsAppSelector() {
   };
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        bottom: '24px',
-        right: '24px',
-        zIndex: 9999,
-        fontFamily: 'inherit',
-      }}
-    >
+    <div className="wa-floating-container">
       {/* Floating Action Badge Button */}
       {!isOpen && (
         <button
@@ -213,11 +205,12 @@ export default function FloatingWhatsAppSelector() {
       {/* Interactive Quick-Select WhatsApp Drawer */}
       {isOpen && (
         <div
+          className="wa-floating-drawer"
           style={{
             background: '#ffffff',
             borderRadius: '16px',
             width: '340px',
-            maxWidth: 'calc(100vw - 32px)',
+            maxWidth: 'calc(100vw - 28px)',
             boxShadow: '0 20px 40px rgba(0, 0, 0, 0.25)',
             border: '1px solid #e2e8f0',
             overflow: 'hidden',

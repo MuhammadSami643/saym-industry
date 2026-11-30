@@ -125,7 +125,7 @@ export default function Navbar() {
 
   return (
     <header className="site-header" ref={navRef}>
-      <div className="container" style={{ maxWidth: '1360px', padding: '10px 24px' }}>
+      <div className="container nav-container">
         <div className="navbar">
           {/* Logo & Brand: Fixed & Protected against overlap */}
           <div className="nav-left">

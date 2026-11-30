@@ -152,6 +152,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
         {/* Interactive Slide Indicators & Live Category Ticker */}
         {activeSlides.length > 1 && (
           <div
+            className="home-hero-indicators"
             style={{
               display: 'flex',
               alignItems: 'center',

@@ -17,7 +17,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <CurrencyProvider>
       <Navbar />
-      <main style={{ minHeight: '80vh' }}>{children}</main>
+      <main style={{ minHeight: '80vh', width: '100%', overflowX: 'hidden' }}>{children}</main>
       <Footer />
       <FloatingWhatsAppSelector />
     </CurrencyProvider>
