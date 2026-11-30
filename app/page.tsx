@@ -405,16 +405,31 @@ export default async function Home() {
                     </div>
                     <a href="/product-catalog" className="btn btn-dark">Browse All Products</a>
                 </div>
-                <div className="home-card-grid">
-                  <a href={siteMedia.featured_product.link} className="home-card product-card" aria-label={`View ${siteMedia.featured_product.title}`}>
-                    <img src={siteMedia.featured_product.image_url} alt={siteMedia.featured_product.alt || siteMedia.featured_product.title} loading="lazy" decoding="async" />
-                    <div className="product-card-body">
-                      <span className="card-tag">{siteMedia.featured_product.tag}</span>
-                      <h3>{siteMedia.featured_product.title}</h3>
-                      <p className="muted">{siteMedia.featured_product.description}</p>
-                      <span className="card-action">{siteMedia.featured_product.action_text || 'View Product Details'}</span>
-                    </div>
-                  </a>
+                <div className="home-product-row-grid">
+                  {(siteMedia.featured_products && siteMedia.featured_products.length > 0
+                    ? siteMedia.featured_products
+                    : [siteMedia.featured_product]
+                  ).map((prod) => (
+                    <a key={prod.id || prod.title} href={prod.link} className="product-card" aria-label={`View ${prod.title}`}>
+                      <img
+                        src={prod.image_url}
+                        alt={prod.alt || prod.title}
+                        loading="lazy"
+                        decoding="async"
+                        width={320}
+                        height={320}
+                      />
+                      <div className="product-card-body">
+                        <span className="card-tag">{prod.tag}</span>
+                        <h3>{prod.title}</h3>
+                        <p className="muted">{prod.description}</p>
+                        <span className="card-action">
+                          <span>{prod.action_text || 'View Product Details'}</span>
+                          <ArrowRightIcon size={13} />
+                        </span>
+                      </div>
+                    </a>
+                  ))}
                 </div>
             </div>
         </section>

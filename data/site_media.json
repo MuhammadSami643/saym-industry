@@ -145,6 +145,48 @@
       "action_text": "Explore Trims & Packaging"
     }
   ],
+  "featured_products": [
+    {
+      "id": "feat-hoodie",
+      "title": "450 GSM French Terry Oversized Hoodie",
+      "tag": "Streetwear & Fleece",
+      "description": "Heavyweight luxury streetwear hoodie with drop-shoulder fit, double-layer hood, and custom 3D puff print.",
+      "image_url": "/images/catalog/hoodies/450gsm-french-terry-oversized-hoodie-flatlay.jpg",
+      "link": "/hoodies-manufacturer",
+      "alt": "Custom 450 GSM French Terry Oversized Hoodie Manufacturer Sialkot",
+      "action_text": "Explore Hoodies"
+    },
+    {
+      "id": "feat-activewear",
+      "title": "Seamless Ribbed Workout Matching Set",
+      "tag": "Gym & Activewear",
+      "description": "75/25 Nylon Spandex squat-proof high-waist contour leggings and matching supportive sports bra with micro-rib compression.",
+      "image_url": "/images/catalog/fitness-wear/mocha-matching-seamless-workout-set-flatlay.jpg",
+      "link": "/fitness-wear-manufacturer",
+      "alt": "Custom Seamless Activewear Gym Set Manufacturer Sialkot",
+      "action_text": "Explore Activewear"
+    },
+    {
+      "id": "feat-boxing",
+      "title": "Pro Cowhide Leather Sparring Gloves",
+      "tag": "Boxing & Combat",
+      "description": "A-Grade 1.2mm genuine cowhide leather, multi-layered shock-absorbing EVA foam, and anatomical thumb protection lock.",
+      "image_url": "/images/catalog/boxing-gear/pro-cowhide-sparring-boxing-gloves-flatlay.jpg",
+      "link": "/boxing-gear-manufacturer",
+      "alt": "Custom Pro Cowhide Leather Boxing Gloves Manufacturer Sialkot",
+      "action_text": "Explore Fight Gear"
+    },
+    {
+      "id": "feat-teamwear",
+      "title": "Sublimated Soccer Match Kit Uniform",
+      "tag": "Sports & Teamwear",
+      "description": "160 GSM moisture-wicking interlock polyester, Italian dye sublimation, micro-mesh side ventilation panels, and reinforced seams.",
+      "image_url": "/images/catalog/teamwear/royal-blue-soccer-match-kit-flatlay.jpg",
+      "link": "/sportswear-manufacturer",
+      "alt": "Custom Sublimated Soccer Match Kit Teamwear Manufacturer Sialkot",
+      "action_text": "Explore Teamwear"
+    }
+  ],
   "featured_product": {
     "id": "feat-joggers",
     "title": "Slim Fit Gym Joggers",

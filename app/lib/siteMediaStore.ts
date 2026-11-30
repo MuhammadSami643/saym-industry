@@ -35,6 +35,7 @@ export interface SiteMediaData {
   hero_slides: HeroSlide[];
   category_cards: CategoryCard[];
   featured_product: FeaturedProduct;
+  featured_products?: FeaturedProduct[];
 }
 
 export const DEFAULT_SITE_MEDIA: SiteMediaData = {
@@ -184,6 +185,48 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
       action_text: "Explore Trims & Packaging"
     }
   ],
+  featured_products: [
+    {
+      id: "feat-hoodie",
+      title: "450 GSM French Terry Oversized Hoodie",
+      tag: "Streetwear & Fleece",
+      description: "Heavyweight luxury streetwear hoodie with drop-shoulder fit, double-layer hood, and custom 3D puff print.",
+      image_url: "/images/catalog/hoodies/450gsm-french-terry-oversized-hoodie-flatlay.jpg",
+      link: "/hoodies-manufacturer",
+      alt: "Custom 450 GSM French Terry Oversized Hoodie Manufacturer Sialkot",
+      action_text: "Explore Hoodies"
+    },
+    {
+      id: "feat-activewear",
+      title: "Seamless Ribbed Workout Matching Set",
+      tag: "Gym & Activewear",
+      description: "75/25 Nylon Spandex squat-proof high-waist contour leggings and matching supportive sports bra with micro-rib compression.",
+      image_url: "/images/catalog/fitness-wear/mocha-matching-seamless-workout-set-flatlay.jpg",
+      link: "/fitness-wear-manufacturer",
+      alt: "Custom Seamless Activewear Gym Set Manufacturer Sialkot",
+      action_text: "Explore Activewear"
+    },
+    {
+      id: "feat-boxing",
+      title: "Pro Cowhide Leather Sparring Gloves",
+      tag: "Boxing & Combat",
+      description: "A-Grade 1.2mm genuine cowhide leather, multi-layered shock-absorbing EVA foam, and anatomical thumb protection lock.",
+      image_url: "/images/catalog/boxing-gear/pro-cowhide-sparring-boxing-gloves-flatlay.jpg",
+      link: "/boxing-gear-manufacturer",
+      alt: "Custom Pro Cowhide Leather Boxing Gloves Manufacturer Sialkot",
+      action_text: "Explore Fight Gear"
+    },
+    {
+      id: "feat-teamwear",
+      title: "Sublimated Soccer Match Kit Uniform",
+      tag: "Sports & Teamwear",
+      description: "160 GSM moisture-wicking interlock polyester, Italian dye sublimation, micro-mesh side ventilation panels, and reinforced seams.",
+      image_url: "/images/catalog/teamwear/royal-blue-soccer-match-kit-flatlay.jpg",
+      link: "/sportswear-manufacturer",
+      alt: "Custom Sublimated Soccer Match Kit Teamwear Manufacturer Sialkot",
+      action_text: "Explore Teamwear"
+    }
+  ],
   featured_product: {
     id: "feat-joggers",
     title: "Slim Fit Gym Joggers",
@@ -205,6 +248,7 @@ export async function getSiteMedia(): Promise<SiteMediaData> {
     return {
       hero_slides: Array.isArray(parsed.hero_slides) && parsed.hero_slides.length > 0 ? parsed.hero_slides : DEFAULT_SITE_MEDIA.hero_slides,
       category_cards: Array.isArray(parsed.category_cards) && parsed.category_cards.length > 0 ? parsed.category_cards : DEFAULT_SITE_MEDIA.category_cards,
+      featured_products: Array.isArray(parsed.featured_products) && parsed.featured_products.length > 0 ? parsed.featured_products : DEFAULT_SITE_MEDIA.featured_products,
       featured_product: parsed.featured_product || DEFAULT_SITE_MEDIA.featured_product,
     };
   } catch (err) {

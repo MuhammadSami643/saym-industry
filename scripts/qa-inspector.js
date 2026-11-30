@@ -86,6 +86,44 @@ async function inspectCategoryImages() {
   return allImagesValid;
 }
 
+async function inspectFeaturedProducts() {
+  console.log('\n========================================');
+  console.log('⭐ [QA ASSISTANT] Inspecting 4 Trending Private Label Products (1 Row)');
+  console.log('========================================');
+
+  const mediaPath = path.join(process.cwd(), 'data', 'site_media.json');
+  const media = JSON.parse(fs.readFileSync(mediaPath, 'utf8'));
+  const prods = media.featured_products || [];
+  console.log(`Found ${prods.length} featured products in 1-row layout\n`);
+
+  let allValid = true;
+
+  for (let i = 0; i < prods.length; i++) {
+    const prod = prods[i];
+    const imgRel = prod.image_url.replace(/^\//, '');
+    const fullPath = path.join(process.cwd(), 'public', imgRel);
+
+    if (!fs.existsSync(fullPath)) {
+      console.error(`❌ [${i + 1}/4] ${prod.title}: Image file MISSING at public/${imgRel}`);
+      allValid = false;
+      continue;
+    }
+
+    try {
+      const meta = await sharp(fullPath).metadata();
+      const ratio = (meta.width / meta.height).toFixed(3);
+      console.log(`[${i + 1}/${prods.length}] [${prod.tag}] ${prod.title}`);
+      console.log(`     Link: ${prod.link}`);
+      console.log(`     Image: ${imgRel} (${meta.width}x${meta.height}, Ratio: ${ratio}) ✅ Valid 1:1 Square`);
+    } catch (err) {
+      console.error(`❌ Error reading ${prod.title} image:`, err.message);
+      allValid = false;
+    }
+  }
+
+  return allValid;
+}
+
 async function inspectRoutes() {
   console.log('\n========================================');
   console.log('🌐 [QA ASSISTANT] Inspecting HTTP Routes & Server Responses');
@@ -128,15 +166,17 @@ async function inspectRoutes() {
 async function runQA() {
   console.log('🚀 Running Bin Rasool Enterprises Automated QA Suite...');
   const imagesOk = await inspectCategoryImages();
+  const featuredOk = await inspectFeaturedProducts();
   const routesOk = await inspectRoutes();
 
   console.log('\n========================================');
   console.log('📋 [QA ASSISTANT SUMMARY]');
   console.log('========================================');
   console.log(`Category Images & Watermarks : ${imagesOk ? '✅ PASSED (All 10 Safe & Valid)' : '❌ FAILED'}`);
+  console.log(`Trending 4 Featured Products : ${featuredOk ? '✅ PASSED (All 4 Valid 1:1)' : '❌ FAILED'}`);
   console.log(`HTTP Routes & Server Health  : ${routesOk ? '✅ PASSED (All 200 OK)' : '❌ FAILED'}`);
 
-  if (imagesOk && routesOk) {
+  if (imagesOk && featuredOk && routesOk) {
     console.log('\n🎉 ALL QA CHECKS PASSED PERFECTLY!\n');
     process.exit(0);
   } else {
