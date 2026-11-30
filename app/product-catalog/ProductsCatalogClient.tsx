@@ -197,7 +197,7 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
                 }}
               >
                 <img
-                  src={p.image_url || '/images/products/1780565647_slim-fit-gym-joggers.webp'}
+                  src={p.image_url || '/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg'}
                   alt={p.name}
                   loading="lazy"
                   decoding="async"

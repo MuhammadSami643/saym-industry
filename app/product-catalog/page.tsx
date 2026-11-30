@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: "Apparel Product Catalog | Bin Rasool Enterprises Sialkot",
     description: "Browse factory-direct custom activewear, streetwear, combat gear and denim manufactured with private label branding.",
     url: "/product-catalog",
-    images: [{ url: "/images/products/1780565647_slim-fit-gym-joggers.webp", width: 1200, height: 630 }],
+    images: [{ url: "/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg", width: 1200, height: 630 }],
   },
 };
 

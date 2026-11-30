@@ -232,7 +232,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
     title: "Slim Fit Gym Joggers",
     tag: "Joggers",
     description: "Premium quality slim fit gym joggers manufactured for fitness brands, wholesalers and private label buyers. Available in custom fabrics, colors, branding and bulk production options.",
-    image_url: "/images/products/1780565647_slim-fit-gym-joggers.webp",
+    image_url: "/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg",
     link: "/fitness-wear-manufacturer/joggers/slim-fit-gym-joggers",
     alt: "Custom Slim Fit Gym Joggers Manufacturer in Sialkot Bulk Order",
     action_text: "View Product Details"

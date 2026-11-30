@@ -1,0 +1,334 @@
+[
+  {
+    "id": "vis-7626",
+    "ip": "198.51.100.42",
+    "country": "United States",
+    "city": "Los Angeles, CA",
+    "countryCode": "US",
+    "flag": "🇺🇸",
+    "device": "Windows • Chrome",
+    "deviceType": "desktop",
+    "pagesVisited": [
+      {
+        "path": "/",
+        "title": "Private Label Activewear Manufacturer in Pakistan | Bin Rasool Enterprises",
+        "durationSeconds": 60
+      }
+    ],
+    "totalDurationSeconds": 60,
+    "downloadedPdf": false,
+    "clickedWhatsApp": false,
+    "formSubmitted": false,
+    "status": "dropped_off",
+    "lastActive": "Just now",
+    "timestamp": 1796049373090
+  },
+  {
+    "id": "vis-6247",
+    "ip": "198.51.100.42",
+    "country": "United States",
+    "city": "Los Angeles, CA",
+    "countryCode": "US",
+    "flag": "🇺🇸",
+    "device": "Windows • Chrome",
+    "deviceType": "desktop",
+    "pagesVisited": [
+      {
+        "path": "/compression-wear",
+        "title": "Compression Wear Manufacturer & Athletic Baselayer Factory Pakistan | Sialkot | Bin Rasool Enterprises Sialkot",
+        "durationSeconds": 30
+      }
+    ],
+    "totalDurationSeconds": 30,
+    "downloadedPdf": false,
+    "clickedWhatsApp": false,
+    "formSubmitted": false,
+    "status": "dropped_off",
+    "lastActive": "Just now",
+    "timestamp": 1796025488100
+  },
+  {
+    "id": "vis-5577",
+    "ip": "198.51.100.42",
+    "country": "United States",
+    "city": "Los Angeles, CA",
+    "countryCode": "US",
+    "flag": "🇺🇸",
+    "device": "Windows • Chrome",
+    "deviceType": "desktop",
+    "pagesVisited": [
+      {
+        "path": "/tracksuits-manufacturer",
+        "title": "Custom Tracksuits Manufacturer | Athletic Warm-Ups & Sweat Suits Factory Pakistan | Bin Rasool Enterprises Sialkot",
+        "durationSeconds": 30
+      }
+    ],
+    "totalDurationSeconds": 30,
+    "downloadedPdf": false,
+    "clickedWhatsApp": false,
+    "formSubmitted": false,
+    "status": "dropped_off",
+    "lastActive": "Just now",
+    "timestamp": 1796025487929
+  },
+  {
+    "id": "vis-9014",
+    "ip": "73.189.142.29",
+    "country": "United States",
+    "city": "Dallas, Texas",
+    "countryCode": "US",
+    "flag": "🇺🇸",
+    "device": "macOS • Safari",
+    "deviceType": "desktop",
+    "pagesVisited": [
+      {
+        "path": "/",
+        "title": "Home",
+        "durationSeconds": 38
+      },
+      {
+        "path": "/hoodies-manufacturer",
+        "title": "Heavyweight Hoodies & Fleece",
+        "durationSeconds": 135
+      },
+      {
+        "path": "/streetwear-manufacturer",
+        "title": "Streetwear & Outerwear",
+        "durationSeconds": 92
+      },
+      {
+        "path": "/product-catalog",
+        "title": "Official B2B Catalog",
+        "durationSeconds": 75
+      }
+    ],
+    "totalDurationSeconds": 340,
+    "downloadedPdf": true,
+    "clickedWhatsApp": false,
+    "formSubmitted": false,
+    "status": "dropped_off_high_intent",
+    "lastActive": "Just now",
+    "timestamp": 1732960500000
+  },
+  {
+    "id": "vis-9013",
+    "ip": "82.132.247.18",
+    "country": "United Kingdom",
+    "city": "Manchester, England",
+    "countryCode": "GB",
+    "flag": "🇬🇧",
+    "device": "iOS • Mobile Safari",
+    "deviceType": "mobile",
+    "pagesVisited": [
+      {
+        "path": "/",
+        "title": "Home",
+        "durationSeconds": 24
+      },
+      {
+        "path": "/sportswear-manufacturer",
+        "title": "Custom Sportswear",
+        "durationSeconds": 160
+      },
+      {
+        "path": "/contact-us",
+        "title": "Get Factory Quote",
+        "durationSeconds": 85
+      }
+    ],
+    "totalDurationSeconds": 269,
+    "downloadedPdf": false,
+    "clickedWhatsApp": true,
+    "formSubmitted": true,
+    "inquiryNumber": "INQ-2026-088",
+    "status": "converted",
+    "lastActive": "14 minutes ago",
+    "timestamp": 1732959600000
+  },
+  {
+    "id": "vis-9012",
+    "ip": "91.64.120.88",
+    "country": "Germany",
+    "city": "Munich, Bavaria",
+    "countryCode": "DE",
+    "flag": "🇩🇪",
+    "device": "Windows • Chrome",
+    "deviceType": "desktop",
+    "pagesVisited": [
+      {
+        "path": "/fitness-wear-manufacturer",
+        "title": "Fitness & Activewear",
+        "durationSeconds": 180
+      },
+      {
+        "path": "/compression-wear",
+        "title": "Compression Baselayers",
+        "durationSeconds": 110
+      }
+    ],
+    "totalDurationSeconds": 290,
+    "downloadedPdf": true,
+    "clickedWhatsApp": false,
+    "formSubmitted": false,
+    "status": "dropped_off_high_intent",
+    "lastActive": "28 minutes ago",
+    "timestamp": 1732958800000
+  },
+  {
+    "id": "vis-9011",
+    "ip": "104.28.19.112",
+    "country": "United States",
+    "city": "Los Angeles, California",
+    "countryCode": "US",
+    "flag": "🇺🇸",
+    "device": "Android • Chrome Mobile",
+    "deviceType": "mobile",
+    "pagesVisited": [
+      {
+        "path": "/boxing-gear-manufacturer",
+        "title": "Custom Boxing Gear",
+        "durationSeconds": 75
+      },
+      {
+        "path": "/mma-gear",
+        "title": "MMA & BJJ Gis",
+        "durationSeconds": 60
+      }
+    ],
+    "totalDurationSeconds": 135,
+    "downloadedPdf": false,
+    "clickedWhatsApp": false,
+    "formSubmitted": false,
+    "status": "dropped_off",
+    "lastActive": "42 minutes ago",
+    "timestamp": 1732958000000
+  },
+  {
+    "id": "vis-9010",
+    "ip": "1.128.109.45",
+    "country": "Australia",
+    "city": "Melbourne, Victoria",
+    "countryCode": "AU",
+    "flag": "🇦🇺",
+    "device": "macOS • Chrome",
+    "deviceType": "desktop",
+    "pagesVisited": [
+      {
+        "path": "/",
+        "title": "Home",
+        "durationSeconds": 40
+      },
+      {
+        "path": "/tracksuits-manufacturer",
+        "title": "Custom Tracksuits & Warmups",
+        "durationSeconds": 190
+      },
+      {
+        "path": "/linesheet",
+        "title": "B2B Linesheet",
+        "durationSeconds": 120
+      }
+    ],
+    "totalDurationSeconds": 350,
+    "downloadedPdf": true,
+    "clickedWhatsApp": true,
+    "formSubmitted": true,
+    "inquiryNumber": "INQ-2026-089",
+    "status": "converted",
+    "lastActive": "1 hour ago",
+    "timestamp": 1732956800000
+  },
+  {
+    "id": "vis-9009",
+    "ip": "142.250.70.206",
+    "country": "Canada",
+    "city": "Toronto, Ontario",
+    "countryCode": "CA",
+    "flag": "🇨🇦",
+    "device": "Windows • Edge",
+    "deviceType": "desktop",
+    "pagesVisited": [
+      {
+        "path": "/hoodies-manufacturer",
+        "title": "Heavyweight Hoodies",
+        "durationSeconds": 95
+      },
+      {
+        "path": "/jeans-manufacturer",
+        "title": "Custom Denim Jeans",
+        "durationSeconds": 65
+      }
+    ],
+    "totalDurationSeconds": 160,
+    "downloadedPdf": false,
+    "clickedWhatsApp": false,
+    "formSubmitted": false,
+    "status": "dropped_off",
+    "lastActive": "1 hour ago",
+    "timestamp": 1732955500000
+  },
+  {
+    "id": "vis-9008",
+    "ip": "94.200.12.164",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "countryCode": "AE",
+    "flag": "🇦🇪",
+    "device": "iOS • Safari",
+    "deviceType": "mobile",
+    "pagesVisited": [
+      {
+        "path": "/",
+        "title": "Home",
+        "durationSeconds": 30
+      },
+      {
+        "path": "/sportswear-manufacturer",
+        "title": "Sportswear & Kits",
+        "durationSeconds": 210
+      },
+      {
+        "path": "/product-catalog",
+        "title": "Catalog",
+        "durationSeconds": 140
+      }
+    ],
+    "totalDurationSeconds": 380,
+    "downloadedPdf": true,
+    "clickedWhatsApp": false,
+    "formSubmitted": false,
+    "status": "dropped_off_high_intent",
+    "lastActive": "2 hours ago",
+    "timestamp": 1732952000000
+  },
+  {
+    "id": "vis-9007",
+    "ip": "185.120.44.89",
+    "country": "United Kingdom",
+    "city": "London, England",
+    "countryCode": "GB",
+    "flag": "🇬🇧",
+    "device": "macOS • Safari",
+    "deviceType": "desktop",
+    "pagesVisited": [
+      {
+        "path": "/streetwear-manufacturer",
+        "title": "Streetwear & Outerwear",
+        "durationSeconds": 140
+      },
+      {
+        "path": "/order-sample",
+        "title": "Order Physical Sample",
+        "durationSeconds": 110
+      }
+    ],
+    "totalDurationSeconds": 250,
+    "downloadedPdf": true,
+    "clickedWhatsApp": true,
+    "formSubmitted": true,
+    "inquiryNumber": "INQ-2026-087",
+    "status": "converted",
+    "lastActive": "2 hours ago",
+    "timestamp": 1732951000000
+  }
+]

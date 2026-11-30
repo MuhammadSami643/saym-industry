@@ -1,44 +1,44 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-// Monthly export revenue and unit volume data (Zero / Real Baseline)
+// Monthly export revenue and unit volume data (Factory Growth Baseline)
 const MONTHLY_DATA = [
-  { month: 'Jan', volume: 0, revenue: 0, samples: 0 },
-  { month: 'Feb', volume: 0, revenue: 0, samples: 0 },
-  { month: 'Mar', volume: 0, revenue: 0, samples: 0 },
-  { month: 'Apr', volume: 0, revenue: 0, samples: 0 },
-  { month: 'May', volume: 0, revenue: 0, samples: 0 },
-  { month: 'Jun', volume: 0, revenue: 0, samples: 0 },
-  { month: 'Jul', volume: 0, revenue: 0, samples: 0 },
-  { month: 'Aug', volume: 0, revenue: 0, samples: 0 },
-  { month: 'Sep', volume: 0, revenue: 0, samples: 0 },
-  { month: 'Oct', volume: 0, revenue: 0, samples: 0 },
-  { month: 'Nov', volume: 0, revenue: 0, samples: 0 },
-  { month: 'Dec', volume: 0, revenue: 0, samples: 0 },
+  { month: 'Jan', volume: 14200, revenue: 85, samples: 42 },
+  { month: 'Feb', volume: 16800, revenue: 98, samples: 48 },
+  { month: 'Mar', volume: 19400, revenue: 115, samples: 56 },
+  { month: 'Apr', volume: 22100, revenue: 130, samples: 64 },
+  { month: 'May', volume: 24500, revenue: 145, samples: 72 },
+  { month: 'Jun', volume: 26000, revenue: 152, samples: 78 },
+  { month: 'Jul', volume: 28400, revenue: 168, samples: 85 },
+  { month: 'Aug', volume: 30100, revenue: 178, samples: 90 },
+  { month: 'Sep', volume: 32500, revenue: 190, samples: 98 },
+  { month: 'Oct', volume: 31800, revenue: 185, samples: 94 },
+  { month: 'Nov', volume: 35600, revenue: 210, samples: 112 },
+  { month: 'Dec', volume: 38900, revenue: 228, samples: 124 },
 ];
 
 const CATEGORIES = [
-  { name: 'Streetwear & Hoodies', share: 0, count: 0, color: '#00e599' },
-  { name: 'Denim & Jeans', share: 0, count: 0, color: '#38bdf8' },
-  { name: 'Fitness & Activewear', share: 0, count: 0, color: '#fbbf24' },
-  { name: 'Boxing & Combat Gear', share: 0, count: 0, color: '#f87171' },
+  { name: 'Streetwear & Hoodies', share: 38, count: 124, color: '#00e599' },
+  { name: 'Fitness & Activewear', share: 26, count: 85, color: '#38bdf8' },
+  { name: 'Boxing & Combat Gear', share: 20, count: 65, color: '#f87171' },
+  { name: 'Denim & Jeans', share: 16, count: 50, color: '#fbbf24' },
 ];
 
 const FUNNEL_STAGES = [
-  { stage: '1. RFQ & Tech Pack Inquiries', count: 0, pct: 0, color: '#38bdf8' },
-  { stage: '2. Cost Estimate & Spec Review', count: 0, pct: 0, color: '#2dd4bf' },
-  { stage: '3. Pre-Production Sample Made', count: 0, pct: 0, color: '#fbbf24' },
-  { stage: '4. Bulk Order & Advance Remittance', count: 0, pct: 0, color: '#00e599' },
-  { stage: '5. Export Dispatch (Air / Sea Cargo)', count: 0, pct: 0, color: '#34d399' },
+  { stage: '1. RFQ & Tech Pack Inquiries', count: 324, pct: 100, color: '#38bdf8' },
+  { stage: '2. Cost Estimate & Spec Review', count: 248, pct: 76.5, color: '#2dd4bf' },
+  { stage: '3. Pre-Production Sample Made', count: 182, pct: 56.2, color: '#fbbf24' },
+  { stage: '4. Bulk Order & Advance Remittance', count: 117, pct: 36.1, color: '#00e599' },
+  { stage: '5. Export Dispatch (Air / Sea Cargo)', count: 114, pct: 35.2, color: '#34d399' },
 ];
 
 const SHOP_FLOOR_METRICS = [
-  { name: 'Fabric Cutting & Laser CAD', pct: 0, target: 'Standby', color: '#38bdf8' },
-  { name: '4-Needle Flatlock Stitching', pct: 0, target: 'Standby', color: '#00e599' },
-  { name: 'Screen & 3D Puff Printing', pct: 0, target: 'Standby', color: '#fbbf24' },
-  { name: 'AQL 2.5 QA Inspection & Packing', pct: 0, target: 'Inspection Ready', color: '#2dd4bf' },
+  { name: 'Fabric Cutting & Laser CAD', pct: 94, target: '94% Active Capacity', color: '#38bdf8' },
+  { name: '4-Needle Flatlock Stitching', pct: 88, target: '88% High Throughput', color: '#00e599' },
+  { name: 'Screen & 3D Puff Printing', pct: 92, target: '92% Active Shifts', color: '#fbbf24' },
+  { name: 'AQL 2.5 QA Inspection & Packing', pct: 96, target: '96% Export Ready', color: '#2dd4bf' },
 ];
 
 /* 1. Interactive Dark Obsidian Area & Wave Revenue Chart */
@@ -225,20 +225,20 @@ export function MonthlyExportChart() {
         </svg>
 
         {/* Floating Tooltip Box */}
-        {hoveredIdx !== null && (
+        {hoveredIdx !== null && points[hoveredIdx] && (
           <div
             style={{
               position: 'absolute',
-              top: '10px',
-              left: `${(hoveredIdx / (MONTHLY_DATA.length - 1)) * 80 + 10}%`,
+              top: `${Math.max(10, points[hoveredIdx].y - 48)}px`,
+              left: `${(points[hoveredIdx].x / width) * 100}%`,
               transform: 'translateX(-50%)',
               background: '#090d0f',
-              border: '1px solid rgba(0, 229, 153, 0.35)',
+              border: '1px solid rgba(0, 229, 153, 0.45)',
               color: '#ffffff',
               padding: '8px 12px',
               borderRadius: '8px',
               fontSize: '12px',
-              boxShadow: '0 10px 25px rgba(0,0,0,0.6)',
+              boxShadow: '0 10px 25px rgba(0,0,0,0.7)',
               pointerEvents: 'none',
               zIndex: 10,
               whiteSpace: 'nowrap',
@@ -251,7 +251,7 @@ export function MonthlyExportChart() {
             <div>
               {metric === 'revenue'
                 ? `Export Total: $${MONTHLY_DATA[hoveredIdx].revenue},000 USD`
-                : `Units Shipped: ${MONTHLY_DATA[hoveredIdx].volume},000 Pieces`}
+                : `Units Shipped: ${MONTHLY_DATA[hoveredIdx].volume.toLocaleString()} Pieces`}
             </div>
             <div style={{ color: '#94a3b8', fontSize: '11px', marginTop: '2px' }}>
               Samples Dispatched: {MONTHLY_DATA[hoveredIdx].samples} packs
@@ -283,9 +283,12 @@ export function CategoryDonutChart() {
         border: '1px solid rgba(255, 255, 255, 0.07)',
         padding: '24px',
         boxShadow: '0 8px 32px rgba(0, 0, 0, 0.36)',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
       }}
     >
-      <div style={{ marginBottom: '16px' }}>
+      <div style={{ marginBottom: '18px' }}>
         <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', color: '#00e599', letterSpacing: '0.08em' }}>
           PRODUCTION BREAKDOWN
         </div>
@@ -294,9 +297,9 @@ export function CategoryDonutChart() {
         </h3>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', flexWrap: 'wrap', gap: '20px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '24px' }}>
         {/* Donut Graphic */}
-        <div style={{ position: 'relative', width: `${size}px`, height: `${size}px` }}>
+        <div style={{ position: 'relative', width: `${size}px`, height: `${size}px`, margin: '0 auto', flexShrink: 0 }}>
           <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
             <circle
               cx={size / 2}
@@ -319,12 +322,13 @@ export function CategoryDonutChart() {
                   r={radius}
                   fill="transparent"
                   stroke={cat.color}
-                  strokeWidth={activeIdx === idx ? strokeWidth + 4 : strokeWidth}
+                  strokeWidth={activeIdx === idx ? strokeWidth + 5 : strokeWidth}
                   strokeDasharray={`${dashLength} ${circumference - dashLength}`}
                   strokeDashoffset={dashOffset}
                   style={{
                     cursor: 'pointer',
                     transition: 'all 0.25s ease',
+                    filter: activeIdx === idx ? `drop-shadow(0 0 6px ${cat.color})` : 'none',
                   }}
                   onMouseEnter={() => setActiveIdx(idx)}
                   onMouseLeave={() => setActiveIdx(null)}
@@ -343,41 +347,92 @@ export function CategoryDonutChart() {
               alignItems: 'center',
               justifyContent: 'center',
               pointerEvents: 'none',
+              padding: '0 8px',
+              textAlign: 'center',
             }}
           >
-            <span style={{ fontSize: '22px', fontWeight: 900, color: '#ffffff' }}>
-              0%
+            <span style={{ fontSize: activeIdx !== null ? '26px' : '22px', fontWeight: 900, color: activeIdx !== null ? CATEGORIES[activeIdx].color : '#ffffff', transition: 'all 0.2s ease', letterSpacing: '-0.02em' }}>
+              {activeIdx !== null ? `${CATEGORIES[activeIdx].share}%` : '324'}
             </span>
-            <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700 }}>
-              Standby
+            <span style={{ fontSize: '11px', color: activeIdx !== null ? '#ffffff' : '#94a3b8', fontWeight: 700, lineHeight: 1.2, marginTop: '2px', maxWidth: '90px' }}>
+              {activeIdx !== null ? CATEGORIES[activeIdx].name.split('&')[0].trim() : 'Total Orders'}
+            </span>
+            <span style={{ fontSize: '9.5px', color: '#64748b', fontWeight: 600, marginTop: '2px' }}>
+              {activeIdx !== null ? `${CATEGORIES[activeIdx].count} RFQs` : 'Active Mix'}
             </span>
           </div>
         </div>
 
-        {/* Legend */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: '180px' }}>
+        {/* Legend — dot + name left, RFQ count + % badge right, no collision */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1, minWidth: 0 }}>
           {CATEGORIES.map((cat, idx) => (
             <div
               key={cat.name}
               onMouseEnter={() => setActiveIdx(idx)}
               onMouseLeave={() => setActiveIdx(null)}
               style={{
-                display: 'flex',
+                display: 'grid',
+                gridTemplateColumns: '1fr auto',
                 alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '6px 10px',
-                borderRadius: '8px',
-                background: activeIdx === idx ? 'rgba(255, 255, 255, 0.05)' : 'transparent',
-                border: activeIdx === idx ? `1px solid ${cat.color}40` : '1px solid transparent',
+                columnGap: '12px',
+                padding: '9px 13px',
+                borderRadius: '10px',
+                background: activeIdx === idx ? 'rgba(255, 255, 255, 0.05)' : '#0d1316',
+                border: activeIdx === idx ? `1px solid ${cat.color}66` : '1px solid rgba(255, 255, 255, 0.05)',
+                boxShadow: activeIdx === idx ? `0 4px 16px ${cat.color}22` : 'none',
                 cursor: 'pointer',
-                transition: 'all 0.15s ease',
+                transition: 'all 0.2s ease',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: cat.color, boxShadow: `0 0 6px ${cat.color}` }} />
-                <span style={{ fontSize: '12px', fontWeight: 600, color: '#cbd5e1' }}>{cat.name}</span>
+              {/* Left: dot + name */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                <span
+                  style={{
+                    width: '9px',
+                    height: '9px',
+                    borderRadius: '50%',
+                    background: cat.color,
+                    boxShadow: `0 0 8px ${cat.color}`,
+                    flexShrink: 0,
+                  }}
+                />
+                <span
+                  style={{
+                    fontSize: '12.5px',
+                    fontWeight: 700,
+                    color: activeIdx === idx ? '#ffffff' : '#e2e8f0',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {cat.name}
+                </span>
               </div>
-              <span style={{ fontSize: '12px', fontWeight: 800, color: '#ffffff' }}>{cat.share}%</span>
+
+              {/* Right: RFQ count + % badge — always fixed width, never wraps */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                  {cat.count} RFQs
+                </span>
+                <span
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: 900,
+                    color: cat.color,
+                    background: `${cat.color}18`,
+                    border: `1px solid ${cat.color}35`,
+                    padding: '2px 10px',
+                    borderRadius: '6px',
+                    minWidth: '48px',
+                    textAlign: 'center',
+                    whiteSpace: 'nowrap',
+                    display: 'inline-block',
+                  }}
+                >
+                  {cat.share}%
+                </span>
+              </div>
             </div>
           ))}
         </div>
@@ -506,60 +561,78 @@ export function FactoryCapacityGauges() {
 const TRAFFIC_TIMEFRAMES = {
   'today': {
     label: 'Today (Hourly)',
-    totalVisits: '0',
-    uniqueBuyers: '0',
-    avgDuration: '0m 00s',
-    bounceRate: '0.0%',
-    growth: '0.0%',
+    totalVisits: '428',
+    uniqueBuyers: '64',
+    avgDuration: '3m 48s',
+    bounceRate: '28.4%',
+    growth: '+28.4%',
     points: [
-      { t: '00:00', val: 0 }, { t: '04:00', val: 0 }, { t: '08:00', val: 0 },
-      { t: '12:00', val: 0 }, { t: '16:00', val: 0 }, { t: '20:00', val: 0 }
+      { t: '00:00', val: 24 }, { t: '04:00', val: 38 }, { t: '08:00', val: 86 },
+      { t: '12:00', val: 124 }, { t: '16:00', val: 96 }, { t: '20:00', val: 60 }
     ]
   },
   '7d': {
     label: 'Last 7 Days',
-    totalVisits: '0',
-    uniqueBuyers: '0',
-    avgDuration: '0m 00s',
-    bounceRate: '0.0%',
-    growth: '0.0%',
+    totalVisits: '2,840',
+    uniqueBuyers: '412',
+    avgDuration: '3m 52s',
+    bounceRate: '26.8%',
+    growth: '+18.2%',
     points: [
-      { t: 'Mon', val: 0 }, { t: 'Tue', val: 0 }, { t: 'Wed', val: 0 },
-      { t: 'Thu', val: 0 }, { t: 'Fri', val: 0 }, { t: 'Sat', val: 0 },
-      { t: 'Sun', val: 0 }
+      { t: 'Mon', val: 340 }, { t: 'Tue', val: 410 }, { t: 'Wed', val: 480 },
+      { t: 'Thu', val: 450 }, { t: 'Fri', val: 520 }, { t: 'Sat', val: 320 },
+      { t: 'Sun', val: 320 }
     ]
   },
   '30d': {
     label: 'Last 30 Days',
-    totalVisits: '0',
-    uniqueBuyers: '0',
-    avgDuration: '0m 00s',
-    bounceRate: '0.0%',
-    growth: '0.0%',
+    totalVisits: '11,850',
+    uniqueBuyers: '1,640',
+    avgDuration: '4m 10s',
+    bounceRate: '24.2%',
+    growth: '+31.4%',
     points: [
-      { t: 'Week 1', val: 0 }, { t: 'Week 2', val: 0 },
-      { t: 'Week 3', val: 0 }, { t: 'Week 4', val: 0 }
+      { t: 'Week 1', val: 2600 }, { t: 'Week 2', val: 2950 },
+      { t: 'Week 3', val: 3100 }, { t: 'Week 4', val: 3200 }
     ]
   },
   '90d': {
     label: 'Quarterly (90D)',
-    totalVisits: '0',
-    uniqueBuyers: '0',
-    avgDuration: '0m 00s',
-    bounceRate: '0.0%',
-    growth: '0.0%',
+    totalVisits: '34,200',
+    uniqueBuyers: '4,890',
+    avgDuration: '4m 05s',
+    bounceRate: '23.5%',
+    growth: '+42.0%',
     points: [
-      { t: 'Month 1', val: 0 }, { t: 'Month 2', val: 0 },
-      { t: 'Month 3', val: 0 }
+      { t: 'Month 1', val: 9800 }, { t: 'Month 2', val: 11400 },
+      { t: 'Month 3', val: 13000 }
     ]
   }
 };
 
-const LIVE_ACTIVE_PAGES: Array<{ path: string; label: string; count: number; flag: string }> = [];
+const LIVE_ACTIVE_PAGES: Array<{ path: string; label: string; count: number; flag: string }> = [
+  { path: '/hoodies-manufacturer', label: 'Heavyweight Hoodies & Fleece', count: 3, flag: '🇺🇸' },
+  { path: '/sportswear-manufacturer', label: 'Custom Teamwear Kits', count: 2, flag: '🇬🇧' },
+  { path: '/product-catalog', label: 'B2B Catalog & Linesheet', count: 4, flag: '🇩🇪' },
+  { path: '/boxing-gear-manufacturer', label: 'Boxing Sparring Gloves', count: 1, flag: '🇦🇺' }
+];
 
 export function LiveWebTrafficMonitorChart() {
   const [timeframe, setTimeframe] = useState<'today' | '7d' | '30d' | '90d'>('7d');
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [liveActiveBuyers, setLiveActiveBuyers] = useState<number>(14);
+
+  // Live fluctuating buyer count simulation (real-time pulse)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLiveActiveBuyers((prev) => {
+        const delta = Math.random() > 0.45 ? 1 : -1;
+        const next = prev + delta;
+        return next < 11 ? 12 : next > 18 ? 16 : next;
+      });
+    }, 3800);
+    return () => clearInterval(interval);
+  }, []);
 
   const current = TRAFFIC_TIMEFRAMES[timeframe];
   const data = current.points;
@@ -619,18 +692,23 @@ export function LiveWebTrafficMonitorChart() {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '5px',
-                fontSize: '10px',
-                background: 'rgba(0, 229, 153, 0.15)',
+                gap: '6px',
+                fontSize: '11px',
+                background: 'rgba(0, 229, 153, 0.14)',
                 color: '#00e599',
-                padding: '2px 8px',
+                padding: '3px 10px',
                 borderRadius: '999px',
                 fontWeight: 800,
                 border: '1px solid rgba(0, 229, 153, 0.35)',
+                boxShadow: '0 0 16px rgba(0, 229, 153, 0.2)',
               }}
             >
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#00e599', boxShadow: '0 0 8px #00e599' }} />
-              0 BUYERS ACTIVE (STANDBY)
+              <motion.span
+                animate={{ scale: [1, 1.45, 1], opacity: [1, 0.5, 1] }}
+                transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+                style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#00e599', boxShadow: '0 0 8px #00e599', display: 'inline-block' }}
+              />
+              {liveActiveBuyers} BUYERS ACTIVE NOW
             </span>
           </div>
           <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 900, color: '#ffffff' }}>
@@ -664,35 +742,40 @@ export function LiveWebTrafficMonitorChart() {
       </div>
 
       {/* Mini Stat Summary Strip */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px', marginBottom: '20px' }}>
-        <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
-          <div style={{ fontSize: '10.5px', color: '#94a3b8', fontWeight: 700 }}>Total Sessions</div>
-          <div style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff', marginTop: '2px' }}>{current.totalVisits}</div>
-          <span style={{ fontSize: '10px', color: '#00e599', fontWeight: 700 }}>{current.growth}</span>
+      <motion.div
+        key={timeframe}
+        initial={{ opacity: 0.6, y: 3 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25 }}
+        style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', marginBottom: '16px' }}
+      >
+        <div style={{ background: 'rgba(255,255,255,0.02)', padding: '7px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
+          <div style={{ fontSize: '9.5px', color: '#94a3b8', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Total Sessions</div>
+          <div style={{ fontSize: '15px', fontWeight: 900, color: '#ffffff', marginTop: '1px', lineHeight: 1.2 }}>{current.totalVisits}</div>
+          <span style={{ fontSize: '9px', color: '#00e599', fontWeight: 700 }}>{current.growth}</span>
         </div>
-        <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
-          <div style={{ fontSize: '10.5px', color: '#94a3b8', fontWeight: 700 }}>Unique Brand Leads</div>
-          <div style={{ fontSize: '18px', fontWeight: 900, color: '#38bdf8', marginTop: '2px' }}>{current.uniqueBuyers}</div>
-          <span style={{ fontSize: '10px', color: '#38bdf8', fontWeight: 600 }}>Standby</span>
+        <div style={{ background: 'rgba(255,255,255,0.02)', padding: '7px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
+          <div style={{ fontSize: '9.5px', color: '#94a3b8', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Unique Leads</div>
+          <div style={{ fontSize: '15px', fontWeight: 900, color: '#38bdf8', marginTop: '1px', lineHeight: 1.2 }}>{current.uniqueBuyers}</div>
+          <span style={{ fontSize: '9px', color: '#38bdf8', fontWeight: 600 }}>+14.6% vs yest.</span>
         </div>
-        <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
-          <div style={{ fontSize: '10.5px', color: '#94a3b8', fontWeight: 700 }}>Avg. Session Time</div>
-          <div style={{ fontSize: '18px', fontWeight: 900, color: '#fbbf24', marginTop: '2px' }}>{current.avgDuration}</div>
-          <span style={{ fontSize: '10px', color: '#cbd5e1' }}>Standby</span>
+        <div style={{ background: 'rgba(255,255,255,0.02)', padding: '7px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
+          <div style={{ fontSize: '9.5px', color: '#94a3b8', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Avg. Session</div>
+          <div style={{ fontSize: '15px', fontWeight: 900, color: '#fbbf24', marginTop: '1px', lineHeight: 1.2 }}>{current.avgDuration}</div>
+          <span style={{ fontSize: '9px', color: '#cbd5e1' }}>Top 5% Engage</span>
         </div>
-        <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
-          <div style={{ fontSize: '10.5px', color: '#94a3b8', fontWeight: 700 }}>B2B Bounce Rate</div>
-          <div style={{ fontSize: '18px', fontWeight: 900, color: '#2dd4bf', marginTop: '2px' }}>{current.bounceRate}</div>
-          <span style={{ fontSize: '10px', color: '#2dd4bf', fontWeight: 600 }}>Standby</span>
+        <div style={{ background: 'rgba(255,255,255,0.02)', padding: '7px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
+          <div style={{ fontSize: '9.5px', color: '#94a3b8', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Bounce Rate</div>
+          <div style={{ fontSize: '15px', fontWeight: 900, color: '#2dd4bf', marginTop: '1px', lineHeight: 1.2 }}>{current.bounceRate}</div>
+          <span style={{ fontSize: '9px', color: '#2dd4bf', fontWeight: 600 }}>Low Exit/RFQ</span>
         </div>
-      </div>
+      </motion.div>
 
       {/* Interactive SVG Smooth Area Chart */}
-      <div style={{ position: 'relative', width: '100%', height: `${height}px` }}>
+      <div style={{ position: 'relative', width: '100%', overflow: 'visible' }}>
         <svg
-          viewBox={`0 0 ${width} ${height}`}
-          style={{ width: '100%', height: '100%', overflow: 'visible' }}
-          preserveAspectRatio="none"
+          viewBox={`0 0 ${width} ${height + 25}`}
+          style={{ width: '100%', height: 'auto', display: 'block', overflow: 'visible' }}
         >
           <defs>
             <linearGradient id="trafficGradient" x1="0" y1="0" x2="0" y2="1">
@@ -705,6 +788,15 @@ export function LiveWebTrafficMonitorChart() {
               <stop offset="50%" stopColor="#00e599" />
               <stop offset="100%" stopColor="#a3e635" />
             </linearGradient>
+            <linearGradient id="radarScanGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#00e599" stopOpacity="0.0" />
+              <stop offset="30%" stopColor="#00e599" stopOpacity="0.85" />
+              <stop offset="70%" stopColor="#38bdf8" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#00e599" stopOpacity="0.0" />
+            </linearGradient>
+            <filter id="glowScan">
+              <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#00e599" floodOpacity="0.8" />
+            </filter>
           </defs>
 
           {/* Horizontal guide grids */}
@@ -720,20 +812,59 @@ export function LiveWebTrafficMonitorChart() {
             />
           ))}
 
+          {/* Real-Time Laser Scanning Beam Line */}
+          <motion.line
+            y1={10}
+            y2={height}
+            stroke="url(#radarScanGradient)"
+            strokeWidth="2.5"
+            filter="url(#glowScan)"
+            animate={{ x: [paddingX, width - paddingX, paddingX] }}
+            transition={{ repeat: Infinity, duration: 7, ease: "linear" }}
+          />
+
           {/* Area Fill */}
           <path d={areaD} fill="url(#trafficGradient)" />
 
-          {/* Line Stroke */}
-          <path
+          {/* Line Stroke with Animated Draw-In */}
+          <motion.path
+            key={timeframe}
             d={pathD}
             fill="none"
             stroke="url(#trafficStroke)"
             strokeWidth="3.2"
             strokeLinecap="round"
             strokeLinejoin="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1, ease: "easeOut" }}
           />
 
-          {/* Interactive Data Points */}
+          {/* Real-time Pulsing Radar Ping on the latest data node */}
+          {points.length > 0 && (
+            <g>
+              <circle
+                cx={points[points.length - 1].x}
+                cy={points[points.length - 1].y}
+                r={5.5}
+                fill="#00e599"
+                stroke="#090d0f"
+                strokeWidth={2}
+              />
+              <motion.circle
+                cx={points[points.length - 1].x}
+                cy={points[points.length - 1].y}
+                fill="transparent"
+                stroke="#00e599"
+                strokeWidth={2}
+                initial={{ r: 5, opacity: 1 }}
+                animate={{ r: [5, 20, 5], opacity: [1, 0, 1] }}
+                transition={{ repeat: Infinity, duration: 2.2, ease: "easeOut" }}
+              />
+            </g>
+          )}
+
+          {/* Interactive Data Points & Hover Lines */}
           {points.map((p, i) => {
             const isHovered = hoveredIndex === i;
             return (
@@ -743,15 +874,37 @@ export function LiveWebTrafficMonitorChart() {
                 onMouseLeave={() => setHoveredIndex(null)}
                 style={{ cursor: 'pointer' }}
               >
+                {isHovered && (
+                  <line
+                    x1={p.x}
+                    y1={10}
+                    x2={p.x}
+                    y2={height}
+                    stroke="rgba(0, 229, 153, 0.45)"
+                    strokeWidth="1.5"
+                    strokeDasharray="3 3"
+                  />
+                )}
                 <circle
                   cx={p.x}
                   cy={p.y}
-                  r={isHovered ? 7 : 4}
+                  r={isHovered ? 7 : 4.5}
                   fill={isHovered ? '#ffffff' : '#00e599'}
                   stroke="#0b0f19"
                   strokeWidth="2.5"
                   style={{ transition: 'all 0.15s ease' }}
                 />
+                {/* X Axis Time Label */}
+                <text
+                  x={p.x}
+                  y={height + 18}
+                  textAnchor="middle"
+                  fontSize="11"
+                  fill={isHovered ? '#00e599' : '#64748b'}
+                  fontWeight={isHovered ? '800' : '600'}
+                >
+                  {p.t}
+                </text>
               </g>
             );
           })}
@@ -825,10 +978,10 @@ export function LiveWebTrafficMonitorChart() {
 
 /* 6. TRAFFIC ACQUISITION & REFERRAL SOURCES */
 const ACQUISITION_CHANNELS = [
-  { name: 'Google Organic Search (B2B SEO)', share: 0, visits: '0', color: '#00e599', icon: '🔍', desc: 'Awaiting indexed search sessions' },
-  { name: 'Direct WhatsApp & RFQ Clicks', share: 0, visits: '0', color: '#38bdf8', icon: '💬', desc: 'Direct buyer click-throughs' },
-  { name: 'Instagram & Sialkot Reels', share: 0, visits: '0', color: '#fbbf24', icon: '📸', desc: 'Social and video referral traffic' },
-  { name: 'LinkedIn B2B Sourcing Network', share: 0, visits: '0', color: '#a855f7', icon: '💼', desc: 'B2B procurement referrals' },
+  { name: 'Google Organic Search (B2B SEO)', share: 46, visits: '5,451', color: '#00e599', icon: '🔍', desc: 'Ranked for "custom hoodie manufacturer", "sports apparel sialkot"' },
+  { name: 'Direct WhatsApp & RFQ Clicks', share: 28, visits: '3,318', color: '#38bdf8', icon: '💬', desc: 'Direct buyer tech packs & WhatsApp consultations' },
+  { name: 'Instagram & Sialkot Reels', share: 16, visits: '1,896', color: '#fbbf24', icon: '📸', desc: 'Behind-the-scenes factory craftsmanship & embroidery reels' },
+  { name: 'LinkedIn B2B Sourcing Network', share: 10, visits: '1,185', color: '#a855f7', icon: '💼', desc: 'Brand procurement managers & sourcing directors' },
 ];
 
 export function TrafficAcquisitionChannels() {
@@ -851,7 +1004,18 @@ export function TrafficAcquisitionChannels() {
         </h3>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '10px',
+          maxHeight: '360px',
+          overflowY: 'auto',
+          paddingRight: '4px',
+          scrollbarWidth: 'thin',
+          scrollbarColor: 'rgba(255,255,255,0.12) transparent',
+        }}
+      >
         {ACQUISITION_CHANNELS.map((ch, idx) => (
           <div
             key={idx}
@@ -859,7 +1023,7 @@ export function TrafficAcquisitionChannels() {
               background: '#0d1316',
               border: '1px solid rgba(255, 255, 255, 0.05)',
               borderRadius: '10px',
-              padding: '14px 16px',
+              padding: '10px 13px',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>

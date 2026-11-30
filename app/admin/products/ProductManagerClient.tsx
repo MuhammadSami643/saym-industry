@@ -312,8 +312,8 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
               <input
                 type="text"
                 name="image_url"
-                placeholder="/images/products/1780565647_slim-fit-gym-joggers.webp or https://..."
-                defaultValue="/images/products/1780565647_slim-fit-gym-joggers.webp"
+                placeholder="/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg or https://..."
+                defaultValue="/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg"
                 style={{
                   width: '100%',
                   background: '#090d0f',
@@ -482,7 +482,7 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
                           }}
                         >
                           <img
-                            src={p.image_url || '/images/products/1780565647_slim-fit-gym-joggers.webp'}
+                            src={p.image_url || '/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg'}
                             alt={p.name}
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                           />

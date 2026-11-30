@@ -11,6 +11,7 @@ import {
   LiveWebTrafficMonitorChart,
   TrafficAcquisitionChannels,
 } from '../../components/AdminCharts';
+import AdminVisitorIntelligence from '../../components/AdminVisitorIntelligence';
 
 export default function AnalyticsPage() {
   const topCountries = [
@@ -85,6 +86,156 @@ export default function AnalyticsPage() {
         </div>
       </motion.div>
 
+      {/* TOP SECTION: Real-Time Live Web Traffic & Visitors Monitoring (SaaS Reel Aesthetic) */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.45, ease: "easeOut" as const }}
+        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '20px', marginBottom: '24px' }}
+      >
+        <LiveWebTrafficMonitorChart />
+        <TrafficAcquisitionChannels />
+      </motion.div>
+
+      {/* TOP SECTION ROW 2: Interactive Monthly Revenue Chart & Category Donut */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.45, ease: "easeOut" as const }}
+        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '20px', marginBottom: '24px' }}
+      >
+        <MonthlyExportChart />
+        <CategoryDonutChart />
+      </motion.div>
+
+      {/* TOP SECTION ROW 3: Geographic Buyer Destinations & Export Invoicing Table */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.45, ease: "easeOut" as const }}
+        style={{
+          background: '#0d1317',
+          padding: '24px',
+          borderRadius: '14px',
+          border: '1px solid rgba(0, 229, 153, 0.18)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.45)',
+          marginBottom: '24px',
+          position: 'relative',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Glow Aura */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '-50px',
+            right: '-30px',
+            width: '180px',
+            height: '180px',
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(0, 229, 153, 0.1) 0%, transparent 70%)',
+            pointerEvents: 'none',
+          }}
+        />
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+              <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', color: '#00e599', letterSpacing: '0.08em' }}>
+                GEOGRAPHIC PENETRATION
+              </span>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  fontSize: '10px',
+                  background: 'rgba(0, 229, 153, 0.14)',
+                  color: '#00e599',
+                  padding: '2px 8px',
+                  borderRadius: '999px',
+                  fontWeight: 800,
+                  border: '1px solid rgba(0, 229, 153, 0.3)',
+                }}
+              >
+                <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#00e599', boxShadow: '0 0 6px #00e599' }} />
+                UPDATED LIVE
+              </span>
+            </div>
+            <h2 style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff', margin: '4px 0 0' }}>
+              Export Value &amp; Buyer Volume by Country
+            </h2>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <span style={{ fontSize: '12px', color: '#94a3b8', background: 'rgba(255,255,255,0.03)', padding: '5px 12px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.06)' }}>
+              Total Export Run-Rate: <strong style={{ color: '#00e599' }}>$973,000 USD</strong>
+            </span>
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 195px), 1fr))', gap: '12px' }}>
+          {topCountries.map((c, i) => (
+            <div
+              key={i}
+              style={{
+                background: '#11171a',
+                border: '1px solid rgba(255, 255, 255, 0.06)',
+                borderRadius: '10px',
+                padding: '14px 16px',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                <span style={{ fontWeight: 800, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '7px', fontSize: '13px' }}>
+                  <span style={{ fontSize: '18px' }}>{c.flag}</span>
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.country}</span>
+                </span>
+                <span
+                  style={{
+                    fontSize: '10px',
+                    fontWeight: 900,
+                    background: i === 0 ? 'rgba(0, 229, 153, 0.15)' : 'rgba(255, 255, 255, 0.06)',
+                    color: i === 0 ? '#00e599' : '#94a3b8',
+                    padding: '2px 6px',
+                    borderRadius: '4px',
+                    border: i === 0 ? '1px solid rgba(0, 229, 153, 0.35)' : '1px solid rgba(255, 255, 255, 0.08)',
+                  }}
+                >
+                  #{i + 1}
+                </span>
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' }}>
+                <span style={{ fontSize: '16px', fontWeight: 900, color: '#00e599', letterSpacing: '-0.01em' }}>
+                  {c.amount}
+                </span>
+                <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>
+                  {c.share}% &bull; {c.inquiries} RFQs
+                </span>
+              </div>
+
+              <div style={{ height: '6px', background: 'rgba(255, 255, 255, 0.06)', borderRadius: '999px', overflow: 'hidden' }}>
+                <motion.div
+                  initial={{ width: 0 }}
+                  whileInView={{ width: `${c.share}%` }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.9, delay: i * 0.1, ease: "easeOut" as const }}
+                  style={{
+                    height: '100%',
+                    background: c.color,
+                    borderRadius: '999px',
+                    boxShadow: `0 0 6px ${c.color}66`,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.div>
+
       {/* KPI Cards Strip */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -126,29 +277,8 @@ export default function AnalyticsPage() {
         </div>
       </motion.div>
 
-      {/* Real-Time Live Web Traffic & Visitors Monitoring (SaaS Reel Aesthetic) */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45, ease: "easeOut" as const }}
-        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px', marginBottom: '24px' }}
-      >
-        <LiveWebTrafficMonitorChart />
-        <TrafficAcquisitionChannels />
-      </motion.div>
-
-      {/* Row 1: Interactive Monthly Revenue Chart & Category Donut */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45, ease: "easeOut" as const }}
-        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px', marginBottom: '24px' }}
-      >
-        <MonthlyExportChart />
-        <CategoryDonutChart />
-      </motion.div>
+      {/* Real-Time Visitor Journey & Drop-Off Intelligence */}
+      <AdminVisitorIntelligence />
 
       {/* Row 2: Conversion Funnel & Factory Department Gauges */}
       <motion.div
@@ -156,75 +286,10 @@ export default function AnalyticsPage() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.45, ease: "easeOut" as const }}
-        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px', marginBottom: '24px' }}
+        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '20px', marginBottom: '24px' }}
       >
         <B2BConversionFunnel />
         <FactoryCapacityGauges />
-      </motion.div>
-
-      {/* Row 3: Geographic Buyer Destinations & Export Invoicing Table */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.45, ease: "easeOut" as const }}
-        style={{
-          background: '#11171a',
-          padding: '24px',
-          borderRadius: '14px',
-          border: '1px solid rgba(255, 255, 255, 0.07)',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.36)',
-        }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
-          <div>
-            <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', color: '#00e599', letterSpacing: '0.08em' }}>
-              GEOGRAPHIC PENETRATION
-            </div>
-            <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#ffffff', margin: '4px 0 0' }}>
-              Export Value &amp; Buyer Volume by Country
-            </h2>
-          </div>
-          <span style={{ fontSize: '12px', color: '#cbd5e1' }}>Updated live from active inquiries</span>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          {topCountries.map((c, i) => (
-            <div
-              key={i}
-              style={{
-                background: '#0d1316',
-                border: '1px solid rgba(255, 255, 255, 0.05)',
-                borderRadius: '10px',
-                padding: '14px 18px',
-                transition: 'all 0.15s ease',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', marginBottom: '8px' }}>
-                <span style={{ fontWeight: 700, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '18px' }}>{c.flag}</span> {c.country}
-                </span>
-                <span style={{ color: '#00e599', fontWeight: 800 }}>
-                  {c.amount} &bull; <span style={{ color: '#94a3b8', fontWeight: 600 }}>{c.share}% ({c.inquiries} inquiries)</span>
-                </span>
-              </div>
-              <div style={{ height: '6px', background: 'rgba(255, 255, 255, 0.06)', borderRadius: '999px', overflow: 'hidden' }}>
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${c.share}%` }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.9, delay: i * 0.1, ease: "easeOut" as const }}
-                  style={{
-                    height: '100%',
-                    background: c.color,
-                    borderRadius: '999px',
-                    boxShadow: `0 0 6px ${c.color}66`,
-                  }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
       </motion.div>
     </div>
   );

@@ -242,7 +242,7 @@ export async function POST(request: Request) {
           name: name.trim(),
           category: category.trim(),
           description: description ? description.trim() : null,
-          image_url: image_url ? image_url.trim() : '/images/products/1780565647_slim-fit-gym-joggers.webp'
+          image_url: image_url ? image_url.trim() : '/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg'
         }
       ])
       .select();

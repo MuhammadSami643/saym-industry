@@ -11,7 +11,7 @@ export default function ProductCatalogJsonLd({ products }: ProductCatalogJsonLdP
   const productSchemas = products.map((product, index) => {
     const imageUrl = product.image_url?.startsWith('http')
       ? product.image_url
-      : `${baseUrl}${product.image_url || '/images/products/1780565647_slim-fit-gym-joggers.webp'}`;
+      : `${baseUrl}${product.image_url || '/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg'}`;
 
     return {
       '@type': 'Product',

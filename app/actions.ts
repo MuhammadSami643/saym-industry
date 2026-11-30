@@ -314,7 +314,7 @@ export async function addProduct(formData: FormData) {
   const name = (formData.get('name') as string)?.trim();
   const category = (formData.get('category') as string)?.trim();
   const description = (formData.get('description') as string)?.trim() || '';
-  const image_url = (formData.get('image_url') as string)?.trim() || '/images/products/1780565647_slim-fit-gym-joggers.webp';
+  const image_url = (formData.get('image_url') as string)?.trim() || '/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg';
 
   if (!name || !category) {
     return { error: "Name and Category are required" };

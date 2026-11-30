@@ -330,37 +330,73 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1', cursor: 'pointer', borderRadius: '6px' }}>
+          <Link
+            href="/admin/production"
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+              padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1',
+              borderRadius: '6px', textDecoration: 'none', transition: 'background 0.15s',
+            }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(248,113,113,0.08)'; (e.currentTarget as HTMLElement).style.color = '#f87171'; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#cbd5e1'; }}
+          >
             <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#f87171' }}></span>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#f87171', boxShadow: '0 0 5px #f87171', flexShrink: 0 }}></span>
               Sampling Rush
             </span>
             <span style={{ fontSize: '11px', color: '#94a3b8' }}>6</span>
-          </div>
+          </Link>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1', cursor: 'pointer', borderRadius: '6px' }}>
+          <Link
+            href="/admin/production"
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+              padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1',
+              borderRadius: '6px', textDecoration: 'none', transition: 'background 0.15s',
+            }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(0,229,153,0.08)'; (e.currentTarget as HTMLElement).style.color = '#00e599'; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#cbd5e1'; }}
+          >
             <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#00e599' }}></span>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#00e599', boxShadow: '0 0 5px #00e599', flexShrink: 0 }}></span>
               Active Cutting
             </span>
             <span style={{ fontSize: '11px', color: '#94a3b8' }}>11</span>
-          </div>
+          </Link>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1', cursor: 'pointer', borderRadius: '6px' }}>
+          <Link
+            href="/admin/production"
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+              padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1',
+              borderRadius: '6px', textDecoration: 'none', transition: 'background 0.15s',
+            }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(56,189,248,0.08)'; (e.currentTarget as HTMLElement).style.color = '#38bdf8'; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#cbd5e1'; }}
+          >
             <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#38bdf8' }}></span>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#38bdf8', boxShadow: '0 0 5px #38bdf8', flexShrink: 0 }}></span>
               Stitching Lines
             </span>
             <span style={{ fontSize: '11px', color: '#94a3b8' }}>38</span>
-          </div>
+          </Link>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1', cursor: 'pointer', borderRadius: '6px' }}>
+          <Link
+            href="/admin/production"
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+              padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1',
+              borderRadius: '6px', textDecoration: 'none', transition: 'background 0.15s',
+            }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(251,191,36,0.08)'; (e.currentTarget as HTMLElement).style.color = '#fbbf24'; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#cbd5e1'; }}
+          >
             <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#fbbf24' }}></span>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#fbbf24', boxShadow: '0 0 5px #fbbf24', flexShrink: 0 }}></span>
               DHL Clearance
             </span>
             <span style={{ fontSize: '11px', color: '#94a3b8' }}>9</span>
-          </div>
+          </Link>
 
           {/* WORKSPACE SECTION */}
           <div style={{ fontSize: '10.5px', textTransform: 'uppercase', color: '#94a3b8', fontWeight: 800, padding: '16px 8px 6px', letterSpacing: '0.08em' }}>
