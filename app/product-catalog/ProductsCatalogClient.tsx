@@ -274,6 +274,72 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
         </div>
       )}
 
+      {/* Bottom Download Banner */}
+      <div
+        style={{
+          marginTop: '48px',
+          background: 'linear-gradient(135deg, #0f172a 0%, #172235 100%)',
+          borderRadius: '14px',
+          padding: '28px 32px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '20px',
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+        }}
+      >
+        <div>
+          <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#f3a626' }}>
+            Official B2B Export Document
+          </span>
+          <h3 style={{ margin: '6px 0 4px', color: '#ffffff', fontSize: '20px', fontWeight: 800 }}>
+            Download Full 2026 Product Catalog (PDF)
+          </h3>
+          <p style={{ margin: 0, color: '#cbd5e1', fontSize: '13.5px', maxWidth: '580px', lineHeight: 1.6 }}>
+            13-page professional wholesale catalog with all 10 manufacturing divisions, tech pack guides, MOQ pricing reference and direct factory lines.
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+          <a
+            href="/bin-rasool-enterprises-product-catalog.pdf"
+            download="Bin-Rasool-Enterprises-Product-Catalog-2026.pdf"
+            className="btn btn-primary"
+            style={{
+              padding: '11px 22px',
+              fontSize: '13.5px',
+              fontWeight: 800,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+            }}
+          >
+            <span>📥</span>
+            <span>Download Catalog PDF (0.9 MB)</span>
+          </a>
+          <a
+            href="https://wa.me/923133599241?text=Hi%20Bin%20Rasool%20Enterprises!%20I%20have%20reviewed%20your%202026%20Product%20Catalog%20and%20would%20like%20to%20discuss%20sampling%20and%20production."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline"
+            style={{
+              padding: '11px 20px',
+              fontSize: '13.5px',
+              fontWeight: 700,
+              color: '#ffffff',
+              borderColor: 'rgba(255, 255, 255, 0.3)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <span>💬</span>
+            <span>Discuss on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
       {/* Global Sample Order Modal */}
       <SampleOrderModal
         isOpen={sampleModalOpen}

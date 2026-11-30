@@ -156,6 +156,26 @@ export default function LineSheetView() {
             📋 Request a Quote
           </Link>
 
+          <a
+            href="/bin-rasool-enterprises-product-catalog.pdf"
+            download="Bin-Rasool-Enterprises-Product-Catalog-2026.pdf"
+            style={{
+              background: '#0f172a',
+              color: '#ffffff',
+              border: '1px solid rgba(255,255,255,0.25)',
+              padding: '8px 16px',
+              borderRadius: '6px',
+              fontSize: '13px',
+              fontWeight: 700,
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <span>📥</span> Download Full Catalog Lookbook (PDF)
+          </a>
+
           <button
             type="button"
             onClick={handlePrint}

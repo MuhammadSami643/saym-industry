@@ -49,11 +49,31 @@ export default async function Products() {
                 Custom activewear, streetwear, combat gear and team uniforms manufactured with private label branding and low 50 pcs MOQ.
               </p>
             </div>
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <Link href="/linesheet" className="btn btn-outline" style={{ padding: '9px 18px', fontSize: '13.5px', background: '#fff', color: '#0f172a', borderColor: '#cbd5e1', fontWeight: 700 }}>
-                📄 PDF Line Sheet
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <a
+                href="/bin-rasool-enterprises-product-catalog.pdf"
+                download="Bin-Rasool-Enterprises-Product-Catalog-2026.pdf"
+                className="btn btn-outline"
+                style={{
+                  padding: '9px 18px',
+                  fontSize: '13.5px',
+                  background: '#0f172a',
+                  color: '#ffffff',
+                  borderColor: '#0f172a',
+                  fontWeight: 700,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                }}
+              >
+                <span>📥</span>
+                <span>Download Catalog (PDF)</span>
+                <span style={{ fontSize: '10.5px', opacity: 0.8, background: 'rgba(255,255,255,0.18)', padding: '2px 6px', borderRadius: '4px' }}>0.9 MB</span>
+              </a>
+              <Link href="/linesheet" className="btn btn-outline" style={{ padding: '9px 16px', fontSize: '13.5px', background: '#fff', color: '#0f172a', borderColor: '#cbd5e1', fontWeight: 700 }}>
+                📄 Interactive Line Sheet
               </Link>
-              <Link href="/contact-us" className="btn btn-primary" style={{ padding: '9px 20px', fontSize: '13.5px', fontWeight: 700 }}>
+              <Link href="/contact-us" className="btn btn-primary" style={{ padding: '9px 18px', fontSize: '13.5px', fontWeight: 700 }}>
                 Request Custom Quote
               </Link>
             </div>
