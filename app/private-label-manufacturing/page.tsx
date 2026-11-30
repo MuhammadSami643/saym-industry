@@ -114,7 +114,7 @@ export default function PrivateLabelPage() {
       {/* Section 2: Craftsmanship & Unboxing Suite Showcase */}
       <section className="section" style={{ background: '#f8fafc', padding: '64px 0' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px', alignItems: 'center' }}>
+          <div className="pl-unboxing-grid">
             <div>
               <span className="pl-label">Retail Unboxing Experience</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
@@ -162,7 +162,7 @@ export default function PrivateLabelPage() {
             </p>
           </div>
 
-          <div className="sw-category-grid" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+          <div className="pl-trims-grid">
             {TRIMS_PACKAGING_COLLECTION.map((item, idx) => (
               <article key={idx} className="sw-category-card">
                 <img
@@ -186,13 +186,13 @@ export default function PrivateLabelPage() {
           </div>
 
           {/* Section 4: Technical Specifications Table */}
-          <div style={{ marginTop: '64px', background: '#ffffff', padding: '32px', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 4px 12px rgba(0,0,0,0.03)' }}>
+          <div className="pl-specs-card">
             <span className="pl-label">ENGINEERING SPECIFICATIONS</span>
             <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', margin: '8px 0 20px' }}>
               Private Label Trims &amp; Custom Packaging Technical Specifications
             </h3>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14.5px', textAlign: 'left' }}>
+            <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+              <table className="pl-specs-table">
                 <thead>
                   <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#0f172a' }}>
                     <th style={{ padding: '12px 16px', fontWeight: 700 }}>Trims / Packaging Component</th>

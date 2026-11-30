@@ -174,7 +174,7 @@ export function MonthlyExportChart() {
       >
         <svg
           viewBox={`0 0 ${width} ${height + 30}`}
-          style={{ width: '100%', height: 'auto', display: 'block', overflow: 'visible' }}
+          style={{ width: '100%', height: 'auto', display: 'block', overflow: 'hidden' }}
         >
           <defs>
             <linearGradient id="chartGradientObsidian" x1="0" y1="0" x2="0" y2="1">
@@ -930,7 +930,7 @@ export function LiveWebTrafficMonitorChart() {
       <div style={{ position: 'relative', width: '100%', overflow: 'visible' }}>
         <svg
           viewBox={`0 0 ${width} ${height + 25}`}
-          style={{ width: '100%', height: 'auto', display: 'block', overflow: 'visible' }}
+          style={{ width: '100%', height: 'auto', display: 'block', overflow: 'hidden' }}
         >
           <defs>
             <linearGradient id="trafficGradient" x1="0" y1="0" x2="0" y2="1">

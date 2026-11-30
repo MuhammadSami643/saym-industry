@@ -154,16 +154,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       }}
     >
       <style jsx global>{`
-        /* Global dark obsidian scrollbar */
+        /* Global ultra-minimal dark obsidian scrollbar */
+        * {
+          scrollbar-width: thin;
+          scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+        }
         ::-webkit-scrollbar {
-          width: 6px;
-          height: 6px;
+          width: 5px;
+          height: 5px;
         }
         ::-webkit-scrollbar-track {
-          background: rgba(7, 11, 13, 0.6);
+          background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-          background: rgba(255, 255, 255, 0.12);
+          background: rgba(255, 255, 255, 0.14);
           border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
@@ -733,7 +737,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </header>
 
         {/* 4. SCROLLABLE CONTENT CANVAS (Transparent so radial backdrop refracts through glass cards) */}
-        <main style={{ flex: 1, overflowY: 'auto', padding: '24px 28px', background: 'transparent' }}>
+        <main style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '24px 28px', background: 'transparent' }}>
           <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
             {children}
           </div>
