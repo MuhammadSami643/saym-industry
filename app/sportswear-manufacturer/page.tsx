@@ -96,7 +96,7 @@ const CATEGORIES = [
   },
   {
     title: "American Football Sublimated Game Jersey",
-    description: "Heavyweight 280 GSM poly-spandex with double-ply dazzle cowl shoulders, breathable mesh body, and sublimated sleeve stripes.",
+    description: "Heavyweight 280 GSM poly-spandex with double-ply dazzle cowl shoulders, breathable mesh body and sublimated sleeve stripes.",
     image: "/images/catalog/teamwear/american-football-sublimated-game-jersey-flatlay.jpg",
     link: "/contact-us?category=Sublimated%20Teamwear%20%26%20Kits&product=American%20Football%20Sublimated%20Game%20Jersey",
   },

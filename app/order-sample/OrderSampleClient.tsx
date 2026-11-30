@@ -653,7 +653,7 @@ ${notes || 'Standard brand sizing and fit.'}
                   <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#dcfce7', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 700, flexShrink: 0 }}>✓</div>
                   <div>
                     <h4 style={{ margin: '0 0 3px', fontSize: '14px', color: '#0f172a', fontWeight: 700 }}>Touch &amp; Feel True Fabric Weight</h4>
-                    <p style={{ margin: 0, fontSize: '12.5px', color: '#64748b', lineHeight: 1.5 }}>Test authentic 380–500 GSM French Terry loopback, squat-proof opacity, and wash durability before placing a 50+ pcs bulk order.</p>
+                    <p style={{ margin: 0, fontSize: '12.5px', color: '#64748b', lineHeight: 1.5 }}>Test authentic 380–500 GSM French Terry loopback, squat-proof opacity and wash durability before placing a 50+ pcs bulk order.</p>
                   </div>
                 </div>
 
@@ -661,7 +661,7 @@ ${notes || 'Standard brand sizing and fit.'}
                   <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#dcfce7', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 700, flexShrink: 0 }}>✓</div>
                   <div>
                     <h4 style={{ margin: '0 0 3px', fontSize: '14px', color: '#0f172a', fontWeight: 700 }}>Validate Sizing on Real Models</h4>
-                    <p style={{ margin: 0, fontSize: '12.5px', color: '#64748b', lineHeight: 1.5 }}>Confirm sleeve length, chest drape, and rise measurements on physical models. Adjust patterns with our master tailor before mass cutting.</p>
+                    <p style={{ margin: 0, fontSize: '12.5px', color: '#64748b', lineHeight: 1.5 }}>Confirm sleeve length, chest drape and rise measurements on physical models. Adjust patterns with our master tailor before mass cutting.</p>
                   </div>
                 </div>
 

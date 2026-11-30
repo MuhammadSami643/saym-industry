@@ -45,7 +45,7 @@ export default function ProductCatalogJsonLd({ products }: ProductCatalogJsonLdP
             name: 'Verified Activewear Brand Buyer',
           },
           datePublished: '2026-02-18',
-          reviewBody: `Consistent export manufacturing quality, precise measurement tolerances, and prompt sample dispatch for ${product.name}.`,
+          reviewBody: `Consistent export manufacturing quality, precise measurement tolerances and prompt sample dispatch for ${product.name}.`,
           reviewRating: {
             '@type': 'Rating',
             ratingValue: '5',

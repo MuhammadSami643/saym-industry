@@ -35,31 +35,31 @@ export const metadata: Metadata = {
 const TRIMS_PACKAGING_COLLECTION = [
   {
     title: "High-Density Damask Woven Neck & Hem Labels",
-    description: "50D ultra-fine polyester yarn woven labels in center-fold and end-fold styles with soft ultrasonic heat-sealed edges, satin care labels, and tagless heat transfers.",
+    description: "50D ultra-fine polyester yarn woven labels in center-fold and end-fold styles with soft ultrasonic heat-sealed edges, satin care labels and tagless heat transfers.",
     image: "/images/catalog/private-label/damask-woven-neck-labels-collection-flatlay.jpg",
     link: "/contact-us?category=Private%20Label%20Trims%20%26%20Packaging&product=High-Density%20Damask%20Woven%20Neck%20%26%20Hem%20Labels",
   },
   {
     title: "Luxury 600 GSM Foil-Stamped Hang Tags & Bullet Seals",
-    description: "Heavyweight 600 GSM velvet soft-touch matte cardstock with metallic gold hot-foil stamping, blind debossing, metal eyelets, waxed cotton cord, and bullet seals.",
+    description: "Heavyweight 600 GSM velvet soft-touch matte cardstock with metallic gold hot-foil stamping, blind debossing, metal eyelets, waxed cotton cord and bullet seals.",
     image: "/images/catalog/private-label/luxury-foil-stamped-hang-tags-flatlay.jpg",
     link: "/contact-us?category=Private%20Label%20Trims%20%26%20Packaging&product=Luxury%20600%20GSM%20Foil-Stamped%20Hang%20Tags%20%26%20Bullet%20Seals",
   },
   {
     title: "Custom Frosted Matte EVA Zipper Polybags",
-    description: "Soft-touch translucent frosted EVA slide-zipper packaging bags with custom monochrome brand logos, circular air-vent eyelets, and size markings.",
+    description: "Soft-touch translucent frosted EVA slide-zipper packaging bags with custom monochrome brand logos, circular air-vent eyelets and size markings.",
     image: "/images/catalog/private-label/custom-frosted-eva-zipper-polybags-flatlay.jpg",
     link: "/contact-us?category=Private%20Label%20Trims%20%26%20Packaging&product=Custom%20Frosted%20Matte%20EVA%20Zipper%20Polybags",
   },
   {
     title: "Custom Metal Aglets, Braided Drawcords & Hardware",
-    description: "Heavy cotton braided hoodie drawcords with laser-engraved metal aglet tips (matte black, gunmetal, brass), silicone-dipped ends, shank buttons, and YKK zips.",
+    description: "Heavy cotton braided hoodie drawcords with laser-engraved metal aglet tips (matte black, gunmetal, brass), silicone-dipped ends, shank buttons and YKK zips.",
     image: "/images/catalog/private-label/custom-metal-hardware-aglets-drawcords-flatlay.jpg",
     link: "/contact-us?category=Private%20Label%20Trims%20%26%20Packaging&product=Custom%20Metal%20Aglets%2C%20Braided%20Drawcords%20%26%20Hardware",
   },
   {
     title: "Debossed Leather & Vegan Jacron Patches",
-    description: "Genuine full-grain cowhide leather patches and eco-friendly washable kraft Jacron paper patches with deep blind debossing, gold foil, and sewing channels.",
+    description: "Genuine full-grain cowhide leather patches and eco-friendly washable kraft Jacron paper patches with deep blind debossing, gold foil and sewing channels.",
     image: "/images/catalog/private-label/debossed-leather-jacron-denim-patches-flatlay.jpg",
     link: "/contact-us?category=Private%20Label%20Trims%20%26%20Packaging&product=Debossed%20Leather%20%26%20Vegan%20Jacron%20Patches",
   },
@@ -92,7 +92,7 @@ export default function PrivateLabelPage() {
               <span className="pl-kicker">FULL-PACKAGE OEM / ODM &bull; SIALKOT, PAKISTAN</span>
               <h1>Private Label Apparel, Trims &amp; Custom Packaging</h1>
               <p>
-                Bin Rasool Enterprises helps international brands, gyms, wholesalers, fightwear labels, and e-commerce sellers create retail-ready apparel under their own private label. From high-density damask woven neck labels and luxury foil hang tags to custom frosted EVA zipper bags and laser-engraved metal hardware, we deliver turnkey unboxing excellence.
+                Bin Rasool Enterprises helps international brands, gyms, wholesalers, fightwear labels and e-commerce sellers create retail-ready apparel under their own private label. From high-density damask woven neck labels and luxury foil hang tags to custom frosted EVA zipper bags and laser-engraved metal hardware, we deliver turnkey unboxing excellence.
               </p>
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '26px' }}>
                 <Link href="/contact-us" className="btn btn-primary">
@@ -105,7 +105,7 @@ export default function PrivateLabelPage() {
             </div>
             <div className="pl-summary">
               <strong>Your Brand. Your Trims. Your Packaging.</strong>
-              <p>Turn standard bulk apparel into high-end retail collections with custom 50D woven labels, luxury 600 GSM hang tags, engraved metal aglets, and frosted zipper bags from 50 pcs MOQ.</p>
+              <p>Turn standard bulk apparel into high-end retail collections with custom 50D woven labels, luxury 600 GSM hang tags, engraved metal aglets and frosted zipper bags from 50 pcs MOQ.</p>
             </div>
           </div>
         </div>
@@ -121,14 +121,14 @@ export default function PrivateLabelPage() {
                 Custom Trims, Labels &amp; Packaging That Elevate Your Brand
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
-                In the direct-to-consumer and boutique retail world, customer perception starts at unboxing. A plain garment transforms into a $100 luxury staple through premium branding trims, tactile hangtags, custom hardware, and branded packaging.
+                In the direct-to-consumer and boutique retail world, customer perception starts at unboxing. A plain garment transforms into a $100 luxury staple through premium branding trims, tactile hangtags, custom hardware and branded packaging.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
                 <li><strong>High-Density 50D Woven Neck Labels</strong> – Ultrasonic soft heat-sealed edges that never irritate the neck.</li>
                 <li><strong>600 GSM Foil-Stamped Hang Tags</strong> – Velvet soft-touch lamination with embossed bullet seal cords.</li>
                 <li><strong>Custom Frosted EVA Zipper Polybags</strong> – Translucent matte soft-touch bags with printed logos and air vents.</li>
-                <li><strong>Custom Metal Hardware &amp; Aglets</strong> – Laser-engraved cord tips, cast shank buttons, and molded rubber pullers.</li>
-                <li><strong>Amazon FBA &amp; Barcode Compliance</strong> – GS1 barcodes, SKU size stickers, and multi-language suffocation warnings.</li>
+                <li><strong>Custom Metal Hardware &amp; Aglets</strong> – Laser-engraved cord tips, cast shank buttons and molded rubber pullers.</li>
+                <li><strong>Amazon FBA &amp; Barcode Compliance</strong> – GS1 barcodes, SKU size stickers and multi-language suffocation warnings.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Custom Trims
@@ -145,7 +145,7 @@ export default function PrivateLabelPage() {
                 <span className="card-tag">Low MOQ from 50 pcs</span>
                 <h3 style={{ margin: '8px 0 6px', color: '#0f172a' }}>Turnkey Retail Packaging</h3>
                 <p className="muted" style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
-                  Every garment is meticulously trimmed, tagged, wrapped in branded tissue, sealed in custom frosted polybags, and packed in export-grade 7-ply cartons.
+                  Every garment is meticulously trimmed, tagged, wrapped in branded tissue, sealed in custom frosted polybags and packed in export-grade 7-ply cartons.
                 </p>
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function PrivateLabelPage() {
               Private Label Branding, Trims &amp; Packaging Specifications
             </h2>
             <p style={{ color: '#475569', fontSize: '15.5px', margin: 0 }}>
-              Customizable with your vector logo artwork, target Pantone colors, foil finishes, custom dimensions, and retail packaging requirements.
+              Customizable with your vector logo artwork, target Pantone colors, foil finishes, custom dimensions and retail packaging requirements.
             </p>
           </div>
 
@@ -261,25 +261,25 @@ export default function PrivateLabelPage() {
               <span className="pl-label">How It Works</span>
               <h2>Private label production process from idea to bulk order</h2>
               <p className="muted">
-                Our process is built to help buyers reduce confusion before production starts. The goal is to confirm the product direction, branding details, sample expectations, and manufacturing plan early.
+                Our process is built to help buyers reduce confusion before production starts. The goal is to confirm the product direction, branding details, sample expectations and manufacturing plan early.
               </p>
             </div>
             <div className="pl-step-list">
               <div className="pl-step">
                 <h3>Share Your Brand Direction</h3>
-                <p className="muted">Send your product category, target market, quantity, logo vector files, reference images, fabric direction, and any existing tech pack.</p>
+                <p className="muted">Send your product category, target market, quantity, logo vector files, reference images, fabric direction and any existing tech pack.</p>
               </div>
               <div className="pl-step">
                 <h3>Confirm Product &amp; Branding Details</h3>
-                <p className="muted">We align on product type, fabric, stitching, labels, logo placement, packaging, colors, sizing, and sample requirements.</p>
+                <p className="muted">We align on product type, fabric, stitching, labels, logo placement, packaging, colors, sizing and sample requirements.</p>
               </div>
               <div className="pl-step">
                 <h3>Develop Samples</h3>
-                <p className="muted">A sample helps confirm fit, construction, branding, materials, measurements, and finishing before moving into bulk manufacturing.</p>
+                <p className="muted">A sample helps confirm fit, construction, branding, materials, measurements and finishing before moving into bulk manufacturing.</p>
               </div>
               <div className="pl-step">
                 <h3>Start Bulk Manufacturing</h3>
-                <p className="muted">After approval, production moves through cutting, stitching, checking, finishing, packing, and export-ready preparation.</p>
+                <p className="muted">After approval, production moves through cutting, stitching, checking, finishing, packing and export-ready preparation.</p>
               </div>
             </div>
           </div>
@@ -292,7 +292,7 @@ export default function PrivateLabelPage() {
           <span className="pl-label">Choose your route</span>
           <h2>White label, private label, OEM or custom activewear?</h2>
           <p className="muted" style={{ maxWidth: '850px' }}>
-            All four routes produce apparel sold under your brand. The difference is how deep product development goes, how much control you need, and how much time and commitment the first order carries.
+            All four routes produce apparel sold under your brand. The difference is how deep product development goes, how much control you need and how much time and commitment the first order carries.
           </p>
 
           <div className="pl-table-wrapper">
@@ -309,26 +309,26 @@ export default function PrivateLabelPage() {
                 <tr>
                   <td><strong>White label</strong></td>
                   <td>Startups, gyms, creators and e-commerce sellers testing a category quickly.</td>
-                  <td>Established product direction with your fabric color, logo, labels, tags, and packaging.</td>
+                  <td>Established product direction with your fabric color, logo, labels, tags and packaging.</td>
                   <td>Usually the fastest when available materials and construction suit the product.</td>
                 </tr>
                 <tr>
                   <td><strong>Private label</strong></td>
                   <td>Growing brands and retailers that want a stronger, coordinated own-brand collection.</td>
-                  <td>More control over measurements, colors, fabrics, trims, and presentation.</td>
-                  <td>Moderate, depending on fit changes, materials, branding, and sample revisions.</td>
+                  <td>More control over measurements, colors, fabrics, trims and presentation.</td>
+                  <td>Moderate, depending on fit changes, materials, branding and sample revisions.</td>
                 </tr>
                 <tr>
                   <td><strong>OEM</strong></td>
-                  <td>Brands that arrive with their own tech pack, measurement chart, and construction details.</td>
+                  <td>Brands that arrive with their own tech pack, measurement chart and construction details.</td>
                   <td>Production follows the buyer&apos;s specification; Bin Rasool Enterprises reviews it for sampling and bulk.</td>
                   <td>Depends on how complete the tech pack is and how many sample rounds it needs.</td>
                 </tr>
                 <tr>
                   <td><strong>Custom</strong></td>
                   <td>Established or technical brands needing proprietary fit, fabric, or construction.</td>
-                  <td>Deep control over patterns, panels, seams, materials, and trims.</td>
-                  <td>Usually longest, because pattern work, testing, and revisions take more rounds.</td>
+                  <td>Deep control over patterns, panels, seams, materials and trims.</td>
+                  <td>Usually longest, because pattern work, testing and revisions take more rounds.</td>
                 </tr>
               </tbody>
             </table>
@@ -346,7 +346,7 @@ export default function PrivateLabelPage() {
           <span className="pl-label">Product Categories</span>
           <h2>Build a private label collection in focused apparel categories</h2>
           <p className="muted" style={{ maxWidth: '850px' }}>
-            Bin Rasool Enterprises focuses on performance apparel categories where custom branding, fit, fabric, and durability matter for the buyer and the end customer.
+            Bin Rasool Enterprises focuses on performance apparel categories where custom branding, fit, fabric and durability matter for the buyer and the end customer.
           </p>
 
           <div className="pl-category-grid">
@@ -355,7 +355,7 @@ export default function PrivateLabelPage() {
                 <img src="/images/categories/1776540259_fitness-wear.webp" alt="Private Label Fitness Wear" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <h3>Private Label Fitness Wear</h3>
-              <p className="muted">Joggers, hoodies, leggings, activewear sets, compression wear, dry-fit gym t-shirts, and gym apparel for fitness brands.</p>
+              <p className="muted">Joggers, hoodies, leggings, activewear sets, compression wear, dry-fit gym t-shirts and gym apparel for fitness brands.</p>
               <span className="category-mfg-link"><span>Explore Fitness Wear</span><ArrowRightIcon size={13} /></span>
             </Link>
             <Link className="pl-category" href="/sportswear-manufacturer">
@@ -363,7 +363,7 @@ export default function PrivateLabelPage() {
                 <img src="/images/categories/1780941233_soccer-jersey.webp" alt="Private Label Sportswear" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <h3>Private Label Sportswear</h3>
-              <p className="muted">Soccer jerseys, basketball uniforms, tracksuits, team uniforms, training wear, and sublimation sports apparel for clubs and wholesalers.</p>
+              <p className="muted">Soccer jerseys, basketball uniforms, tracksuits, team uniforms, training wear and sublimation sports apparel for clubs and wholesalers.</p>
               <span className="category-mfg-link"><span>Explore Sports Wear</span><ArrowRightIcon size={13} /></span>
             </Link>
             <Link className="pl-category" href="/boxing-gear-manufacturer">
@@ -371,7 +371,7 @@ export default function PrivateLabelPage() {
                 <img src="/images/catalog/boxing-gear/pro-cowhide-sparring-boxing-gloves-flatlay.jpg" alt="Private Label Boxing Wear" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <h3>Private Label Boxing &amp; Fight Wear</h3>
-              <p className="muted">Boxing shorts, rash guards, fight wear, combat sports clothing, training shirts, and gym gear for boxing and MMA brands.</p>
+              <p className="muted">Boxing shorts, rash guards, fight wear, combat sports clothing, training shirts and gym gear for boxing and MMA brands.</p>
               <span className="category-mfg-link"><span>Explore Boxing Wear</span><ArrowRightIcon size={13} /></span>
             </Link>
           </div>
@@ -384,7 +384,7 @@ export default function PrivateLabelPage() {
           <div className="pl-cta">
             <div>
               <h2>Ready to build your private label apparel line?</h2>
-              <p>Send your logo, product category, reference images, quantity, and branding requirements. We will help you plan the right sample and production direction.</p>
+              <p>Send your logo, product category, reference images, quantity and branding requirements. We will help you plan the right sample and production direction.</p>
             </div>
             <Link href="/contact-us" className="btn btn-primary" style={{ whiteSpace: 'nowrap', padding: '14px 28px' }}>
               Discuss Your Brand
@@ -396,7 +396,7 @@ export default function PrivateLabelPage() {
       {/* Section 9: Technical FAQs */}
       <FaqSection
         title="Private Label &amp; Custom Branding FAQs"
-        subtitle="Detailed technical guidance on labels, custom trims, tech pack confidentiality, and low MOQ production."
+        subtitle="Detailed technical guidance on labels, custom trims, tech pack confidentiality and low MOQ production."
         items={faqs}
         categoryBadge="Private Label Program"
       />
@@ -407,13 +407,13 @@ export default function PrivateLabelPage() {
           <span className="pl-label">Regional Apparel Markets</span>
           <h2>Private Label Manufacturing by Export Destination</h2>
           <p className="muted" style={{ maxWidth: '850px' }}>
-            Explore market-focused private label apparel pages for brands comparing launch paths, buyer requirements, and product direction across different regions.
+            Explore market-focused private label apparel pages for brands comparing launch paths, buyer requirements and product direction across different regions.
           </p>
 
           <div className="pl-category-grid">
             <Link className="pl-category" href="/private-label-activewear-manufacturer-usa">
               <h3>USA Brands</h3>
-              <p className="muted">Private label activewear for US fitness brands, DTC labels, and Amazon sellers.</p>
+              <p className="muted">Private label activewear for US fitness brands, DTC labels and Amazon sellers.</p>
               <span className="category-mfg-link"><span>View USA Page</span><ArrowRightIcon size={13} /></span>
             </Link>
             <Link className="pl-category" href="/private-label-activewear-manufacturer-uk">
@@ -423,7 +423,7 @@ export default function PrivateLabelPage() {
             </Link>
             <Link className="pl-category" href="/private-label-activewear-manufacturer-europe">
               <h3>Europe Buyers</h3>
-              <p className="muted">Private label activewear for EU brands, importers, and multi-country distribution buyers.</p>
+              <p className="muted">Private label activewear for EU brands, importers and multi-country distribution buyers.</p>
               <span className="category-mfg-link"><span>View Europe Page</span><ArrowRightIcon size={13} /></span>
             </Link>
             <Link className="pl-category" href="/private-label-activewear-manufacturer-australia">

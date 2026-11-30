@@ -293,7 +293,7 @@ export default function AdminBlogsPage() {
             </span>
           </div>
           <p style={{ margin: 0, color: '#94a3b8', fontSize: '13.5px' }}>
-            Manage technical export guides, private label activewear tips, and factory manufacturing insights shown to international buyers.
+            Manage technical export guides, private label activewear tips and factory manufacturing insights shown to international buyers.
           </p>
         </div>
 
@@ -1133,7 +1133,7 @@ export default function AdminBlogsPage() {
                     DRAFT PREVIEW
                   </span>
                   <span style={{ fontSize: '13px', color: '#cbd5e1', fontWeight: 600 }}>
-                    Review layout, headings (H2/H3), and content
+                    Review layout, headings (H2/H3) and content
                   </span>
                 </div>
 

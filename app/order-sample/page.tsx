@@ -73,7 +73,7 @@ export default function OrderSamplePage() {
               margin: 0
             }}
           >
-            Verify our fabric weight, flatlock stitch durability, pattern grading, and private label trims before committing to bulk. Physical samples delivered to your door in 7–10 days via DHL Priority.
+            Verify our fabric weight, flatlock stitch durability, pattern grading and private label trims before committing to bulk. Physical samples delivered to your door in 7–10 days via DHL Priority.
           </p>
         </div>
       </div>

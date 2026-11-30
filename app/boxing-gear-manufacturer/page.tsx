@@ -58,7 +58,7 @@ export const metadata: Metadata = {
 const BOXING_CATEGORIES = [
   {
     title: "Pro Sparring Boxing Gloves (16 oz)",
-    description: "Handcrafted A-grade cowhide leather with multi-layer IMF shock-absorbing foam, breathable palm vents, and wide Velcro support.",
+    description: "Handcrafted A-grade cowhide leather with multi-layer IMF shock-absorbing foam, breathable palm vents and wide Velcro support.",
     image: "/images/catalog/boxing-gear/pro-cowhide-sparring-boxing-gloves-flatlay.jpg",
     link: "/contact-us?category=Boxing%20Gloves%20%26%20Fight%20Gear&product=Pro%20Sparring%20Boxing%20Gloves%20(16%20oz)",
   },
@@ -70,7 +70,7 @@ const BOXING_CATEGORIES = [
   },
   {
     title: "Custom Satin Boxing Trunks",
-    description: "Heavyweight 220 GSM poly-satin trunks with wide 4-inch multi-channel elastic waistbands, gold side panels, and curved mobility slits.",
+    description: "Heavyweight 220 GSM poly-satin trunks with wide 4-inch multi-channel elastic waistbands, gold side panels and curved mobility slits.",
     image: "/images/catalog/boxing-gear/custom-satin-boxing-trunks-flatlay.jpg",
     link: "/contact-us?category=Boxing%20Gloves%20%26%20Fight%20Gear&product=Custom%20Satin%20Boxing%20Trunks",
   },
@@ -88,31 +88,31 @@ const BOXING_CATEGORIES = [
   },
   {
     title: "Pro MMA Cage Fight Shorts",
-    description: "Tear-resistant microfiber combat shorts with integrated 4-way lycra crotch flex gussets, reinforced side slits, and dual Velcro fly.",
+    description: "Tear-resistant microfiber combat shorts with integrated 4-way lycra crotch flex gussets, reinforced side slits and dual Velcro fly.",
     image: "/images/catalog/boxing-gear/pro-mma-fight-shorts-flatlay.jpg",
     link: "/contact-us?category=MMA%2C%20BJJ%20Gis%20%26%20Rashguards&product=Pro%20MMA%20Cage%20Fight%20Shorts",
   },
   {
     title: "Traditional Muay Thai Shorts",
-    description: "Authentic emerald green poly-satin kickboxing shorts with 8-strip ruched elastic waistbands, gold accents, and high curved side cuts.",
+    description: "Authentic emerald green poly-satin kickboxing shorts with 8-strip ruched elastic waistbands, gold accents and high curved side cuts.",
     image: "/images/catalog/boxing-gear/traditional-muay-thai-shorts-flatlay.jpg",
     link: "/contact-us?category=Boxing%20Gloves%20%26%20Fight%20Gear&product=Traditional%20Muay%20Thai%20Shorts",
   },
   {
     title: "Cornerman Coach Button-Up Jacket",
-    description: "Tailored ringside corner jackets in silky white poly-satin with contrast black collar, snap buttons, dual chest pockets, and piping.",
+    description: "Tailored ringside corner jackets in silky white poly-satin with contrast black collar, snap buttons, dual chest pockets and piping.",
     image: "/images/catalog/boxing-gear/cornerman-coach-button-jacket-flatlay.jpg",
     link: "/contact-us?category=Boxing%20Gloves%20%26%20Fight%20Gear&product=Cornerman%20Coach%20Button-Up%20Jacket",
   },
   {
     title: "Full-Protection Leather Headguard",
-    description: "A-grade genuine cowhide leather sparring headgear with sculpted cheek protectors, padded ear crossbars, and top crown lace adjustment.",
+    description: "A-grade genuine cowhide leather sparring headgear with sculpted cheek protectors, padded ear crossbars and top crown lace adjustment.",
     image: "/images/catalog/boxing-gear/leather-sparring-headguard-flatlay.jpg",
     link: "/contact-us?category=Boxing%20Gloves%20%26%20Fight%20Gear&product=Full-Protection%20Leather%20Headguard",
   },
   {
     title: "Curved Leather Focus Punch Mitts",
-    description: "Ergonomic curved punch pads with multi-layer high-density shock foam, target center circle, coach palm ball, and wrist wedge.",
+    description: "Ergonomic curved punch pads with multi-layer high-density shock foam, target center circle, coach palm ball and wrist wedge.",
     image: "/images/catalog/boxing-gear/curved-leather-focus-punch-mitts-flatlay.jpg",
     link: "/contact-us?category=Boxing%20Gloves%20%26%20Fight%20Gear&product=Curved%20Leather%20Focus%20Punch%20Mitts",
   },

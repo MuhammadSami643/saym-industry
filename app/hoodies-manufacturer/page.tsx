@@ -44,19 +44,19 @@ export const metadata: Metadata = {
 const HOODIES_CATEGORIES = [
   {
     title: "500 GSM Boxy Pullover Hoodie",
-    description: "100% combed cotton brushed fleece with double-layer structured crossover hood, drop shoulders, and seamless kangaroo pocket.",
+    description: "100% combed cotton brushed fleece with double-layer structured crossover hood, drop shoulders and seamless kangaroo pocket.",
     image: "/images/catalog/hoodies/500gsm-boxy-pullover-hoodie-flatlay.jpg",
     link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=500%20GSM%20Boxy%20Pullover%20Hoodie",
   },
   {
     title: "450 GSM French Terry Oversized Hoodie",
-    description: "Loopback unbrushed cotton French Terry with round braided drawstrings, custom gunmetal aglets, and 2x2 ribbed trims.",
+    description: "Loopback unbrushed cotton French Terry with round braided drawstrings, custom gunmetal aglets and 2x2 ribbed trims.",
     image: "/images/catalog/hoodies/450gsm-french-terry-oversized-hoodie-flatlay.jpg",
     link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=450%20GSM%20French%20Terry%20Oversized%20Hoodie",
   },
   {
     title: "Heavyweight Two-Way Full-Zip Hoodie",
-    description: "460 GSM brushed fleece featuring heavy-duty silver 2-way metal YKK zipper, split pouch pockets, and reinforced seams.",
+    description: "460 GSM brushed fleece featuring heavy-duty silver 2-way metal YKK zipper, split pouch pockets and reinforced seams.",
     image: "/images/catalog/hoodies/heavyweight-twoway-fullzip-hoodie-flatlay.jpg",
     link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Heavyweight%20Two-Way%20Full-Zip%20Hoodie",
   },
@@ -68,7 +68,7 @@ const HOODIES_CATEGORIES = [
   },
   {
     title: "Quarter-Zip Stand-Collar Fleece Pullover",
-    description: "420 GSM brushed fleece in deep forest green with cadet stand collar, antique silver quarter-zip, and concealed pockets.",
+    description: "420 GSM brushed fleece in deep forest green with cadet stand collar, antique silver quarter-zip and concealed pockets.",
     image: "/images/catalog/hoodies/quarterzip-stand-collar-fleece-pullover-flatlay.jpg",
     link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Quarter-Zip%20Stand-Collar%20Fleece%20Pullover",
   },
@@ -80,19 +80,19 @@ const HOODIES_CATEGORIES = [
   },
   {
     title: "Heavyweight French Terry Cuffed Joggers",
-    description: "450 GSM French Terry sweatpants with extended ecru drawstrings, metal aglets, zippered pockets, and snug ribbed ankle cuffs.",
+    description: "450 GSM French Terry sweatpants with extended ecru drawstrings, metal aglets, zippered pockets and snug ribbed ankle cuffs.",
     image: "/images/catalog/hoodies/heavyweight-french-terry-cuffed-joggers-flatlay.jpg",
     link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Heavyweight%20French%20Terry%20Cuffed%20Joggers",
   },
   {
     title: "Open-Hem Wide-Leg Heavy Sweatpants",
-    description: "420 GSM ultra-soft brushed fleece with clean un-cuffed open hems, relaxed straight-leg drape, and tonal drawstrings.",
+    description: "420 GSM ultra-soft brushed fleece with clean un-cuffed open hems, relaxed straight-leg drape and tonal drawstrings.",
     image: "/images/catalog/hoodies/wide-leg-heavy-fleece-sweatpants-flatlay.jpg",
     link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Open-Hem%20Wide-Leg%20Heavy%20Sweatpants",
   },
   {
     title: "Raw-Edge Sleeveless Heavy Gym Hoodie",
-    description: "400 GSM loopback cotton pump cover with raw-cut sleeveless armholes, stay-stitch reinforcement, and 3-panel crossover hood.",
+    description: "400 GSM loopback cotton pump cover with raw-cut sleeveless armholes, stay-stitch reinforcement and 3-panel crossover hood.",
     image: "/images/catalog/hoodies/raw-edge-sleeveless-french-terry-hoodie-flatlay.jpg",
     link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Raw-Edge%20Sleeveless%20Heavy%20Gym%20Hoodie",
   },
@@ -104,7 +104,7 @@ const HOODIES_CATEGORIES = [
   },
   {
     title: "Heavyweight French Terry Sweat Shorts",
-    description: "400 GSM loopback French Terry in athletic heather grey with 6-inch inseam, deep welt pockets, and knotted drawstrings.",
+    description: "400 GSM loopback French Terry in athletic heather grey with 6-inch inseam, deep welt pockets and knotted drawstrings.",
     image: "/images/catalog/hoodies/heavyweight-french-terry-sweat-shorts-flatlay.jpg",
     link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Heavyweight%20French%20Terry%20Sweat%20Shorts",
   },

@@ -20,7 +20,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/',
     badge: 'Factory Overview',
     defaultTitle: 'Private Label Manufacturing FAQs',
-    defaultSubtitle: 'Frequently asked questions regarding minimums, custom sampling, and export delivery.',
+    defaultSubtitle: 'Frequently asked questions regarding minimums, custom sampling and export delivery.',
   },
   {
     key: 'fitness-wear',
@@ -28,7 +28,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/fitness-wear-manufacturer',
     badge: 'Activewear Production',
     defaultTitle: 'Activewear Manufacturing FAQs',
-    defaultSubtitle: 'Common questions about fabric GSM, squat-proof testing, flatlock seams, and activewear sampling.',
+    defaultSubtitle: 'Common questions about fabric GSM, squat-proof testing, flatlock seams and activewear sampling.',
   },
   {
     key: 'sportswear',
@@ -36,7 +36,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/sportswear-manufacturer',
     badge: 'Teamwear & Uniforms',
     defaultTitle: 'Sportswear & Uniforms Manufacturing FAQs',
-    defaultSubtitle: 'Answers regarding sublimation durability, roster numbering, and technical performance knits.',
+    defaultSubtitle: 'Answers regarding sublimation durability, roster numbering and technical performance knits.',
   },
   {
     key: 'boxing-gear',
@@ -44,7 +44,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/boxing-gear-manufacturer',
     badge: 'Combat Sports Gear',
     defaultTitle: 'Custom Boxing Gear FAQs',
-    defaultSubtitle: 'Details about cowhide leather grades, multi-layer IMF padding, and gym equipment production.',
+    defaultSubtitle: 'Details about cowhide leather grades, multi-layer IMF padding and gym equipment production.',
   },
   {
     key: 'hoodies',
@@ -52,7 +52,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/hoodies-manufacturer',
     badge: 'Fleece & French Terry',
     defaultTitle: 'Heavyweight Hoodies & Fleece FAQs',
-    defaultSubtitle: 'Information on combed cotton fleece GSM, shrinkage control, drawcords, and custom hardware.',
+    defaultSubtitle: 'Information on combed cotton fleece GSM, shrinkage control, drawcords and custom hardware.',
   },
   {
     key: 'streetwear',
@@ -60,7 +60,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/streetwear-manufacturer',
     badge: 'Luxury Streetwear',
     defaultTitle: 'Custom Streetwear Manufacturing FAQs',
-    defaultSubtitle: 'Guidance on oversized patterns, vintage enzyme washes, 3D puff prints, and luxury details.',
+    defaultSubtitle: 'Guidance on oversized patterns, vintage enzyme washes, 3D puff prints and luxury details.',
   },
   {
     key: 'mma-gear',
@@ -68,7 +68,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/mma-gear',
     badge: 'MMA & Grappling Wear',
     defaultTitle: 'MMA & Combat Gear FAQs',
-    defaultSubtitle: 'Insights into pearl weave BJJ gis, 4-way stretch fight shorts, and sublimated compression rashguards.',
+    defaultSubtitle: 'Insights into pearl weave BJJ gis, 4-way stretch fight shorts and sublimated compression rashguards.',
   },
   {
     key: 'tracksuits',
@@ -76,7 +76,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/tracksuits-manufacturer',
     badge: 'OEM Tracksuit Production',
     defaultTitle: 'Tracksuits & Warm-Ups Manufacturing FAQs',
-    defaultSubtitle: 'Answers to common questions about poly-tricot, French Terry sets, ankle zippers, and club warmups.',
+    defaultSubtitle: 'Answers to common questions about poly-tricot, French Terry sets, ankle zippers and club warmups.',
   },
   {
     key: 'compression-wear',
@@ -84,7 +84,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/compression-wear',
     badge: 'Technical Baselayers',
     defaultTitle: 'Compression Wear & Baselayers FAQs',
-    defaultSubtitle: 'Frequently asked questions about graduated compression, flatlock construction, and thermal fabrics.',
+    defaultSubtitle: 'Frequently asked questions about graduated compression, flatlock construction and thermal fabrics.',
   },
   {
     key: 'boxing-wear',
@@ -92,7 +92,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/boxing-wear-manufacturer',
     badge: 'Championship Fightwear',
     defaultTitle: 'Boxing Apparel & Fight Robe FAQs',
-    defaultSubtitle: 'Answers about luxury stretch satin fight trunks, walkout robes, and custom tackle twill embroidery.',
+    defaultSubtitle: 'Answers about luxury stretch satin fight trunks, walkout robes and custom tackle twill embroidery.',
   },
   {
     key: 'jeans',
@@ -100,7 +100,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/jeans-manufacturer',
     badge: 'Denim & Utility',
     defaultTitle: 'Custom Denim & Jeans Manufacturing FAQs',
-    defaultSubtitle: 'Information regarding rigid and stretch denim weights, vintage wash effects, and custom metal hardware.',
+    defaultSubtitle: 'Information regarding rigid and stretch denim weights, vintage wash effects and custom metal hardware.',
   },
   {
     key: 'private-label',
@@ -108,7 +108,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/private-label-manufacturing',
     badge: 'Turnkey Branding',
     defaultTitle: 'Private Label Packaging & Trims FAQs',
-    defaultSubtitle: 'Details about woven damask neck labels, custom hangtags, frosted EVA zip polybags, and retail packaging.',
+    defaultSubtitle: 'Details about woven damask neck labels, custom hangtags, frosted EVA zip polybags and retail packaging.',
   },
   {
     key: 'manufacturing-process',
@@ -116,7 +116,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/manufacturing-process',
     badge: 'Direct Sialkot Factory',
     defaultTitle: 'Apparel Manufacturing Process FAQs',
-    defaultSubtitle: 'Learn about CAD pattern drafting, automatic cutting, in-line AQL 2.5 quality control, and shipping.',
+    defaultSubtitle: 'Learn about CAD pattern drafting, automatic cutting, in-line AQL 2.5 quality control and shipping.',
   },
   {
     key: 'about-us',
@@ -124,7 +124,7 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/about-us',
     badge: 'Factory Heritage',
     defaultTitle: 'About Bin Rasool Enterprises FAQs',
-    defaultSubtitle: 'Everything you need to know about our history, manufacturing capabilities, and export credentials.',
+    defaultSubtitle: 'Everything you need to know about our history, manufacturing capabilities and export credentials.',
   },
 ];
 
@@ -270,7 +270,7 @@ export const INITIAL_FAQS_DATA: Record<string, FaqItem[]> = {
     {
       id: 'mma-1',
       question: "What weave weights and fabrics do you use for BJJ Gis?",
-      answer: "We manufacture Brazilian Jiu-Jitsu gis in 350 GSM lightweight Pearl Weave, 450 GSM competition Gold Weave, and 550 GSM double weave with 10 oz canvas or ripstop cotton pants."
+      answer: "We manufacture Brazilian Jiu-Jitsu gis in 350 GSM lightweight Pearl Weave, 450 GSM competition Gold Weave and 550 GSM double weave with 10 oz canvas or ripstop cotton pants."
     },
     {
       id: 'mma-2',
@@ -280,19 +280,19 @@ export const INITIAL_FAQS_DATA: Record<string, FaqItem[]> = {
     {
       id: 'mma-3',
       question: "What features make your MMA fight shorts durable for grappling?",
-      answer: "Our fight shorts feature tear-resistant 4-way stretch crotch gussets, reinforced side slits, silicone internal waistband grips, and heavy-duty dual-direction velcro closures."
+      answer: "Our fight shorts feature tear-resistant 4-way stretch crotch gussets, reinforced side slits, silicone internal waistband grips and heavy-duty dual-direction velcro closures."
     }
   ],
   tracksuits: [
     {
       id: 'tracksuits-1',
       question: "What fabrics do you offer for custom tracksuits and warmups?",
-      answer: "We offer high-density poly-tricot, 380–450 GSM combed cotton French Terry and brushed fleece, lightweight crinkle taslan nylon, 4-way stretch poly-spandex double-knits, and plush luxury velour/velvet."
+      answer: "We offer high-density poly-tricot, 380–450 GSM combed cotton French Terry and brushed fleece, lightweight crinkle taslan nylon, 4-way stretch poly-spandex double-knits and plush luxury velour/velvet."
     },
     {
       id: 'tracksuits-2',
-      question: "Can tracksuits be customized with team colors, piping, and zippers?",
-      answer: "Yes. We offer custom yarn dye color-matching, athletic shoulder/leg piping, 3M reflective trims, custom ankle zippers (reverse-coil or nylon), and custom branded metal zipper pulls."
+      question: "Can tracksuits be customized with team colors, piping and zippers?",
+      answer: "Yes. We offer custom yarn dye color-matching, athletic shoulder/leg piping, 3M reflective trims, custom ankle zippers (reverse-coil or nylon) and custom branded metal zipper pulls."
     },
     {
       id: 'tracksuits-3',
@@ -319,7 +319,7 @@ export const INITIAL_FAQS_DATA: Record<string, FaqItem[]> = {
     {
       id: 'compression-3',
       question: "Can you produce padded impact compression wear for football and rugby?",
-      answer: "Yes. We manufacture compression shirts and shorts with molded 9mm–10mm high-density EVA foam impact zones heat-laminated over the ribs, shoulders, sternum, and thighs."
+      answer: "Yes. We manufacture compression shirts and shorts with molded 9mm–10mm high-density EVA foam impact zones heat-laminated over the ribs, shoulders, sternum and thighs."
     },
     {
       id: 'compression-4',
@@ -341,7 +341,7 @@ export const INITIAL_FAQS_DATA: Record<string, FaqItem[]> = {
     {
       id: 'boxing-wear-3',
       question: "Do you manufacture corner jackets and cornerman apparel?",
-      answer: "Yes, we produce custom zip-up satin and microfiber cornerman jackets, coaches polos, and walkout tracksuits tailored to your fight camp identity."
+      answer: "Yes, we produce custom zip-up satin and microfiber cornerman jackets, coaches polos and walkout tracksuits tailored to your fight camp identity."
     }
   ],
   jeans: [

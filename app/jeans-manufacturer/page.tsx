@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Custom Jeans & Selvedge Denim Manufacturer | Bin Rasool Enterprises",
-    description: "Export denim manufacturer for raw selvedge, stone-washed baggy jeans, cargo denim, and custom trucker jackets.",
+    description: "Export denim manufacturer for raw selvedge, stone-washed baggy jeans, cargo denim and custom trucker jackets.",
     url: "/jeans-manufacturer",
     images: [{ url: "/images/categories/custom-denim-jeans-craftsmanship.jpg", width: 1200, height: 630 }],
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 const JEANS_CATEGORIES = [
   {
     title: "Raw Indigo Redline Selvedge Denim Jeans",
-    description: "14.5 oz authentic shuttle-loom raw selvedge denim featuring crisp redline ID outseam, copper rivets, donut shank buttons, and chainstitched hem.",
+    description: "14.5 oz authentic shuttle-loom raw selvedge denim featuring crisp redline ID outseam, copper rivets, donut shank buttons and chainstitched hem.",
     image: "/images/catalog/denim-jeans/raw-indigo-redline-selvedge-jeans-flatlay.jpg",
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Raw%20Indigo%20Redline%20Selvedge%20Denim%20Jeans",
   },
@@ -52,19 +52,19 @@ const JEANS_CATEGORIES = [
   },
   {
     title: "Acid-Wash Distressed Streetwear Denim",
-    description: "High-contrast acid marble stone wash denim with intentional knee distress shredding, horizontal whisker fading, and reinforced pocket bags.",
+    description: "High-contrast acid marble stone wash denim with intentional knee distress shredding, horizontal whisker fading and reinforced pocket bags.",
     image: "/images/catalog/denim-jeans/acid-wash-distressed-streetwear-jeans-flatlay.jpg",
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Acid-Wash%20Distressed%20Streetwear%20Denim",
   },
   {
     title: "Heavyweight Carpenter Utility Denim Workwear",
-    description: "14 oz medium vintage-washed durable carpenter jeans featuring reinforced double-knee utility panels, hammer loop, and tool pockets.",
+    description: "14 oz medium vintage-washed durable carpenter jeans featuring reinforced double-knee utility panels, hammer loop and tool pockets.",
     image: "/images/catalog/denim-jeans/heavyweight-carpenter-utility-denim-flatlay.jpg",
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Heavyweight%20Carpenter%20Utility%20Denim%20Workwear",
   },
   {
     title: "Classic Raw Indigo Denim Trucker Jacket",
-    description: "Rigid 15 oz raw denim trucker jacket featuring dual pointed chest flap pockets, antique brass shank hardware, waist tabs, and welt pockets.",
+    description: "Rigid 15 oz raw denim trucker jacket featuring dual pointed chest flap pockets, antique brass shank hardware, waist tabs and welt pockets.",
     image: "/images/catalog/denim-jeans/classic-raw-denim-trucker-jacket-flatlay.jpg",
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Classic%20Raw%20Indigo%20Denim%20Trucker%20Jacket",
   },
@@ -76,31 +76,31 @@ const JEANS_CATEGORIES = [
   },
   {
     title: "Vintage Enzyme Washed Denim Jorts",
-    description: "90s baggy knee-length denim shorts featuring raw frayed hems, subtle whisker abrasions, YKK zip fly, and 5-pocket styling.",
+    description: "90s baggy knee-length denim shorts featuring raw frayed hems, subtle whisker abrasions, YKK zip fly and 5-pocket styling.",
     image: "/images/catalog/denim-jeans/vintage-washed-denim-jorts-flatlay.jpg",
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Vintage%20Enzyme%20Washed%20Denim%20Jorts",
   },
   {
     title: "Sherpa-Lined Winter Denim Trucker Jacket",
-    description: "Heavy vintage medium-wash denim jacket insulated with ultra-warm faux sherpa fleece lining, fleece collar, and quilted sleeve interior.",
+    description: "Heavy vintage medium-wash denim jacket insulated with ultra-warm faux sherpa fleece lining, fleece collar and quilted sleeve interior.",
     image: "/images/catalog/denim-jeans/sherpa-lined-winter-denim-jacket-flatlay.jpg",
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Sherpa-Lined%20Winter%20Denim%20Trucker%20Jacket",
   },
   {
     title: "Tactical Multi-Pocket Cargo Denim Pants",
-    description: "Washed charcoal-black denim pants featuring 3D gusseted bellows cargo pockets, knee articulation darting, and toggle bungee cord cuffs.",
+    description: "Washed charcoal-black denim pants featuring 3D gusseted bellows cargo pockets, knee articulation darting and toggle bungee cord cuffs.",
     image: "/images/catalog/denim-jeans/tactical-multi-pocket-cargo-denim-flatlay.jpg",
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Tactical%20Multi-Pocket%20Cargo%20Denim%20Pants",
   },
   {
     title: "Bleach-Splattered Raw-Edge Skater Jeans",
-    description: "Mid-wash skate denim custom finished with randomized artisanal bleach splash droplets, subtle whisker fading, and raw distressed cuffs.",
+    description: "Mid-wash skate denim custom finished with randomized artisanal bleach splash droplets, subtle whisker fading and raw distressed cuffs.",
     image: "/images/catalog/denim-jeans/bleach-splattered-raw-edge-skater-jeans-flatlay.jpg",
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Bleach-Splattered%20Raw-Edge%20Skater%20Jeans",
   },
   {
     title: "Women’s High-Waisted Wide-Leg Denim",
-    description: "High-waisted relaxed wide-leg denim in vintage enzyme wash with contour waist shaping, 5-pocket layout, and leather back patch.",
+    description: "High-waisted relaxed wide-leg denim in vintage enzyme wash with contour waist shaping, 5-pocket layout and leather back patch.",
     image: "/images/catalog/denim-jeans/womens-high-waisted-wide-leg-jeans-flatlay.jpg",
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Women%E2%80%99s%20High-Waisted%20Wide-Leg%20Denim",
   },
@@ -175,13 +175,13 @@ export default function JeansPage() {
                 Artisan Denim Washing, Rigidity &amp; Hardware Customization
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
-                From Japanese-style shuttle-loom selvedge outseams to heavy garment enzyme stone washes, our denim master craftsmen engineer authentic jeans that stand the test of time. Every pair is cut with precision, sewn using heavy-gauge contrast threads, and finished with custom cast trims.
+                From Japanese-style shuttle-loom selvedge outseams to heavy garment enzyme stone washes, our denim master craftsmen engineer authentic jeans that stand the test of time. Every pair is cut with precision, sewn using heavy-gauge contrast threads and finished with custom cast trims.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
                 <li><strong>12 oz to 16 oz Rigid &amp; Stretch Denim</strong> – 100% cotton ring-spun yarn or 98/2 elastane flexible comfort denim.</li>
                 <li><strong>Classic Redline &amp; Custom Colored Selvedge ID</strong> – Authentic shuttle-loom woven outseams with clean selvage edges.</li>
-                <li><strong>Industrial Laundry Washes</strong> – Acid wash, stone wash, enzyme wash, bleach splatters, and silicone softener baths.</li>
-                <li><strong>Custom Cast Metal Hardware</strong> – Embossed donut shank buttons, pocket rivets, and heavy-duty YKK denim zippers.</li>
+                <li><strong>Industrial Laundry Washes</strong> – Acid wash, stone wash, enzyme wash, bleach splatters and silicone softener baths.</li>
+                <li><strong>Custom Cast Metal Hardware</strong> – Embossed donut shank buttons, pocket rivets and heavy-duty YKK denim zippers.</li>
                 <li><strong>Genuine Leather &amp; Jacron Back Patches</strong> – Hot stamped, debossed, foiled, or laser-etched custom brand patches.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
@@ -199,7 +199,7 @@ export default function JeansPage() {
                 <span className="card-tag">Low MOQ from 50 pcs</span>
                 <h3 style={{ margin: '8px 0 6px', color: '#0f172a' }}>Pre-Shrunk &amp; Seam Reinforced</h3>
                 <p className="muted" style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
-                  Every denim production lot undergoes rigorous wash shrinkage testing, seam tensile strength verification, and crocking colorfastness validation.
+                  Every denim production lot undergoes rigorous wash shrinkage testing, seam tensile strength verification and crocking colorfastness validation.
                 </p>
               </div>
             </div>
@@ -212,7 +212,7 @@ export default function JeansPage() {
               Custom Denim &amp; Jeans Flatlay Catalog
             </h2>
             <p style={{ color: '#475569', fontSize: '15.5px', margin: 0 }}>
-              Customizable with your target denim weights (12–16 oz), custom wash recipes, brand-embossed shanks, and bespoke private label packaging.
+              Customizable with your target denim weights (12–16 oz), custom wash recipes, brand-embossed shanks and bespoke private label packaging.
             </p>
           </div>
 

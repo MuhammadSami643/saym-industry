@@ -54,19 +54,19 @@ const COMPRESSION_CATEGORIES = [
   },
   {
     title: "Thermal Brushed-Fleece Long-Sleeve Baselayer",
-    description: "Cold-weather 220 GSM poly-spandex thermal compression top with soft brushed micro-fleece lining, low mock-neck, and thumbhole cuffs.",
+    description: "Cold-weather 220 GSM poly-spandex thermal compression top with soft brushed micro-fleece lining, low mock-neck and thumbhole cuffs.",
     image: "/images/catalog/compression/thermal-fleece-lined-longsleeve-baselayer-flatlay.jpg",
     link: "/contact-us?category=Compression%20Wear%20%26%20Baselayers&product=Thermal%20Brushed-Fleece%20Long-Sleeve%20Baselayer",
   },
   {
     title: "Anti-Chafing 7\" Compression Shorts with Phone Pocket",
-    description: "250 GSM multi-panel athletic compression shorts with integrated outer-thigh phone pocket, aerated mesh crotch gusset, and flatlock seams.",
+    description: "250 GSM multi-panel athletic compression shorts with integrated outer-thigh phone pocket, aerated mesh crotch gusset and flatlock seams.",
     image: "/images/catalog/compression/mens-athletic-compression-shorts-flatlay.jpg",
     link: "/contact-us?category=Compression%20Wear%20%26%20Baselayers&product=Anti-Chafing%207%22%20Compression%20Shorts%20with%20Phone%20Pocket",
   },
   {
     title: "Padded Football / Rugby Protective Compression Shirt",
-    description: "Sleeveless contact sports compression vest with 9mm molded high-density EVA foam hexagonal protective pads over ribs, sternum, and shoulders.",
+    description: "Sleeveless contact sports compression vest with 9mm molded high-density EVA foam hexagonal protective pads over ribs, sternum and shoulders.",
     image: "/images/catalog/compression/protective-padded-football-compression-shirt-flatlay.jpg",
     link: "/contact-us?category=Compression%20Wear%20%26%20Baselayers&product=Padded%20Football%20%2F%20Rugby%20Protective%20Compression%20Shirt",
   },
@@ -90,7 +90,7 @@ const COMPRESSION_CATEGORIES = [
   },
   {
     title: "Women’s High-Waisted Compressive Sculpting Tights",
-    description: "270 GSM supportive interlock tights with double-layered high-rise waistband, booty-sculpting seams, and silver 3M reflective calf chevrons.",
+    description: "270 GSM supportive interlock tights with double-layered high-rise waistband, booty-sculpting seams and silver 3M reflective calf chevrons.",
     image: "/images/catalog/compression/womens-high-waisted-compression-running-tights-flatlay.jpg",
     link: "/contact-us?category=Compression%20Wear%20%26%20Baselayers&product=Women%E2%80%99s%20High-Waisted%20Compressive%20Sculpting%20Tights",
   },
@@ -108,7 +108,7 @@ const COMPRESSION_CATEGORIES = [
   },
   {
     title: "Women’s Performance Compression Crop Baselayer",
-    description: "250 GSM circular-knit long-sleeve crop top with wide supportive ribbed underband, thumbholes, and breathable micro-mesh contouring.",
+    description: "250 GSM circular-knit long-sleeve crop top with wide supportive ribbed underband, thumbholes and breathable micro-mesh contouring.",
     image: "/images/catalog/compression/women-compression-sports-baselayer-crop-flatlay.jpg",
     link: "/contact-us?category=Compression%20Wear%20%26%20Baselayers&product=Women%E2%80%99s%20Performance%20Compression%20Crop%20Baselayer",
   },
@@ -206,7 +206,7 @@ export default function CompressionWearPage() {
                 <span className="card-tag">Low MOQ from 50 pcs</span>
                 <h3 style={{ margin: '8px 0 6px', color: '#0f172a' }}>Direct Factory Production</h3>
                 <p className="muted" style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
-                  Custom jacquard elastic waistbands, reflective safety prints, internal care tags, and branded zip polybags delivered via fast DHL Express.
+                  Custom jacquard elastic waistbands, reflective safety prints, internal care tags and branded zip polybags delivered via fast DHL Express.
                 </p>
               </div>
             </div>
@@ -219,7 +219,7 @@ export default function CompressionWearPage() {
               High-Performance Compression &amp; Baselayer Styles
             </h2>
             <p style={{ color: '#475569', fontSize: '15.5px', margin: 0 }}>
-              Customizable with your target mmHg compression rating, custom GSM weights, flatlock contrast stitching, and private label trims.
+              Customizable with your target mmHg compression rating, custom GSM weights, flatlock contrast stitching and private label trims.
             </p>
           </div>
 
@@ -293,7 +293,7 @@ export default function CompressionWearPage() {
           <div className="sw-cta-box" style={{ marginTop: '56px' }}>
             <h2>Send your baselayer tech pack or target sample specs</h2>
             <p>
-              Include your target compression level (mmHg), fabric preference, size chart, waistband artwork, and projected quantities. Our technical garment engineers will review your tech pack and deliver a comprehensive factory quotation within 24 hours.
+              Include your target compression level (mmHg), fabric preference, size chart, waistband artwork and projected quantities. Our technical garment engineers will review your tech pack and deliver a comprehensive factory quotation within 24 hours.
             </p>
             <div>
               <Link href="/contact-us" className="sw-btn-primary" style={{ padding: '16px 36px', fontSize: '16px' }}>

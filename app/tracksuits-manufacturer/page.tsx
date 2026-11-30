@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: "Custom Tracksuits Manufacturer | Athletic Warm-Ups & Sweat Suits Factory Pakistan",
-  description: "Direct OEM custom tracksuits manufacturer in Sialkot, Pakistan. Poly-tricot presentation tracksuits, 450 GSM French Terry sweat suits, retro nylon windbreakers, and football drill tracksuits with 50 sets low MOQ and fast DHL export.",
+  description: "Direct OEM custom tracksuits manufacturer in Sialkot, Pakistan. Poly-tricot presentation tracksuits, 450 GSM French Terry sweat suits, retro nylon windbreakers and football drill tracksuits with 50 sets low MOQ and fast DHL export.",
   keywords: [
     "tracksuits manufacturer",
     "custom tracksuits manufacturer",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const TRACKSUIT_CATEGORIES = [
   {
     title: "Poly-Tricot Athletic Presentation Tracksuit",
-    description: "High-density poly-tricot full-zip warm-up jacket with dual white sleeve stripes, stand collar, and matching tapered zippered-cuff pants.",
+    description: "High-density poly-tricot full-zip warm-up jacket with dual white sleeve stripes, stand collar and matching tapered zippered-cuff pants.",
     image: "/images/catalog/tracksuits/poly-tricot-team-presentation-tracksuit-flatlay.jpg",
     link: "/contact-us?category=Tracksuits%20%26%20Warmups&product=Poly-Tricot%20Athletic%20Presentation%20Tracksuit",
   },
@@ -47,7 +47,7 @@ const TRACKSUIT_CATEGORIES = [
   },
   {
     title: "Retro 90s Crinkle Nylon Windbreaker Tracksuit",
-    description: "Lightweight crinkle taslan shell in color-blocked forest green, white chevron panels, and black sleeves with bungee toggle ankle pants.",
+    description: "Lightweight crinkle taslan shell in color-blocked forest green, white chevron panels and black sleeves with bungee toggle ankle pants.",
     image: "/images/catalog/tracksuits/retro-crinkle-nylon-windbreaker-tracksuit-flatlay.jpg",
     link: "/contact-us?category=Tracksuits%20%26%20Warmups&product=Retro%2090s%20Crinkle%20Nylon%20Windbreaker%20Tracksuit",
   },
@@ -89,7 +89,7 @@ const TRACKSUIT_CATEGORIES = [
   },
   {
     title: "Athletic Tricot Stand-Collar Track Jacket",
-    description: "High-density poly-tricot stand-up collar jacket in deep racing green with dual white sleeve stripes, metal front zip, and zip pockets.",
+    description: "High-density poly-tricot stand-up collar jacket in deep racing green with dual white sleeve stripes, metal front zip and zip pockets.",
     image: "/images/catalog/tracksuits/athletic-tricot-stand-collar-track-jacket-flatlay.jpg",
     link: "/contact-us?category=Tracksuits%20%26%20Warmups&product=Athletic%20Tricot%20Stand-Collar%20Track%20Jacket",
   },

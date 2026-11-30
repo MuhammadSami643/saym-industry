@@ -12,7 +12,7 @@ export default function ContactForm() {
 
   const defaultCategory = categoryParam || "Heavyweight Hoodies & Fleece";
   const defaultDetails = productParam
-    ? `Inquiry for custom OEM production of: ${productParam}.\n\nPlease share MOQ tiers, available fabric swatches, sample development lead time, and bulk wholesale pricing.`
+    ? `Inquiry for custom OEM production of: ${productParam}.\n\nPlease share MOQ tiers, available fabric swatches, sample development lead time and bulk wholesale pricing.`
     : "";
 
   const [loading, setLoading] = useState(false);

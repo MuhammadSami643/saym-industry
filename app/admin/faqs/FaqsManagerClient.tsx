@@ -267,7 +267,7 @@ export default function FaqsManagerClient({
               </span>
             </div>
             <p style={{ color: '#94a3b8', fontSize: '13.5px', margin: 0, maxWidth: '780px', lineHeight: 1.5 }}>
-              Manage, edit, reorder, and add FAQs for every page on Bin Rasool Enterprises. Changes saved here reflect instantly on the live website.
+              Manage, edit, reorder and add FAQs for every page on Bin Rasool Enterprises. Changes saved here reflect instantly on the live website.
             </p>
           </div>
 

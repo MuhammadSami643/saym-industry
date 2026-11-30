@@ -140,7 +140,7 @@
     {
       "id": "mma-1",
       "question": "What weave weights and fabrics do you use for BJJ Gis?",
-      "answer": "We manufacture Brazilian Jiu-Jitsu gis in 350 GSM lightweight Pearl Weave, 450 GSM competition Gold Weave, and 550 GSM double weave with 10 oz canvas or ripstop cotton pants."
+      "answer": "We manufacture Brazilian Jiu-Jitsu gis in 350 GSM lightweight Pearl Weave, 450 GSM competition Gold Weave and 550 GSM double weave with 10 oz canvas or ripstop cotton pants."
     },
     {
       "id": "mma-2",
@@ -150,19 +150,19 @@
     {
       "id": "mma-3",
       "question": "What features make your MMA fight shorts durable for grappling?",
-      "answer": "Our fight shorts feature tear-resistant 4-way stretch crotch gussets, reinforced side slits, silicone internal waistband grips, and heavy-duty dual-direction velcro closures."
+      "answer": "Our fight shorts feature tear-resistant 4-way stretch crotch gussets, reinforced side slits, silicone internal waistband grips and heavy-duty dual-direction velcro closures."
     }
   ],
   "tracksuits": [
     {
       "id": "tracksuits-1",
       "question": "What fabrics do you offer for custom tracksuits and warmups?",
-      "answer": "We offer high-density poly-tricot, 380–450 GSM combed cotton French Terry and brushed fleece, lightweight crinkle taslan nylon, 4-way stretch poly-spandex double-knits, and plush luxury velour/velvet."
+      "answer": "We offer high-density poly-tricot, 380–450 GSM combed cotton French Terry and brushed fleece, lightweight crinkle taslan nylon, 4-way stretch poly-spandex double-knits and plush luxury velour/velvet."
     },
     {
       "id": "tracksuits-2",
-      "question": "Can tracksuits be customized with team colors, piping, and zippers?",
-      "answer": "Yes. We offer custom yarn dye color-matching, athletic shoulder/leg piping, 3M reflective trims, custom ankle zippers (reverse-coil or nylon), and custom branded metal zipper pulls."
+      "question": "Can tracksuits be customized with team colors, piping and zippers?",
+      "answer": "Yes. We offer custom yarn dye color-matching, athletic shoulder/leg piping, 3M reflective trims, custom ankle zippers (reverse-coil or nylon) and custom branded metal zipper pulls."
     },
     {
       "id": "tracksuits-3",
@@ -189,7 +189,7 @@
     {
       "id": "compression-3",
       "question": "Can you produce padded impact compression wear for football and rugby?",
-      "answer": "Yes. We manufacture compression shirts and shorts with molded 9mm–10mm high-density EVA foam impact zones heat-laminated over the ribs, shoulders, sternum, and thighs."
+      "answer": "Yes. We manufacture compression shirts and shorts with molded 9mm–10mm high-density EVA foam impact zones heat-laminated over the ribs, shoulders, sternum and thighs."
     },
     {
       "id": "compression-4",
@@ -211,7 +211,7 @@
     {
       "id": "boxing-wear-3",
       "question": "Do you manufacture corner jackets and cornerman apparel?",
-      "answer": "Yes, we produce custom zip-up satin and microfiber cornerman jackets, coaches polos, and walkout tracksuits tailored to your fight camp identity."
+      "answer": "Yes, we produce custom zip-up satin and microfiber cornerman jackets, coaches polos and walkout tracksuits tailored to your fight camp identity."
     }
   ],
   "jeans": [

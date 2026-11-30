@@ -225,7 +225,7 @@ export default function AdminMediaManager() {
             </span>
           </div>
           <p style={{ fontSize: '13px', color: '#94a3b8', margin: '4px 0 0' }}>
-            Upload, replace, and fine-tune Homepage Hero background slides, Category cards, and Featured product images.
+            Upload, replace and fine-tune Homepage Hero background slides, Category cards and Featured product images.
           </p>
         </div>
 
