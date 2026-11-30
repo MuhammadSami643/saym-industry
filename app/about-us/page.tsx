@@ -2,6 +2,9 @@ import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import FaqSection from '../components/FaqSection';
 import { ArrowRightIcon } from '../components/AdminIcons';
+import { getSiteMedia } from '../lib/siteMediaStore';
+
+export const revalidate = 60;
 
 export const metadata = {
   title: "About Bin Rasool Enterprises | Private Label Fitness, Sportswear & Boxing Manufacturer",
@@ -31,7 +34,8 @@ const ABOUT_FAQS = [
   }
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const siteMedia = await getSiteMedia();
   return (
     <div className="about-page">
       <main style={{ minHeight: '60vh' }}>
@@ -176,157 +180,83 @@ export default function AboutPage() {
                     {/* 4. What We Manufacture */}
                     <section className="section" style={{ background: 'var(--bg-light)' }}>
                       <div className="container content">
-                        <span className="about-section-label">What We Manufacture</span>
-                        <h2>Category expertise for brand-ready apparel collections</h2>
-                        <p className="muted" style={{ maxWidth: '820px' }}>
-                          Every buyer comes with a different target market, price point, fabric requirement and branding plan. Bin Rasool Enterprises
-                          helps turn those requirements into clear product direction before bulk production starts.
-                        </p>
+                        <div className="home-section-head" style={{ marginBottom: '32px' }}>
+                          <div>
+                            <span className="about-section-label">What We Manufacture</span>
+                            <h2 style={{ margin: '8px 0 10px' }}>Category expertise for brand-ready apparel collections</h2>
+                          </div>
+                          <p className="muted" style={{ maxWidth: '820px', margin: 0 }}>
+                            Every buyer comes with a different target market, price point, fabric requirement and branding plan. Bin Rasool Enterprises
+                            helps turn those requirements into clear product direction before bulk production starts across all 10 specialized manufacturing divisions.
+                          </p>
+                        </div>
 
-                            <div className="about-focus-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '22px', marginTop: '32px' }}>
-                              <article
-                                className="about-focus"
-                                style={{
-                                  background: '#ffffff',
-                                  borderRadius: '12px',
-                                  overflow: 'hidden',
-                                  border: '1px solid #e2e8f0',
-                                  padding: 0,
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
-                                }}
-                              >
-                                <div style={{ width: '100%', height: '210px', overflow: 'hidden', background: '#0f172a' }}>
-                                  <img
-                                    src="/images/categories/1776540259_fitness-wear.webp"
-                                    alt="Fitness Wear Manufacturing Sialkot"
-                                    loading="lazy"
-                                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                                  />
-                                </div>
-                                <div style={{ padding: '22px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                                  <h3 style={{ fontSize: '18px', fontWeight: 800, margin: '0 0 8px', color: '#0f172a' }}>Fitness Wear Manufacturing</h3>
-                                  <p className="muted" style={{ fontSize: '13.5px', lineHeight: 1.6, marginBottom: '18px' }}>
-                                    Private label gym wear, activewear sets, leggings, joggers, hoodies, compression wear and dry-fit training t-shirts for fitness brands and online stores.
-                                  </p>
-                                  <Link
-                                    href="/fitness-wear-manufacturer"
-                                    style={{
-                                      marginTop: 'auto',
-                                      display: 'inline-flex',
-                                      alignItems: 'center',
-                                      gap: '6px',
-                                      color: 'var(--brand-orange-dark, #c57608)',
-                                      fontWeight: 700,
-                                      fontSize: '14px',
-                                      textDecoration: 'none'
-                                    }}
-                                  >
-                                    <span>Explore Fitness Wear</span>
-                                    <span style={{ display: 'inline-flex', alignItems: 'center', transform: 'translateY(1px)' }}>
-                                      <ArrowRightIcon size={14} />
-                                    </span>
-                                  </Link>
-                                </div>
-                              </article>
-
-                                <article
-                                  className="about-focus"
-                                  style={{
-                                    background: '#ffffff',
-                                    borderRadius: '12px',
-                                    overflow: 'hidden',
-                                    border: '1px solid #e2e8f0',
-                                    padding: 0,
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
-                                  }}
-                                >
-                                  <div style={{ width: '100%', height: '210px', overflow: 'hidden', background: '#0f172a' }}>
-                                    <img
-                                      src="/images/categories/1776540279_sports-wear.webp"
-                                      alt="Sportswear Manufacturing Exporter"
-                                      loading="lazy"
-                                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                                    />
-                                  </div>
-                                  <div style={{ padding: '22px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                                    <h3 style={{ fontSize: '18px', fontWeight: 800, margin: '0 0 8px', color: '#0f172a' }}>Sportswear Manufacturing</h3>
-                                    <p className="muted" style={{ fontSize: '13.5px', lineHeight: 1.6, marginBottom: '18px' }}>
-                                      Custom teamwear, soccer jerseys, basketball uniforms, tracksuits, training wear, sublimation sportswear and club uniforms for wholesale buyers.
-                                    </p>
-                                    <Link
-                                      href="/sportswear-manufacturer-exporter"
-                                      style={{
-                                        marginTop: 'auto',
-                                        display: 'inline-flex',
-                                        alignItems: 'center',
-                                        gap: '6px',
-                                        color: 'var(--brand-orange-dark, #c57608)',
-                                        fontWeight: 700,
-                                        fontSize: '14px',
-                                        textDecoration: 'none'
-                                      }}
-                                    >
-                                      <span>Explore Sports Wear</span>
-                                      <span style={{ display: 'inline-flex', alignItems: 'center', transform: 'translateY(1px)' }}>
-                                        <ArrowRightIcon size={14} />
-                                      </span>
-                                    </Link>
-                                  </div>
-                                </article>
-
-                                  <article
-                                    className="about-focus"
-                                    style={{
-                                      background: '#ffffff',
-                                      borderRadius: '12px',
-                                      overflow: 'hidden',
-                                      border: '1px solid #e2e8f0',
-                                      padding: 0,
-                                      display: 'flex',
-                                      flexDirection: 'column',
-                                      boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
-                                    }}
-                                  >
-                                    <div style={{ width: '100%', height: '210px', overflow: 'hidden', background: '#0f172a' }}>
-                                      <img
-                                        src="/images/categories/custom-boxing-gear-craftsmanship.jpg"
-                                        alt="Boxing Wear Fight Gear Workshop"
-                                        loading="lazy"
-                                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                                      />
-                                    </div>
-                                    <div style={{ padding: '22px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                                      <h3 style={{ fontSize: '18px', fontWeight: 800, margin: '0 0 8px', color: '#0f172a' }}>Boxing Wear Manufacturing</h3>
-                                      <p className="muted" style={{ fontSize: '13.5px', lineHeight: 1.6, marginBottom: '18px' }}>
-                                        Boxing shorts, fight wear apparel, rash guards, combat sports clothing and training tops for fight brands, boxing gyms, MMA and BJJ markets.
-                                      </p>
-                                      <Link
-                                        href="/boxing-gear-manufacturer-bulk"
+                        <div className="home-card-grid">
+                          {siteMedia.category_cards.map((cat) => (
+                            <a
+                              key={cat.id || cat.title}
+                              href={cat.link}
+                              className="home-card category-card"
+                              aria-label={`Explore ${cat.title} manufacturing`}
+                            >
+                              <img
+                                src={cat.image_url}
+                                alt={cat.alt || `${cat.title} manufacturer in Sialkot Pakistan`}
+                                loading="lazy"
+                                decoding="async"
+                                width={420}
+                                height={280}
+                              />
+                              <div className="category-card-body">
+                                <h3>{cat.title}</h3>
+                                <p className="muted">{cat.description}</p>
+                                {cat.tags && cat.tags.length > 0 && (
+                                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', margin: '0 0 16px' }}>
+                                    {cat.tags.map((tag, tIdx) => (
+                                      <span
+                                        key={tIdx}
                                         style={{
-                                          marginTop: 'auto',
-                                          display: 'inline-flex',
-                                          alignItems: 'center',
-                                          gap: '6px',
-                                          color: 'var(--brand-orange-dark, #c57608)',
+                                          fontSize: '11px',
                                           fontWeight: 700,
-                                          fontSize: '14px',
-                                          textDecoration: 'none'
+                                          background: '#f1f5f9',
+                                          color: '#334155',
+                                          padding: '3px 8px',
+                                          borderRadius: '6px',
                                         }}
                                       >
-                                        <span>Explore Boxing Wear</span>
-                                        <span style={{ display: 'inline-flex', alignItems: 'center', transform: 'translateY(1px)' }}>
-                                          <ArrowRightIcon size={14} />
-                                        </span>
-                                      </Link>
-                                    </div>
-                                  </article>
-                                </div>
-                            </div>
-                          </section>
+                                        {tag}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+                                <span
+                                  className="card-action"
+                                  style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '6px',
+                                    lineHeight: 1,
+                                    marginTop: 'auto',
+                                    color: 'var(--brand-orange-dark, #c57608)',
+                                    fontWeight: 700,
+                                    fontSize: '13.5px',
+                                  }}
+                                >
+                                  <span>{cat.action_text || `Explore ${cat.title}`}</span>
+                                  <ArrowRightIcon size={13} />
+                                </span>
+                              </div>
+                            </a>
+                          ))}
+                        </div>
+
+                        <div style={{ marginTop: '36px', textAlign: 'center' }}>
+                          <Link href="/product-catalog" className="btn btn-dark">
+                            Browse All 117+ Factory Products in Catalog
+                          </Link>
+                        </div>
+                      </div>
+                    </section>
 
                           {/* 5. How We Work */}
                             <section className="section" style={{ background: '#ffffff', borderTop: '1px solid var(--border)' }}>
