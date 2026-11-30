@@ -611,7 +611,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
       bulkLeadTime: '3 to 4 weeks following golden sample physical approval.',
       shippingMode: 'DHL Express Air (4-6 days) or Consolidated Ocean Freight (20-25 days to Port of Auckland / Lyttelton).',
       paymentTerms: 'Bank Wire (T/T), NZD / USD invoicing options.',
-      compliance: 'AS/NZS 4399, OEKO-TEX Standard 100, ISO 9001 quality management.'
+      compliance: 'AS/NZS 4399, OEKO-TEX certified dyes, AQL 2.5 pre-shipment audit.'
     },
     faqs: [
       {

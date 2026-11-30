@@ -221,7 +221,7 @@ export default function LineSheetView() {
               OEM &amp; ODM Private Label Garment Manufacturer &bull; Sialkot, Pakistan
             </div>
             <div style={{ fontSize: '12px', color: '#64748b', marginTop: '6px' }}>
-              Global Export Hub &bull; Sialkot Export Processing Zone, Punjab, Pakistan &bull; ISO 9001:2015 Compliant
+              Global Export Hub &bull; Sialkot, Punjab, Pakistan &bull; AQL 2.5 Quality Standards &bull; SCCI Registered
             </div>
           </div>
 
