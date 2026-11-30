@@ -71,6 +71,57 @@ const TRIMS_PACKAGING_COLLECTION = [
   },
 ];
 
+const MANUFACTURING_CATEGORIES = [
+  {
+    title: "Private Label Fitness & Activewear",
+    description: "High-waist squat-proof leggings, seamless ribbed sets, sports bras, gym shorts, compression baselayers and performance tops.",
+    image: "/images/categories/custom-fitness-wear-craftsmanship.jpg",
+    link: "/fitness-wear-manufacturer",
+    specs: ["75/25 Nylon Spandex", "4-Needle Flatlock", "Squat-Proof Opacity"],
+    cta: "Explore Fitness Wear",
+  },
+  {
+    title: "Private Label Sportswear & Teamwear",
+    description: "Sublimated soccer jerseys, basketball uniforms, moisture-wicking training wear and club kits with zero peeling or cracking.",
+    image: "/images/categories/custom-sportswear-craftsmanship.jpg",
+    link: "/sportswear-manufacturer",
+    specs: ["Italian Sublimation Inks", "Dry-Fit Micro Mesh", "Reinforced Seams"],
+    cta: "Explore Sports Wear",
+  },
+  {
+    title: "Private Label Boxing & Fight Gear",
+    description: "Pro cowhide sparring gloves, IMF foam training gloves, competition boxing trunks, BJJ rash guards and championship combat wear.",
+    image: "/images/categories/custom-boxing-gear-craftsmanship.jpg",
+    link: "/boxing-gear-manufacturer",
+    specs: ["1.2mm Cowhide Leather", "Multi-Layer IMF Foam", "Anatomical Fit"],
+    cta: "Explore Boxing Wear",
+  },
+  {
+    title: "Heavyweight Hoodies & Fleece",
+    description: "380–500 GSM luxury French terry hoodies, drop-shoulder boxy fits, custom pantone fleece and high-density 3D puff embroidery.",
+    image: "/images/categories/custom-hoodies-craftsmanship.jpg",
+    link: "/hoodies-manufacturer",
+    specs: ["450–500 GSM French Terry", "Double-Layer Hood", "3D Puff / Screen Print"],
+    cta: "Explore Hoodies & Fleece",
+  },
+  {
+    title: "Athletic Tracksuits & Warmups",
+    description: "Poly-tricot warmup sets, micro-taslan windbreakers, tapered athletic pants and custom jacquard ribbed trims for clubs and brands.",
+    image: "/images/categories/custom-tracksuits-craftsmanship.jpg",
+    link: "/tracksuits-manufacturer",
+    specs: ["Poly-Tricot & Taslan", "YKK Zippers", "Custom Striping"],
+    cta: "Explore Tracksuits",
+  },
+  {
+    title: "Custom Denim & Selvedge Jeans",
+    description: "12–14oz raw selvedge denim, vintage enzyme stone washes, 3D whisker distressing, custom embossed leather patches and metal rivets.",
+    image: "/images/categories/custom-denim-jeans-craftsmanship.jpg",
+    link: "/jeans-manufacturer",
+    specs: ["12–14oz Raw Denim", "Enzyme Stone Wash", "Embossed Leather Patches"],
+    cta: "Explore Denim & Jeans",
+  },
+];
+
 export default function PrivateLabelPage() {
   const faqs = getFaqsForPage('private-label');
 
@@ -350,30 +401,43 @@ export default function PrivateLabelPage() {
           </p>
 
           <div className="pl-category-grid">
-            <Link className="pl-category" href="/fitness-wear-manufacturer">
-              <div style={{ borderRadius: '8px', overflow: 'hidden', height: '180px', marginBottom: '16px', background: '#f1f5f9' }}>
-                <img src="/images/categories/1776540259_fitness-wear.webp" alt="Private Label Fitness Wear" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <h3>Private Label Fitness Wear</h3>
-              <p className="muted">Joggers, hoodies, leggings, activewear sets, compression wear, dry-fit gym t-shirts and gym apparel for fitness brands.</p>
-              <span className="category-mfg-link"><span>Explore Fitness Wear</span><ArrowRightIcon size={13} /></span>
-            </Link>
-            <Link className="pl-category" href="/sportswear-manufacturer">
-              <div style={{ borderRadius: '8px', overflow: 'hidden', height: '180px', marginBottom: '16px', background: '#f1f5f9' }}>
-                <img src="/images/categories/1780941233_soccer-jersey.webp" alt="Private Label Sportswear" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <h3>Private Label Sportswear</h3>
-              <p className="muted">Soccer jerseys, basketball uniforms, tracksuits, team uniforms, training wear and sublimation sports apparel for clubs and wholesalers.</p>
-              <span className="category-mfg-link"><span>Explore Sports Wear</span><ArrowRightIcon size={13} /></span>
-            </Link>
-            <Link className="pl-category" href="/boxing-gear-manufacturer">
-              <div style={{ borderRadius: '8px', overflow: 'hidden', height: '180px', marginBottom: '16px', background: '#f1f5f9' }}>
-                <img src="/images/catalog/boxing-gear/pro-cowhide-sparring-boxing-gloves-flatlay.jpg" alt="Private Label Boxing Wear" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <h3>Private Label Boxing &amp; Fight Wear</h3>
-              <p className="muted">Boxing shorts, rash guards, fight wear, combat sports clothing, training shirts and gym gear for boxing and MMA brands.</p>
-              <span className="category-mfg-link"><span>Explore Boxing Wear</span><ArrowRightIcon size={13} /></span>
-            </Link>
+            {MANUFACTURING_CATEGORIES.map((cat, idx) => (
+              <Link key={idx} className="pl-category" href={cat.link}>
+                <div style={{ borderRadius: '10px', overflow: 'hidden', height: '200px', marginBottom: '18px', background: '#f1f5f9' }}>
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease' }}
+                  />
+                </div>
+                <h3>{cat.title}</h3>
+                <p className="muted">{cat.description}</p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', margin: '0 0 16px' }}>
+                  {cat.specs.map((spec, sIdx) => (
+                    <span
+                      key={sIdx}
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        color: '#0f766e',
+                        background: '#f0fdfa',
+                        border: '1px solid #ccfbf1',
+                        borderRadius: '6px',
+                        padding: '3px 8px',
+                      }}
+                    >
+                      {spec}
+                    </span>
+                  ))}
+                </div>
+                <span className="category-mfg-link" style={{ marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--brand-orange, #f3a626)', fontWeight: 700, fontSize: '13.5px' }}>
+                  <span>{cat.cta}</span>
+                  <ArrowRightIcon size={13} />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

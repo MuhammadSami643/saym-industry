@@ -16,12 +16,12 @@
       {
         "path": "/private-label-manufacturing",
         "title": "/private-label-manufacturing",
-        "durationSeconds": 60
+        "durationSeconds": 105
       },
       {
         "path": "/about-us",
         "title": "/about-us",
-        "durationSeconds": 45
+        "durationSeconds": 60
       },
       {
         "path": "/contact-us",
@@ -47,15 +47,20 @@
         "path": "/private-label-activewear-manufacturer-germany",
         "title": "/private-label-activewear-manufacturer-germany",
         "durationSeconds": 15
+      },
+      {
+        "path": "/sportswear-manufacturer",
+        "title": "/sportswear-manufacturer",
+        "durationSeconds": 15
       }
     ],
-    "totalDurationSeconds": 225,
+    "totalDurationSeconds": 300,
     "downloadedPdf": false,
     "clickedWhatsApp": false,
     "formSubmitted": false,
     "status": "dropped_off",
     "lastActive": "Just now",
-    "timestamp": 1796075431564
+    "timestamp": 1796075787726
   },
   {
     "id": "vis-6247",
@@ -74,16 +79,16 @@
       {
         "path": "/private-label-manufacturing",
         "title": "/private-label-manufacturing",
-        "durationSeconds": 15
+        "durationSeconds": 45
       }
     ],
-    "totalDurationSeconds": 15,
+    "totalDurationSeconds": 45,
     "downloadedPdf": false,
     "clickedWhatsApp": false,
     "formSubmitted": false,
     "status": "dropped_off",
     "lastActive": "Just now",
-    "timestamp": 1796074343064
+    "timestamp": 1796075787861
   },
   {
     "id": "vis-5577",
