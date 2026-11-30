@@ -199,7 +199,7 @@ export default async function Home() {
               ))}
             </div>
             <div style={{ 'marginTop': '26px' }}>
-                <a href="/categories" className="btn btn-dark">Browse All Product Categories</a>
+                <a href="/product-catalog" className="btn btn-dark">Browse All Product Categories</a>
             </div>
         </div>
     </section>

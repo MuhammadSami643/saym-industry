@@ -35,10 +35,10 @@ const DEFAULT_SLIDES: SlideItem[] = [
   },
   {
     id: "slide-4",
-    title: "Sportswear & Sublimated Teamwear",
-    subtitle: "Professional digital sublimation match kits, soccer jerseys and club uniforms",
-    image_url: '/images/categories/custom-sportswear-craftsmanship.jpg',
-    alt: 'Custom sublimated teamwear and soccer uniform manufacturing'
+    title: "Athletic Tracksuits & Teamwear",
+    subtitle: "Technical athletic tracksuits, club warmups and performance team training sets",
+    image_url: '/images/categories/custom-tracksuits-craftsmanship.jpg',
+    alt: 'Custom tracksuits and teamwear athletic apparel manufacturing Sialkot'
   },
   {
     id: "slide-5",
@@ -63,7 +63,6 @@ interface HeroSliderProps {
 export default function HeroSlider({ slides }: HeroSliderProps) {
   const activeSlides = slides && slides.length > 0 ? slides : DEFAULT_SLIDES;
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [mounted, setMounted] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   const startTimer = useCallback(() => {
@@ -75,7 +74,6 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
   }, [activeSlides.length]);
 
   useEffect(() => {
-    setMounted(true);
     startTimer();
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
@@ -89,34 +87,37 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
 
   return (
     <section className="home-hero" aria-label="Private label activewear manufacturing">
-      <div className="home-hero-slides" aria-hidden="true">
+      {/* Background Slides with direct <img> rendering for 100% bulletproof cross-fade */}
+      <div className="home-hero-slides" aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 1 }}>
         {activeSlides.map((slide, idx) => {
-          // On SSR and initial paint, only load slide 0 to prevent blocking mobile bandwidth
-          const shouldLoad = idx === 0 || mounted;
-          const bgUrl = slide.image_url;
+          const isActive = idx === currentIndex;
           return (
             <div
               key={slide.id || slide.image_url || idx}
-              className={`home-hero-slide ${idx === currentIndex ? 'is-active' : ''}`}
-              style={{ backgroundImage: shouldLoad ? `url('${bgUrl}')` : 'none' }}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                opacity: isActive ? 1 : 0,
+                zIndex: isActive ? 1 : 0,
+                transition: 'opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                pointerEvents: 'none',
+              }}
             >
-              {idx === 0 && (
-                <img
-                  src={bgUrl}
-                  alt={slide.alt || "Private label activewear manufacturing facility Sialkot"}
-                  fetchPriority="high"
-                  decoding="async"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    zIndex: 0,
-                    pointerEvents: 'none',
-                  }}
-                />
-              )}
+              <img
+                src={slide.image_url}
+                alt={slide.alt || slide.title || "Bin Rasool Enterprises"}
+                loading={idx <= 1 ? "eager" : "lazy"}
+                fetchPriority={idx === 0 ? "high" : "low"}
+                decoding="async"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: '85% center',
+                  transform: isActive ? 'scale(1)' : 'scale(1.05)',
+                  transition: 'transform 6s ease',
+                }}
+              />
             </div>
           );
         })}

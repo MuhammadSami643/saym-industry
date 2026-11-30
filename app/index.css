@@ -727,14 +727,23 @@ select.form-control {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
-  background: linear-gradient(90deg, rgba(6, 10, 18, .97) 0%, rgba(6, 10, 18, .91) 42%, rgba(6, 10, 18, .48) 72%, rgba(6, 10, 18, .2) 100%);
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    #060a12 0%,
+    rgba(6, 10, 18, 0.98) 30%,
+    rgba(6, 10, 18, 0.90) 45%,
+    rgba(6, 10, 18, 0.40) 65%,
+    rgba(6, 10, 18, 0.05) 82%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 .home-hero-content {
   position: relative;
-  z-index: 2;
-  max-width: 780px;
+  z-index: 3;
+  max-width: 680px;
   padding: 100px 0 80px;
 }
 
@@ -1146,12 +1155,24 @@ a.trust-card:first-child .muted {
   text-decoration: none;
   overflow: hidden;
   padding: 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  border-color: var(--brand-orange, #f3a626);
 }
 
 .category-card img {
   width: 100%;
-  aspect-ratio: 4/3;
+  aspect-ratio: 3/2;
   object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .category-card-body {

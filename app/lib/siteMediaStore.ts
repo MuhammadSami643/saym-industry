@@ -62,10 +62,10 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
     },
     {
       id: "slide-4",
-      title: "Sportswear & Sublimated Teamwear",
-      subtitle: "Professional digital sublimation match kits, club uniforms and tracksuits",
-      image_url: "/images/categories/custom-sportswear-craftsmanship.jpg",
-      alt: "Custom sublimated teamwear and soccer uniform manufacturing"
+      title: "Athletic Tracksuits & Teamwear",
+      subtitle: "Technical athletic tracksuits, club warmups and performance team training sets",
+      image_url: "/images/categories/custom-tracksuits-craftsmanship.jpg",
+      alt: "Custom tracksuits and teamwear athletic apparel manufacturing Sialkot"
     },
     {
       id: "slide-5",
@@ -86,42 +86,102 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
     {
       id: "cat-fitness",
       title: "Fitness & Activewear",
-      description: "Cut-and-sew fitness apparel development, private labeling and bulk manufacturing for fitness brands.",
-      image_url: "/images/categories/1776540259_fitness-wear.webp",
-      link: "/fitness-wear",
-      alt: "Private label fitness wear manufacturer in Sialkot Pakistan",
+      description: "Cut-and-sew fitness apparel development, seamless squat-proof sets, ribbed leggings, sports bras and bulk manufacturing.",
+      image_url: "/images/categories/custom-fitness-wear-craftsmanship.jpg",
+      link: "/fitness-wear-manufacturer",
+      alt: "Private label fitness wear and gym activewear manufacturer in Sialkot Pakistan",
       tags: ["75/25 Nylon Spandex", "4-Needle Flatlock", "240 GSM Squat-Proof"],
       action_text: "Explore Fitness Wear"
     },
     {
       id: "cat-sportswear",
-      title: "Sports Wear & Teamwear",
-      description: "Sublimated team jerseys, club tracksuits and athletic uniforms engineered for professional durability.",
-      image_url: "/images/categories/1776540279_sports-wear.webp",
-      link: "/sportswear",
-      alt: "Custom sportswear manufacturer and wholesale supplier in Sialkot Pakistan",
+      title: "Sportswear & Teamwear",
+      description: "Sublimated match jerseys, athletic training kits, basketball uniforms and club teamwear engineered for durability.",
+      image_url: "/images/categories/custom-sportswear-craftsmanship.jpg",
+      link: "/sportswear-manufacturer",
+      alt: "Custom sportswear and sublimated teamwear manufacturer in Sialkot Pakistan",
       tags: ["Italian Sublimation Inks", "Moisture-Wicking Poly", "Reinforced Seams"],
       action_text: "Explore Sports Wear"
     },
     {
       id: "cat-boxing",
-      title: "Boxing & Combat Gear",
-      description: "Competition sparring gloves, trunks, rashguards and custom fight kits tested for impact resistance.",
+      title: "Boxing Gloves & Fight Gear",
+      description: "Competition sparring gloves, leather headgear, punch mitts, fight shorts and combat championship equipment.",
       image_url: "/images/categories/custom-boxing-gear-craftsmanship.jpg",
-      link: "/boxing-gear",
-      alt: "Custom boxing wear and fight gear manufacturer in Sialkot Pakistan",
-      tags: ["1.2mm Full-Grain Leather", "Multi-Layer Latex Foam", "Anatomical Thumb Lock"],
+      link: "/boxing-gear-manufacturer",
+      alt: "Custom boxing gloves and fight gear manufacturer in Sialkot Pakistan",
+      tags: ["1.2mm Cowhide Leather", "Multi-Layer Foam", "Anatomical Thumb Lock"],
       action_text: "Explore Boxing Gear"
     },
     {
+      id: "cat-hoodies",
+      title: "Heavyweight Hoodies & Fleece",
+      description: "380–500 GSM luxury French terry hoodies, oversized streetwear fits, custom dyed fleece and high-density puff printing.",
+      image_url: "/images/categories/custom-hoodies-craftsmanship.jpg",
+      link: "/hoodies-manufacturer",
+      alt: "Custom heavyweight hoodies and fleece manufacturer in Sialkot Pakistan",
+      tags: ["450–500 GSM French Terry", "Double-Layered Hood", "Chenille & 3D Puff"],
+      action_text: "Explore Hoodies & Fleece"
+    },
+    {
       id: "cat-streetwear",
-      title: "Streetwear & Hoodies",
-      description: "Cut-and-sew heavyweight luxury streetwear, acid wash tees and drop-shoulder hoodies for fashion labels.",
+      title: "Streetwear & Outerwear",
+      description: "Acid-washed tees, drop-shoulder silhouettes, utility cargo pants, varsity jackets and modern fashion outerwear.",
       image_url: "/images/categories/custom-streetwear-craftsmanship.jpg",
-      link: "/streetwear",
-      alt: "Bin Rasool Enterprises branded oversized hoodie, baggy sweatpants and varsity jacket",
-      tags: ["380–500 GSM French Terry", "100% Combed Cotton", "High-Density 3D Puff"],
+      link: "/streetwear-manufacturer",
+      alt: "Custom streetwear and outerwear clothing manufacturer in Sialkot Pakistan",
+      tags: ["Vintage Mineral Wash", "280 GSM Combed Cotton", "Boxy Drop-Shoulder"],
       action_text: "Explore Streetwear"
+    },
+    {
+      id: "cat-mma",
+      title: "MMA, BJJ Gis & Rashguards",
+      description: "IBJJF-compliant pearl weave kimonos, ripstop pants, 4-way stretch grappling rashguards and fight spats.",
+      image_url: "/images/categories/custom-mma-gear-craftsmanship.jpg",
+      link: "/mma-gear",
+      alt: "Custom MMA gear, BJJ gis and rashguards manufacturer in Sialkot Pakistan",
+      tags: ["450 GSM Pearl Weave", "Sublimated Rashguards", "Triple-Reinforced Seams"],
+      action_text: "Explore MMA & BJJ Gear"
+    },
+    {
+      id: "cat-tracksuits",
+      title: "Custom Tracksuits & Warmups",
+      description: "Poly-tricot athletic tracksuits, crinkle nylon windbreakers, vintage velour sets and zippered travel warmups.",
+      image_url: "/images/categories/custom-tracksuits-craftsmanship.jpg",
+      link: "/tracksuits-manufacturer",
+      alt: "Custom athletic tracksuits and warmup suits manufacturer in Sialkot Pakistan",
+      tags: ["Crinkle Nylon & Tricot", "Custom Ribbed Collars", "Water-Repellent DWR"],
+      action_text: "Explore Tracksuits"
+    },
+    {
+      id: "cat-compression",
+      title: "Compression Wear & Baselayers",
+      description: "Graduated compression tights, ergonomic rashguards, thermal baselayers and muscle-support recovery apparel.",
+      image_url: "/images/categories/custom-compression-wear-craftsmanship.jpg",
+      link: "/compression-wear",
+      alt: "Custom compression wear and athletic baselayers manufacturer in Sialkot Pakistan",
+      tags: ["Graduated Compression", "Flatlock Seam Stitch", "Thermal Fleece Backing"],
+      action_text: "Explore Compression Wear"
+    },
+    {
+      id: "cat-denim",
+      title: "Custom Denim & Jeans",
+      description: "13–15 oz authentic raw selvedge denim, enzyme stone washes, relaxed 90s skater fits, carpenter jeans and trucker jackets.",
+      image_url: "/images/categories/custom-denim-jeans-craftsmanship.jpg",
+      link: "/jeans-manufacturer",
+      alt: "Custom denim jeans and selvedge jacket manufacturer in Sialkot Pakistan",
+      tags: ["14.5 oz Redline Selvedge", "Custom Shank Hardware", "Vintage Stone Wash"],
+      action_text: "Explore Denim & Jeans"
+    },
+    {
+      id: "cat-packaging",
+      title: "Private Label Trims & Packaging",
+      description: "High-density damask woven neck labels, 600 GSM foil-stamped hang tags, frosted EVA zipper polybags and custom metal hardware.",
+      image_url: "/images/categories/custom-private-label-trims-craftsmanship.jpg",
+      link: "/private-label-manufacturing",
+      alt: "Private label apparel trims, woven labels and custom packaging manufacturer in Sialkot",
+      tags: ["50D Damask Woven", "600 GSM Foil Hangtags", "Frosted EVA Zipper Bags"],
+      action_text: "Explore Trims & Packaging"
     }
   ],
   featured_product: {
