@@ -567,8 +567,8 @@ export default function AdminMediaManager() {
                         borderRadius: '6px',
                         fontSize: '11px',
                         fontWeight: 800,
-                        color: '#38bdf8',
-                        border: '1px solid rgba(56, 189, 248, 0.3)',
+                        color: '#00e599',
+                        border: '1px solid rgba(0, 229, 153, 0.3)',
                       }}
                     >
                       {cat.title}
@@ -622,7 +622,7 @@ export default function AdminMediaManager() {
                           background: 'rgba(255, 255, 255, 0.04)',
                           border: '1px solid rgba(255, 255, 255, 0.08)',
                           borderRadius: '8px',
-                          color: '#38bdf8',
+                          color: '#00e599',
                           fontFamily: 'monospace',
                         }}
                       />

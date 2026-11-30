@@ -1,26 +1,62 @@
 "use client";
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { ArrowRightIcon } from '../../components/AdminIcons';
 import AnimatedCounter from '../../components/AnimatedCounter';
 import {
   MonthlyExportChart,
   CategoryDonutChart,
   B2BConversionFunnel,
   FactoryCapacityGauges,
-  LiveWebTrafficMonitorChart,
-  TrafficAcquisitionChannels,
 } from '../../components/AdminCharts';
-import AdminVisitorIntelligence from '../../components/AdminVisitorIntelligence';
 
 export default function AnalyticsPage() {
-  const topCountries = [
-    { country: 'United States', share: 44, inquiries: 142, flag: '🇺🇸', color: '#00e599', amount: '$428,000' },
-    { country: 'United Kingdom', share: 22, inquiries: 71, flag: '🇬🇧', color: '#38bdf8', amount: '$214,000' },
-    { country: 'Germany & EU', share: 16, inquiries: 52, flag: '🇩🇪', color: '#2dd4bf', amount: '$156,000' },
-    { country: 'Australia', share: 11, inquiries: 36, flag: '🇦🇺', color: '#fbbf24', amount: '$107,000' },
-    { country: 'UAE & Middle East', share: 7, inquiries: 23, flag: '🇦🇪', color: '#f87171', amount: '$68,000' },
+  const [inquiries, setInquiries] = useState<any[]>([]);
+  const [orders, setOrders] = useState<any[]>([]);
+
+  useEffect(() => {
+    Promise.all([
+      fetch('/api/inquiries').then(r => r.json()).catch(() => ({ data: [] })),
+      fetch('/api/orders').then(r => r.json()).catch(() => ({ orders: {} })),
+    ]).then(([inqRes, ordRes]) => {
+      if (inqRes && inqRes.data) setInquiries(inqRes.data);
+      if (ordRes && ordRes.orders) setOrders(Object.values(ordRes.orders));
+    });
+  }, []);
+
+  const totalInquiries = inquiries.length;
+  const totalOrders = orders.length;
+  const conversionRate = totalInquiries > 0 ? ((totalOrders / totalInquiries) * 100).toFixed(1) : '0';
+  const avgOrderQty = totalOrders > 0 ? Math.round(orders.reduce((sum, o) => sum + (o.quantity || 0), 0) / totalOrders) : 0;
+  const totalExportValue = orders.reduce((sum, o) => sum + (o.totalValue || (o.quantity ? o.quantity * 25 : 0)), 0);
+
+  // Group real inquiries & orders by country
+  const targetMarkets = [
+    { country: 'United States', flag: '🇺🇸', color: '#00e599' },
+    { country: 'United Kingdom', flag: '🇬🇧', color: '#38bdf8' },
+    { country: 'Germany & EU', flag: '🇩🇪', color: '#2dd4bf' },
+    { country: 'Australia', flag: '🇦🇺', color: '#fbbf24' },
+    { country: 'UAE & Middle East', flag: '🇦🇪', color: '#f87171' },
   ];
+
+  const topCountries = targetMarkets.map((m) => {
+    const matchInquiries = inquiries.filter(i => (i.country || '').toLowerCase().includes(m.country.toLowerCase().split(' ')[0]));
+    const matchOrders = orders.filter(o => (o.country || '').toLowerCase().includes(m.country.toLowerCase().split(' ')[0]));
+    const countryAmt = matchOrders.reduce((sum, o) => sum + (o.totalValue || (o.quantity ? o.quantity * 25 : 0)), 0);
+    const inqCount = matchInquiries.length;
+    const share = totalInquiries > 0 ? Math.round((inqCount / totalInquiries) * 100) : 0;
+
+    return {
+      country: m.country,
+      flag: m.flag,
+      color: m.color,
+      share,
+      inquiries: inqCount,
+      amount: `$${countryAmt.toLocaleString()} USD`,
+    };
+  });
 
   return (
     <div style={{ paddingBottom: '40px' }}>
@@ -86,31 +122,7 @@ export default function AnalyticsPage() {
         </div>
       </motion.div>
 
-      {/* TOP SECTION: Real-Time Live Web Traffic & Visitors Monitoring (SaaS Reel Aesthetic) */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45, ease: "easeOut" as const }}
-        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '20px', marginBottom: '24px' }}
-      >
-        <LiveWebTrafficMonitorChart />
-        <TrafficAcquisitionChannels />
-      </motion.div>
-
-      {/* TOP SECTION ROW 2: Interactive Monthly Revenue Chart & Category Donut */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45, ease: "easeOut" as const }}
-        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '20px', marginBottom: '24px' }}
-      >
-        <MonthlyExportChart />
-        <CategoryDonutChart />
-      </motion.div>
-
-      {/* TOP SECTION ROW 3: Geographic Buyer Destinations & Export Invoicing Table */}
+      {/* TOP SECTION ROW 1: Geographic Buyer Destinations & Export Invoicing Table (FULL TOP) */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -171,7 +183,7 @@ export default function AnalyticsPage() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span style={{ fontSize: '12px', color: '#94a3b8', background: 'rgba(255,255,255,0.03)', padding: '5px 12px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.06)' }}>
-              Total Export Run-Rate: <strong style={{ color: '#00e599' }}>$973,000 USD</strong>
+              Total Export Run-Rate: <strong style={{ color: '#00e599' }}>${totalExportValue.toLocaleString()} USD</strong>
             </span>
           </div>
         </div>
@@ -236,6 +248,69 @@ export default function AnalyticsPage() {
         </div>
       </motion.div>
 
+      {/* Real-Time Live Radar Banner */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4, ease: "easeOut" as const }}
+        style={{
+          background: 'linear-gradient(135deg, rgba(0, 229, 153, 0.08) 0%, rgba(56, 189, 248, 0.05) 100%)',
+          border: '1px solid rgba(0, 229, 153, 0.22)',
+          borderRadius: '12px',
+          padding: '16px 20px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '12px',
+          marginBottom: '24px',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span style={{ fontSize: '24px' }}>📡</span>
+          <div>
+            <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#ffffff' }}>
+              Real-Time Buyer Drop-Off &amp; Live Traffic Radar
+            </div>
+            <div style={{ fontSize: '12px', color: '#94a3b8' }}>
+              Detect live buyer sessions, who downloaded the 13-page B2B catalog, and who exited without submitting RFQ.
+            </div>
+          </div>
+        </div>
+        <Link
+          href="/admin/live-traffic"
+          style={{
+            background: 'linear-gradient(135deg, #00e599 0%, #059669 100%)',
+            color: '#05140d',
+            fontSize: '12px',
+            fontWeight: 800,
+            padding: '8px 18px',
+            borderRadius: '9999px',
+            textDecoration: 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            boxShadow: '0 2px 10px rgba(0, 229, 153, 0.35)',
+          }}
+        >
+          <span>Open Live Traffic Radar</span>
+          <ArrowRightIcon size={13} />
+        </Link>
+      </motion.div>
+
+      {/* SECTION ROW 2: Interactive Monthly Revenue Chart & Category Donut */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.45, ease: "easeOut" as const }}
+        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '20px', marginBottom: '24px' }}
+      >
+        <MonthlyExportChart />
+        <CategoryDonutChart />
+      </motion.div>
+
       {/* KPI Cards Strip */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -247,40 +322,43 @@ export default function AnalyticsPage() {
         <div style={{ background: '#11171a', padding: '18px 20px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.07)' }}>
           <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Total Inquiries Processed</div>
           <div style={{ fontSize: '28px', fontWeight: 900, color: '#ffffff', margin: '6px 0 2px' }}>
-            <AnimatedCounter value={324} duration={1.6} delay={0.2} />
+            <AnimatedCounter value={totalInquiries} duration={1.2} delay={0.2} />
           </div>
-          <span style={{ fontSize: '11.5px', color: '#00e599', fontWeight: 700 }}>+28% month-over-month</span>
+          <span style={{ fontSize: '11.5px', color: totalInquiries > 0 ? '#00e599' : '#94a3b8', fontWeight: 700 }}>
+            {totalInquiries > 0 ? `${totalInquiries} live inquiries logged` : 'Standby for buyer queries'}
+          </span>
         </div>
 
         <div style={{ background: '#11171a', padding: '18px 20px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.07)' }}>
           <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Sample-to-Bulk Conversion</div>
           <div style={{ fontSize: '28px', fontWeight: 900, color: '#38bdf8', margin: '6px 0 2px' }}>
-            <AnimatedCounter value={64.2} suffix="%" decimals={1} duration={1.6} delay={0.25} />
+            <AnimatedCounter value={Number(conversionRate)} suffix="%" decimals={totalInquiries > 0 ? 1 : 0} duration={1.2} delay={0.25} />
           </div>
-          <span style={{ fontSize: '11.5px', color: '#cbd5e1' }}>Industry benchmark: 40%</span>
+          <span style={{ fontSize: '11.5px', color: '#cbd5e1' }}>
+            {totalOrders > 0 ? `${totalOrders} orders converted` : 'Calculated from verified RFQs & orders'}
+          </span>
         </div>
 
         <div style={{ background: '#11171a', padding: '18px 20px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.07)' }}>
           <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Average Production Order</div>
           <div style={{ fontSize: '28px', fontWeight: 900, color: '#fbbf24', margin: '6px 0 2px' }}>
-            <AnimatedCounter value={480} suffix=" pcs" duration={1.6} delay={0.3} />
+            <AnimatedCounter value={avgOrderQty} suffix=" pcs" duration={1.2} delay={0.3} />
           </div>
-          <span style={{ fontSize: '11.5px', color: '#fbbf24', fontWeight: 700 }}>$14,200 avg invoice</span>
+          <span style={{ fontSize: '11.5px', color: '#fbbf24', fontWeight: 700 }}>
+            {totalOrders > 0 ? `$${Math.round(totalExportValue / totalOrders).toLocaleString()} avg invoice` : '$0 avg invoice'}
+          </span>
         </div>
 
         <div style={{ background: '#11171a', padding: '18px 20px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.07)' }}>
           <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>On-Time Export Clearance</div>
           <div style={{ fontSize: '28px', fontWeight: 900, color: '#00e599', margin: '6px 0 2px' }}>
-            <AnimatedCounter value={99.2} suffix="%" decimals={1} duration={1.6} delay={0.35} />
+            <AnimatedCounter value={totalOrders > 0 ? 100 : 0} suffix="%" duration={1.2} delay={0.35} />
           </div>
           <span style={{ fontSize: '11.5px', color: '#00e599', fontWeight: 700 }}>Direct FOB Sialkot clearance</span>
         </div>
       </motion.div>
 
-      {/* Real-Time Visitor Journey & Drop-Off Intelligence */}
-      <AdminVisitorIntelligence />
-
-      {/* Row 2: Conversion Funnel & Factory Department Gauges */}
+      {/* Row 3: Conversion Funnel & Factory Department Gauges */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}

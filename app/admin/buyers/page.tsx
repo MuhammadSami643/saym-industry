@@ -50,6 +50,11 @@ export default function BuyerCrmPage() {
     return matchSearch && matchTier;
   });
 
+  const totalPipelineValue = buyers.reduce((sum, b) => {
+    const num = parseInt(String(b.estVolume || '').replace(/[^0-9]/g, ''), 10) || 0;
+    return sum + num;
+  }, 0);
+
   const handleAddBuyer = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newBuyer.name || !newBuyer.company) return;
@@ -240,7 +245,7 @@ export default function BuyerCrmPage() {
             <span className="tag-pill tag-mint">FOB Value</span>
           </div>
           <div style={{ fontSize: '28px', fontWeight: 800, color: '#00e599', margin: '4px 0 2px' }}>
-            <AnimatedCounter value={150500} prefix="$" duration={1.6} delay={0.35} />
+            <AnimatedCounter value={totalPipelineValue} prefix="$" duration={1.2} delay={0.35} />
           </div>
           <span style={{ fontSize: '11.5px', color: '#cbd5e1' }}>Confirmed export orders</span>
         </div>
@@ -322,7 +327,7 @@ export default function BuyerCrmPage() {
                     <td style={{ padding: '14px 18px', minWidth: '220px' }}>
                       <div style={{ fontWeight: 800, color: '#ffffff', fontSize: '14px' }}>{b.company}</div>
                       <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
-                        {b.name} &bull; <a href={`mailto:${b.email}`} style={{ color: '#38bdf8', textDecoration: 'none' }}>{b.email}</a>
+                        {b.name} &bull; <a href={`mailto:${b.email}`} style={{ color: '#00e599', textDecoration: 'none' }}>{b.email}</a>
                       </div>
                       <div style={{ fontSize: '11.5px', color: '#94a3b8', marginTop: '3px' }}>
                         Note: {b.notes}

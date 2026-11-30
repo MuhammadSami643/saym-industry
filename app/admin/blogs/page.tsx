@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BLOG_POSTS, BLOG_DRAFTS, BlogPost } from '../../lib/blogs';
 import AnimatedCounter from '../../components/AnimatedCounter';
-import { PlusIcon, ExternalLinkIcon } from '../../components/AdminIcons';
+import { PlusIcon, ExternalLinkIcon, ArrowRightIcon, TrashIcon } from '../../components/AdminIcons';
 
 const TOP_PERFORMING_ARTICLES: Array<{
   rank: number;
@@ -458,7 +458,7 @@ export default function AdminBlogsPage() {
                   </div>
                   <div style={{ borderLeft: '1px solid rgba(255,255,255,0.08)', paddingLeft: '16px' }}>
                     <span style={{ fontSize: '10px', textTransform: 'uppercase', color: '#94a3b8', fontWeight: 800 }}>AVG. READ DURATION</span>
-                    <div style={{ fontSize: '17px', fontWeight: 800, color: '#38bdf8' }}>0m 00s</div>
+                    <div style={{ fontSize: '17px', fontWeight: 800, color: '#00e599' }}>0m 00s</div>
                   </div>
                   <div style={{ borderLeft: '1px solid rgba(255,255,255,0.08)', paddingLeft: '16px' }}>
                     <span style={{ fontSize: '10px', textTransform: 'uppercase', color: '#94a3b8', fontWeight: 800 }}>INQUIRY CONVERSION</span>
@@ -569,11 +569,11 @@ export default function AdminBlogsPage() {
                   style={{
                     fontSize: '10.5px',
                     fontWeight: 800,
-                    background: 'rgba(56, 189, 248, 0.12)',
-                    color: '#38bdf8',
+                    background: 'rgba(0, 229, 153, 0.12)',
+                    color: '#00e599',
                     padding: '3px 8px',
                     borderRadius: '9999px',
-                    border: '1px solid rgba(56, 189, 248, 0.28)',
+                    border: '1px solid rgba(0, 229, 153, 0.28)',
                   }}
                 >
                   TOP 4 &bull; SCROLL
@@ -688,7 +688,7 @@ export default function AdminBlogsPage() {
             <span style={{ color: '#94a3b8' }}>
               Highest Converting: <strong style={{ color: '#00e599' }}>Awaiting published traffic</strong>
             </span>
-            <span style={{ color: '#38bdf8', fontWeight: 700 }}>
+            <span style={{ color: '#00e599', fontWeight: 700 }}>
               Total: 0 Inbound RFQs
             </span>
           </div>
@@ -841,7 +841,8 @@ export default function AdminBlogsPage() {
                   boxShadow: '0 0 16px rgba(243, 166, 38, 0.35)',
                 }}
               >
-                Review Draft Articles ({drafts.length}) &rarr;
+                Review Draft Articles ({drafts.length})
+                <ArrowRightIcon size={12} style={{ display: 'inline-block', marginLeft: '6px' }} />
               </button>
             ) : (
               <button
@@ -907,12 +908,12 @@ export default function AdminBlogsPage() {
                     left: '10px',
                     background: 'rgba(7, 11, 13, 0.85)',
                     backdropFilter: 'blur(8px)',
-                    color: '#38bdf8',
+                    color: '#00e599',
                     fontSize: '10.5px',
                     fontWeight: 800,
                     padding: '3px 8px',
                     borderRadius: '6px',
-                    border: '1px solid rgba(56, 189, 248, 0.3)',
+                    border: '1px solid rgba(0, 229, 153, 0.3)',
                     textTransform: 'uppercase',
                     letterSpacing: '0.04em',
                   }}
@@ -1011,17 +1012,31 @@ export default function AdminBlogsPage() {
                       type="button"
                       onClick={() => handleDeleteDraft(b.slug)}
                       style={{
-                        padding: '6px 9px',
-                        borderRadius: '7px',
-                        fontSize: '11.5px',
-                        background: 'rgba(239, 68, 68, 0.1)',
-                        border: '1px solid rgba(239, 68, 68, 0.25)',
+                        background: 'transparent',
+                        border: 'none',
                         color: '#f87171',
+                        padding: '4px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
                         cursor: 'pointer',
+                        transition: 'all 0.15s ease',
+                        opacity: 0.85,
+                      }}
+                      onMouseEnter={(e) => {
+                        (e.currentTarget as HTMLElement).style.color = '#ef4444';
+                        (e.currentTarget as HTMLElement).style.opacity = '1';
+                        (e.currentTarget as HTMLElement).style.transform = 'scale(1.15)';
+                      }}
+                      onMouseLeave={(e) => {
+                        (e.currentTarget as HTMLElement).style.color = '#f87171';
+                        (e.currentTarget as HTMLElement).style.opacity = '0.85';
+                        (e.currentTarget as HTMLElement).style.transform = 'scale(1)';
                       }}
                       title="Discard Draft"
+                      aria-label="Discard Draft"
                     >
-                      🗑️
+                      <TrashIcon size={14} />
                     </button>
                   </div>
                 ) : (
@@ -1180,7 +1195,7 @@ export default function AdminBlogsPage() {
               <div style={{ padding: '28px 36px', overflowY: 'auto', flex: 1 }}>
                 {/* Category & Meta */}
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap' }}>
-                  <span style={{ color: '#38bdf8', fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  <span style={{ color: '#00e599', fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     {previewDraft.category}
                   </span>
                   <span style={{ color: '#64748b' }}>•</span>
@@ -1208,8 +1223,8 @@ export default function AdminBlogsPage() {
                   style={{
                     padding: '16px 20px',
                     borderRadius: '10px',
-                    background: 'rgba(56, 189, 248, 0.08)',
-                    borderLeft: '4px solid #38bdf8',
+                    background: 'rgba(0, 229, 153, 0.08)',
+                    borderLeft: '4px solid #00e599',
                     marginBottom: '28px',
                     fontSize: '14.5px',
                     lineHeight: 1.6,
@@ -1225,7 +1240,7 @@ export default function AdminBlogsPage() {
                   {previewDraft.content.map((block, idx) => {
                     if (block.startsWith('### ')) {
                       return (
-                        <h3 key={idx} style={{ fontSize: '18px', fontWeight: 800, color: '#f1f5f9', margin: '14px 0 4px', borderLeft: '3px solid #38bdf8', paddingLeft: '10px' }}>
+                        <h3 key={idx} style={{ fontSize: '18px', fontWeight: 800, color: '#f1f5f9', margin: '14px 0 4px', borderLeft: '3px solid #00e599', paddingLeft: '10px' }}>
                           {block.replace('### ', '')}
                         </h3>
                       );
@@ -1436,9 +1451,9 @@ export default function AdminBlogsPage() {
                         gap: '6px',
                         padding: '10px 16px',
                         borderRadius: '10px',
-                        background: uploadingImage ? 'rgba(56, 189, 248, 0.3)' : 'rgba(56, 189, 248, 0.15)',
-                        border: '1px solid rgba(56, 189, 248, 0.4)',
-                        color: '#38bdf8',
+                        background: uploadingImage ? 'rgba(0, 229, 153, 0.3)' : 'rgba(0, 229, 153, 0.15)',
+                        border: '1px solid rgba(0, 229, 153, 0.4)',
+                        color: '#00e599',
                         fontSize: '12.5px',
                         fontWeight: 800,
                         cursor: uploadingImage ? 'not-allowed' : 'pointer',
@@ -1494,7 +1509,7 @@ export default function AdminBlogsPage() {
                           borderRadius: '6px',
                           fontSize: '11px',
                           fontWeight: 800,
-                          background: modalTab === 'editor' ? '#38bdf8' : 'rgba(255,255,255,0.06)',
+                          background: modalTab === 'editor' ? '#00e599' : 'rgba(255,255,255,0.06)',
                           color: modalTab === 'editor' ? '#070b0d' : '#94a3b8',
                           border: 'none',
                           cursor: 'pointer',
@@ -1562,7 +1577,7 @@ export default function AdminBlogsPage() {
                             return <h4 key={idx} style={{ fontSize: '15px', fontWeight: 800, color: '#f3a626', margin: '14px 0 6px' }}>{trimmed.replace('### ', '')}</h4>;
                           }
                           if (trimmed.startsWith('## ')) {
-                            return <h3 key={idx} style={{ fontSize: '17px', fontWeight: 800, color: '#38bdf8', margin: '18px 0 8px' }}>{trimmed.replace('## ', '')}</h3>;
+                            return <h3 key={idx} style={{ fontSize: '17px', fontWeight: 800, color: '#00e599', margin: '18px 0 8px' }}>{trimmed.replace('## ', '')}</h3>;
                           }
                           if (trimmed.startsWith('* ')) {
                             const items = trimmed.split('\n').filter(l => l.trim().startsWith('* '));

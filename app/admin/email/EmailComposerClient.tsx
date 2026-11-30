@@ -82,13 +82,7 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
   const queryName = searchParams.get('name') || '';
   const querySubject = searchParams.get('subject') || '';
 
-  const [buyers] = useState<BuyerContact[]>(() => {
-    if (initialBuyers.length > 0) return initialBuyers;
-    return [
-      { name: 'John Doe', email: 'john@apexapparel.com', company: 'Apex NYC', country: 'United States' },
-      { name: 'Marcus Sterling', email: 'marcus@ironathletics.co.uk', company: 'Iron Athletics UK', country: 'United Kingdom' },
-    ];
-  });
+  const [buyers] = useState<BuyerContact[]>(() => initialBuyers || []);
 
   const [targetAudience, setTargetAudience] = useState<'all' | 'individual'>(queryEmail ? 'individual' : 'all');
   const [selectedBuyerEmail, setSelectedBuyerEmail] = useState<string>(queryEmail || (buyers[0]?.email || ''));
@@ -111,9 +105,11 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
     }
   }, [queryEmail, querySubject]);
 
-  const activeRecipients = targetAudience === 'all'
+  const activeRecipients: BuyerContact[] = targetAudience === 'all'
     ? buyers
-    : buyers.filter(b => b.email === selectedBuyerEmail);
+    : (buyers.find(b => b.email.toLowerCase() === selectedBuyerEmail.toLowerCase())
+        ? [buyers.find(b => b.email.toLowerCase() === selectedBuyerEmail.toLowerCase())!]
+        : (selectedBuyerEmail ? [{ name: queryName || 'Valued Buyer', email: selectedBuyerEmail, company: 'International Brand', country: 'Global' }] : []));
 
   const handleApplyPreset = (preset: typeof PRESETS[0]) => {
     setSubject(preset.subject);
@@ -248,14 +244,14 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
               height: '46px',
               borderRadius: '10px',
               background: '#090d0f',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
-              color: '#38bdf8',
+              border: '1px solid rgba(0, 229, 153, 0.3)',
+              color: '#00e599',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: '20px',
               flexShrink: 0,
-              boxShadow: '0 0 12px rgba(56, 189, 248, 0.15)',
+              boxShadow: '0 0 12px rgba(0, 229, 153, 0.15)',
             }}
           >
             <MailIcon size={20} />
@@ -264,7 +260,7 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
             <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.06em' }}>
               SENDER ADDRESS
             </div>
-            <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#38bdf8', marginTop: '4px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#00e599', marginTop: '4px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               sales@binrasoolenterprises.com
             </div>
           </div>
@@ -501,26 +497,46 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
               {/* Dropdown if individual selection */}
               {targetAudience === 'individual' && (
                 <div style={{ marginTop: '8px' }}>
-                  <select
-                    value={selectedBuyerEmail}
-                    onChange={(e) => setSelectedBuyerEmail(e.target.value)}
-                    style={{
-                      width: '100%',
-                      background: '#090d0f',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
-                      color: '#ffffff',
-                      padding: '9px 12px',
-                      borderRadius: '8px',
-                      fontSize: '12.5px',
-                      outline: 'none',
-                    }}
-                  >
-                    {buyers.map((b) => (
-                      <option key={b.email} value={b.email} style={{ background: '#090d0f', color: '#ffffff' }}>
-                        {b.name} ({b.email}) - {b.company || b.country || 'Inquiry Client'}
-                      </option>
-                    ))}
-                  </select>
+                  {buyers.length > 0 ? (
+                    <select
+                      value={selectedBuyerEmail}
+                      onChange={(e) => setSelectedBuyerEmail(e.target.value)}
+                      style={{
+                        width: '100%',
+                        background: '#090d0f',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        color: '#ffffff',
+                        padding: '9px 12px',
+                        borderRadius: '8px',
+                        fontSize: '12.5px',
+                        outline: 'none',
+                      }}
+                    >
+                      {buyers.map((b) => (
+                        <option key={b.email} value={b.email} style={{ background: '#090d0f', color: '#ffffff' }}>
+                          {b.name} ({b.email}) - {b.company || b.country || 'Inquiry Client'}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      type="email"
+                      placeholder="Enter recipient email (e.g. buyer@clientbrand.com)..."
+                      value={selectedBuyerEmail}
+                      onChange={(e) => setSelectedBuyerEmail(e.target.value)}
+                      required
+                      style={{
+                        width: '100%',
+                        background: '#090d0f',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        color: '#ffffff',
+                        padding: '9px 12px',
+                        borderRadius: '8px',
+                        fontSize: '12.5px',
+                        outline: 'none',
+                      }}
+                    />
+                  )}
                 </div>
               )}
             </div>

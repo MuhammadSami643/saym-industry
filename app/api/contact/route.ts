@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server';
+import fs from 'fs';
+import path from 'path';
 import { supabase } from '@/app/lib/supabase';
 import { addInquiry } from '@/app/lib/inquiriesStore';
 import { sendInquiryNotificationEmails } from '@/app/lib/mailer';
@@ -16,6 +18,11 @@ export async function POST(request: Request) {
     let details = '';
     let techpackUrl = '';
     let videoUrl = '';
+    let channel = '';
+    let utmSource = '';
+    let utmCampaign = '';
+    let referrer = '';
+    let sessionId = '';
 
     const contentType = request.headers.get('content-type') || '';
 
@@ -30,6 +37,11 @@ export async function POST(request: Request) {
       details = body.details || body.message || '';
       techpackUrl = body.techpackUrl || body.fileUrl || '';
       videoUrl = body.videoUrl || '';
+      channel = body.channel || body.channelLabel || '';
+      utmSource = body.utmSource || '';
+      utmCampaign = body.utmCampaign || '';
+      referrer = body.referrer || '';
+      sessionId = body.sessionId || '';
     } else if (contentType.includes('multipart/form-data') || contentType.includes('application/x-www-form-urlencoded')) {
       const formData = await request.formData();
       name = (formData.get('name') as string) || '';
@@ -41,6 +53,11 @@ export async function POST(request: Request) {
       details = (formData.get('details') as string) || (formData.get('message') as string) || '';
       techpackUrl = (formData.get('techpackUrl') as string) || (formData.get('fileUrl') as string) || '';
       videoUrl = (formData.get('videoUrl') as string) || '';
+      channel = (formData.get('channel') as string) || '';
+      utmSource = (formData.get('utmSource') as string) || '';
+      utmCampaign = (formData.get('utmCampaign') as string) || '';
+      referrer = (formData.get('referrer') as string) || '';
+      sessionId = (formData.get('sessionId') as string) || '';
     }
 
     name = name.trim();
@@ -57,6 +74,11 @@ export async function POST(request: Request) {
     if (videoUrl) {
       const fullVideoUrl = videoUrl.startsWith('http') ? videoUrl : `${siteUrl}${videoUrl}`;
       details = `${details}\n\n🎥 [GARMENT SAMPLE & STITCHING VIDEO SPEC]:\n${fullVideoUrl}`;
+    }
+
+    if (channel || utmSource || referrer) {
+      const sourceLine = `\n\n🌐 [ACQUISITION CHANNEL]: ${channel || 'Direct'}${utmSource ? ` (UTM Source: ${utmSource})` : ''}${utmCampaign ? ` (Campaign: ${utmCampaign})` : ''}${referrer ? ` (Referrer: ${referrer})` : ''}`;
+      details = `${details}${sourceLine}`;
     }
 
     if (!name || !email || !details) {
@@ -80,6 +102,24 @@ export async function POST(request: Request) {
         details
       });
       insertedId = stored.id;
+
+      // Mark session converted in visitor analytics if sessionId provided
+      if (sessionId) {
+        try {
+          const sessionsFile = path.join(process.cwd(), 'data', 'visitor_sessions.json');
+          if (fs.existsSync(sessionsFile)) {
+            const raw = fs.readFileSync(sessionsFile, 'utf-8');
+            const allSessions = JSON.parse(raw || '[]');
+            const idx = allSessions.findIndex((s: any) => s.id === sessionId);
+            if (idx >= 0) {
+              allSessions[idx].formSubmitted = true;
+              allSessions[idx].status = 'converted';
+              allSessions[idx].inquiryNumber = stored.id;
+              fs.writeFileSync(sessionsFile, JSON.stringify(allSessions, null, 2), 'utf-8');
+            }
+          }
+        } catch {}
+      }
     } catch (saveErr) {
       console.warn('Inquiry store warning:', saveErr);
     }

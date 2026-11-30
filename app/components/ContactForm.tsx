@@ -51,6 +51,22 @@ Project Specifications & Notes:
 ${notes}
     `.trim();
 
+    let trackingInfo: any = {};
+    if (typeof window !== 'undefined') {
+      try {
+        const stored = sessionStorage.getItem('bre_vis_channel');
+        const sess = sessionStorage.getItem('bre_vis_session');
+        const parsed = stored ? JSON.parse(stored) : {};
+        trackingInfo = {
+          channel: parsed.label || parsed.channel,
+          utmSource: parsed.utmSource,
+          utmCampaign: parsed.utmCampaign,
+          referrer: parsed.referrer,
+          sessionId: sess,
+        };
+      } catch {}
+    }
+
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -64,7 +80,8 @@ ${notes}
           subject: `Quote Request for ${quantity}x ${category} - ${company || name}`,
           details: fullDetails,
           techpackUrl: techpackUrl,
-          videoUrl: videoUrl
+          videoUrl: videoUrl,
+          ...trackingInfo,
         })
       });
 

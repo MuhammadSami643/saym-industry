@@ -3,59 +3,75 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-// Monthly export revenue and unit volume data (Factory Growth Baseline)
-const MONTHLY_DATA = [
-  { month: 'Jan', volume: 14200, revenue: 85, samples: 42 },
-  { month: 'Feb', volume: 16800, revenue: 98, samples: 48 },
-  { month: 'Mar', volume: 19400, revenue: 115, samples: 56 },
-  { month: 'Apr', volume: 22100, revenue: 130, samples: 64 },
-  { month: 'May', volume: 24500, revenue: 145, samples: 72 },
-  { month: 'Jun', volume: 26000, revenue: 152, samples: 78 },
-  { month: 'Jul', volume: 28400, revenue: 168, samples: 85 },
-  { month: 'Aug', volume: 30100, revenue: 178, samples: 90 },
-  { month: 'Sep', volume: 32500, revenue: 190, samples: 98 },
-  { month: 'Oct', volume: 31800, revenue: 185, samples: 94 },
-  { month: 'Nov', volume: 35600, revenue: 210, samples: 112 },
-  { month: 'Dec', volume: 38900, revenue: 228, samples: 124 },
+// Baseline zero monthly export structure
+const DEFAULT_MONTHS = [
+  { month: 'Jan', volume: 0, revenue: 0, samples: 0 },
+  { month: 'Feb', volume: 0, revenue: 0, samples: 0 },
+  { month: 'Mar', volume: 0, revenue: 0, samples: 0 },
+  { month: 'Apr', volume: 0, revenue: 0, samples: 0 },
+  { month: 'May', volume: 0, revenue: 0, samples: 0 },
+  { month: 'Jun', volume: 0, revenue: 0, samples: 0 },
+  { month: 'Jul', volume: 0, revenue: 0, samples: 0 },
+  { month: 'Aug', volume: 0, revenue: 0, samples: 0 },
+  { month: 'Sep', volume: 0, revenue: 0, samples: 0 },
+  { month: 'Oct', volume: 0, revenue: 0, samples: 0 },
+  { month: 'Nov', volume: 0, revenue: 0, samples: 0 },
+  { month: 'Dec', volume: 0, revenue: 0, samples: 0 },
 ];
 
-const CATEGORIES = [
-  { name: 'Streetwear & Hoodies', share: 38, count: 124, color: '#00e599' },
-  { name: 'Fitness & Activewear', share: 26, count: 85, color: '#38bdf8' },
-  { name: 'Boxing & Combat Gear', share: 20, count: 65, color: '#f87171' },
-  { name: 'Denim & Jeans', share: 16, count: 50, color: '#fbbf24' },
-];
-
-const FUNNEL_STAGES = [
-  { stage: '1. RFQ & Tech Pack Inquiries', count: 324, pct: 100, color: '#38bdf8' },
-  { stage: '2. Cost Estimate & Spec Review', count: 248, pct: 76.5, color: '#2dd4bf' },
-  { stage: '3. Pre-Production Sample Made', count: 182, pct: 56.2, color: '#fbbf24' },
-  { stage: '4. Bulk Order & Advance Remittance', count: 117, pct: 36.1, color: '#00e599' },
-  { stage: '5. Export Dispatch (Air / Sea Cargo)', count: 114, pct: 35.2, color: '#34d399' },
-];
-
-const SHOP_FLOOR_METRICS = [
-  { name: 'Fabric Cutting & Laser CAD', pct: 94, target: '94% Active Capacity', color: '#38bdf8' },
-  { name: '4-Needle Flatlock Stitching', pct: 88, target: '88% High Throughput', color: '#00e599' },
-  { name: 'Screen & 3D Puff Printing', pct: 92, target: '92% Active Shifts', color: '#fbbf24' },
-  { name: 'AQL 2.5 QA Inspection & Packing', pct: 96, target: '96% Export Ready', color: '#2dd4bf' },
+const DEFAULT_CATEGORIES = [
+  { name: 'Streetwear & Hoodies', share: 0, count: 0, color: '#00e599' },
+  { name: 'Fitness & Activewear', share: 0, count: 0, color: '#38bdf8' },
+  { name: 'Boxing & Combat Gear', share: 0, count: 0, color: '#f87171' },
+  { name: 'Denim & Jeans', share: 0, count: 0, color: '#fbbf24' },
 ];
 
 /* 1. Interactive Dark Obsidian Area & Wave Revenue Chart */
 export function MonthlyExportChart() {
   const [metric, setMetric] = useState<'revenue' | 'volume'>('revenue');
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(10);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [monthlyData, setMonthlyData] = useState(DEFAULT_MONTHS);
 
-  const maxVal = metric === 'revenue' ? 180 : 120;
+  useEffect(() => {
+    fetch('/api/orders')
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.orders && Object.keys(data.orders).length > 0) {
+          const ords = Object.values(data.orders) as any[];
+          const monthsMap: Record<number, { volume: number; revenue: number; samples: number }> = {};
+          ords.forEach(o => {
+            const d = new Date(o.startDate || o.date || Date.now());
+            const m = d.getMonth();
+            if (!monthsMap[m]) monthsMap[m] = { volume: 0, revenue: 0, samples: 0 };
+            monthsMap[m].volume += (o.quantity || 0) / 1000;
+            monthsMap[m].revenue += (o.totalValue || (o.quantity ? o.quantity * 25 : 0)) / 1000;
+            if (o.type === 'Sample Prototype' || (o.stage || '').includes('sample')) {
+              monthsMap[m].samples++;
+            }
+          });
+          const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+          setMonthlyData(monthNames.map((name, i) => ({
+            month: name,
+            volume: Math.round(monthsMap[i]?.volume || 0),
+            revenue: Math.round(monthsMap[i]?.revenue || 0),
+            samples: monthsMap[i]?.samples || 0,
+          })));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const hasData = monthlyData.some(d => d.revenue > 0 || d.volume > 0);
+  const maxVal = Math.max(metric === 'revenue' ? 100 : 50, ...monthlyData.map(d => metric === 'revenue' ? d.revenue : d.volume));
   const height = 180;
   const width = 640;
   const paddingX = 40;
   const chartWidth = width - paddingX * 2;
 
   // Generate SVG path points with fixed precision for SSR-Client hydration consistency
-  const points = MONTHLY_DATA.map((d, i) => {
+  const points = monthlyData.map((d, i) => {
     const val = metric === 'revenue' ? d.revenue : d.volume;
-    const x = Number((paddingX + (i / (MONTHLY_DATA.length - 1)) * chartWidth).toFixed(2));
+    const x = Number((paddingX + (i / (monthlyData.length - 1)) * chartWidth).toFixed(2));
     const y = Number((height - (val / maxVal) * (height - 30) - 10).toFixed(2));
     return { x, y, val, month: d.month };
   });
@@ -65,6 +81,25 @@ export function MonthlyExportChart() {
   }, '');
 
   const areaD = `${pathD} L ${points[points.length - 1].x} ${height} L ${points[0].x} ${height} Z`;
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mouseX = ((e.clientX - rect.left) / rect.width) * width;
+    let closestIdx = 0;
+    let minDiff = Infinity;
+    points.forEach((p, i) => {
+      const diff = Math.abs(p.x - mouseX);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestIdx = i;
+      }
+    });
+    setHoveredIdx(closestIdx);
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredIdx(null);
+  };
 
   return (
     <div
@@ -131,8 +166,12 @@ export function MonthlyExportChart() {
         </div>
       </div>
 
-      {/* SVG Chart */}
-      <div style={{ position: 'relative', width: '100%', overflowX: 'auto' }}>
+      {/* SVG Chart with real-time cursor tracking */}
+      <div
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{ position: 'relative', width: '100%', cursor: 'crosshair' }}
+      >
         <svg
           viewBox={`0 0 ${width} ${height + 30}`}
           style={{ width: '100%', height: 'auto', display: 'block', overflow: 'visible' }}
@@ -190,7 +229,7 @@ export function MonthlyExportChart() {
                   y1={10}
                   x2={p.x}
                   y2={height}
-                  stroke="rgba(0, 229, 153, 0.4)"
+                  stroke="#00e599"
                   strokeWidth="1.5"
                   strokeDasharray="3 3"
                 />
@@ -202,11 +241,9 @@ export function MonthlyExportChart() {
                 cy={p.y}
                 r={hoveredIdx === i ? 6 : 4}
                 fill={hoveredIdx === i ? '#ffffff' : '#00e599'}
-                stroke="#090d0f"
-                strokeWidth={2}
-                style={{ cursor: 'pointer', transition: 'all 0.15s ease' }}
-                onMouseEnter={() => setHoveredIdx(i)}
-                onMouseLeave={() => setHoveredIdx(null)}
+                stroke={hoveredIdx === i ? '#00e599' : '#090d0f'}
+                strokeWidth={hoveredIdx === i ? 3 : 2}
+                style={{ transition: 'all 0.15s ease' }}
               />
 
               {/* X Axis Month Label */}
@@ -224,41 +261,49 @@ export function MonthlyExportChart() {
           ))}
         </svg>
 
-        {/* Floating Tooltip Box */}
+        {/* Floating Real-Time Tracking Tooltip Box */}
         {hoveredIdx !== null && points[hoveredIdx] && (
           <div
             style={{
               position: 'absolute',
-              top: `${Math.max(10, points[hoveredIdx].y - 48)}px`,
+              top: `${Math.max(10, points[hoveredIdx].y - 54)}px`,
               left: `${(points[hoveredIdx].x / width) * 100}%`,
               transform: 'translateX(-50%)',
-              background: '#090d0f',
-              border: '1px solid rgba(0, 229, 153, 0.45)',
+              background: 'rgba(9, 13, 15, 0.95)',
+              backdropFilter: 'blur(12px)',
+              border: '1px solid rgba(0, 229, 153, 0.5)',
               color: '#ffffff',
-              padding: '8px 12px',
+              padding: '8px 14px',
               borderRadius: '8px',
               fontSize: '12px',
-              boxShadow: '0 10px 25px rgba(0,0,0,0.7)',
+              boxShadow: '0 10px 30px rgba(0,0,0,0.8), 0 0 15px rgba(0, 229, 153, 0.2)',
               pointerEvents: 'none',
-              zIndex: 10,
+              zIndex: 20,
               whiteSpace: 'nowrap',
+              transition: 'left 0.08s ease-out, top 0.08s ease-out',
             }}
           >
-            <div style={{ fontWeight: 800, color: '#00e599', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#00e599', display: 'inline-block' }} />
-              {MONTHLY_DATA[hoveredIdx].month} Export Status
+            <div style={{ fontWeight: 800, color: '#00e599', marginBottom: '3px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#00e599', display: 'inline-block', boxShadow: '0 0 6px #00e599' }} />
+              {monthlyData[hoveredIdx].month} Export Status
             </div>
-            <div>
+            <div style={{ fontWeight: 700, color: '#ffffff', fontSize: '12.5px' }}>
               {metric === 'revenue'
-                ? `Export Total: $${MONTHLY_DATA[hoveredIdx].revenue},000 USD`
-                : `Units Shipped: ${MONTHLY_DATA[hoveredIdx].volume.toLocaleString()} Pieces`}
+                ? `Export Total: $${(monthlyData[hoveredIdx].revenue * 1000).toLocaleString()} USD`
+                : `Units Shipped: ${(monthlyData[hoveredIdx].volume * 1000).toLocaleString()} Pieces`}
             </div>
             <div style={{ color: '#94a3b8', fontSize: '11px', marginTop: '2px' }}>
-              Samples Dispatched: {MONTHLY_DATA[hoveredIdx].samples} packs
+              Samples Dispatched: {monthlyData[hoveredIdx].samples} packs
             </div>
           </div>
         )}
       </div>
+
+      {!hasData && (
+        <div style={{ marginTop: '14px', textAlign: 'center', fontSize: '11.5px', color: '#64748b', background: 'rgba(255,255,255,0.02)', padding: '8px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.04)' }}>
+          Standby for live export batches &bull; Revenue points will populate dynamically as international production orders are confirmed.
+        </div>
+      )}
     </div>
   );
 }
@@ -266,6 +311,35 @@ export function MonthlyExportChart() {
 /* 2. Interactive Category Donut / Ring Chart */
 export function CategoryDonutChart() {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+  const [totalCount, setTotalCount] = useState(0);
+
+  useEffect(() => {
+    fetch('/api/inquiries')
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.data && d.data.length > 0) {
+          const inqs = d.data as any[];
+          let street = 0, fitness = 0, boxing = 0, denim = 0;
+          inqs.forEach(i => {
+            const text = `${i.subject || ''} ${i.details || ''}`.toLowerCase();
+            if (text.includes('box') || text.includes('glove') || text.includes('combat')) boxing++;
+            else if (text.includes('fit') || text.includes('active') || text.includes('legging')) fitness++;
+            else if (text.includes('denim') || text.includes('jean')) denim++;
+            else street++;
+          });
+          const tot = inqs.length;
+          setTotalCount(tot);
+          setCategories([
+            { name: 'Streetwear & Hoodies', share: Math.round((street / tot) * 100), count: street, color: '#00e599' },
+            { name: 'Fitness & Activewear', share: Math.round((fitness / tot) * 100), count: fitness, color: '#38bdf8' },
+            { name: 'Boxing & Combat Gear', share: Math.round((boxing / tot) * 100), count: boxing, color: '#f87171' },
+            { name: 'Denim & Jeans', share: Math.round((denim / tot) * 100), count: denim, color: '#fbbf24' },
+          ]);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Calculate SVG circle arcs
   const size = 180;
@@ -309,8 +383,8 @@ export function CategoryDonutChart() {
               stroke="rgba(255, 255, 255, 0.08)"
               strokeWidth={strokeWidth}
             />
-            {CATEGORIES.map((cat, idx) => {
-              const dashLength = (cat.share / 100) * circumference;
+            {categories.map((cat, idx) => {
+              const dashLength = totalCount > 0 ? (cat.share / 100) * circumference : 0;
               const dashOffset = -cumulativeOffset;
               cumulativeOffset += dashLength;
 
@@ -351,21 +425,21 @@ export function CategoryDonutChart() {
               textAlign: 'center',
             }}
           >
-            <span style={{ fontSize: activeIdx !== null ? '26px' : '22px', fontWeight: 900, color: activeIdx !== null ? CATEGORIES[activeIdx].color : '#ffffff', transition: 'all 0.2s ease', letterSpacing: '-0.02em' }}>
-              {activeIdx !== null ? `${CATEGORIES[activeIdx].share}%` : '324'}
+            <span style={{ fontSize: activeIdx !== null ? '26px' : '22px', fontWeight: 900, color: activeIdx !== null ? categories[activeIdx].color : '#ffffff', transition: 'all 0.2s ease', letterSpacing: '-0.02em' }}>
+              {activeIdx !== null ? `${categories[activeIdx].share}%` : `${totalCount}`}
             </span>
             <span style={{ fontSize: '11px', color: activeIdx !== null ? '#ffffff' : '#94a3b8', fontWeight: 700, lineHeight: 1.2, marginTop: '2px', maxWidth: '90px' }}>
-              {activeIdx !== null ? CATEGORIES[activeIdx].name.split('&')[0].trim() : 'Total Orders'}
+              {activeIdx !== null ? categories[activeIdx].name.split('&')[0].trim() : 'Total Orders'}
             </span>
             <span style={{ fontSize: '9.5px', color: '#64748b', fontWeight: 600, marginTop: '2px' }}>
-              {activeIdx !== null ? `${CATEGORIES[activeIdx].count} RFQs` : 'Active Mix'}
+              {activeIdx !== null ? `${categories[activeIdx].count} RFQs` : 'Active Mix'}
             </span>
           </div>
         </div>
 
         {/* Legend — dot + name left, RFQ count + % badge right, no collision */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1, minWidth: 0 }}>
-          {CATEGORIES.map((cat, idx) => (
+          {categories.map((cat, idx) => (
             <div
               key={cat.name}
               onMouseEnter={() => setActiveIdx(idx)}
@@ -443,6 +517,38 @@ export function CategoryDonutChart() {
 
 /* 3. Conversion Funnel Chart */
 export function B2BConversionFunnel() {
+  const [inquiriesCount, setInquiriesCount] = useState(0);
+  const [ordersCount, setOrdersCount] = useState(0);
+  const [dispatchedCount, setDispatchedCount] = useState(0);
+
+  useEffect(() => {
+    fetch('/api/inquiries')
+      .then(r => r.json())
+      .then(d => {
+        if (d && typeof d.count === 'number') setInquiriesCount(d.count);
+      })
+      .catch(() => {});
+
+    fetch('/api/orders')
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.orders) {
+          const ords = Object.values(d.orders) as any[];
+          setOrdersCount(ords.length);
+          setDispatchedCount(ords.filter(o => (o.stage || '').toLowerCase().includes('dispatch')).length);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const stages = [
+    { stage: '1. RFQ & Tech Pack Inquiries', count: inquiriesCount, pct: inquiriesCount > 0 ? 100 : 0, color: '#38bdf8' },
+    { stage: '2. Cost Estimate & Spec Review', count: inquiriesCount, pct: inquiriesCount > 0 ? 100 : 0, color: '#2dd4bf' },
+    { stage: '3. Pre-Production Sample Made', count: ordersCount, pct: inquiriesCount > 0 ? Math.round((ordersCount / inquiriesCount) * 100) : 0, color: '#fbbf24' },
+    { stage: '4. Bulk Order & Advance Remittance', count: ordersCount, pct: inquiriesCount > 0 ? Math.round((ordersCount / inquiriesCount) * 100) : 0, color: '#00e599' },
+    { stage: '5. Export Dispatch (Air / Sea Cargo)', count: dispatchedCount, pct: inquiriesCount > 0 ? Math.round((dispatchedCount / inquiriesCount) * 100) : 0, color: '#34d399' },
+  ];
+
   return (
     <div
       style={{
@@ -463,7 +569,7 @@ export function B2BConversionFunnel() {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        {FUNNEL_STAGES.map((s, idx) => (
+        {stages.map((s, idx) => (
           <div key={idx}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px', marginBottom: '6px' }}>
               <span style={{ fontWeight: 600, color: '#cbd5e1' }}>{s.stage}</span>
@@ -494,6 +600,33 @@ export function B2BConversionFunnel() {
 
 /* 4. Factory Floor Live Production Capacity */
 export function FactoryCapacityGauges() {
+  const [shopMetrics, setShopMetrics] = useState([
+    { name: 'Fabric Cutting & Laser CAD', pct: 0, target: 'Standby for Production', color: '#38bdf8' },
+    { name: '4-Needle Flatlock Stitching', pct: 0, target: 'Standby for Production', color: '#00e599' },
+    { name: 'Screen & 3D Puff Printing', pct: 0, target: 'Standby for Production', color: '#fbbf24' },
+    { name: 'AQL 2.5 QA Inspection & Packing', pct: 0, target: 'Standby for Production', color: '#2dd4bf' },
+  ]);
+
+  useEffect(() => {
+    fetch('/api/orders')
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.orders && Object.keys(d.orders).length > 0) {
+          const ords = Object.values(d.orders) as any[];
+          const hasCutting = ords.some(o => (o.stage || '').includes('Cutting'));
+          const hasStitching = ords.some(o => (o.stage || '').includes('Stitching'));
+          const hasPacking = ords.some(o => (o.stage || '').includes('Pack') || (o.stage || '').includes('Quality'));
+          setShopMetrics([
+            { name: 'Fabric Cutting & Laser CAD', pct: hasCutting ? 85 : 30, target: hasCutting ? 'Active Cutting Floor' : 'Ready for Cut', color: '#38bdf8' },
+            { name: '4-Needle Flatlock Stitching', pct: hasStitching ? 90 : 35, target: hasStitching ? 'Active Stitching Lines' : 'Ready for Stitch', color: '#00e599' },
+            { name: 'Screen & 3D Puff Printing', pct: hasStitching ? 75 : 20, target: 'Branding Standby', color: '#fbbf24' },
+            { name: 'AQL 2.5 QA Inspection & Packing', pct: hasPacking ? 80 : 25, target: 'Export QA Standby', color: '#2dd4bf' },
+          ]);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <div
       style={{
@@ -514,7 +647,7 @@ export function FactoryCapacityGauges() {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px' }}>
-        {SHOP_FLOOR_METRICS.map((m, idx) => (
+        {shopMetrics.map((m, idx) => (
           <div
             key={idx}
             style={{
@@ -561,80 +694,85 @@ export function FactoryCapacityGauges() {
 const TRAFFIC_TIMEFRAMES = {
   'today': {
     label: 'Today (Hourly)',
-    totalVisits: '428',
-    uniqueBuyers: '64',
-    avgDuration: '3m 48s',
-    bounceRate: '28.4%',
-    growth: '+28.4%',
+    totalVisits: '0',
+    uniqueBuyers: '0',
+    avgDuration: '0s',
+    bounceRate: '0%',
+    growth: '0%',
     points: [
-      { t: '00:00', val: 24 }, { t: '04:00', val: 38 }, { t: '08:00', val: 86 },
-      { t: '12:00', val: 124 }, { t: '16:00', val: 96 }, { t: '20:00', val: 60 }
+      { t: '00:00', val: 0 }, { t: '04:00', val: 0 }, { t: '08:00', val: 0 },
+      { t: '12:00', val: 0 }, { t: '16:00', val: 0 }, { t: '20:00', val: 0 }
     ]
   },
   '7d': {
     label: 'Last 7 Days',
-    totalVisits: '2,840',
-    uniqueBuyers: '412',
-    avgDuration: '3m 52s',
-    bounceRate: '26.8%',
-    growth: '+18.2%',
+    totalVisits: '0',
+    uniqueBuyers: '0',
+    avgDuration: '0s',
+    bounceRate: '0%',
+    growth: '0%',
     points: [
-      { t: 'Mon', val: 340 }, { t: 'Tue', val: 410 }, { t: 'Wed', val: 480 },
-      { t: 'Thu', val: 450 }, { t: 'Fri', val: 520 }, { t: 'Sat', val: 320 },
-      { t: 'Sun', val: 320 }
+      { t: 'Mon', val: 0 }, { t: 'Tue', val: 0 }, { t: 'Wed', val: 0 },
+      { t: 'Thu', val: 0 }, { t: 'Fri', val: 0 }, { t: 'Sat', val: 0 },
+      { t: 'Sun', val: 0 }
     ]
   },
   '30d': {
     label: 'Last 30 Days',
-    totalVisits: '11,850',
-    uniqueBuyers: '1,640',
-    avgDuration: '4m 10s',
-    bounceRate: '24.2%',
-    growth: '+31.4%',
+    totalVisits: '0',
+    uniqueBuyers: '0',
+    avgDuration: '0s',
+    bounceRate: '0%',
+    growth: '0%',
     points: [
-      { t: 'Week 1', val: 2600 }, { t: 'Week 2', val: 2950 },
-      { t: 'Week 3', val: 3100 }, { t: 'Week 4', val: 3200 }
+      { t: 'Week 1', val: 0 }, { t: 'Week 2', val: 0 },
+      { t: 'Week 3', val: 0 }, { t: 'Week 4', val: 0 }
     ]
   },
   '90d': {
     label: 'Quarterly (90D)',
-    totalVisits: '34,200',
-    uniqueBuyers: '4,890',
-    avgDuration: '4m 05s',
-    bounceRate: '23.5%',
-    growth: '+42.0%',
+    totalVisits: '0',
+    uniqueBuyers: '0',
+    avgDuration: '0s',
+    bounceRate: '0%',
+    growth: '0%',
     points: [
-      { t: 'Month 1', val: 9800 }, { t: 'Month 2', val: 11400 },
-      { t: 'Month 3', val: 13000 }
+      { t: 'Month 1', val: 0 }, { t: 'Month 2', val: 0 },
+      { t: 'Month 3', val: 0 }
     ]
   }
 };
 
-const LIVE_ACTIVE_PAGES: Array<{ path: string; label: string; count: number; flag: string }> = [
-  { path: '/hoodies-manufacturer', label: 'Heavyweight Hoodies & Fleece', count: 3, flag: '🇺🇸' },
-  { path: '/sportswear-manufacturer', label: 'Custom Teamwear Kits', count: 2, flag: '🇬🇧' },
-  { path: '/product-catalog', label: 'B2B Catalog & Linesheet', count: 4, flag: '🇩🇪' },
-  { path: '/boxing-gear-manufacturer', label: 'Boxing Sparring Gloves', count: 1, flag: '🇦🇺' }
-];
+const LIVE_ACTIVE_PAGES: Array<{ path: string; label: string; count: number; flag: string }> = [];
 
 export function LiveWebTrafficMonitorChart() {
   const [timeframe, setTimeframe] = useState<'today' | '7d' | '30d' | '90d'>('7d');
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [liveActiveBuyers, setLiveActiveBuyers] = useState<number>(14);
+  const [liveActiveBuyers, setLiveActiveBuyers] = useState<number>(0);
+  const [trafficData, setTrafficData] = useState(TRAFFIC_TIMEFRAMES);
 
-  // Live fluctuating buyer count simulation (real-time pulse)
   useEffect(() => {
-    const interval = setInterval(() => {
-      setLiveActiveBuyers((prev) => {
-        const delta = Math.random() > 0.45 ? 1 : -1;
-        const next = prev + delta;
-        return next < 11 ? 12 : next > 18 ? 16 : next;
-      });
-    }, 3800);
-    return () => clearInterval(interval);
+    fetch('/api/analytics/track')
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.metrics) {
+          setLiveActiveBuyers(data.metrics.liveOnlineNow || 0);
+          if (data.metrics.totalVisitors > 0) {
+            const v = data.metrics.totalVisitors;
+            setTrafficData(prev => ({
+              ...prev,
+              'today': { ...prev['today'], totalVisits: String(v), uniqueBuyers: String(data.metrics.convertedLeads || 0) },
+              '7d': { ...prev['7d'], totalVisits: String(v), uniqueBuyers: String(data.metrics.convertedLeads || 0) },
+              '30d': { ...prev['30d'], totalVisits: String(v), uniqueBuyers: String(data.metrics.convertedLeads || 0) },
+              '90d': { ...prev['90d'], totalVisits: String(v), uniqueBuyers: String(data.metrics.convertedLeads || 0) },
+            }));
+          }
+        }
+      })
+      .catch(() => {});
   }, []);
 
-  const current = TRAFFIC_TIMEFRAMES[timeframe];
+  const current = trafficData[timeframe];
   const data = current.points;
   const rawMax = Math.max(...data.map(d => d.val));
   const maxVal = rawMax > 0 ? rawMax * 1.15 : 100;
@@ -756,8 +894,8 @@ export function LiveWebTrafficMonitorChart() {
         </div>
         <div style={{ background: 'rgba(255,255,255,0.02)', padding: '7px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
           <div style={{ fontSize: '9.5px', color: '#94a3b8', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Unique Leads</div>
-          <div style={{ fontSize: '15px', fontWeight: 900, color: '#38bdf8', marginTop: '1px', lineHeight: 1.2 }}>{current.uniqueBuyers}</div>
-          <span style={{ fontSize: '9px', color: '#38bdf8', fontWeight: 600 }}>+14.6% vs yest.</span>
+          <div style={{ fontSize: '15px', fontWeight: 900, color: '#00e599', marginTop: '1px', lineHeight: 1.2 }}>{current.uniqueBuyers}</div>
+          <span style={{ fontSize: '9px', color: '#00e599', fontWeight: 600 }}>Active Inquiries</span>
         </div>
         <div style={{ background: 'rgba(255,255,255,0.02)', padding: '7px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
           <div style={{ fontSize: '9.5px', color: '#94a3b8', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Avg. Session</div>
@@ -978,13 +1116,28 @@ export function LiveWebTrafficMonitorChart() {
 
 /* 6. TRAFFIC ACQUISITION & REFERRAL SOURCES */
 const ACQUISITION_CHANNELS = [
-  { name: 'Google Organic Search (B2B SEO)', share: 46, visits: '5,451', color: '#00e599', icon: '🔍', desc: 'Ranked for "custom hoodie manufacturer", "sports apparel sialkot"' },
-  { name: 'Direct WhatsApp & RFQ Clicks', share: 28, visits: '3,318', color: '#38bdf8', icon: '💬', desc: 'Direct buyer tech packs & WhatsApp consultations' },
-  { name: 'Instagram & Sialkot Reels', share: 16, visits: '1,896', color: '#fbbf24', icon: '📸', desc: 'Behind-the-scenes factory craftsmanship & embroidery reels' },
-  { name: 'LinkedIn B2B Sourcing Network', share: 10, visits: '1,185', color: '#a855f7', icon: '💼', desc: 'Brand procurement managers & sourcing directors' },
+  { name: 'Google Organic Search (B2B SEO)', share: 0, visits: '0', color: '#00e599', icon: '🔍', desc: 'Ranked for "custom hoodie manufacturer", "sports apparel sialkot"' },
+  { name: 'Direct WhatsApp & RFQ Clicks', share: 0, visits: '0', color: '#38bdf8', icon: '💬', desc: 'Direct buyer tech packs & WhatsApp consultations' },
+  { name: 'Instagram & Sialkot Reels', share: 0, visits: '0', color: '#fbbf24', icon: '📸', desc: 'Behind-the-scenes factory craftsmanship & embroidery reels' },
+  { name: 'LinkedIn B2B Sourcing Network', share: 0, visits: '0', color: '#a855f7', icon: '💼', desc: 'Brand procurement managers & sourcing directors' },
 ];
 
 export function TrafficAcquisitionChannels() {
+  const [channels, setChannels] = useState(ACQUISITION_CHANNELS);
+  const [totalSessions, setTotalSessions] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetch('/api/analytics/track')
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.acquisitionChannels && data.acquisitionChannels.length > 0) {
+          setChannels(data.acquisitionChannels);
+          setTotalSessions(data.metrics?.totalVisitors || null);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <div
       style={{
@@ -1016,7 +1169,7 @@ export function TrafficAcquisitionChannels() {
           scrollbarColor: 'rgba(255,255,255,0.12) transparent',
         }}
       >
-        {ACQUISITION_CHANNELS.map((ch, idx) => (
+        {channels.map((ch, idx) => (
           <div
             key={idx}
             style={{

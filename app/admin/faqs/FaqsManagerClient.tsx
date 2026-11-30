@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PageFaqConfig, FaqItem } from '@/app/lib/faqs';
-import { ExternalLinkIcon, PlusIcon } from '@/app/components/AdminIcons';
+import { PageFaqConfig, FaqItem, PAGE_CONFIGS, INITIAL_FAQS_DATA } from '@/app/lib/faqs';
+import { ExternalLinkIcon, PlusIcon, ChevronDownIcon, ChevronUpIcon, EditIcon, TrashIcon } from '@/app/components/AdminIcons';
 
 interface FaqsManagerClientProps {
   initialPages: PageFaqConfig[];
@@ -15,11 +15,47 @@ export default function FaqsManagerClient({
   initialPages,
   initialFaqs,
 }: FaqsManagerClientProps) {
-  const [pages] = useState<PageFaqConfig[]>(initialPages);
-  const [faqsByPage, setFaqsByPage] = useState<Record<string, FaqItem[]>>(initialFaqs);
-  const [selectedPageKey, setSelectedPageKey] = useState<string>(initialPages[0]?.key || 'home');
+  const [pages] = useState<PageFaqConfig[]>(initialPages && initialPages.length > 0 ? initialPages : PAGE_CONFIGS);
+  const [faqsByPage, setFaqsByPage] = useState<Record<string, FaqItem[]>>(initialFaqs || INITIAL_FAQS_DATA);
+  const [selectedPageKey, setSelectedPageKey] = useState<string>(initialPages?.[0]?.key || 'home');
   const [searchQuery, setSearchQuery] = useState('');
   const [isPending, startTransition] = useTransition();
+
+  // Custom Glassmorphic Dropdown State
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Sync fresh data from API on mount
+  useEffect(() => {
+    fetch('/api/faqs')
+      .then(res => res.json())
+      .then(json => {
+        if (json && json.data && Object.keys(json.data).length > 0) {
+          setFaqsByPage(json.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  // Close dropdown on click outside or escape key
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsDropdownOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   // Modal / Form state for Add/Edit
   const [editingFaq, setEditingFaq] = useState<FaqItem | null>(null);
@@ -331,55 +367,168 @@ export default function FaqsManagerClient({
             alignItems: 'center',
           }}
         >
-          {/* Main Dropdown */}
-          <div>
+          {/* Main Custom Glassmorphic Dropdown */}
+          <div style={{ position: 'relative' }}>
             <label style={{ display: 'block', fontSize: '11px', textTransform: 'uppercase', color: '#94a3b8', fontWeight: 800, marginBottom: '6px', letterSpacing: '0.05em' }}>
               Select Website Page
             </label>
-            <div style={{ position: 'relative' }}>
-              <select
-                value={selectedPageKey}
-                onChange={(e) => {
-                  setSelectedPageKey(e.target.value);
-                  setSearchQuery('');
-                }}
+            <div ref={dropdownRef} style={{ position: 'relative' }}>
+              {/* Trigger Button */}
+              <button
+                type="button"
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 style={{
                   width: '100%',
-                  background: '#0f172a',
+                  background: 'rgba(15, 23, 42, 0.85)',
+                  backdropFilter: 'blur(12px)',
+                  WebkitBackdropFilter: 'blur(12px)',
                   color: '#ffffff',
-                  border: '1px solid rgba(52, 211, 153, 0.35)',
+                  border: isDropdownOpen ? '1px solid #00e599' : '1px solid rgba(52, 211, 153, 0.35)',
                   borderRadius: '10px',
                   padding: '10px 14px',
-                  fontSize: '14px',
+                  fontSize: '13.5px',
                   fontWeight: 600,
                   outline: 'none',
                   cursor: 'pointer',
-                  appearance: 'none',
-                  WebkitAppearance: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  transition: 'all 0.18s ease',
+                  boxShadow: isDropdownOpen ? '0 0 16px rgba(0, 229, 153, 0.2)' : 'none',
                 }}
               >
-                {pages.map((p) => {
-                  const count = faqsByPage[p.key]?.length || 0;
-                  return (
-                    <option key={p.key} value={p.key}>
-                      {p.label} ({p.route}) — {count} FAQs
-                    </option>
-                  );
-                })}
-              </select>
-              <span
-                style={{
-                  position: 'absolute',
-                  right: '14px',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  pointerEvents: 'none',
-                  color: '#34d399',
-                  fontSize: '12px',
-                }}
-              >
-                ▼
-              </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, overflow: 'hidden' }}>
+                  <span style={{ fontWeight: 700, color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {currentPage?.label || 'Select Page'}
+                  </span>
+                  <span style={{ fontSize: '11px', color: '#00e599', background: 'rgba(0, 229, 153, 0.12)', border: '1px solid rgba(0, 229, 153, 0.25)', padding: '1px 6px', borderRadius: '4px', whiteSpace: 'nowrap' }}>
+                    {currentPage?.route}
+                  </span>
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      color: '#34d399',
+                      background: 'rgba(52, 211, 153, 0.12)',
+                      border: '1px solid rgba(52, 211, 153, 0.25)',
+                      padding: '2px 8px',
+                      borderRadius: '999px',
+                    }}
+                  >
+                    {currentFaqs.length} FAQs
+                  </span>
+                  <ChevronDownIcon
+                    size={14}
+                    style={{
+                      color: isDropdownOpen ? '#00e599' : '#94a3b8',
+                      transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                      transition: 'transform 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                    }}
+                  />
+                </div>
+              </button>
+
+              {/* Dropdown Menu Popup */}
+              <AnimatePresence>
+                {isDropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                    transition={{ duration: 0.16, ease: 'easeOut' }}
+                    style={{
+                      position: 'absolute',
+                      top: 'calc(100% + 6px)',
+                      left: 0,
+                      right: 0,
+                      zIndex: 99999,
+                      background: 'rgba(11, 17, 21, 0.97)',
+                      backdropFilter: 'blur(20px)',
+                      WebkitBackdropFilter: 'blur(20px)',
+                      border: '1px solid rgba(52, 211, 153, 0.28)',
+                      borderRadius: '12px',
+                      padding: '6px',
+                      maxHeight: '340px',
+                      overflowY: 'auto',
+                      boxShadow: '0 20px 40px rgba(0, 0, 0, 0.75), 0 0 20px rgba(0, 229, 153, 0.12)',
+                    }}
+                  >
+                    {pages.map((p) => {
+                      const count = (faqsByPage[p.key] || []).length;
+                      const isSelected = p.key === selectedPageKey;
+                      return (
+                        <button
+                          key={p.key}
+                          type="button"
+                          onClick={() => {
+                            setSelectedPageKey(p.key);
+                            setSearchQuery('');
+                            setIsDropdownOpen(false);
+                          }}
+                          style={{
+                            width: '100%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            padding: '9px 12px',
+                            borderRadius: '8px',
+                            border: isSelected ? '1px solid rgba(52, 211, 153, 0.35)' : '1px solid transparent',
+                            background: isSelected ? 'rgba(52, 211, 153, 0.14)' : 'transparent',
+                            color: isSelected ? '#ffffff' : '#cbd5e1',
+                            textAlign: 'left',
+                            cursor: 'pointer',
+                            transition: 'all 0.15s ease',
+                            marginBottom: '2px',
+                          }}
+                          onMouseEnter={(e) => {
+                            if (!isSelected) {
+                              (e.currentTarget as HTMLElement).style.background = 'rgba(255, 255, 255, 0.05)';
+                              (e.currentTarget as HTMLElement).style.color = '#ffffff';
+                            }
+                          }}
+                          onMouseLeave={(e) => {
+                            if (!isSelected) {
+                              (e.currentTarget as HTMLElement).style.background = 'transparent';
+                              (e.currentTarget as HTMLElement).style.color = '#cbd5e1';
+                            }
+                          }}
+                        >
+                          <div style={{ minWidth: 0, flex: 1, marginRight: '10px' }}>
+                            <div style={{ fontSize: '13px', fontWeight: isSelected ? 700 : 500, color: isSelected ? '#00e599' : '#e2e8f0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {p.label}
+                            </div>
+                            <div style={{ fontSize: '11px', color: isSelected ? '#00e599' : '#00e599', opacity: isSelected ? 1 : 0.8, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {p.route}
+                            </div>
+                          </div>
+
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                            <span
+                              style={{
+                                fontSize: '10.5px',
+                                fontWeight: 700,
+                                color: isSelected ? '#00e599' : '#94a3b8',
+                                background: isSelected ? 'rgba(0, 229, 153, 0.18)' : 'rgba(255, 255, 255, 0.04)',
+                                padding: '2px 7px',
+                                borderRadius: '999px',
+                                border: isSelected ? '1px solid rgba(0, 229, 153, 0.3)' : '1px solid rgba(255, 255, 255, 0.06)',
+                              }}
+                            >
+                              {count} FAQs
+                            </span>
+                            {isSelected && (
+                              <span style={{ color: '#00e599', fontSize: '13px', fontWeight: 800 }}>✓</span>
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
 
@@ -425,7 +574,7 @@ export default function FaqsManagerClient({
             CURRENTLY EDITING
           </span>
           <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#f8fafc', margin: '2px 0 0' }}>
-            {currentPage?.label} <span style={{ color: '#38bdf8', fontSize: '13.5px', fontWeight: 500 }}>({currentPage?.route})</span>
+            {currentPage?.label} <span style={{ color: '#00e599', fontSize: '13.5px', fontWeight: 600 }}>({currentPage?.route})</span>
           </h2>
         </div>
 
@@ -505,13 +654,13 @@ export default function FaqsManagerClient({
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                     <span
                       style={{
-                        background: 'rgba(56, 189, 248, 0.15)',
-                        color: '#38bdf8',
+                        background: 'rgba(0, 229, 153, 0.12)',
+                        color: '#00e599',
                         fontSize: '11px',
                         fontWeight: 800,
                         padding: '2px 8px',
                         borderRadius: '6px',
-                        border: '1px solid rgba(56, 189, 248, 0.25)',
+                        border: '1px solid rgba(0, 229, 153, 0.3)',
                       }}
                     >
                       Q{idx + 1}
@@ -525,24 +674,29 @@ export default function FaqsManagerClient({
                   </p>
                 </div>
 
-                {/* Actions Button Group */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                {/* Actions Button Group (Clean borderless icons) */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
                   {/* Move Up */}
                   <button
                     onClick={() => handleMoveUp(idx)}
                     disabled={idx === 0}
                     title="Move Question Up"
                     style={{
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
-                      color: idx === 0 ? '#475569' : '#cbd5e1',
-                      borderRadius: '8px',
-                      padding: '6px 9px',
+                      background: 'transparent',
+                      border: 'none',
+                      color: idx === 0 ? '#334155' : '#94a3b8',
                       cursor: idx === 0 ? 'not-allowed' : 'pointer',
-                      fontSize: '12px',
+                      padding: '5px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      transition: 'all 0.15s ease',
+                      opacity: idx === 0 ? 0.3 : 0.85,
                     }}
+                    onMouseEnter={(e) => { if (idx !== 0) (e.currentTarget as HTMLElement).style.color = '#ffffff'; }}
+                    onMouseLeave={(e) => { if (idx !== 0) (e.currentTarget as HTMLElement).style.color = '#94a3b8'; }}
                   >
-                    ▲
+                    <ChevronUpIcon size={14} />
                   </button>
 
                   {/* Move Down */}
@@ -551,54 +705,79 @@ export default function FaqsManagerClient({
                     disabled={idx === currentFaqs.length - 1}
                     title="Move Question Down"
                     style={{
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
-                      color: idx === currentFaqs.length - 1 ? '#475569' : '#cbd5e1',
-                      borderRadius: '8px',
-                      padding: '6px 9px',
+                      background: 'transparent',
+                      border: 'none',
+                      color: idx === currentFaqs.length - 1 ? '#334155' : '#94a3b8',
                       cursor: idx === currentFaqs.length - 1 ? 'not-allowed' : 'pointer',
-                      fontSize: '12px',
+                      padding: '5px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      transition: 'all 0.15s ease',
+                      opacity: idx === currentFaqs.length - 1 ? 0.3 : 0.85,
                     }}
+                    onMouseEnter={(e) => { if (idx !== currentFaqs.length - 1) (e.currentTarget as HTMLElement).style.color = '#ffffff'; }}
+                    onMouseLeave={(e) => { if (idx !== currentFaqs.length - 1) (e.currentTarget as HTMLElement).style.color = '#94a3b8'; }}
                   >
-                    ▼
+                    <ChevronDownIcon size={14} />
                   </button>
 
-                  {/* Edit */}
+                  {/* Edit Button (Borderless Primary Mint Green) */}
                   <button
                     onClick={() => openEditModal(item)}
                     title="Edit FAQ"
+                    aria-label="Edit FAQ"
                     style={{
-                      background: 'rgba(56, 189, 248, 0.12)',
-                      border: '1px solid rgba(56, 189, 248, 0.3)',
-                      color: '#38bdf8',
-                      borderRadius: '8px',
-                      padding: '6px 12px',
-                      fontSize: '12.5px',
-                      fontWeight: 600,
+                      background: 'transparent',
+                      border: 'none',
+                      color: '#00e599',
+                      padding: '5px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
+                      opacity: 0.9,
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLElement).style.opacity = '1';
+                      (e.currentTarget as HTMLElement).style.transform = 'scale(1.15)';
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLElement).style.opacity = '0.9';
+                      (e.currentTarget as HTMLElement).style.transform = 'scale(1)';
                     }}
                   >
-                    ✎ Edit
+                    <EditIcon size={15} />
                   </button>
 
-                  {/* Delete */}
+                  {/* Delete Button (Borderless Red) */}
                   <button
                     onClick={() => handleDeleteFaq(item.id, item.question)}
                     title="Delete FAQ"
+                    aria-label="Delete FAQ"
                     style={{
-                      background: 'rgba(239, 68, 68, 0.12)',
-                      border: '1px solid rgba(239, 68, 68, 0.3)',
+                      background: 'transparent',
+                      border: 'none',
                       color: '#f87171',
-                      borderRadius: '8px',
-                      padding: '6px 12px',
-                      fontSize: '12.5px',
-                      fontWeight: 600,
+                      padding: '5px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
+                      opacity: 0.9,
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLElement).style.color = '#ef4444';
+                      (e.currentTarget as HTMLElement).style.transform = 'scale(1.15)';
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLElement).style.color = '#f87171';
+                      (e.currentTarget as HTMLElement).style.transform = 'scale(1)';
                     }}
                   >
-                    🗑 Delete
+                    <TrashIcon size={15} />
                   </button>
                 </div>
               </div>

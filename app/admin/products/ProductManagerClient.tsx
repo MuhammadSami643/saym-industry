@@ -5,7 +5,7 @@ import { Product } from '../../actions';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import AnimatedCounter from '../../components/AnimatedCounter';
-import { PlusIcon } from '../../components/AdminIcons';
+import { PlusIcon, TrashIcon } from '../../components/AdminIcons';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -92,6 +92,8 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
     }
   }
 
+  const availableCategories = ['All', ...Array.from(new Set(products.map(p => p.category).filter(Boolean)))];
+
   const filteredProducts = products.filter(p => {
     const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       (p.description && p.description.toLowerCase().includes(searchQuery.toLowerCase()));
@@ -99,17 +101,12 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
     return matchesSearch && matchesCategory;
   });
 
-  const categoryBadgeStyle = (category: string) => {
-    switch (category) {
-      case 'Streetwear':
-        return { bg: 'rgba(0, 229, 153, 0.12)', color: '#00e599', border: 'rgba(0, 229, 153, 0.25)' };
-      case 'Fitness Wear':
-        return { bg: 'rgba(56, 189, 248, 0.12)', color: '#38bdf8', border: 'rgba(56, 189, 248, 0.25)' };
-      case 'Boxing Wear':
-        return { bg: 'rgba(248, 113, 113, 0.12)', color: '#f87171', border: 'rgba(248, 113, 113, 0.25)' };
-      default:
-        return { bg: 'rgba(251, 191, 36, 0.12)', color: '#fbbf24', border: 'rgba(251, 191, 36, 0.25)' };
-    }
+  const categoryBadgeStyle = (_category: string) => {
+    return {
+      bg: 'rgba(0, 229, 153, 0.12)',
+      color: '#00e599',
+      border: 'rgba(0, 229, 153, 0.32)',
+    };
   };
 
   return (
@@ -383,7 +380,7 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
         }}
       >
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-          {['All', 'Streetwear', 'Fitness Wear', 'Sports Wear', 'Boxing Wear'].map(cat => (
+          {availableCategories.map(cat => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
@@ -512,19 +509,32 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
                       <td style={{ padding: '12px 18px', textAlign: 'right' }}>
                         <button
                           onClick={() => handleDelete(p.id!)}
+                          title="Delete Product"
+                          aria-label="Delete Product"
                           style={{
-                            background: 'rgba(248, 113, 113, 0.08)',
+                            background: 'transparent',
                             color: '#f87171',
-                            border: '1px solid rgba(248, 113, 113, 0.22)',
-                            padding: '4px 12px',
-                            borderRadius: '9999px',
-                            fontWeight: 600,
-                            fontSize: '11px',
+                            border: 'none',
+                            padding: '4px',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
                             cursor: 'pointer',
                             transition: 'all 0.15s ease',
+                            opacity: 0.85,
+                          }}
+                          onMouseEnter={(e) => {
+                            (e.currentTarget as HTMLElement).style.color = '#ef4444';
+                            (e.currentTarget as HTMLElement).style.opacity = '1';
+                            (e.currentTarget as HTMLElement).style.transform = 'scale(1.15)';
+                          }}
+                          onMouseLeave={(e) => {
+                            (e.currentTarget as HTMLElement).style.color = '#f87171';
+                            (e.currentTarget as HTMLElement).style.opacity = '0.85';
+                            (e.currentTarget as HTMLElement).style.transform = 'scale(1)';
                           }}
                         >
-                          Delete
+                          <TrashIcon size={14} />
                         </button>
                       </td>
                     </tr>

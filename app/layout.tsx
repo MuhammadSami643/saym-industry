@@ -96,7 +96,7 @@ export const metadata: Metadata = {
     siteName: "Bin Rasool Enterprises",
     images: [
       {
-        url: "/images/site/1776603661_home-hero-slider-image-1.webp",
+        url: "/images/site/site-og-cover.webp",
         width: 1200,
         height: 630,
         alt: "Bin Rasool Enterprises - Apparel Manufacturing Sialkot",
@@ -109,7 +109,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Bin Rasool Enterprises | Sialkot Apparel Manufacturer",
     description: "Private label activewear, combat gear, tracksuits and heavyweight streetwear. Low MOQ export factory.",
-    images: ["/images/site/1776603661_home-hero-slider-image-1.webp"],
+    images: ["/images/site/site-og-cover.webp"],
   },
 };
 
@@ -119,8 +119,8 @@ const organizationSchema = {
   name: "Bin Rasool Enterprises",
   legalName: "Bin Rasool Enterprises (Pvt) Ltd",
   url: siteUrl,
-  logo: `${siteUrl}/images/site/1776250498_logo.webp`,
-  image: `${siteUrl}/images/site/1776603661_home-hero-slider-image-1.webp`,
+  logo: `${siteUrl}/images/site/logo.webp`,
+  image: `${siteUrl}/images/site/site-og-cover.webp`,
   description: "Direct OEM and private label manufacturer for activewear, fitness wear, heavyweight streetwear hoodies, pro boxing gear and sublimated sportswear based in Sialkot, Pakistan. Low 50-piece MOQ and worldwide express export.",
   slogan: "Direct OEM & Private Label Sportswear, Activewear & Combat Gear Manufacturer in Sialkot, Pakistan",
   address: {

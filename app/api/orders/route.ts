@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server';
-import { getAllProductionOrders, getProductionOrderById, createProductionOrderFromInquiry } from '@/app/lib/ordersStore';
+import {
+  getAllProductionOrders,
+  getProductionOrderById,
+  createProductionOrderFromInquiry,
+  updateProductionOrderStage,
+} from '@/app/lib/ordersStore';
 import { updateInquiryStatus } from '@/app/lib/inquiriesStore';
 
 // GET /api/orders -> Fetch single order by query ?id=... or all
@@ -65,5 +70,23 @@ export async function POST(request: Request) {
     }, { status: 201 });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || 'Failed to create order' }, { status: 500 });
+  }
+}
+
+// PATCH /api/orders -> Advance or update order stage
+export async function PATCH(request: Request) {
+  try {
+    const body = await request.json();
+    const { orderId, stage } = body;
+    if (!orderId || !stage) {
+      return NextResponse.json({ error: 'orderId and stage are required' }, { status: 400 });
+    }
+    const updated = updateProductionOrderStage(orderId, stage);
+    if (!updated) {
+      return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+    }
+    return NextResponse.json({ success: true, order: updated });
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message || 'Failed to update order' }, { status: 500 });
   }
 }

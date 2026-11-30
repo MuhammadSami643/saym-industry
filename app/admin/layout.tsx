@@ -5,12 +5,85 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import LogoutButton from '../components/LogoutButton';
-import { ExternalLinkIcon, PlusIcon } from '@/app/components/AdminIcons';
+import {
+  ExternalLinkIcon,
+  PlusIcon,
+  DashboardIcon,
+  MailInboxIcon,
+  RadarIcon,
+  ChartBarIcon,
+  CogIcon,
+  UsersIcon,
+  PackageIcon,
+  NewspaperIcon,
+  PhotoIcon,
+  ChatBubbleIcon,
+  PaperAirplaneIcon,
+} from '@/app/components/AdminIcons';
 import BrandLogo from '@/app/components/BrandLogo';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [currentDateTime, setCurrentDateTime] = useState('• WED 14 NOV • 17:30 PKT');
+  const [newInquiriesCount, setNewInquiriesCount] = useState<number>(0);
+  const [activeProductionCount, setActiveProductionCount] = useState<number>(0);
+  const [floorStats, setFloorStats] = useState({
+    samplingRush: 0,
+    activeCutting: 0,
+    stitchingLines: 0,
+    dhlClearance: 0,
+  });
+
+  const fetchLiveMetrics = () => {
+    // 1. Fetch live new inquiries count (status = 'new')
+    fetch('/api/inquiries?status=new')
+      .then(res => res.json())
+      .then(data => {
+        if (data && typeof data.count === 'number') {
+          setNewInquiriesCount(data.count);
+        }
+      })
+      .catch(() => {});
+
+    // 2. Fetch live production orders & floor stats
+    fetch('/api/orders')
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.orders) {
+          const orders = Object.values(data.orders) as any[];
+          let sampling = 0;
+          let cutting = 0;
+          let stitching = 0;
+          let clearance = 0;
+          let active = 0;
+          orders.forEach(o => {
+            const stage = (o.currentStage || o.stage || '').toLowerCase();
+            const type = (o.type || '').toLowerCase();
+            if (!stage.includes('dispatched') && !stage.includes('delivered')) {
+              active++;
+            }
+            if (type.includes('sample') || stage.includes('tech pack') || stage.includes('sample')) sampling++;
+            if (stage.includes('cutting')) cutting++;
+            if (stage.includes('stitching')) stitching++;
+            if (stage.includes('dispatch') || stage.includes('dhl') || stage.includes('packaging')) clearance++;
+          });
+          setActiveProductionCount(active);
+          setFloorStats({
+            samplingRush: sampling,
+            activeCutting: cutting,
+            stitchingLines: stitching,
+            dhlClearance: clearance,
+          });
+        }
+      })
+      .catch(() => {});
+  };
+
+  useEffect(() => {
+    fetchLiveMetrics();
+    const interval = setInterval(fetchLiveMetrics, 15000);
+    return () => clearInterval(interval);
+  }, [pathname]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -227,103 +300,150 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
 
           <Link href="/admin" style={navItemClass('/admin')}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-              <span style={{ color: isActive('/admin') ? '#00e599' : '#94a3b8' }}>⊞</span> Overview
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin') ? '#00e599' : '#94a3b8' }}>
+                <DashboardIcon size={16} />
+              </span>
+              <span>Overview</span>
             </span>
           </Link>
 
           <Link href="/admin/inquiries" style={navItemClass('/admin/inquiries')}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-              <span style={{ color: isActive('/admin/inquiries') ? '#00e599' : '#94a3b8' }}>✉</span> Inquiries &amp; RFQs
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/inquiries') ? '#00e599' : '#94a3b8' }}>
+                <MailInboxIcon size={16} />
+              </span>
+              <span>Inquiries &amp; RFQs</span>
             </span>
-            <span
-              style={{
-                fontSize: '11px',
-                fontWeight: 800,
-                background: 'rgba(255,255,255,0.08)',
-                color: '#e2e8f0',
-                padding: '1px 7px',
-                borderRadius: '9999px',
-              }}
-            >
-              23
-            </span>
+            {newInquiriesCount > 0 && (
+              <span
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  background: 'rgba(0, 229, 153, 0.16)',
+                  color: '#00e599',
+                  border: '1px solid rgba(0, 229, 153, 0.35)',
+                  padding: '1px 7px',
+                  borderRadius: '9999px',
+                  boxShadow: '0 0 10px rgba(0, 229, 153, 0.25)',
+                }}
+              >
+                {newInquiriesCount}
+              </span>
+            )}
           </Link>
 
-          <Link href="/admin/production" style={navItemClass('/admin/production')}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-              <span style={{ color: isActive('/admin/production') ? '#00e599' : '#94a3b8' }}>⚙</span> Production Floor
-            </span>
-            <span
-              style={{
-                fontSize: '11px',
-                fontWeight: 800,
-                background: 'rgba(255,255,255,0.08)',
-                color: '#e2e8f0',
-                padding: '1px 7px',
-                borderRadius: '9999px',
-              }}
-            >
-              31
-            </span>
-          </Link>
-
-          <Link href="/admin/email" style={navItemClass('/admin/email')}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-              <span style={{ color: isActive('/admin/email') ? '#00e599' : '#94a3b8' }}>✈</span> Email Dispatch
-            </span>
-            <span
-              style={{
-                fontSize: '11px',
-                fontWeight: 800,
-                background: 'rgba(255,255,255,0.08)',
-                color: '#e2e8f0',
-                padding: '1px 7px',
-                borderRadius: '9999px',
-              }}
-            >
-              19
-            </span>
-          </Link>
-
-          <Link href="/admin/buyers" style={navItemClass('/admin/buyers')}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-              <span style={{ color: isActive('/admin/buyers') ? '#00e599' : '#94a3b8' }}>👤</span> Buyer CRM
-            </span>
-          </Link>
-
-          <Link href="/admin/products" style={navItemClass('/admin/products')}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-              <span style={{ color: isActive('/admin/products') ? '#00e599' : '#94a3b8' }}>📦</span> Garment Catalog
-            </span>
-          </Link>
-
-          <Link href="/admin/blogs" style={navItemClass('/admin/blogs')}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-              <span style={{ color: isActive('/admin/blogs') ? '#00e599' : '#94a3b8' }}>📰</span> Blog Articles
-            </span>
-          </Link>
-
-          <Link href="/admin/media" style={navItemClass('/admin/media')}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-              <span style={{ color: isActive('/admin/media') ? '#00e599' : '#94a3b8' }}>🖼</span> Website Media
-            </span>
-          </Link>
-
-          <Link href="/admin/faqs" style={navItemClass('/admin/faqs')}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-              <span style={{ color: isActive('/admin/faqs') ? '#00e599' : '#94a3b8' }}>💬</span> FAQs Control
+          <Link href="/admin/live-traffic" style={navItemClass('/admin/live-traffic')}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/live-traffic') ? '#00e599' : '#94a3b8' }}>
+                <RadarIcon size={16} />
+              </span>
+              <span>Live Traffic Radar</span>
             </span>
           </Link>
 
           <Link href="/admin/analytics" style={navItemClass('/admin/analytics')}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-              <span style={{ color: isActive('/admin/analytics') ? '#00e599' : '#94a3b8' }}>📊</span> Export Analytics
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/analytics') ? '#00e599' : '#94a3b8' }}>
+                <ChartBarIcon size={16} />
+              </span>
+              <span>Export Analytics</span>
             </span>
           </Link>
 
-          {/* SAVED VIEWS SECTION */}
-          <div style={{ fontSize: '10.5px', textTransform: 'uppercase', color: '#94a3b8', fontWeight: 800, padding: '16px 8px 6px', letterSpacing: '0.08em', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Link href="/admin/production" style={navItemClass('/admin/production')}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/production') ? '#00e599' : '#94a3b8' }}>
+                <CogIcon size={16} />
+              </span>
+              <span>Production Floor</span>
+            </span>
+            {activeProductionCount > 0 && (
+              <span
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  color: '#e2e8f0',
+                  padding: '1px 7px',
+                  borderRadius: '9999px',
+                }}
+              >
+                {activeProductionCount}
+              </span>
+            )}
+          </Link>
+
+          <Link href="/admin/buyers" style={navItemClass('/admin/buyers')}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/buyers') ? '#00e599' : '#94a3b8' }}>
+                <UsersIcon size={16} />
+              </span>
+              <span>Buyer CRM</span>
+            </span>
+          </Link>
+
+          <Link href="/admin/products" style={navItemClass('/admin/products')}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/products') ? '#00e599' : '#94a3b8' }}>
+                <PackageIcon size={16} />
+              </span>
+              <span>Garment Catalog</span>
+            </span>
+          </Link>
+
+          <Link href="/admin/blogs" style={navItemClass('/admin/blogs')}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/blogs') ? '#00e599' : '#94a3b8' }}>
+                <NewspaperIcon size={16} />
+              </span>
+              <span>Blog Articles</span>
+            </span>
+          </Link>
+
+          <Link href="/admin/media" style={navItemClass('/admin/media')}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/media') ? '#00e599' : '#94a3b8' }}>
+                <PhotoIcon size={16} />
+              </span>
+              <span>Website Media</span>
+            </span>
+          </Link>
+
+          <Link href="/admin/faqs" style={navItemClass('/admin/faqs')}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/faqs') ? '#00e599' : '#94a3b8' }}>
+                <ChatBubbleIcon size={16} />
+              </span>
+              <span>FAQs Control</span>
+            </span>
+          </Link>
+
+          <Link href="/admin/email" style={navItemClass('/admin/email')}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/email') ? '#00e599' : '#94a3b8' }}>
+                <PaperAirplaneIcon size={16} />
+              </span>
+              <span>Email Dispatch</span>
+            </span>
+            {newInquiriesCount > 0 && (
+              <span
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  color: '#e2e8f0',
+                  padding: '1px 7px',
+                  borderRadius: '9999px',
+                }}
+              >
+                {newInquiriesCount}
+              </span>
+            )}
+          </Link>
+
+          {/* FLOOR VIEWS SECTION */}
+          <div style={{ fontSize: '10.5px', textTransform: 'uppercase', color: '#94a3b8', fontWeight: 800, padding: '16px 14px 6px', letterSpacing: '0.08em', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span>FLOOR VIEWS</span>
             <span style={{ cursor: 'pointer', color: '#cbd5e1', display: 'inline-flex', alignItems: 'center' }} title="Add View">
               <PlusIcon size={12} />
@@ -331,111 +451,112 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
 
           <Link
-            href="/admin/production"
+            href="/admin/production?floor=sampling"
             style={{
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-              padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1',
-              borderRadius: '6px', textDecoration: 'none', transition: 'background 0.15s',
+              padding: '9px 14px', fontSize: '12.5px', color: '#cbd5e1', textDecoration: 'none',
+              borderRadius: '12px', transition: 'all 0.15s ease'
             }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(248,113,113,0.08)'; (e.currentTarget as HTMLElement).style.color = '#f87171'; }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(239,68,68,0.08)'; (e.currentTarget as HTMLElement).style.color = '#ef4444'; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#cbd5e1'; }}
           >
-            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#f87171', boxShadow: '0 0 5px #f87171', flexShrink: 0 }}></span>
-              Sampling Rush
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#ef4444', boxShadow: '0 0 6px #ef4444', display: 'inline-block' }}></span>
+              </span>
+              <span>Sampling Rush</span>
             </span>
-            <span style={{ fontSize: '11px', color: '#94a3b8' }}>6</span>
+            <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>{floorStats.samplingRush}</span>
           </Link>
 
           <Link
-            href="/admin/production"
+            href="/admin/production?floor=cutting"
             style={{
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-              padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1',
-              borderRadius: '6px', textDecoration: 'none', transition: 'background 0.15s',
+              padding: '9px 14px', fontSize: '12.5px', color: '#cbd5e1', textDecoration: 'none',
+              borderRadius: '12px', transition: 'all 0.15s ease'
             }}
             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(0,229,153,0.08)'; (e.currentTarget as HTMLElement).style.color = '#00e599'; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#cbd5e1'; }}
           >
-            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#00e599', boxShadow: '0 0 5px #00e599', flexShrink: 0 }}></span>
-              Active Cutting
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#00e599', boxShadow: '0 0 6px #00e599', display: 'inline-block' }}></span>
+              </span>
+              <span>Active Cutting</span>
             </span>
-            <span style={{ fontSize: '11px', color: '#94a3b8' }}>11</span>
+            <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>{floorStats.activeCutting}</span>
           </Link>
 
           <Link
-            href="/admin/production"
+            href="/admin/production?floor=stitching"
             style={{
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-              padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1',
-              borderRadius: '6px', textDecoration: 'none', transition: 'background 0.15s',
+              padding: '9px 14px', fontSize: '12.5px', color: '#cbd5e1', textDecoration: 'none',
+              borderRadius: '12px', transition: 'all 0.15s ease'
             }}
             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(56,189,248,0.08)'; (e.currentTarget as HTMLElement).style.color = '#38bdf8'; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#cbd5e1'; }}
           >
-            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#38bdf8', boxShadow: '0 0 5px #38bdf8', flexShrink: 0 }}></span>
-              Stitching Lines
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#38bdf8', boxShadow: '0 0 6px #38bdf8', display: 'inline-block' }}></span>
+              </span>
+              <span>Stitching Lines</span>
             </span>
-            <span style={{ fontSize: '11px', color: '#94a3b8' }}>38</span>
+            <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>{floorStats.stitchingLines}</span>
           </Link>
 
           <Link
-            href="/admin/production"
+            href="/admin/production?floor=clearance"
             style={{
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-              padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1',
-              borderRadius: '6px', textDecoration: 'none', transition: 'background 0.15s',
+              padding: '9px 14px', fontSize: '12.5px', color: '#cbd5e1', textDecoration: 'none',
+              borderRadius: '12px', transition: 'all 0.15s ease'
             }}
             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(251,191,36,0.08)'; (e.currentTarget as HTMLElement).style.color = '#fbbf24'; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#cbd5e1'; }}
           >
-            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#fbbf24', boxShadow: '0 0 5px #fbbf24', flexShrink: 0 }}></span>
-              DHL Clearance
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#fbbf24', boxShadow: '0 0 6px #fbbf24', display: 'inline-block' }}></span>
+              </span>
+              <span>DHL Clearance</span>
             </span>
-            <span style={{ fontSize: '11px', color: '#94a3b8' }}>9</span>
+            <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>{floorStats.dhlClearance}</span>
           </Link>
 
           {/* WORKSPACE SECTION */}
-          <div style={{ fontSize: '10.5px', textTransform: 'uppercase', color: '#94a3b8', fontWeight: 800, padding: '16px 8px 6px', letterSpacing: '0.08em' }}>
+          <div style={{ fontSize: '10.5px', textTransform: 'uppercase', color: '#94a3b8', fontWeight: 800, padding: '16px 14px 6px', letterSpacing: '0.08em' }}>
             WORKSPACE
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1', cursor: 'pointer' }}>
-            <span>👥</span> Team management
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '7px 8px', fontSize: '12.5px', color: '#cbd5e1', cursor: 'pointer' }}>
-            <span>⚙️</span> Settings
-          </div>
+          <Link
+            href="/admin/buyers"
+            style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '9px 14px', fontSize: '12.5px', color: '#cbd5e1', textDecoration: 'none', borderRadius: '12px', transition: 'all 0.15s ease' }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#cbd5e1'; }}
+          >
+            <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: '#94a3b8' }}>
+              <UsersIcon size={15} />
+            </span>
+            <span>Team management</span>
+          </Link>
+          <Link
+            href="/admin/faqs"
+            style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '9px 14px', fontSize: '12.5px', color: '#cbd5e1', textDecoration: 'none', borderRadius: '12px', transition: 'all 0.15s ease' }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#cbd5e1'; }}
+          >
+            <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: '#94a3b8' }}>
+              <CogIcon size={15} />
+            </span>
+            <span>Settings</span>
+          </Link>
         </nav>
 
-        {/* BOTTOM PORTAL SYNC STATUS WIDGET (Exact match from Reel) */}
-        <div style={{ padding: '12px 14px', borderTop: '1px solid rgba(255,255,255,0.06)', background: 'rgba(0,0,0,0.35)', flexShrink: 0 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, color: '#00e599' }}>
-              <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#00e599', boxShadow: '0 0 6px #00e599' }}></span>
-              PORTALS SYNCED
-            </div>
-            <span style={{ fontSize: '10px', color: '#64748b' }}>2 m ago</span>
-          </div>
-          <div style={{ width: '100%', height: '3px', background: 'rgba(255,255,255,0.08)', borderRadius: '9999px', overflow: 'hidden' }}>
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: '84%' }}
-              transition={{ duration: 1.2, ease: "easeOut" as const }}
-              style={{ height: '100%', background: '#00e599', borderRadius: '9999px', boxShadow: '0 0 8px #00e599' }}
-            />
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px', fontSize: '10.5px', color: '#64748b' }}>
-            <span>Floor Sync: Normal</span>
-            <span style={{ color: '#00e599', fontWeight: 700 }}>Optimal</span>
-          </div>
-        </div>
-
         {/* Live Site Link */}
-        <div style={{ padding: '10px 14px', borderTop: '1px solid rgba(255,255,255,0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0, fontSize: '11px' }}>
+        <div style={{ padding: '12px 14px', borderTop: '1px solid rgba(255,255,255,0.06)', background: 'rgba(0,0,0,0.2)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0, fontSize: '11px' }}>
           <Link href="/" target="_blank" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#94a3b8', textDecoration: 'none' }}>
             <span>Live Website</span>
             <ExternalLinkIcon size={11} />
@@ -540,8 +661,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               ✨
             </div>
 
-            {/* Notification Bell with Badge */}
-            <div style={{ position: 'relative', cursor: 'pointer' }}>
+            {/* Notification Bell */}
+            <Link href="/admin/inquiries" style={{ position: 'relative', cursor: 'pointer', textDecoration: 'none' }} title={newInquiriesCount > 0 ? `${newInquiriesCount} new inquiry waiting` : 'No new notifications'}>
               <div
                 style={{
                   width: '32px',
@@ -554,30 +675,33 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   display: 'grid',
                   placeItems: 'center',
                   fontSize: '13px',
-                  color: '#94a3b8',
+                  color: newInquiriesCount > 0 ? '#00e599' : '#94a3b8',
                 }}
               >
                 🔔
               </div>
-              <span
-                style={{
-                  position: 'absolute',
-                  top: '-2px',
-                  right: '-2px',
-                  width: '15px',
-                  height: '15px',
-                  borderRadius: '50%',
-                  background: '#00e599',
-                  color: '#05140d',
-                  fontSize: '9.5px',
-                  fontWeight: 900,
-                  display: 'grid',
-                  placeItems: 'center',
-                }}
-              >
-                3
-              </span>
-            </div>
+              {newInquiriesCount > 0 && (
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: '-2px',
+                    right: '-2px',
+                    width: '15px',
+                    height: '15px',
+                    borderRadius: '50%',
+                    background: '#00e599',
+                    color: '#05140d',
+                    fontSize: '9.5px',
+                    fontWeight: 900,
+                    display: 'grid',
+                    placeItems: 'center',
+                    boxShadow: '0 0 8px rgba(0, 229, 153, 0.7)',
+                  }}
+                >
+                  {newInquiriesCount}
+                </span>
+              )}
+            </Link>
 
             {/* User Profile Avatar with Online Ring */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>

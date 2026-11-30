@@ -673,7 +673,7 @@ export default function AnimatedOverviewDashboard({ inquiries, products }: Props
                     >
                       <td style={{ padding: '12px 14px' }}>
                         <div style={{ fontWeight: 800, color: '#ffffff' }}>{b.buyer} {b.country}</div>
-                        <div style={{ fontSize: '11.5px', color: '#94a3b8', marginTop: '2px' }}>{b.brand} &bull; <span style={{ color: '#38bdf8' }}>{b.id}</span></div>
+                        <div style={{ fontSize: '11.5px', color: '#94a3b8', marginTop: '2px' }}>{b.brand} &bull; <span style={{ color: '#00e599' }}>{b.id}</span></div>
                       </td>
                       <td style={{ padding: '12px 14px', color: '#e2e8f0', maxWidth: '240px' }}>
                         {b.item}
@@ -828,7 +828,7 @@ export default function AnimatedOverviewDashboard({ inquiries, products }: Props
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                       <span style={{ fontWeight: 700, fontSize: '12px', color: '#ffffff' }}>{inq.name}</span>
-                      <span style={{ fontSize: '10.5px', color: '#38bdf8', fontWeight: 700 }}>{inq.company || inq.country || 'Inquiry Client'}</span>
+                      <span style={{ fontSize: '10.5px', color: '#00e599', fontWeight: 700 }}>{inq.company || inq.country || 'Inquiry Client'}</span>
                     </div>
                     <div style={{ fontSize: '11.5px', color: '#94a3b8', lineHeight: '1.4', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {inq.details || 'Technical pack attached for custom apparel quotation.'}

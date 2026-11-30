@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Inquiry } from '../../actions';
 import AnimatedCounter from '../../components/AnimatedCounter';
-import { ExternalLinkIcon, MailIcon, PhoneIcon, FileTextIcon, WhatsAppIcon, VideoIcon, FolderIcon, DownloadIcon } from '../../components/AdminIcons';
+import { ExternalLinkIcon, MailIcon, PhoneIcon, FileTextIcon, WhatsAppIcon, VideoIcon, FolderIcon, DownloadIcon, TrashIcon } from '../../components/AdminIcons';
 
 function parseInquiryAttachments(details: string) {
   let cleanDetails = details || '';
@@ -160,8 +160,8 @@ WhatsApp: +92 313 3599241 | sales@binrasoolenterprises.com`
 Great news! Your custom sample prototype for "${subject}" has been successfully completed, steam pressed and dispatched from our Sialkot factory floor.
 
 📦 Courier Partner: DHL Express Worldwide Air Cargo
-🔢 AWB Tracking Number: DHL-PK-9821449012
-🔗 Live Factory Production & Tracking: https://binrasoolenterprises.com/track-order?id=BRE-2026-9014
+🔢 AWB Tracking Number: [Your AWB Tracking #]
+🔗 Live Factory Production & Tracking: https://binrasoolenterprises.com/track-order
 ⏱️ Estimated Transit Time: 3–4 business days directly to your doorstep.
 
 Please inspect the seam strength, fabric drape, stitch density and custom branding when the package arrives. We look forward to your review and feedback for initiating bulk production!
@@ -770,7 +770,7 @@ WhatsApp: +92 313 3599241`
                     <div style={{ display: 'flex', gap: '16px', marginTop: '6px', fontSize: '12.5px', color: '#94a3b8', flexWrap: 'wrap' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                         <MailIcon size={13} style={{ color: '#64748b' }} />
-                        <a href={`mailto:${inq.email}`} style={{ color: '#38bdf8', textDecoration: 'none' }}>{inq.email}</a>
+                        <a href={`mailto:${inq.email}`} style={{ color: '#00e599', textDecoration: 'none' }}>{inq.email}</a>
                       </span>
                       {inq.phone && (
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
@@ -788,19 +788,32 @@ WhatsApp: +92 313 3599241`
                     {inq.id && (
                       <button
                         onClick={() => handleDelete(inq.id!)}
+                        title="Delete Inquiry"
+                        aria-label="Delete Inquiry"
                         style={{
-                          background: 'rgba(248, 113, 113, 0.08)',
+                          background: 'transparent',
                           color: '#f87171',
-                          border: '1px solid rgba(248, 113, 113, 0.22)',
-                          borderRadius: '9999px',
-                          padding: '4px 12px',
-                          fontSize: '11px',
-                          fontWeight: 600,
+                          border: 'none',
+                          padding: '4px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
                           cursor: 'pointer',
                           transition: 'all 0.15s ease',
+                          opacity: 0.85,
+                        }}
+                        onMouseEnter={(e) => {
+                          (e.currentTarget as HTMLElement).style.color = '#ef4444';
+                          (e.currentTarget as HTMLElement).style.opacity = '1';
+                          (e.currentTarget as HTMLElement).style.transform = 'scale(1.15)';
+                        }}
+                        onMouseLeave={(e) => {
+                          (e.currentTarget as HTMLElement).style.color = '#f87171';
+                          (e.currentTarget as HTMLElement).style.opacity = '0.85';
+                          (e.currentTarget as HTMLElement).style.transform = 'scale(1)';
                         }}
                       >
-                        Delete
+                        <TrashIcon size={14} />
                       </button>
                     )}
                   </div>
@@ -835,7 +848,7 @@ WhatsApp: +92 313 3599241`
                         target="_blank"
                         rel="noopener noreferrer"
                         download={isDirectVideo ? true : undefined}
-                        style={{ color: '#38bdf8', fontSize: '11.5px', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                        style={{ color: '#00e599', fontSize: '11.5px', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                       >
                         <span>{isDirectVideo ? 'Download Video File' : 'Open Video Link'}</span>
                         <ExternalLinkIcon size={12} />
@@ -1443,7 +1456,7 @@ WhatsApp: +92 313 3599241`
                   <div style={{ fontSize: '11px', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700, marginBottom: '4px' }}>
                     Live Client Tracking Link
                   </div>
-                  <div style={{ fontSize: '13px', color: '#38bdf8', wordBreak: 'break-all' }}>
+                  <div style={{ fontSize: '13px', color: '#00e599', wordBreak: 'break-all', fontWeight: 600 }}>
                     {typeof window !== 'undefined' ? `${window.location.origin}${orderCreatedResult.trackingUrl}` : orderCreatedResult.trackingUrl}
                   </div>
                 </div>

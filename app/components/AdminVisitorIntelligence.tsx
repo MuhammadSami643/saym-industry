@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronDownIcon, ArrowRightIcon } from './AdminIcons';
 
 export interface PageVisit {
   path: string;
@@ -18,6 +19,13 @@ export interface VisitorSession {
   flag: string;
   device: string;
   deviceType: 'desktop' | 'mobile' | 'tablet';
+  channel?: string;
+  channelLabel?: string;
+  channelIcon?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  referrer?: string;
   pagesVisited: PageVisit[];
   totalDurationSeconds: number;
   downloadedPdf: boolean;
@@ -307,11 +315,41 @@ export default function AdminVisitorIntelligence() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <span style={{ fontSize: '24px' }}>{s.flag}</span>
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                         <span style={{ fontSize: '14px', fontWeight: 800, color: '#ffffff' }}>
                           {s.city}, {s.country}
                         </span>
                         <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>• {s.ip}</span>
+                        {/* Acquisition Channel Badge */}
+                        <span
+                          style={{
+                            fontSize: '11px',
+                            fontWeight: 700,
+                            padding: '2px 8px',
+                            borderRadius: '999px',
+                            background: s.channel?.includes('google')
+                              ? 'rgba(0, 229, 153, 0.12)'
+                              : s.channel?.includes('linkedin')
+                              ? 'rgba(168, 85, 247, 0.15)'
+                              : s.channel?.includes('insta')
+                              ? 'rgba(251, 191, 36, 0.15)'
+                              : 'rgba(56, 189, 248, 0.12)',
+                            color: s.channel?.includes('google')
+                              ? '#00e599'
+                              : s.channel?.includes('linkedin')
+                              ? '#c084fc'
+                              : s.channel?.includes('insta')
+                              ? '#fbbf24'
+                              : '#38bdf8',
+                            border: '1px solid rgba(255, 255, 255, 0.08)',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                          }}
+                        >
+                          <span>{s.channelIcon || '💬'}</span>
+                          <span>{s.channelLabel || 'Direct / WhatsApp'}</span>
+                        </span>
                       </div>
                       <span style={{ fontSize: '12px', color: '#94a3b8' }}>
                         {s.device} &bull; <strong style={{ color: '#cbd5e1' }}>{s.lastActive}</strong>
@@ -349,9 +387,15 @@ export default function AdminVisitorIntelligence() {
                     )}
 
                     {/* Expand Arrow Affordance */}
-                    <span style={{ fontSize: '11px', color: isExpanded ? '#00e599' : '#64748b', transition: 'transform 0.2s ease', transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)', marginLeft: '4px' }}>
-                      ▼
-                    </span>
+                    <ChevronDownIcon
+                      size={14}
+                      style={{
+                        color: isExpanded ? '#00e599' : '#64748b',
+                        transition: 'transform 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+                        transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                        marginLeft: '4px',
+                      }}
+                    />
                   </div>
                 </div>
 
@@ -364,7 +408,7 @@ export default function AdminVisitorIntelligence() {
                         {p.title} <strong style={{ color: '#00e599', fontSize: '10.5px' }}>({p.durationSeconds}s)</strong>
                       </span>
                       {pIdx < s.pagesVisited.length - 1 && (
-                        <span style={{ color: '#475569', fontSize: '11px' }}>&rarr;</span>
+                        <ArrowRightIcon size={11} style={{ color: '#475569' }} />
                       )}
                     </React.Fragment>
                   ))}
@@ -380,6 +424,11 @@ export default function AdminVisitorIntelligence() {
                   >
                     <div style={{ fontSize: '12.5px', color: '#94a3b8', maxWidth: '650px', lineHeight: 1.5 }}>
                       <strong style={{ color: '#ffffff' }}>Buyer Intelligence:</strong> {s.downloadedPdf ? 'High-intent buyer downloaded official product catalog. Highly recommended to initiate WhatsApp outreach or target with low MOQ follow-up.' : 'Browsed manufacturing pages but exited before submitting tech pack. Consider highlighting Free Sample Program.'}
+                      {(s.referrer || s.utmSource) && (
+                        <div style={{ marginTop: '6px', fontSize: '11.5px', color: '#64748b' }}>
+                          <span style={{ color: '#94a3b8', fontWeight: 600 }}>Acquisition Origin:</span> {s.channelLabel || s.channel} {s.referrer ? `• Referrer: ${s.referrer}` : ''} {s.utmSource ? `• UTM Source: ${s.utmSource}` : ''} {s.utmCampaign ? `• Campaign: ${s.utmCampaign}` : ''}
+                        </div>
+                      )}
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -419,12 +468,18 @@ export default function AdminVisitorIntelligence() {
           })}
         </AnimatePresence>
 
-        {/* Empty State when 0 filtered sessions */}
+        {/* Empty State when 0 filtered sessions or no visitors yet */}
         {filteredSessions.length === 0 && (
           <div style={{ textAlign: 'center', padding: '36px 20px', background: 'rgba(255, 255, 255, 0.02)', borderRadius: '12px', border: '1px dashed rgba(255, 255, 255, 0.08)', color: '#94a3b8' }}>
-            <span style={{ fontSize: '26px', display: 'block', marginBottom: '8px' }}>🔍</span>
-            <div style={{ fontWeight: 800, color: '#ffffff', fontSize: '14px' }}>No visitor sessions match this filter</div>
-            <div style={{ fontSize: '12px', marginTop: '4px', color: '#64748b' }}>Switch back to &quot;All Visitors&quot; to review the complete live buyer activity.</div>
+            <span style={{ fontSize: '26px', display: 'block', marginBottom: '8px' }}>📡</span>
+            <div style={{ fontWeight: 800, color: '#ffffff', fontSize: '14px' }}>
+              {sessions.length === 0 ? 'Standby for Live Visitor Traffic' : 'No visitor sessions match this filter'}
+            </div>
+            <div style={{ fontSize: '12px', marginTop: '4px', color: '#64748b' }}>
+              {sessions.length === 0
+                ? 'Buyer sessions across international markets will appear here in real-time as visitors explore your site.'
+                : 'Switch back to "All Visitors" to review the complete live buyer activity.'}
+            </div>
           </div>
         )}
       </div>

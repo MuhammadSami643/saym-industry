@@ -19,6 +19,13 @@ export interface VisitorSession {
   flag: string;
   device: string;
   deviceType: 'desktop' | 'mobile' | 'tablet';
+  channel?: string;
+  channelLabel?: string;
+  channelIcon?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  referrer?: string;
   pagesVisited: PageVisit[];
   totalDurationSeconds: number;
   downloadedPdf: boolean;
@@ -61,6 +68,43 @@ export async function GET() {
   const dropOffRate = total > 0 ? ((droppedOff / total) * 100).toFixed(1) : '0';
   const conversionRate = total > 0 ? ((converted / total) * 100).toFixed(1) : '0';
 
+  // Calculate dynamic channel distribution from actual sessions
+  const channelTotals: Record<string, { count: number; name: string; icon: string; color: string; desc: string }> = {
+    google: { count: 0, name: 'Google Organic Search (B2B SEO)', icon: '🔍', color: '#00e599', desc: 'Ranked for "custom hoodie manufacturer", "sports apparel sialkot"' },
+    whatsapp: { count: 0, name: 'Direct WhatsApp & RFQ Clicks', icon: '💬', color: '#38bdf8', desc: 'Direct buyer tech packs & WhatsApp consultations' },
+    instagram: { count: 0, name: 'Instagram & Sialkot Reels', icon: '📸', color: '#fbbf24', desc: 'Behind-the-scenes factory craftsmanship & embroidery reels' },
+    linkedin: { count: 0, name: 'LinkedIn B2B Sourcing Network', icon: '💼', color: '#a855f7', desc: 'Brand procurement managers & sourcing directors' },
+    direct: { count: 0, name: 'Direct Factory URL & Bookmarks', icon: '🌐', color: '#34d399', desc: 'Returning apparel brand sourcing agents' },
+  };
+
+  sessions.forEach(s => {
+    const ch = (s.channel || 'direct').toLowerCase();
+    if (ch.includes('google')) {
+      channelTotals.google.count++;
+    } else if (ch.includes('insta')) {
+      channelTotals.instagram.count++;
+    } else if (ch.includes('linkedin')) {
+      channelTotals.linkedin.count++;
+    } else if (ch.includes('wa') || ch.includes('whatsapp')) {
+      channelTotals.whatsapp.count++;
+    } else {
+      channelTotals.direct.count++;
+    }
+  });
+
+  const totalSessionsCount = sessions.length || 1;
+  const acquisitionChannels = Object.entries(channelTotals)
+    .map(([key, data]) => ({
+      key,
+      name: data.name,
+      icon: data.icon,
+      color: data.color,
+      desc: data.desc,
+      visits: data.count,
+      share: Math.round((data.count / totalSessionsCount) * 100),
+    }))
+    .sort((a, b) => b.visits - a.visits);
+
   return NextResponse.json({
     metrics: {
       totalVisitors: total,
@@ -69,8 +113,9 @@ export async function GET() {
       highIntentPdfDrop,
       dropOffRate: `${dropOffRate}%`,
       conversionRate: `${conversionRate}%`,
-      liveOnlineNow: 3,
+      liveOnlineNow: sessions.filter(s => s.status === 'active' || (Date.now() - s.timestamp < 1000 * 60 * 15)).length,
     },
+    acquisitionChannels,
     sessions,
   });
 }
@@ -97,6 +142,14 @@ export async function POST(req: Request) {
           });
         }
       }
+      if (body.channel && !current.channel) current.channel = body.channel;
+      if (body.channelLabel && !current.channelLabel) current.channelLabel = body.channelLabel;
+      if (body.channelIcon && !current.channelIcon) current.channelIcon = body.channelIcon;
+      if (body.utmSource && !current.utmSource) current.utmSource = body.utmSource;
+      if (body.utmMedium && !current.utmMedium) current.utmMedium = body.utmMedium;
+      if (body.utmCampaign && !current.utmCampaign) current.utmCampaign = body.utmCampaign;
+      if (body.referrer && !current.referrer) current.referrer = body.referrer;
+
       if (body.downloadedPdf) current.downloadedPdf = true;
       if (body.clickedWhatsApp) current.clickedWhatsApp = true;
       if (body.formSubmitted) {
@@ -120,6 +173,13 @@ export async function POST(req: Request) {
         flag: body.flag || '🇺🇸',
         device: body.device || 'Desktop • Chrome',
         deviceType: body.deviceType || 'desktop',
+        channel: body.channel || 'direct',
+        channelLabel: body.channelLabel || 'Direct WhatsApp & RFQ Clicks',
+        channelIcon: body.channelIcon || '💬',
+        utmSource: body.utmSource,
+        utmMedium: body.utmMedium,
+        utmCampaign: body.utmCampaign,
+        referrer: body.referrer,
         pagesVisited: [
           {
             path: body.page || '/',

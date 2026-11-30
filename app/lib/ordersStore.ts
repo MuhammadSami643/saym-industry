@@ -32,166 +32,7 @@ export interface OrderRecord {
 const DATA_DIR = path.join(process.cwd(), 'data');
 const ORDERS_FILE = path.join(DATA_DIR, 'production_orders.json');
 
-export const DEFAULT_PRODUCTION_ORDERS: Record<string, OrderRecord> = {
-  'BRE-2026-9014': {
-    orderId: 'BRE-2026-9014',
-    clientName: 'Liam Carter',
-    brand: 'Vanguard Streetwear LLC',
-    country: 'United States (Los Angeles, CA)',
-    item: '450 GSM Heavy French Terry Boxy Hoodies',
-    quantity: '600 pcs (Black, Vintage Grey, Forest Green)',
-    fabricSpec: '100% Combed Ringspun Cotton French Terry, Pre-Shrunk',
-    targetDispatch: 'November 18, 2026',
-    estimatedRemainingTime: '3-4 Working Days to Air Cargo Departure',
-    carrier: 'DHL Express Worldwide Air Cargo',
-    trackingNumber: 'DHL-PK-9821449012',
-    overallStatus: 'Steam Pressing',
-    milestones: [
-      {
-        stage: '01',
-        title: 'Tech Pack & Pre-Production Swatch Approved',
-        desc: 'Lab dips approved, sizing graded across XS to 3XL.',
-        completed: true,
-        active: false,
-        date: 'Oct 28, 2026',
-        estimatedDuration: '3 Business Days'
-      },
-      {
-        stage: '02',
-        title: 'Fabric Knitting, Dyeing & Precision Cutting',
-        desc: 'Custom combed yarn knitted and laser cut to CAD specifications.',
-        completed: true,
-        active: false,
-        date: 'Nov 03, 2026',
-        estimatedDuration: '5 Business Days'
-      },
-      {
-        stage: '03',
-        title: 'Industrial Stitching & 3D Puff Screen Print',
-        desc: 'Flatlock reinforced seam assembly & high-density chest print.',
-        completed: true,
-        active: false,
-        date: 'Nov 10, 2026',
-        estimatedDuration: '6 Business Days'
-      },
-      {
-        stage: '04',
-        title: 'AQL 2.5 Quality Inspection & Seam Strength Audit',
-        desc: 'Dimensional checks, thread trimming and wash-fastness testing passed 100%.',
-        completed: true,
-        active: false,
-        date: 'Nov 13, 2026',
-        estimatedDuration: '2 Business Days'
-      },
-      {
-        stage: '05',
-        title: 'Industrial Steam Pressing',
-        desc: 'Heavy vacuum steam ironing, crease removal, thread cleanup and fabric shape stabilization.',
-        completed: false,
-        active: true,
-        date: 'In Progress (Nov 14-15)',
-        estimatedDuration: '24-48 Hours'
-      },
-      {
-        stage: '06',
-        title: 'Custom Retail Packaging',
-        desc: 'Woven neck label verification, hangtag barcode attachment, individual frosted biodegradable zipper polybagging and export master carton sealing.',
-        completed: false,
-        active: false,
-        date: 'Scheduled (Nov 16-17)',
-        estimatedDuration: '24 Hours'
-      },
-      {
-        stage: '07',
-        title: 'Export Customs Clearance & Air Dispatch',
-        desc: 'Sialkot Dry Port customs clearance to DHL Hub & Air Bill of Lading departure.',
-        completed: false,
-        active: false,
-        date: 'Est. Nov 18, 2026',
-        estimatedDuration: '1-2 Days'
-      }
-    ]
-  },
-  'BRE-SAMPLE-104': {
-    orderId: 'BRE-SAMPLE-104',
-    clientName: 'Sophie Bennett',
-    brand: 'Aura Athletics',
-    country: 'United Kingdom (London)',
-    item: 'Seamless High-Waist Scrunch Leggings & Sports Bra Set',
-    quantity: '4 Sets (Prototyping & Fit Verification)',
-    fabricSpec: '75% Micro-Nylon / 25% Spandex, 4-Way Stretch Compression',
-    targetDispatch: 'November 12, 2026',
-    estimatedRemainingTime: 'Completed & Dispatched via Air Express',
-    carrier: 'FedEx Priority Express',
-    trackingNumber: 'FDX-8730991204-GB',
-    overallStatus: 'Dispatched',
-    milestones: [
-      {
-        stage: '01',
-        title: 'Sample Pattern Drafting',
-        desc: 'Digitized grading created from buyer specs.',
-        completed: true,
-        active: false,
-        date: 'Nov 02, 2026',
-        estimatedDuration: '24-48 Hours'
-      },
-      {
-        stage: '02',
-        title: 'Seamless Circular Knitting',
-        desc: 'Santoni seamless machine knitting completed.',
-        completed: true,
-        active: false,
-        date: 'Nov 05, 2026',
-        estimatedDuration: '48 Hours'
-      },
-      {
-        stage: '03',
-        title: 'Heat Seal Logo Transfer & Assembly',
-        desc: 'Matte silicone reflective branding applied.',
-        completed: true,
-        active: false,
-        date: 'Nov 08, 2026',
-        estimatedDuration: '24 Hours'
-      },
-      {
-        stage: '04',
-        title: 'AQL Fit & Elasticity Verification',
-        desc: 'Squat-test and recovery elasticity passed 100%.',
-        completed: true,
-        active: false,
-        date: 'Nov 09, 2026',
-        estimatedDuration: '24 Hours'
-      },
-      {
-        stage: '05',
-        title: 'Industrial Steam Pressing',
-        desc: 'Crease removal and fabric stabilization.',
-        completed: true,
-        active: false,
-        date: 'Nov 10, 2026',
-        estimatedDuration: '12 Hours'
-      },
-      {
-        stage: '06',
-        title: 'Custom Retail Packaging',
-        desc: 'Individual barcoded packaging & hangtag attached.',
-        completed: true,
-        active: false,
-        date: 'Nov 10, 2026',
-        estimatedDuration: '12 Hours'
-      },
-      {
-        stage: '07',
-        title: 'Sample Dispatched via FedEx Priority',
-        desc: 'In transit to Heathrow International Airport.',
-        completed: true,
-        active: false,
-        date: 'Nov 11, 2026',
-        estimatedDuration: '3-4 Days Global'
-      }
-    ]
-  }
-};
+export const DEFAULT_PRODUCTION_ORDERS: Record<string, OrderRecord> = {};
 
 function ensureOrdersFileExists() {
   try {
@@ -347,4 +188,66 @@ export function createProductionOrderFromInquiry(payload: {
   }
 
   return record;
+}
+
+export function updateProductionOrderStage(
+  orderId: string,
+  newStage: OrderRecord['overallStatus']
+): OrderRecord | null {
+  ensureOrdersFileExists();
+  const all = getAllProductionOrders();
+  const normalizedId = orderId.trim().toUpperCase();
+  const order = all[normalizedId];
+  if (!order) return null;
+
+  order.overallStatus = newStage;
+  const STAGES_LIST: OrderRecord['overallStatus'][] = [
+    'Tech Pack',
+    'Cutting',
+    'Stitching & Branding',
+    'Quality Control',
+    'Steam Pressing',
+    'Packaging',
+    'Dispatched'
+  ];
+  const stageIndex = STAGES_LIST.indexOf(newStage);
+
+  const todayStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+  order.milestones.forEach((m, idx) => {
+    if (idx < stageIndex) {
+      m.completed = true;
+      m.active = false;
+      if (m.date === 'Scheduled' || m.date.startsWith('In Progress')) {
+        m.date = 'Completed';
+      }
+    } else if (idx === stageIndex) {
+      m.completed = false;
+      m.active = true;
+      m.date = `In Progress (${todayStr})`;
+    } else {
+      m.completed = false;
+      m.active = false;
+      m.date = 'Scheduled';
+    }
+  });
+
+  if (newStage === 'Dispatched') {
+    order.estimatedRemainingTime = 'Dispatched via Air Courier / On Way';
+    const lastM = order.milestones[order.milestones.length - 1];
+    if (lastM) {
+      lastM.completed = true;
+      lastM.active = false;
+      lastM.date = `Dispatched (${todayStr})`;
+    }
+  }
+
+  all[normalizedId] = order;
+  try {
+    fs.writeFileSync(ORDERS_FILE, JSON.stringify(all, null, 2), 'utf-8');
+  } catch (fsErr) {
+    console.error('[OrdersStore] Error updating order stage:', fsErr);
+  }
+
+  return order;
 }

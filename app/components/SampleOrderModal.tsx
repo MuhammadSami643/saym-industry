@@ -141,6 +141,22 @@ Total Sample & Courier Estimate: $${totalUsd} USD (${currency.code})
 *Guaranteed 100% Refundable on Bulk Production (50+ pcs)*
 `;
 
+      let trackingInfo: any = {};
+      if (typeof window !== 'undefined') {
+        try {
+          const stored = sessionStorage.getItem('bre_vis_channel');
+          const sess = sessionStorage.getItem('bre_vis_session');
+          const parsed = stored ? JSON.parse(stored) : {};
+          trackingInfo = {
+            channel: parsed.label || parsed.channel,
+            utmSource: parsed.utmSource,
+            utmCampaign: parsed.utmCampaign,
+            referrer: parsed.referrer,
+            sessionId: sess,
+          };
+        } catch {}
+      }
+
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -152,6 +168,7 @@ Total Sample & Courier Estimate: $${totalUsd} USD (${currency.code})
           country,
           subject: `⚡ Physical Sample Order: ${garmentName} (${sampleType.toUpperCase()})`,
           details: formattedDetails,
+          ...trackingInfo,
         }),
       });
 
@@ -670,7 +687,7 @@ Total Sample & Courier Estimate: $${totalUsd} USD (${currency.code})
                         value={buyerName}
                         onChange={(e) => setBuyerName(e.target.value)}
                         required
-                        placeholder="John Doe"
+                        placeholder="Enter your full name"
                         style={{
                           width: '100%',
                           padding: '10px 14px',

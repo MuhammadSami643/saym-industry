@@ -15,7 +15,7 @@ export const metadata: Metadata = {
         title: "Apparel Factory Capabilities Sialkot | Bin Rasool Enterprises",
         description: "60,000+ pcs monthly apparel production, AQL 2.5 quality control, 4-needle flatlock stitching and custom private label packaging.",
         url: "/manufacturing-process",
-        images: [{ url: "/images/site/1776603661_home-hero-slider-image-1.webp", width: 1200, height: 630 }],
+        images: [{ url: "/images/site/site-og-cover.webp", width: 1200, height: 630 }],
     },
 };
 
@@ -202,7 +202,7 @@ export default function ManufacturingPage() {
 
                             <article className="mfg-workflow-card">
                                 <div className="mfg-workflow-media">
-                                    <img src="/images/site/1776612585_manufacturing-cutting-image.webp" alt="Pattern, Fabric & Cutting Preparation for sportswear manufacturing" />
+                                    <img src="/images/site/process-cutting.webp" alt="Pattern, Fabric & Cutting Preparation for sportswear manufacturing" />
                                 </div>
                                 <div className="mfg-workflow-body">
                                     <div className="mfg-flow-step-bar">
@@ -219,7 +219,7 @@ export default function ManufacturingPage() {
 
                             <article className="mfg-workflow-card">
                                 <div className="mfg-workflow-media">
-                                    <img src="/images/site/1776612585_manufacturing-stitching-image.webp" alt="Stitching & Garment Construction for sportswear manufacturing" />
+                                    <img src="/images/site/process-stitching.webp" alt="Stitching & Garment Construction for sportswear manufacturing" />
                                 </div>
                                 <div className="mfg-workflow-body">
                                     <div className="mfg-flow-step-bar">
@@ -236,7 +236,7 @@ export default function ManufacturingPage() {
 
                             <article className="mfg-workflow-card">
                                 <div className="mfg-workflow-media">
-                                    <img src="/images/site/1776612585_manufacturing-checking-image.webp" alt="Inline Checking & Quality Review for sportswear manufacturing" />
+                                    <img src="/images/site/process-quality-checking.webp" alt="Inline Checking & Quality Review for sportswear manufacturing" />
                                 </div>
                                 <div className="mfg-workflow-body">
                                     <div className="mfg-flow-step-bar">
@@ -253,7 +253,7 @@ export default function ManufacturingPage() {
 
                             <article className="mfg-workflow-card">
                                 <div className="mfg-workflow-media">
-                                    <img src="/images/site/1776612585_manufacturing-packing-image.webp" alt="Finishing, Packing & Export Readiness for sportswear manufacturing" />
+                                    <img src="/images/site/process-packing-export.webp" alt="Finishing, Packing & Export Readiness for sportswear manufacturing" />
                                 </div>
                                 <div className="mfg-workflow-body">
                                     <div className="mfg-flow-step-bar">
