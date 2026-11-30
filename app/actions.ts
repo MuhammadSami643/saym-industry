@@ -1,5 +1,7 @@
 "use server";
 
+import fs from 'fs';
+import path from 'path';
 import { supabase, isSupabaseConfigured } from './lib/supabase';
 import { sendInquiryNotificationEmails } from './lib/mailer';
 import { dispatchWhatsAppAlert } from './lib/whatsapp';
@@ -270,9 +272,26 @@ const DEFAULT_PRODUCTS: Product[] = [
   }
 ];
 
+function getCatalogProducts(): Product[] {
+  try {
+    const filePath = path.join(process.cwd(), 'data', 'catalog_products.json');
+    if (fs.existsSync(filePath)) {
+      const raw = fs.readFileSync(filePath, 'utf8');
+      const list = JSON.parse(raw);
+      if (Array.isArray(list) && list.length > 0) {
+        return list as Product[];
+      }
+    }
+  } catch (err) {
+    console.warn('[getProducts] Could not read catalog_products.json, falling back', err);
+  }
+  return DEFAULT_PRODUCTS;
+}
+
 export async function getProducts(): Promise<Product[]> {
+  const catalogList = getCatalogProducts();
   if (!isSupabaseConfigured) {
-    return DEFAULT_PRODUCTS;
+    return catalogList;
   }
 
   try {
@@ -282,12 +301,12 @@ export async function getProducts(): Promise<Product[]> {
       .order('created_at', { ascending: false });
 
     if (error || !data || data.length === 0) {
-      return DEFAULT_PRODUCTS;
+      return catalogList;
     }
 
     return data as Product[];
   } catch {
-    return DEFAULT_PRODUCTS;
+    return catalogList;
   }
 }
 

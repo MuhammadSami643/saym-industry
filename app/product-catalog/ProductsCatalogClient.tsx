@@ -155,7 +155,7 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
         </div>
       </div>
 
-      {/* Clean Minimal Product Grid */}
+      {/* Clean Minimal Product Grid: 4 in one row */}
       {filteredProducts.length === 0 ? (
         <div
           style={{
@@ -180,24 +180,11 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
           </button>
         </div>
       ) : (
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-            gap: '24px',
-          }}
-        >
+        <div className="catalog-products-grid">
           {filteredProducts.map((p) => (
             <div
               key={p.id || p.name}
-              style={{
-                borderRadius: '8px',
-                border: '1px solid #e2e8f0',
-                background: '#ffffff',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-              }}
+              className="catalog-item-card"
             >
               {/* Image Container: Clean 1:1 Square */}
               <div
@@ -213,7 +200,8 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
                   src={p.image_url || '/images/products/1780565647_slim-fit-gym-joggers.webp'}
                   alt={p.name}
                   loading="lazy"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  decoding="async"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
               </div>
 
@@ -221,8 +209,8 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
               <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
                 <span
                   style={{
-                    fontSize: '11.5px',
-                    fontWeight: 700,
+                    fontSize: '11px',
+                    fontWeight: 800,
                     textTransform: 'uppercase',
                     letterSpacing: '0.06em',
                     color: '#9a3412',
@@ -234,7 +222,7 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
 
                 <h3
                   style={{
-                    fontSize: '16px',
+                    fontSize: '15px',
                     fontWeight: 800,
                     margin: '0 0 8px',
                     color: '#0f172a',
@@ -246,10 +234,10 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
 
                 <p
                   style={{
-                    fontSize: '13px',
+                    fontSize: '12.5px',
                     color: '#475569',
                     margin: '0 0 16px',
-                    lineHeight: 1.55,
+                    lineHeight: 1.5,
                     flexGrow: 1,
                   }}
                 >
@@ -266,8 +254,8 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: '6px',
-                    padding: '10px 14px',
-                    fontSize: '13px',
+                    padding: '9px 12px',
+                    fontSize: '12.5px',
                     fontWeight: 700,
                     cursor: 'pointer',
                     display: 'inline-flex',
@@ -278,7 +266,7 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
                   }}
                 >
                   <span>Inquire This Style</span>
-                  <ArrowRightIcon size={13} />
+                  <ArrowRightIcon size={12} />
                 </button>
               </div>
             </div>
