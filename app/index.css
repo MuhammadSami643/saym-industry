@@ -1230,6 +1230,18 @@ a.trust-card:first-child .muted {
 
 .category-card-body .card-action {
   margin-top: auto;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--brand-orange, #f3a626);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.category-card:hover .card-action {
+  color: var(--brand-orange-hover, #9a3412);
+  gap: 8px;
 }
 
 .dark-section {

@@ -190,7 +190,7 @@ export default async function Home() {
                         ))}
                       </div>
                     )}
-                    <span className="card-action" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', lineHeight: 1 }}>
+                    <span className="card-action" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', lineHeight: 1, color: 'var(--brand-orange, #f3a626)', fontWeight: 600 }}>
                       <span>{cat.action_text || `Explore ${cat.title}`}</span>
                       <ArrowRightIcon size={13} />
                     </span>

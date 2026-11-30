@@ -237,8 +237,8 @@ export default async function AboutPage() {
                                     gap: '6px',
                                     lineHeight: 1,
                                     marginTop: 'auto',
-                                    color: 'var(--brand-orange-dark, #c57608)',
-                                    fontWeight: 700,
+                                    color: 'var(--brand-orange, #f3a626)',
+                                    fontWeight: 600,
                                     fontSize: '13.5px',
                                   }}
                                 >
