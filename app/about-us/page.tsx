@@ -93,7 +93,7 @@ export default async function AboutPage() {
             {/* 2. Who We Are */}
               <section className="section about-band" style={{ padding: '52px 0' }}>
                 <div className="container content">
-                    <div className="about-split" style={{ gridTemplateColumns: 'minmax(0, 0.85fr) minmax(0, 1.15fr)', gap: '48px', alignItems: 'center' }}>
+                    <div className="about-split">
                       <div>
                         <span className="about-section-label">Who We Are</span>
                         <h2 style={{ margin: '8px 0 12px', fontSize: 'clamp(1.6rem, 2.4vw, 2.2rem)' }}>
@@ -243,7 +243,7 @@ export default async function AboutPage() {
                                   }}
                                 >
                                   <span>{cat.action_text || `Explore ${cat.title}`}</span>
-                                  <ArrowRightIcon size={13} />
+                                  <ArrowRightIcon size={15} />
                                 </span>
                               </div>
                             </a>

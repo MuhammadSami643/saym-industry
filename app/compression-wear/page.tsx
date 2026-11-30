@@ -173,7 +173,7 @@ export default function CompressionWearPage() {
       {/* Section 2: Technical Overview & Craftsmanship */}
       <section className="section" style={{ background: '#f8fafc', padding: '64px 0' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: '40px', alignItems: 'center' }}>
             <div>
               <span className="home-kicker">High-Performance Compression</span>
               <h2 style={{ margin: '8px 0 16px' }}>Engineered Graduated Compression &amp; Thermal Baselayers</h2>

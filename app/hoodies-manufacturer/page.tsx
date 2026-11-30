@@ -170,7 +170,7 @@ export default function HoodiesPage() {
       {/* Craftsmanship Section */}
       <section className="section" style={{ background: 'var(--bg-light)', padding: '64px 0' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: '40px', alignItems: 'center' }}>
             <div>
               <span className="pl-label">Custom Hoodies Craftsmanship</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>

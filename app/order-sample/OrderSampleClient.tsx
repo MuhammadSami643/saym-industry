@@ -238,24 +238,9 @@ ${notes || 'Standard brand sizing and fit.'}
         </div>
       ) : (
         /* The Two-Column Form Layout */
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1.4fr) minmax(0, 1fr)',
-            gap: '40px',
-            alignItems: 'start'
-          }}
-        >
+        <div className="order-sample-layout">
           {/* Left Column: The Form */}
-          <div
-            style={{
-              background: '#ffffff',
-              border: '1px solid #e2e8f0',
-              borderRadius: '16px',
-              padding: '36px',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.04)'
-            }}
-          >
+          <div className="order-sample-card">
             <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a', margin: '0 0 6px' }}>
               Sample Prototype Specifications
             </h2>
@@ -353,7 +338,7 @@ ${notes || 'Standard brand sizing and fit.'}
                 <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
                   4. Sample Quantity Needed
                 </label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
+                <div className="sample-tiers-grid">
                   {[
                     { val: "1 piece", label: "1 Piece Prototype", desc: "Fit & Fabric Check" },
                     { val: "2 pieces", label: "2 Pieces Fit Set", desc: "e.g. Medium & Large" },
@@ -401,7 +386,7 @@ ${notes || 'Standard brand sizing and fit.'}
                 <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
                   6. Custom Branding to Include on Sample
                 </label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
+                <div className="sample-subtiers-grid">
                   {BRANDING_OPTIONS.map(opt => {
                     const isChecked = selectedBranding.includes(opt.id);
                     return (
@@ -442,7 +427,7 @@ ${notes || 'Standard brand sizing and fit.'}
                   7. Buyer &amp; Delivery Shipping Address
                 </h3>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
+                <div className="sample-form-row">
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                       Full Contact Name *
@@ -482,7 +467,7 @@ ${notes || 'Standard brand sizing and fit.'}
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
+                <div className="sample-form-row">
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                       Email Address (For Invoicing &amp; Tracking) *
@@ -523,7 +508,7 @@ ${notes || 'Standard brand sizing and fit.'}
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '16px', marginBottom: '16px' }}>
+                <div className="sample-form-row">
                   <div>
                     <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                       Country *

@@ -122,6 +122,87 @@ const MANUFACTURING_CATEGORIES = [
   },
 ];
 
+const REGIONAL_EXPORT_MARKETS = [
+  {
+    title: "USA Brands",
+    description: "Private label activewear for US fitness brands, DTC labels and Amazon FBA sellers with DDP delivery.",
+    link: "/private-label-activewear-manufacturer-usa",
+    cta: "View USA Page",
+  },
+  {
+    title: "UK Brands",
+    description: "Custom apparel manufacturing for UK streetwear labels, gymwear boutiques and independent fitness brands.",
+    link: "/private-label-activewear-manufacturer-uk",
+    cta: "View UK Page",
+  },
+  {
+    title: "Europe Buyers",
+    description: "Private label activewear for EU brands, apparel importers and multi-country wholesale distribution networks.",
+    link: "/private-label-activewear-manufacturer-europe",
+    cta: "View Europe Page",
+  },
+  {
+    title: "German Brands",
+    description: "Precision-engineered sportswear and technical gym apparel complying with strict German DIN/OEKO-TEX standards.",
+    link: "/private-label-activewear-manufacturer-germany",
+    cta: "View Germany Page",
+  },
+  {
+    title: "French Brands",
+    description: "Premium athleisure, compression wear and custom cut & sew for Parisian fashion boutiques and fitness labels.",
+    link: "/private-label-activewear-manufacturer-france",
+    cta: "View France Page",
+  },
+  {
+    title: "Netherlands Importers",
+    description: "Extended tall inseam activewear and cycling apparel for Dutch importers and Amsterdam fitness brands.",
+    link: "/private-label-activewear-manufacturer-netherlands",
+    cta: "View Netherlands Page",
+  },
+  {
+    title: "Italian Brands & Boutiques",
+    description: "Luxury sportswear, seamless activewear and bespoke Italian sizing for high-end boutique fitness labels.",
+    link: "/private-label-activewear-manufacturer-italy",
+    cta: "View Italy Page",
+  },
+  {
+    title: "Spanish Sports Labels",
+    description: "Breathable moisture-wicking sportswear and training kits for Spanish athletic clubs and gym chains.",
+    link: "/private-label-activewear-manufacturer-spain",
+    cta: "View Spain Page",
+  },
+  {
+    title: "Australia Brands",
+    description: "UPF 50+ sun protection activewear, moisture-wicking gym apparel for Sydney, Melbourne & Brisbane.",
+    link: "/private-label-activewear-manufacturer-australia",
+    cta: "View Australia Page",
+  },
+  {
+    title: "New Zealand Brands",
+    description: "Thermal all-weather athletic wear, merino blends and rugby teamwear for Auckland, Wellington & Christchurch.",
+    link: "/private-label-activewear-manufacturer-new-zealand",
+    cta: "View New Zealand Page",
+  },
+  {
+    title: "South African Brands",
+    description: "Rugged gymwear, rugby apparel and outdoor activewear for South African brands and fitness distributors.",
+    link: "/private-label-activewear-manufacturer-south-africa",
+    cta: "View South Africa Page",
+  },
+  {
+    title: "Startup Brands",
+    description: "Accessible 50-piece low MOQ manufacturing, CAD tech pack support and starter sampling for emerging creators.",
+    link: "/activewear-manufacturer-for-startups",
+    cta: "View Startup Page",
+  },
+  {
+    title: "Worldwide & Custom Export",
+    description: "Direct air freight & sea container shipping to Canada, UAE, Saudi Arabia and 40+ countries worldwide.",
+    link: "/order-sample",
+    cta: "Request Global Sample",
+  },
+];
+
 export default function PrivateLabelPage() {
   const faqs = getFaqsForPage('private-label');
 
@@ -403,13 +484,13 @@ export default function PrivateLabelPage() {
           <div className="pl-category-grid">
             {MANUFACTURING_CATEGORIES.map((cat, idx) => (
               <Link key={idx} className="pl-category" href={cat.link}>
-                <div style={{ borderRadius: '10px', overflow: 'hidden', height: '200px', marginBottom: '18px', background: '#f1f5f9' }}>
+                <div style={{ borderRadius: '10px', overflow: 'hidden', width: '100%', aspectRatio: '3 / 2', marginBottom: '18px', background: '#f1f5f9', position: 'relative' }}>
                   <img
                     src={cat.image}
                     alt={cat.title}
                     loading="lazy"
                     decoding="async"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block', transition: 'transform 0.4s ease' }}
                   />
                 </div>
                 <h3>{cat.title}</h3>
@@ -432,9 +513,9 @@ export default function PrivateLabelPage() {
                     </span>
                   ))}
                 </div>
-                <span className="category-mfg-link" style={{ marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--brand-orange, #f3a626)', fontWeight: 700, fontSize: '13.5px' }}>
+                <span className="category-mfg-link" style={{ marginTop: 'auto' }}>
                   <span>{cat.cta}</span>
-                  <ArrowRightIcon size={13} />
+                  <ArrowRightIcon size={15} />
                 </span>
               </Link>
             ))}
@@ -475,36 +556,16 @@ export default function PrivateLabelPage() {
           </p>
 
           <div className="pl-category-grid">
-            <Link className="pl-category" href="/private-label-activewear-manufacturer-usa">
-              <h3>USA Brands</h3>
-              <p className="muted">Private label activewear for US fitness brands, DTC labels and Amazon sellers.</p>
-              <span className="category-mfg-link"><span>View USA Page</span><ArrowRightIcon size={13} /></span>
-            </Link>
-            <Link className="pl-category" href="/private-label-activewear-manufacturer-uk">
-              <h3>UK Brands</h3>
-              <p className="muted">Private label activewear for UK fitness brands and online sellers.</p>
-              <span className="category-mfg-link"><span>View UK Page</span><ArrowRightIcon size={13} /></span>
-            </Link>
-            <Link className="pl-category" href="/private-label-activewear-manufacturer-europe">
-              <h3>Europe Buyers</h3>
-              <p className="muted">Private label activewear for EU brands, importers and multi-country distribution buyers.</p>
-              <span className="category-mfg-link"><span>View Europe Page</span><ArrowRightIcon size={13} /></span>
-            </Link>
-            <Link className="pl-category" href="/private-label-activewear-manufacturer-australia">
-              <h3>Australia &amp; NZ Brands</h3>
-              <p className="muted">UPF 50+ sun protection activewear, moisture-wicking gym apparel for Sydney, Melbourne &amp; Brisbane.</p>
-              <span className="category-mfg-link"><span>View Australia Page</span><ArrowRightIcon size={13} /></span>
-            </Link>
-            <Link className="pl-category" href="/private-label-activewear-manufacturer-germany">
-              <h3>German Brands</h3>
-              <p className="muted">Private label activewear for German fitness brands and EU importers.</p>
-              <span className="category-mfg-link"><span>View Germany Page</span><ArrowRightIcon size={13} /></span>
-            </Link>
-            <Link className="pl-category" href="/activewear-manufacturer-for-startups">
-              <h3>Startup Brands</h3>
-              <p className="muted">Low MOQ activewear manufacturing for startup fitness brands and influencers.</p>
-              <span className="category-mfg-link"><span>View Startup Page</span><ArrowRightIcon size={13} /></span>
-            </Link>
+            {REGIONAL_EXPORT_MARKETS.map((market) => (
+              <Link key={market.link} className="pl-category" href={market.link}>
+                <h3>{market.title}</h3>
+                <p className="muted">{market.description}</p>
+                <span className="category-mfg-link">
+                  <span>{market.cta}</span>
+                  <ArrowRightIcon size={15} />
+                </span>
+              </Link>
+            ))}
           </div>
 
           <div style={{ marginTop: '36px' }}>

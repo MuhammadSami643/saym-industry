@@ -82,7 +82,7 @@ export default function Navbar() {
   // Window resize resets mobile menu
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 960) {
+      if (window.innerWidth > 1024) {
         setMobileOpen(false);
         setOpenDropdown(null);
       }
@@ -91,9 +91,21 @@ export default function Navbar() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
   // Hover handlers with debounce
   const handleMouseEnter = (name: string) => {
-    if (window.innerWidth <= 960) return; // On mobile, strictly click-based
+    if (window.innerWidth <= 1024) return; // On mobile, strictly click-based
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
     }
@@ -101,7 +113,7 @@ export default function Navbar() {
   };
 
   const handleMouseLeave = () => {
-    if (window.innerWidth <= 960) return;
+    if (window.innerWidth <= 1024) return;
     hoverTimeoutRef.current = setTimeout(() => {
       setOpenDropdown(null);
     }, 180);
@@ -135,13 +147,13 @@ export default function Navbar() {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '12px',
+                gap: '10px',
                 textDecoration: 'none',
-                flexShrink: 0,
+                minWidth: 0,
               }}
             >
-              <BrandLogo size={44} />
-              <div style={{ lineHeight: 1.15, flexShrink: 0 }}>
+              <BrandLogo size={38} />
+              <div style={{ lineHeight: 1.15, minWidth: 0 }}>
                 <div className="nav-brand-title">Bin Rasool Enterprises</div>
                 <div className="nav-brand-sub">Sialkot &bull; Custom Manufacturer</div>
               </div>
@@ -150,16 +162,6 @@ export default function Navbar() {
 
           {/* Navigation Links */}
           <div className="nav-center">
-            {/* Mobile Toggle Button */}
-            <button
-              className="mobile-toggle"
-              aria-label="Toggle navigation"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              type="button"
-            >
-              <span></span>
-            </button>
-
             <nav className={`site-nav ${mobileOpen ? 'is-active' : ''}`}>
               {/* Company Dropdown */}
               <div
@@ -197,7 +199,7 @@ export default function Navbar() {
                 >
                   Factory Units <ChevronDownIcon />
                 </button>
-                <div className="dropdown-menu dropdown-menu-wide" style={{ minWidth: '300px' }}>
+                <div className="dropdown-menu dropdown-menu-wide">
                   <div style={{ padding: '6px 16px 4px', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--brand-orange-dark, #c2410c)' }}>
                     Specialized Manufacturing Plants
                   </div>
@@ -284,6 +286,17 @@ export default function Navbar() {
             <Link href="/contact-us" className="btn btn-primary" style={{ padding: '8px 16px', fontSize: '13px', minHeight: '38px', whiteSpace: 'nowrap' }}>
               Request a Quote
             </Link>
+
+            {/* Mobile Hamburger Toggle Button */}
+            <button
+              className={`mobile-toggle ${mobileOpen ? 'is-active' : ''}`}
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen(!mobileOpen)}
+              type="button"
+            >
+              <span></span>
+            </button>
           </div>
         </div>
       </div>

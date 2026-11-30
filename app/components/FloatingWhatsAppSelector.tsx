@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { WhatsAppIcon, ArrowRightIcon } from './AdminIcons';
 
 interface CategoryOption {
@@ -211,6 +211,52 @@ export default function FloatingWhatsAppSelector() {
   const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
   const [techPackNote, setTechPackNote] = useState('');
 
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const countryRef = useRef<HTMLDivElement>(null);
+  const initialScrollYRef = useRef<number>(0);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    initialScrollYRef.current = window.scrollY;
+
+    const handleClickOutside = (e: MouseEvent | TouchEvent) => {
+      const target = e.target as Node;
+      // Close country dropdown if clicked outside of it
+      if (countryRef.current && !countryRef.current.contains(target)) {
+        setIsCountryOpen(false);
+      }
+      // Close the entire drawer if clicked outside of drawer
+      if (drawerRef.current && !drawerRef.current.contains(target)) {
+        setIsOpen(false);
+        setIsCountryOpen(false);
+      }
+    };
+
+    const handleWindowScroll = () => {
+      // If user scrolls page outside by 200px or more, dismiss modal
+      if (Math.abs(window.scrollY - initialScrollYRef.current) >= 200) {
+        setIsOpen(false);
+        setIsCountryOpen(false);
+      }
+    };
+
+    // Small delay ensures the button click opening the modal doesn't immediately trigger close
+    const timer = setTimeout(() => {
+      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('touchstart', handleClickOutside, { passive: true });
+    }, 10);
+
+    window.addEventListener('scroll', handleWindowScroll, { passive: true });
+
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+      window.removeEventListener('scroll', handleWindowScroll);
+    };
+  }, [isOpen]);
+
   const toggleCustomization = (custom: string) => {
     if (selectedCustoms.includes(custom)) {
       setSelectedCustoms(selectedCustoms.filter((c) => c !== custom));
@@ -324,6 +370,7 @@ export default function FloatingWhatsAppSelector() {
       {/* 2. Interactive Quick-Select WhatsApp Drawer Modal */}
       {isOpen && (
         <div
+          ref={drawerRef}
           className="wa-floating-drawer"
           style={{
             background: 'rgba(11, 18, 22, 0.96)',
@@ -554,7 +601,7 @@ export default function FloatingWhatsAppSelector() {
                 <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#94a3b8', marginBottom: '6px' }}>
                   Destination Country
                 </label>
-                <div style={{ position: 'relative', width: '100%' }}>
+                <div ref={countryRef} style={{ position: 'relative', width: '100%' }}>
                   <button
                     type="button"
                     onClick={() => setIsCountryOpen(!isCountryOpen)}

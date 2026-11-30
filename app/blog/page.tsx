@@ -54,7 +54,7 @@ export default function BlogPage() {
               </p>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '26px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: '26px' }}>
               {publishedPosts.map((post) => (
                 <article key={post.slug} className="card clickable-card" style={{ padding: '0', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                   <Link href={`/blog/${post.slug}`} style={{ display: 'block', width: '100%', aspectRatio: '16/9', overflow: 'hidden', background: '#e2e8f0' }}>
@@ -87,9 +87,9 @@ export default function BlogPage() {
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
                       <span style={{ fontSize: '12px', color: '#94a3b8' }}>{post.date}</span>
-                      <Link href={`/blog/${post.slug}`} style={{ fontWeight: 800, color: 'var(--brand-orange-dark)', fontSize: '13px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                      <Link href={`/blog/${post.slug}`} style={{ fontWeight: 800, color: 'var(--brand-orange, #f3a626)', fontSize: '13.5px', display: 'inline-flex', alignItems: 'center', gap: '6px' }} className="blog-card-link">
                         <span>Read Article</span>
-                        <ArrowRightIcon size={13} />
+                        <ArrowRightIcon size={15} />
                       </Link>
                     </div>
                   </div>

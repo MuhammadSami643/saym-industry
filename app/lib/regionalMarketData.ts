@@ -494,8 +494,8 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
   australia: {
     slug: 'private-label-activewear-manufacturer-australia',
     marketName: 'Australia Brands',
-    countryName: 'Australia & New Zealand',
-    badge: 'Australia & New Zealand Export Program • Sialkot Factory',
+    countryName: 'Australia',
+    badge: 'Australia Export Program • Sialkot Factory',
     title: 'Private Label Activewear Manufacturer for Australia Brands',
     description: 'Factory-direct activewear manufacturing for Australian gym wear labels, fitness influencers and outdoor performance brands across Sydney, Melbourne, Brisbane and Perth. Moisture-wicking UPF 50+ fabrics, custom trims and fast DHL air express.',
     keywords: [
@@ -556,6 +556,75 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
       {
         question: "What is your MOQ for Australian startup brands?",
         answer: "Our minimum order quantity starts at just 50 pieces per style, split across standard Australian sizes (XS to 2XL), allowing new labels to launch without massive initial risk."
+      }
+    ]
+  },
+
+  new_zealand: {
+    slug: 'private-label-activewear-manufacturer-new-zealand',
+    marketName: 'New Zealand Brands',
+    countryName: 'New Zealand',
+    badge: 'New Zealand Export Program • Sialkot Factory',
+    title: 'Private Label Activewear Manufacturer for New Zealand Brands',
+    description: 'Factory-direct OEM activewear and technical apparel manufacturing for Kiwi fitness labels, outdoor athleisure brands and gym boutiques across Auckland, Wellington, Christchurch and Queenstown. Thermal merino blends, UPF 50+ fabrics, custom trims and fast DHL air express to New Zealand.',
+    keywords: [
+      'private label activewear manufacturer new zealand',
+      'gym wear manufacturer auckland',
+      'custom activewear wellington',
+      'clothing manufacturer christchurch',
+      'kiwi sportswear manufacturer',
+      'low moq activewear new zealand',
+      'sports clothing supplier nz',
+      'sialkot activewear manufacturer new zealand',
+      'custom rugby apparel manufacturer nz'
+    ],
+    metrics: [
+      { val: '50 Pcs', lbl: 'Accessible Kiwi MOQ' },
+      { val: '7-10 Days', lbl: 'DHL Sample Delivery' },
+      { val: '4-6 Days', lbl: 'Express Air to AKL/WLG' },
+      { val: 'AS/NZS', lbl: 'Australasian Standards Tested' }
+    ],
+    marketFocus: {
+      heading: 'Engineered for New Zealand Outdoor Performance, Climate & Technical Standards',
+      points: [
+        {
+          title: 'All-Weather & Thermal Technical Fabrics',
+          desc: 'High-density micro-poly, thermal merino blends and water-repellent DWR finishes tailored for New Zealand’s shifting maritime weather and active outdoor lifestyles.'
+        },
+        {
+          title: 'Rugby, Netball & High-Impact Teamwear',
+          desc: 'Sublimated interlock jerseys, reinforced flatlock seams and bar-tacked stress points engineered for grassroots rugby clubs, netball leagues and martial arts gyms.'
+        },
+        {
+          title: 'Sustainable & Recycled Performance Fibers',
+          desc: 'OEKO-TEX certified recycled polyester (GRS) and breathable organic blends matching New Zealand’s high eco-conscious consumer standards.'
+        },
+        {
+          title: 'Direct Door-to-Door Delivery to New Zealand',
+          desc: 'Fast customs clearance, GST entry guidance and express DHL courier air freight delivering directly to Auckland, Wellington, Christchurch and Queenstown.'
+        }
+      ]
+    },
+    commercials: {
+      moq: '50 pieces per style/colorway across standard NZ/AU size charts.',
+      sampleLeadTime: '7 to 10 business days dispatched via DHL Express with live tracking.',
+      bulkLeadTime: '3 to 4 weeks following golden sample physical approval.',
+      shippingMode: 'DHL Express Air (4-6 days) or Consolidated Ocean Freight (20-25 days to Port of Auckland / Lyttelton).',
+      paymentTerms: 'Bank Wire (T/T), NZD / USD invoicing options.',
+      compliance: 'AS/NZS 4399, OEKO-TEX Standard 100, ISO 9001 quality management.'
+    },
+    faqs: [
+      {
+        question: "How long does shipping take from Sialkot to New Zealand (Auckland, Wellington, Christchurch)?",
+        answer: "Express air shipments via DHL Express arrive at your doorstep or 3PL in New Zealand within 4 to 6 business days. For bulk sea containers, transit to Ports of Auckland, Tauranga or Lyttelton takes approximately 20 to 25 days."
+      },
+      {
+        question: "What is your MOQ for New Zealand boutique fitness and activewear brands?",
+        answer: "Our minimum order quantity is 50 pieces per style, which can be split across standard Kiwi sizes (XS to 2XL), allowing independent labels to launch collections without heavy inventory risk."
+      },
+      {
+        question: "Do you supply rugby, teamwear, and outdoor fitness apparel for NZ clubs?",
+        answer: "Yes. Sialkot is globally renowned for durable sportswear. We manufacture heavy-duty rugby jerseys, training bibs, gym tracksuits, weather-resistant windbreakers and club merchandise with high-definition sublimation and reinforced stitching."
       }
     ]
   },

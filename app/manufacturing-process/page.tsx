@@ -101,6 +101,57 @@ const MANUFACTURING_FAQS = [
     }
 ];
 
+const MANUFACTURED_CATEGORIES = [
+    {
+        title: "Fitness & Activewear",
+        description: "Squat-proof leggings, seamless sports bras, compression tights, athletic shorts and dry-fit performance workout tees.",
+        image: "/images/categories/custom-fitness-wear-craftsmanship.jpg",
+        link: "/fitness-wear-manufacturer",
+        specs: ["240 GSM Interlock", "4-Needle Flatlock", "Squat-Proof"],
+        cta: "Explore Fitness Manufacturing",
+    },
+    {
+        title: "Sportswear & Teamwear",
+        description: "Sublimated soccer jerseys, basketball uniforms, warm-up tracksuits, athletic jackets and custom club training kits.",
+        image: "/images/categories/custom-sportswear-craftsmanship.jpg",
+        link: "/sportswear-manufacturer",
+        specs: ["Italian Sublimation", "Micro-Mesh Poly", "Reinforced Seams"],
+        cta: "Explore Sports Manufacturing",
+    },
+    {
+        title: "Boxing & Combat Fightwear",
+        description: "Heavy satin boxing trunks, BJJ rash guards, MMA fight shorts, corner walkout robes and combat training accessories.",
+        image: "/images/categories/custom-boxing-gear-craftsmanship.jpg",
+        link: "/boxing-gear-manufacturer",
+        specs: ["1.2mm Cowhide Leather", "IMF Molded Foam", "Anatomical Fit"],
+        cta: "Explore Boxing Manufacturing",
+    },
+    {
+        title: "Heavyweight Hoodies & Fleece",
+        description: "380–500 GSM luxury French terry hoodies, oversized streetwear cuts, custom dye lots and high-density 3D puff embroidery.",
+        image: "/images/categories/custom-hoodies-craftsmanship.jpg",
+        link: "/hoodies-manufacturer",
+        specs: ["450–500 GSM French Terry", "Double-Layer Hood", "3D Puff / Chenille"],
+        cta: "Explore Hoodies Manufacturing",
+    },
+    {
+        title: "Athletic Tracksuits & Warmups",
+        description: "Poly-tricot warmup sets, micro-taslan windbreakers, tapered athletic pants and custom jacquard ribbed trims for clubs and brands.",
+        image: "/images/categories/custom-tracksuits-craftsmanship.jpg",
+        link: "/tracksuits-manufacturer",
+        specs: ["Poly-Tricot & Taslan", "YKK Zippers", "Custom Striping"],
+        cta: "Explore Tracksuits Manufacturing",
+    },
+    {
+        title: "Custom Denim & Selvedge Jeans",
+        description: "12–14oz raw selvedge denim, vintage enzyme stone washes, 3D whisker distressing, custom embossed leather patches and metal rivets.",
+        image: "/images/categories/custom-denim-jeans-craftsmanship.jpg",
+        link: "/jeans-manufacturer",
+        specs: ["12–14oz Raw Denim", "Enzyme Stone Wash", "Embossed Leather Patches"],
+        cta: "Explore Denim Manufacturing",
+    },
+];
+
 export default function ManufacturingPage() {
     const faqs = getFaqsForPage('manufacturing-process');
     return (
@@ -357,30 +408,43 @@ export default function ManufacturingPage() {
                         </p>
 
                         <div className="category-manufacturing-grid">
-                            <Link href="/fitness-wear-manufacturer" className="category-mfg-card">
-                                <img src="/images/categories/1776540259_fitness-wear.webp" alt="Fitness Wear Manufacturing Sialkot" className="category-mfg-img" />
-                                <div className="category-mfg-body">
-                                    <h3>Fitness &amp; Activewear</h3>
-                                    <p>Squat-proof leggings, seamless sports bras, compression tights, athletic shorts and dry-fit performance workout tees.</p>
-                                    <span className="category-mfg-link"><span>Explore Fitness Manufacturing</span><ArrowRightIcon size={13} /></span>
-                                </div>
-                            </Link>
-                            <Link href="/sportswear-manufacturer-exporter" className="category-mfg-card">
-                                <img src="/images/categories/1776540279_sports-wear.webp" alt="Sportswear Manufacturing Pakistan" className="category-mfg-img" />
-                                <div className="category-mfg-body">
-                                    <h3>Sportswear &amp; Teamwear</h3>
-                                    <p>Sublimated soccer jerseys, basketball uniforms, warm-up tracksuits, athletic jackets and custom club training kits.</p>
-                                    <span className="category-mfg-link"><span>Explore Sports Manufacturing</span><ArrowRightIcon size={13} /></span>
-                                </div>
-                            </Link>
-                            <Link href="/boxing-gear-manufacturer-bulk" className="category-mfg-card">
-                                <img src="/images/categories/custom-boxing-gear-craftsmanship.jpg" alt="Boxing Wear Manufacturing Sialkot" className="category-mfg-img" />
-                                <div className="category-mfg-body">
-                                    <h3>Boxing &amp; Combat Fightwear</h3>
-                                    <p>Heavy satin boxing trunks, BJJ rash guards, MMA fight shorts, corner walkout robes and combat training accessories.</p>
-                                    <span className="category-mfg-link"><span>Explore Boxing Manufacturing</span><ArrowRightIcon size={13} /></span>
-                                </div>
-                            </Link>
+                            {MANUFACTURED_CATEGORIES.map((cat, idx) => (
+                                <Link key={idx} href={cat.link} className="category-mfg-card">
+                                    <img
+                                        src={cat.image}
+                                        alt={cat.title}
+                                        className="category-mfg-img"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                    <div className="category-mfg-body">
+                                        <h3>{cat.title}</h3>
+                                        <p>{cat.description}</p>
+                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', margin: '0 0 16px' }}>
+                                            {cat.specs.map((spec, sIdx) => (
+                                                <span
+                                                    key={sIdx}
+                                                    style={{
+                                                        fontSize: '11px',
+                                                        fontWeight: 600,
+                                                        color: '#0f766e',
+                                                        background: '#f0fdfa',
+                                                        border: '1px solid #ccfbf1',
+                                                        borderRadius: '6px',
+                                                        padding: '3px 8px',
+                                                    }}
+                                                >
+                                                    {spec}
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <span className="category-mfg-link">
+                                            <span>{cat.cta}</span>
+                                            <ArrowRightIcon size={15} />
+                                        </span>
+                                    </div>
+                                </Link>
+                            ))}
                         </div>
                     </div>
                 </section>

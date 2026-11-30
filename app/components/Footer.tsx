@@ -69,6 +69,22 @@ function getCategorySpecs(pathname: string): SpecData {
     };
   }
 
+  // 3b. Country: New Zealand
+  if (p.includes('-new-zealand') || p.includes('new-zealand') || p.includes('newzealand')) {
+    return {
+      badge: "New Zealand Export Division • Sialkot to Auckland & Wellington",
+      title: "Bin Rasool Enterprises — New Zealand Activewear & Sportswear Sourcing Specifications",
+      moqBadge: "50 Pieces / Style",
+      moqText: "Accessible opening runs for Kiwi gymwear labels, athleisure boutiques and rugby/sports clubs.",
+      leadBadge: "7–10d DHL to New Zealand",
+      leadText: "Express air transit into Auckland (AKL), Wellington (WLG) and Christchurch (CHC) with customs entry.",
+      techBadge: "AS/NZS & All-Weather Knits",
+      techText: "Thermal merino blends, UPF 50+ UV blocking and 4-needle flatlock seams for New Zealand's varied climates.",
+      logisticsBadge: "NZ Customs & GST Compliance",
+      logisticsText: "Formal export documentation, door-to-door courier or sea freight to Port of Auckland & Lyttelton.",
+    };
+  }
+
   // 4. Country: South Africa
   if (p.includes('-south-africa') || p.includes('south-africa') || p.includes('southafrica')) {
     return {
@@ -736,7 +752,7 @@ export default function Footer() {
               <div style={{ marginTop: '8px' }}>
                 <Link href="/contact-us" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '6px 0', color: '#fbbf24', fontWeight: 700 }}>
                   <span>Submit Production Inquiry</span>
-                  <ArrowRightIcon size={13} />
+                  <ArrowRightIcon size={15} />
                 </Link>
               </div>
             </div>

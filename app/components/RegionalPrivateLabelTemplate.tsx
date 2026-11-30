@@ -159,17 +159,17 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
               <Link className="pl-category" href="/fitness-wear-manufacturer">
                 <h3>Gym &amp; Activewear</h3>
                 <p className="muted">Squat-proof compression leggings, seamless sports bras, tapered fleece joggers and dry-fit performance tops.</p>
-                <span className="category-mfg-link"><span>Explore Fitness Wear</span><ArrowRightIcon size={13} /></span>
+                <span className="category-mfg-link"><span>Explore Fitness Wear</span><ArrowRightIcon size={15} /></span>
               </Link>
               <Link className="pl-category" href="/sportswear-manufacturer-exporter">
                 <h3>Sportswear &amp; Teamwear</h3>
                 <p className="muted">Sublimated club soccer jerseys, basketball kits, warm-up tracksuits and custom coach athletic jackets.</p>
-                <span className="category-mfg-link"><span>Explore Sports Wear</span><ArrowRightIcon size={13} /></span>
+                <span className="category-mfg-link"><span>Explore Sports Wear</span><ArrowRightIcon size={15} /></span>
               </Link>
               <Link className="pl-category" href="/boxing-gear-manufacturer-bulk">
                 <h3>Boxing &amp; Combat Fightwear</h3>
                 <p className="muted">Competition satin trunks, BJJ rash guards, MMA fight shorts, corner walkout robes and leather equipment.</p>
-                <span className="category-mfg-link"><span>Explore Boxing Wear</span><ArrowRightIcon size={13} /></span>
+                <span className="category-mfg-link"><span>Explore Boxing Wear</span><ArrowRightIcon size={15} /></span>
               </Link>
             </div>
           </div>
