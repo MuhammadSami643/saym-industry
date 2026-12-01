@@ -5,8 +5,8 @@ import { WhatsAppIcon, MailIcon, MapPinIcon, ClockIcon } from '../components/Adm
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Contact Us | Bin Rasool Enterprises Sialkot Pakistan",
-  description: "Connect directly with Bin Rasool Enterprises in Sialkot, Pakistan. Submit your tech pack for custom sportswear, fitness wear, boxing gear, hoodies, streetwear and denim jeans with low 50 pcs MOQ and fast DHL sampling.",
+  title: "Contact Factory & Request Apparel Quote",
+  description: "Connect directly with our Sialkot manufacturing plant. Send your tech packs for activewear, hoodies, sportswear & combat gear. Fast factory quotes in 24h.",
   keywords: [
     "contact sportswear manufacturer Pakistan",
     "request apparel manufacturing quote",

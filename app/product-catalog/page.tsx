@@ -8,8 +8,8 @@ import type { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: "Private Label Activewear & Apparel Product Catalog | Bin Rasool Enterprises",
-  description: "Browse custom fitness wear, gym joggers, high-waist compression leggings, sportswear tracksuits, boxing apparel and premium streetwear hoodies manufactured by Bin Rasool Enterprises in Sialkot, Pakistan. Fast physical DHL pre-production sampling available.",
+  title: "B2B Apparel Product Catalog & Specs",
+  description: "Explore our wholesale OEM catalog: gym leggings, 500 GSM hoodies, sports jerseys, fight gloves & selvedge denim. 50 pcs low MOQ and fast DHL sampling.",
   alternates: {
     canonical: '/product-catalog',
   },

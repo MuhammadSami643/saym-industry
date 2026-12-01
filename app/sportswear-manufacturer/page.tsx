@@ -5,8 +5,8 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Sportswear Manufacturer | Custom Teamwear & Uniforms | Bin Rasool Enterprises",
-  description: "Direct OEM custom sportswear manufacturer in Sialkot, Pakistan. Factory-direct custom soccer jerseys, basketball uniforms, team tracksuits, training wear and sublimation sports apparel for clubs, brands and wholesalers.",
+  title: "Custom Sportswear & Teamwear Manufacturer",
+  description: "OEM custom sportswear & sublimated teamwear manufacturer in Sialkot. Moisture-wicking soccer jerseys, basketball kits & 50 pcs MOQ. Direct factory pricing.",
   keywords: [
     "sportswear manufacturer",
     "custom sportswear manufacturer",
@@ -218,7 +218,7 @@ export default function SportswearManufacturerPage() {
           <div style={{ marginBottom: '36px' }}>
             <span className="pl-label">Product Showcase</span>
             <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 10px' }}>
-              Explore Product Categories
+              Sublimated Teamwear &amp; Sportswear Kits Factory Direct
             </h2>
             <p style={{ color: '#475569', fontSize: '15.5px', margin: 0 }}>
               Factory-direct teamwear, club kits and high-performance sports apparel customizable with low MOQs.

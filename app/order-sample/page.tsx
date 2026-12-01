@@ -3,8 +3,8 @@ import OrderSampleClient from './OrderSampleClient';
 import BreadcrumbJsonLd from '@/app/components/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
-  title: "Order a Custom Activewear Sample Prototype | Bin Rasool Enterprises",
-  description: "Request a custom pre-production activewear sample before committing to bulk manufacturing. 7–10 days DHL delivery, tech pack review, custom labels and packaging.",
+  title: "Order Custom Sample Prototype (7-10 Days)",
+  description: "Order a custom sample prototype of your activewear, hoodie, or fight gear before bulk production. 7-10 business days delivery via DHL Express with tracking.",
   keywords: [
     "order activewear sample",
     "custom clothing prototype manufacturer",

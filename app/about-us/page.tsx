@@ -7,8 +7,8 @@ import { getSiteMedia } from '../lib/siteMediaStore';
 export const revalidate = 60;
 
 export const metadata = {
-  title: "About Bin Rasool Enterprises | Private Label Fitness, Sportswear & Boxing Manufacturer",
-  description: "Learn about Bin Rasool Enterprises, a private label activewear, fitness wear, sportswear and boxing apparel manufacturer in Sialkot, Pakistan serving international buyers with low MOQs and export quality."
+  title: "Ethical OEM Apparel Factory in Sialkot",
+  description: "Learn about Bin Rasool Enterprises: ethical OEM apparel & gear manufacturer in Sialkot, Pakistan. 15+ years craftsmanship, zero child labor & worldwide export."
 };
 
 const ABOUT_FAQS = [

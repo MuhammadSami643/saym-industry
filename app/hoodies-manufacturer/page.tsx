@@ -5,8 +5,8 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Hoodies Manufacturer | Custom Heavyweight Fleece & Luxury French Terry OEM",
-  description: "Leading custom hoodies manufacturer specializing in 380 to 500+ GSM heavyweight fleece, oversized drop-shoulder fits, zip-ups and loopback French Terry in Sialkot, Pakistan with 50 pcs low MOQ and worldwide export.",
+  title: "Custom Heavyweight Hoodies Manufacturer",
+  description: "Direct OEM custom hoodies manufacturer in Sialkot. 380-500 GSM luxury French Terry, boxy fits, puff print & 50 pcs low MOQ. Get factory quote in 24 hours.",
   keywords: [
     "hoodies manufacturer",
     "custom hoodie manufacturer",
@@ -174,7 +174,7 @@ export default function HoodiesPage() {
             <div>
               <span className="pl-label">Custom Hoodies Craftsmanship</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                Precision Engineered Custom Hoodies &amp; Heavyweight Fleece
+                450–500 GSM Heavyweight Hoodies Manufacturer (50 Pcs Low MOQ)
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
                 From oversized drop-shoulder pullovers to YKK metal two-way zip hoodies, we knit, cut, dye and sew premium hoodies with custom-dyed 2x2 ribbed cuffs, deep kangaroo pockets and high-density branding.

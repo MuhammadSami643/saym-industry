@@ -5,8 +5,8 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Compression Wear Manufacturer & Athletic Baselayer Factory Pakistan | Sialkot",
-  description: "Direct OEM compression wear manufacturer in Sialkot, Pakistan. Graduated compression tights, thermal long sleeve baselayers, anti-chafing compression shorts, padded football shirts, compression arm sleeves and 4-needle flatlock activewear.",
+  title: "Custom Compression Wear & Baselayer Factory",
+  description: "Custom compression wear manufacturer in Sialkot. 4-way stretch baselayers, flatlock rash guards, moisture-wicking tops & 50 pcs MOQ. Fast prototype sampling.",
   keywords: [
     "compression wear manufacturer",
     "baselayer manufacturer",
@@ -176,7 +176,7 @@ export default function CompressionWearPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: '40px', alignItems: 'center' }}>
             <div>
               <span className="home-kicker">High-Performance Compression</span>
-              <h2 style={{ margin: '8px 0 16px' }}>Engineered Graduated Compression &amp; Thermal Baselayers</h2>
+              <h2 style={{ margin: '8px 0 16px' }}>Custom Compression Wear &amp; Thermal Baselayer Manufacturer (Low MOQ)</h2>
               <p className="muted" style={{ fontSize: '16px', lineHeight: '1.7', marginBottom: '20px' }}>
                 As an export compression wear manufacturer, Bin Rasool Enterprises uses true multi-directional circular knit poly-spandex and nylon-elastane blends. Our calibrated pressure zones enhance venous return, stabilize muscle oscillation and accelerate recovery. Every garment is constructed with anti-chafing 4-needle 6-thread flatlock seams for zero friction against the skin.
               </p>

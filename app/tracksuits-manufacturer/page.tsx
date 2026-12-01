@@ -6,8 +6,8 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Custom Tracksuits Manufacturer | Athletic Warm-Ups & Sweat Suits Factory Pakistan",
-  description: "Direct OEM custom tracksuits manufacturer in Sialkot, Pakistan. Poly-tricot presentation tracksuits, 450 GSM French Terry sweat suits, retro nylon windbreakers and football drill tracksuits with 50 sets low MOQ and fast DHL export.",
+  title: "Custom Tracksuits & Warmups Manufacturer",
+  description: "Custom athletic tracksuits & warmups manufacturer in Sialkot. Poly-tricot warmup suits, retro taslan windbreakers & 50 pcs MOQ. Fast worldwide DHL delivery.",
   keywords: [
     "tracksuits manufacturer",
     "custom tracksuits manufacturer",
@@ -163,7 +163,7 @@ export default function TracksuitsManufacturerPage() {
             <div>
               <span className="pl-label">Factory Direct Engineering</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                Precision Cut &amp; Sew Athletic Tracksuits &amp; Warm-Ups
+                Custom Athletic Tracksuits &amp; Warm-Ups Manufacturer (50 Sets MOQ)
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
                 Whether you need sideline presentation suits for professional sports clubs or high-end oversized French Terry tracksuits for a designer streetwear label, we manufacture matching two-piece sets with custom ribbing, YKK hardware and tailored fits.

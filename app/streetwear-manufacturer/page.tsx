@@ -6,8 +6,8 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Streetwear Manufacturer | Cut & Sew Heavyweight Hoodies, Tees & Outerwear",
-  description: "Premier custom streetwear manufacturer in Sialkot, Pakistan. 450+ GSM heavyweight French Terry hoodies, 280 GSM boxy tees, wool varsity jackets, cargo sweatpants and luxury puff printing with 50 pcs low MOQ and worldwide DHL export.",
+  title: "Custom Cut & Sew Streetwear Factory",
+  description: "Custom cut & sew streetwear manufacturer in Sialkot. 450+ GSM hoodies, boxy tees, varsity jackets & 50 pcs MOQ. Fast DHL sampling worldwide. Request quote.",
   keywords: [
     "streetwear manufacturer",
     "custom streetwear",
@@ -172,7 +172,7 @@ export default function StreetwearPage() {
             <div>
               <span className="pl-label">Streetwear Manufacturing</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                Cut &amp; Sew Precision for Modern Street Fashion
+                Cut &amp; Sew Streetwear Manufacturer with 50 Pcs Low MOQ
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
                 We translate streetwear tech packs into retail-grade garments with proprietary boxy fits, drop-shoulder silhouettes, thick 1-inch neck collars and high-end wash treatments.

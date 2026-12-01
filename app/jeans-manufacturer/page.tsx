@@ -5,8 +5,8 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Jeans Manufacturer | Custom Denim Jeans & Selvedge Denim Factory",
-  description: "Leading custom jeans manufacturer in Sialkot, Pakistan. 14 oz raw selvedge denim, stretch jeans, baggy streetwear cuts, carpenter denim, enzyme stone wash, acid wash, custom leather back patches and cast metal shank buttons with low MOQs.",
+  title: "Custom Denim Jeans Manufacturer Sialkot",
+  description: "Custom denim jeans manufacturer in Sialkot. 12-14oz raw selvedge, enzyme stone washes, embossed leather patches & 50 pcs MOQ. Request sample prototype.",
   keywords: [
     "jeans manufacturer",
     "custom jeans manufacturer",
@@ -172,7 +172,7 @@ export default function JeansPage() {
             <div>
               <span className="pl-label">Denim Craftsmanship</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                Artisan Denim Washing, Rigidity &amp; Hardware Customization
+                12–14oz Raw Selvedge &amp; Custom Denim Jeans Manufacturer
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
                 From Japanese-style shuttle-loom selvedge outseams to heavy garment enzyme stone washes, our denim master craftsmen engineer authentic jeans that stand the test of time. Every pair is cut with precision, sewn using heavy-gauge contrast threads and finished with custom cast trims.

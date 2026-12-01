@@ -6,8 +6,8 @@ import { ArrowRightIcon } from '../components/AdminIcons';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: "Manufacturing Capabilities & Process | Bin Rasool Enterprises Pakistan",
-    description: "Explore Bin Rasool Enterprises's activewear manufacturing capabilities in Sialkot, Pakistan. Technical fabric sourcing, pattern making, cutting, stitching, printing, embroidery, QC and worldwide export.",
+    title: "Apparel Manufacturing Process & Facility",
+    description: "Explore our apparel manufacturing process in Sialkot: CAD pattern drafting, laser cutting, 4-needle flatlock stitching & AQL 2.5 audit. Direct factory tour.",
     alternates: {
         canonical: '/manufacturing-process',
     },

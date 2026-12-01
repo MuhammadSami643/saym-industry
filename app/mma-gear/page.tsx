@@ -6,8 +6,8 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "MMA Gear Manufacturer & BJJ Gi Factory Pakistan | Custom Rashguards & Fight Shorts",
-  description: "Direct OEM MMA gear manufacturer in Sialkot, Pakistan. Pearl weave & gold weave BJJ Gis, custom sublimated compression rashguards (Italian ink), grappling spats and MMA board shorts with flex crotch and triple lock stitching for fight teams and brands.",
+  title: "Custom MMA Gear & BJJ Rashguards Factory",
+  description: "Custom MMA gear & BJJ rashguard manufacturer in Sialkot. Pearl weave Gis, sublimated compression spats & fight shorts with 50 pcs MOQ. Request factory sample.",
   keywords: [
     "MMA gear manufacturer",
     "BJJ gi manufacturer",
@@ -186,7 +186,7 @@ export default function MmaGearPage() {
             <div>
               <span className="pl-label">Professional Combat Specs</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                Engineered for Mat Durability, Flex &amp; Tear Resistance
+                Custom MMA Gear, BJJ Gis &amp; Rashguards Manufacturer (50 Pcs MOQ)
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
                 Combat athletes put gear through extreme friction and stress. As an OEM MMA gear manufacturer, we utilize heavy-duty 4-way stretch crotch gussets, reinforced waistband closures and indestructible triple-needle lock stitching. For rashguards, our high-density Italian sublimation ink guarantees zero cracking or fading even after hundreds of wash and roll sessions.

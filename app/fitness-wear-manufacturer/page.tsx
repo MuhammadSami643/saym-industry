@@ -5,8 +5,8 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Fitness Wear & Activewear Manufacturer | Custom Leggings & Sports Bras | Bin Rasool Enterprises",
-  description: "Premier OEM fitness wear and activewear manufacturer in Sialkot, Pakistan. 75/25 Nylon Spandex squat-proof leggings, sports bras, seamless gym wear, crop tops and tapered joggers with 50 pcs MOQ and worldwide DHL export.",
+  title: "Private Label Fitness & Activewear Factory",
+  description: "Private label activewear & gym clothing manufacturer in Sialkot. Squat-proof 75/25 nylon spandex leggings, sports bras & 50 pcs MOQ. Get factory quote.",
   keywords: [
     "fitness wear manufacturer",
     "activewear manufacturer",
@@ -222,7 +222,7 @@ export default function FitnessWearManufacturerPage() {
             <div>
               <span className="pl-label">Activewear Engineering</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 14px' }}>
-                Technical fitness apparel crafted for modern gym culture
+                Squat-Proof Activewear &amp; Gym Wear Manufacturer (50 Pcs MOQ)
               </h2>
             </div>
             <div className="pl-note">

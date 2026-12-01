@@ -6,8 +6,8 @@ import { getFaqsForPage } from '../lib/faqs';
 import { ArrowRightIcon } from '../components/AdminIcons';
 
 export const metadata: Metadata = {
-  title: "Private Label Clothing Manufacturer Pakistan | Custom Woven Labels, Hangtags & Packaging",
-  description: "Direct OEM private label clothing manufacturer in Sialkot, Pakistan. Custom woven neck labels, 600 gsm luxury foil hang tags, frosted EVA zipper polybags, engraved metal drawcord aglets, debossed leather patches, jacquard waistbands and Amazon FBA packaging for retail brands.",
+  title: "Private Label Clothing Trims & Packaging",
+  description: "Turnkey private label clothing manufacturer in Sialkot. Custom woven labels, hang tags, frosted EVA bags & 50 pcs MOQ. Launch your apparel brand with ease.",
   keywords: [
     "private label clothing manufacturer Pakistan",
     "custom clothing manufacturer",

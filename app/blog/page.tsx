@@ -6,8 +6,8 @@ import { ArrowRightIcon } from '../components/AdminIcons';
 export const revalidate = 60;
 
 export const metadata = {
-  title: "Private Label Activewear & Sportswear Manufacturing Blog | Bin Rasool Enterprises",
-  description: "Insights, guides and technical advice for starting, scaling and manufacturing private label activewear, sportswear and boxing apparel from Sialkot, Pakistan."
+  title: "B2B Apparel Manufacturing Guides & Insights",
+  description: "Expert manufacturing guides for fashion founders & gym brands: fabric GSM selection, cut & sew vs sublimation, and Sialkot export logistics explained."
 };
 
 export default function BlogPage() {

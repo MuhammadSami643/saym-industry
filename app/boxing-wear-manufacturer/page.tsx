@@ -5,8 +5,8 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Boxing Wear & Fight Gear Manufacturer | Custom Trunks, Robes & Rash Guards",
-  description: "Direct OEM boxing wear and fight gear manufacturer in Sialkot, Pakistan. Custom heavy satin boxing trunks, fighter walkout robes, corner jackets, BJJ rash guards and MMA shorts with 50 pcs low MOQ and fast DHL export.",
+  title: "Custom Boxing Trunks & Fightwear Factory",
+  description: "Custom boxing trunks & fight apparel manufacturer in Sialkot. Satin boxing shorts, walkout robes, corner jackets & 50 pcs MOQ. Fast worldwide DHL courier.",
   keywords: [
     "boxing wear manufacturer",
     "fight gear manufacturer",

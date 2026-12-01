@@ -13,10 +13,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Private Label Activewear Manufacturer in Pakistan | Bin Rasool Enterprises",
-    template: "%s | Bin Rasool Enterprises Sialkot",
+    default: "Private Label Activewear Manufacturer Pakistan | Bin Rasool",
+    template: "%s | Bin Rasool",
   },
-  description: "Premier private label sportswear, fitness wear, fight gear and streetwear apparel manufacturer in Sialkot, Pakistan. Low MOQ, fast custom sampling, DHL air courier and worldwide B2B export.",
+  description: "Direct OEM activewear, streetwear & fight gear manufacturer in Sialkot. 50 pcs low MOQ, custom proto sampling in 7-10 days, fast DHL export. Request quote.",
   alternates: {
     canonical: '/',
   },

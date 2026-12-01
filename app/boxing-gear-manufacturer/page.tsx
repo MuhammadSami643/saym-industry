@@ -6,8 +6,8 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Boxing Gloves Manufacturer Pakistan | Custom Fight Gear & Boxing Equipment Wholesale Sialkot",
-  description: "Direct OEM boxing gloves manufacturer & fight gear factory in Sialkot, Pakistan. Pro sparring gloves 16 oz, 10 oz fight gloves, genuine cowhide leather boxing gloves, satin boxing trunks, fight robes, corner jackets, shin guards & custom hand wraps for brands & gyms.",
+  title: "Custom Boxing Gloves & Fight Gear Factory",
+  description: "Pro boxing gloves & fight gear manufacturer in Sialkot. Cowhide leather sparring gloves, satin trunks, BJJ gear & 50 pcs MOQ. Door-to-door DHL air cargo.",
   keywords: [
     "boxing gloves manufacturer",
     "boxing equipment manufacturer",
@@ -187,7 +187,7 @@ export default function BoxingGearPage() {
             <div>
               <span className="pl-label">OEM Combat Sports Production</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                Private Label Boxing Gloves Manufacturer &amp; Fight Equipment
+                Custom Boxing Gloves Manufacturer Sialkot for Fight Gyms &amp; Brands
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
                 As a leading Sialkot boxing gloves manufacturer and custom fightwear manufacturer, Bin Rasool Enterprises supplies combat sports promotions, gyms and fight gear brands worldwide. We engineer boxing gloves with multi-layer foam padding (EVA, latex, horsehair blends), premium cowhide or microfibre leather, reinforced wrist enclosures and triple-stitched seams.
