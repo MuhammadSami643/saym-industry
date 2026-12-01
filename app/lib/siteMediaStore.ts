@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'fs/promises';
 import path from 'path';
+import { supabase, isSupabaseConfigured } from './supabase';
 
 export interface HeroSlide {
   id: string;
@@ -242,6 +243,26 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
 const DATA_FILE = path.join(process.cwd(), 'data', 'site_media.json');
 
 export async function getSiteMedia(): Promise<SiteMediaData> {
+  if (isSupabaseConfigured) {
+    try {
+      const { data, error } = await supabase
+        .from('site_media')
+        .select('data')
+        .eq('id', 'global_media')
+        .maybeSingle();
+      if (!error && data?.data) {
+        const parsed = data.data;
+        return {
+          hero_slides: Array.isArray(parsed.hero_slides) && parsed.hero_slides.length > 0 ? parsed.hero_slides : DEFAULT_SITE_MEDIA.hero_slides,
+          category_cards: Array.isArray(parsed.category_cards) && parsed.category_cards.length > 0 ? parsed.category_cards : DEFAULT_SITE_MEDIA.category_cards,
+          featured_products: Array.isArray(parsed.featured_products) && parsed.featured_products.length > 0 ? parsed.featured_products : DEFAULT_SITE_MEDIA.featured_products,
+          featured_product: parsed.featured_product || DEFAULT_SITE_MEDIA.featured_product,
+        };
+      }
+    } catch (err) {
+      console.warn('[SiteMediaStore] Supabase read failed, falling back to JSON', err);
+    }
+  }
   try {
     const raw = await readFile(DATA_FILE, 'utf-8');
     const parsed = JSON.parse(raw);
@@ -258,11 +279,22 @@ export async function getSiteMedia(): Promise<SiteMediaData> {
 }
 
 export async function saveSiteMedia(media: SiteMediaData): Promise<boolean> {
+  let dbSaved = false;
+  if (isSupabaseConfigured) {
+    try {
+      const { error } = await supabase
+        .from('site_media')
+        .upsert({ id: 'global_media', data: media, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+      if (!error) dbSaved = true;
+    } catch (err) {
+      console.error('[SiteMediaStore] Error saving to Supabase:', err);
+    }
+  }
   try {
     await writeFile(DATA_FILE, JSON.stringify(media, null, 2), 'utf-8');
     return true;
   } catch (err) {
     console.error('[SiteMediaStore] Error saving site_media.json', err);
-    return false;
+    return dbSaved;
   }
 }

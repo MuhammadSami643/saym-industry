@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { supabase, isSupabaseConfigured } from '@/app/lib/supabase';
 
 const DATA_FILE = path.join(process.cwd(), 'data', 'visitor_sessions.json');
 
@@ -37,7 +38,21 @@ export interface VisitorSession {
   timestamp: number;
 }
 
-function getSessions(): VisitorSession[] {
+async function getSessions(): Promise<VisitorSession[]> {
+  if (isSupabaseConfigured) {
+    try {
+      const { data, error } = await supabase
+        .from('visitor_sessions')
+        .select('data')
+        .order('timestamp', { ascending: false })
+        .limit(100);
+      if (!error && Array.isArray(data)) {
+        return data.map((r: any) => r.data as VisitorSession);
+      }
+    } catch (error) {
+      console.error('Supabase visitor_sessions read error:', error);
+    }
+  }
   try {
     if (!fs.existsSync(DATA_FILE)) {
       return [];
@@ -50,7 +65,20 @@ function getSessions(): VisitorSession[] {
   }
 }
 
-function saveSessions(sessions: VisitorSession[]) {
+async function saveSessions(sessions: VisitorSession[]) {
+  if (isSupabaseConfigured && sessions.length > 0) {
+    try {
+      const rows = sessions.slice(0, 100).map((s) => ({
+        id: s.id,
+        data: s,
+        timestamp: s.timestamp || Date.now(),
+        updated_at: new Date().toISOString(),
+      }));
+      await supabase.from('visitor_sessions').upsert(rows, { onConflict: 'id' });
+    } catch (error) {
+      console.error('Supabase visitor_sessions save error:', error);
+    }
+  }
   try {
     fs.writeFileSync(DATA_FILE, JSON.stringify(sessions, null, 2), 'utf-8');
   } catch (error) {
@@ -59,7 +87,7 @@ function saveSessions(sessions: VisitorSession[]) {
 }
 
 export async function GET() {
-  const sessions = getSessions();
+  const sessions = await getSessions();
   
   const total = sessions.length;
   const converted = sessions.filter(s => s.formSubmitted || s.status === 'converted').length;
@@ -123,7 +151,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const sessions = getSessions();
+    const sessions = await getSessions();
     const sessionId = body.sessionId || `vis-${Date.now().toString().slice(-4)}`;
 
     const existingIndex = sessions.findIndex(s => s.id === sessionId);
@@ -200,7 +228,7 @@ export async function POST(req: Request) {
 
     // Keep only last 100 sessions to keep data lightweight
     const trimmed = sessions.slice(0, 100);
-    saveSessions(trimmed);
+    await saveSessions(trimmed);
 
     return NextResponse.json({ success: true, sessionId });
   } catch (error) {

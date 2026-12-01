@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { supabase, isSupabaseConfigured } from './supabase';
 import {
   FaqItem,
   PageFaqConfig,
