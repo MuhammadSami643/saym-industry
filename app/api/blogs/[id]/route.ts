@@ -7,7 +7,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const all = getAllBlogs();
+    const all = await getAllBlogs();
     const blog = all.find((b) => b.id === id || b.slug === id);
 
     if (!blog) {

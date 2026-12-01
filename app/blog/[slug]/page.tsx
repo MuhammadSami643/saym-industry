@@ -14,7 +14,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  const published = getPublishedBlogs();
+  const published = await getPublishedBlogs();
   const base = published.length > 0 ? published : BLOG_POSTS;
   return base.map((post) => ({
     slug: post.slug,
@@ -23,7 +23,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogBySlug(slug) || getBlogPost(slug);
+  const post = (await getBlogBySlug(slug)) || getBlogPost(slug);
 
   if (!post) {
     return {
@@ -44,13 +44,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = getBlogBySlug(slug) || getBlogPost(slug);
+  const post = (await getBlogBySlug(slug)) || getBlogPost(slug);
 
   if (!post) {
     notFound();
   }
 
-  const allPublished = getPublishedBlogs();
+  const allPublished = await getPublishedBlogs();
   const relatedPosts = (allPublished.length > 0 ? allPublished : BLOG_POSTS).filter((p) => p.slug !== post.slug).slice(0, 2);
 
   return (

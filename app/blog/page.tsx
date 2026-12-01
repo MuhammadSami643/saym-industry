@@ -10,8 +10,8 @@ export const metadata = {
   description: "Expert manufacturing guides for fashion founders & gym brands: fabric GSM selection, cut & sew vs sublimation, and Sialkot export logistics explained."
 };
 
-export default function BlogPage() {
-  const publishedPosts = getPublishedBlogs();
+export default async function BlogPage() {
+  const publishedPosts = await getPublishedBlogs();
   return (
     <div className="blog-page">
       {/* Hero Header */}

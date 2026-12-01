@@ -104,7 +104,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // 3. Dynamic Blog Articles (Informational & Top-of-Funnel SEO)
-  const publishedBlogs = getPublishedBlogs();
+  const publishedBlogs = await getPublishedBlogs();
   const blogPages: MetadataRoute.Sitemap = publishedBlogs.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: currentDate,

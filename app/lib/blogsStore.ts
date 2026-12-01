@@ -1,17 +1,10 @@
 import fs from 'fs';
 import path from 'path';
 import { supabase, isSupabaseConfigured } from './supabase';
-import { BlogPost, BLOG_DRAFTS } from './blogs';
+import { BlogPost } from './blogs';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const BLOGS_FILE = path.join(DATA_DIR, 'blogs.json');
-
-const SEED_BLOGS: BlogPost[] = BLOG_DRAFTS.map((d, index) => ({
-  id: `blog-${index + 1}`,
-  ...d,
-  created_at: new Date().toISOString(),
-  updated_at: new Date().toISOString(),
-}));
 
 function ensureFileExists() {
   try {
@@ -19,43 +12,111 @@ function ensureFileExists() {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
     if (!fs.existsSync(BLOGS_FILE)) {
-      fs.writeFileSync(BLOGS_FILE, JSON.stringify(SEED_BLOGS, null, 2), 'utf-8');
+      fs.writeFileSync(BLOGS_FILE, JSON.stringify([], null, 2), 'utf-8');
     }
   } catch (err) {
     console.error('[BlogsStore] Error ensuring blogs file exists:', err);
   }
 }
 
-export function getAllBlogs(): BlogPost[] {
+function mapDbRowToBlogPost(row: any): BlogPost {
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    category: row.category || 'Activewear Manufacturing',
+    date: row.date || new Date(row.created_at || Date.now()).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+    readTime: row.read_time || row.readTime || '6 min read',
+    author: row.author || 'Bin Rasool Technical Team',
+    image: row.image || '/images/blog/how-to-start-a-private-label-activewear-brand-2026.jpg',
+    excerpt: row.excerpt || '',
+    content: Array.isArray(row.content) ? row.content : [row.excerpt || ''],
+    tags: Array.isArray(row.tags) ? row.tags : ['Manufacturing', 'Sialkot'],
+    status: row.status === 'published' ? 'published' : 'draft',
+    created_at: row.created_at,
+    updated_at: row.updated_at,
+  };
+}
+
+export async function getAllBlogs(): Promise<BlogPost[]> {
+  if (isSupabaseConfigured) {
+    try {
+      const { data, error } = await supabase
+        .from('blogs')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (!error && Array.isArray(data)) {
+        return data.map(mapDbRowToBlogPost);
+      }
+      if (error) {
+        console.error('[BlogsStore] Supabase getAllBlogs error:', error.message);
+      }
+    } catch (err) {
+      console.error('[BlogsStore] Supabase getAllBlogs exception:', err);
+    }
+  }
+
   ensureFileExists();
   try {
     const raw = fs.readFileSync(BLOGS_FILE, 'utf-8');
     const items: BlogPost[] = JSON.parse(raw || '[]');
-    if (items.length === 0) {
-      return SEED_BLOGS;
-    }
     return items.sort((a, b) => new Date(b.created_at || b.date).getTime() - new Date(a.created_at || a.date).getTime());
   } catch (err) {
     console.error('[BlogsStore] Error reading blogs.json:', err);
-    return SEED_BLOGS;
+    return [];
   }
 }
 
-export function getPublishedBlogs(): BlogPost[] {
-  return getAllBlogs().filter((b) => b.status === 'published');
+export async function getPublishedBlogs(): Promise<BlogPost[]> {
+  if (isSupabaseConfigured) {
+    try {
+      const { data, error } = await supabase
+        .from('blogs')
+        .select('*')
+        .eq('status', 'published')
+        .order('created_at', { ascending: false });
+
+      if (!error && Array.isArray(data)) {
+        return data.map(mapDbRowToBlogPost);
+      }
+      if (error) {
+        console.error('[BlogsStore] Supabase getPublishedBlogs error:', error.message);
+      }
+    } catch (err) {
+      console.error('[BlogsStore] Supabase getPublishedBlogs exception:', err);
+    }
+  }
+
+  const all = await getAllBlogs();
+  return all.filter((b) => b.status === 'published');
 }
 
-export function getBlogBySlug(slug: string): BlogPost | undefined {
-  return getAllBlogs().find((b) => b.slug === slug);
+export async function getBlogBySlug(slug: string): Promise<BlogPost | undefined> {
+  if (isSupabaseConfigured) {
+    try {
+      const { data, error } = await supabase
+        .from('blogs')
+        .select('*')
+        .eq('slug', slug)
+        .maybeSingle();
+
+      if (!error && data) {
+        return mapDbRowToBlogPost(data);
+      }
+    } catch (err) {
+      console.error('[BlogsStore] Supabase getBlogBySlug exception:', err);
+    }
+  }
+
+  const all = await getAllBlogs();
+  return all.find((b) => b.slug === slug);
 }
 
 export async function createBlog(post: Partial<BlogPost>): Promise<BlogPost> {
-  ensureFileExists();
-  const all = getAllBlogs();
-  
   const id = `blog-${Date.now()}`;
   const now = new Date().toISOString();
-  
+
   const newPost: BlogPost = {
     id,
     slug: post.slug || (post.title ? post.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : `post-${Date.now()}`),
@@ -73,17 +134,10 @@ export async function createBlog(post: Partial<BlogPost>): Promise<BlogPost> {
     updated_at: now,
   };
 
-  all.unshift(newPost);
-  try {
-    fs.writeFileSync(BLOGS_FILE, JSON.stringify(all, null, 2), 'utf-8');
-  } catch (err) {
-    console.error('[BlogsStore] Error writing to blogs.json:', err);
-  }
-
-  // Also sync to Supabase if active
   if (isSupabaseConfigured) {
-    try {
-      await supabase.from('blogs').insert([{
+    const { data, error } = await supabase
+      .from('blogs')
+      .insert([{
         id: newPost.id,
         slug: newPost.slug,
         title: newPost.title,
@@ -98,79 +152,81 @@ export async function createBlog(post: Partial<BlogPost>): Promise<BlogPost> {
         status: newPost.status,
         created_at: newPost.created_at,
         updated_at: newPost.updated_at,
-      }]);
-    } catch (dbErr) {
-      console.warn('[BlogsStore] Supabase sync skipped:', dbErr);
+      }])
+      .select()
+      .single();
+
+    if (error) {
+      throw new Error(`Supabase insert failed: ${error.message}`);
     }
+    return data ? mapDbRowToBlogPost(data) : newPost;
   }
 
+  ensureFileExists();
+  const all = await getAllBlogs();
+  all.unshift(newPost);
+  fs.writeFileSync(BLOGS_FILE, JSON.stringify(all, null, 2), 'utf-8');
   return newPost;
 }
 
 export async function updateBlog(idOrSlug: string, updates: Partial<BlogPost>): Promise<BlogPost | null> {
-  ensureFileExists();
-  const all = getAllBlogs();
-  const index = all.findIndex((b) => b.id === idOrSlug || b.slug === idOrSlug);
-  
-  if (index === -1) return null;
-
-  const current = all[index];
-  const updated: BlogPost = {
-    ...current,
-    ...updates,
-    updated_at: new Date().toISOString(),
-  };
-
-  all[index] = updated;
-  try {
-    fs.writeFileSync(BLOGS_FILE, JSON.stringify(all, null, 2), 'utf-8');
-  } catch (err) {
-    console.error('[BlogsStore] Error updating blogs.json:', err);
-  }
+  const now = new Date().toISOString();
 
   if (isSupabaseConfigured) {
-    try {
-      const dbUpdates: Record<string, any> = {
-        updated_at: updated.updated_at,
-      };
-      if (updates.title !== undefined) dbUpdates.title = updates.title;
-      if (updates.status !== undefined) dbUpdates.status = updates.status;
-      if (updates.content !== undefined) dbUpdates.content = updates.content;
-      if (updates.excerpt !== undefined) dbUpdates.excerpt = updates.excerpt;
-      if (updates.image !== undefined) dbUpdates.image = updates.image;
-      if (updates.tags !== undefined) dbUpdates.tags = updates.tags;
-      if (updates.category !== undefined) dbUpdates.category = updates.category;
+    const dbUpdates: Record<string, any> = { updated_at: now };
+    if (updates.title !== undefined) dbUpdates.title = updates.title;
+    if (updates.slug !== undefined) dbUpdates.slug = updates.slug;
+    if (updates.status !== undefined) dbUpdates.status = updates.status;
+    if (updates.content !== undefined) dbUpdates.content = updates.content;
+    if (updates.excerpt !== undefined) dbUpdates.excerpt = updates.excerpt;
+    if (updates.image !== undefined) dbUpdates.image = updates.image;
+    if (updates.tags !== undefined) dbUpdates.tags = updates.tags;
+    if (updates.category !== undefined) dbUpdates.category = updates.category;
+    if (updates.readTime !== undefined) dbUpdates.read_time = updates.readTime;
+    if (updates.author !== undefined) dbUpdates.author = updates.author;
 
-      await supabase.from('blogs').update(dbUpdates).or(`id.eq.${current.id},slug.eq.${current.slug}`);
-    } catch (dbErr) {
-      console.warn('[BlogsStore] Supabase update skipped:', dbErr);
+    const { data, error } = await supabase
+      .from('blogs')
+      .update(dbUpdates)
+      .or(`id.eq.${idOrSlug},slug.eq.${idOrSlug}`)
+      .select()
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(`Supabase update failed: ${error.message}`);
     }
+    return data ? mapDbRowToBlogPost(data) : null;
   }
 
+  ensureFileExists();
+  const all = await getAllBlogs();
+  const index = all.findIndex((b) => b.id === idOrSlug || b.slug === idOrSlug);
+  if (index === -1) return null;
+
+  const updated: BlogPost = { ...all[index], ...updates, updated_at: now };
+  all[index] = updated;
+  fs.writeFileSync(BLOGS_FILE, JSON.stringify(all, null, 2), 'utf-8');
   return updated;
 }
 
 export async function deleteBlog(idOrSlug: string): Promise<boolean> {
+  if (isSupabaseConfigured) {
+    const { error } = await supabase
+      .from('blogs')
+      .delete()
+      .or(`id.eq.${idOrSlug},slug.eq.${idOrSlug}`);
+
+    if (error) {
+      throw new Error(`Supabase delete failed: ${error.message}`);
+    }
+    return true;
+  }
+
   ensureFileExists();
-  const all = getAllBlogs();
-  const target = all.find((b) => b.id === idOrSlug || b.slug === idOrSlug);
+  const all = await getAllBlogs();
   const filtered = all.filter((b) => b.id !== idOrSlug && b.slug !== idOrSlug);
-  
   if (filtered.length === all.length) return false;
 
-  try {
-    fs.writeFileSync(BLOGS_FILE, JSON.stringify(filtered, null, 2), 'utf-8');
-  } catch (err) {
-    console.error('[BlogsStore] Error deleting from blogs.json:', err);
-  }
-
-  if (isSupabaseConfigured && target) {
-    try {
-      await supabase.from('blogs').delete().or(`id.eq.${target.id},slug.eq.${target.slug}`);
-    } catch (dbErr) {
-      console.warn('[BlogsStore] Supabase delete skipped:', dbErr);
-    }
-  }
-
+  fs.writeFileSync(BLOGS_FILE, JSON.stringify(filtered, null, 2), 'utf-8');
   return true;
 }

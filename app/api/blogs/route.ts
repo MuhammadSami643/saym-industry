@@ -6,7 +6,7 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get('status');
 
-    let blogs = getAllBlogs();
+    let blogs = await getAllBlogs();
     if (status === 'published' || status === 'draft') {
       blogs = blogs.filter((b) => b.status === status);
     }
