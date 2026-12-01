@@ -70,7 +70,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
     if (activeSlides.length <= 1) return;
     timerRef.current = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % activeSlides.length);
-    }, 5000);
+    }, 6000);
   }, [activeSlides.length]);
 
   useEffect(() => {
@@ -99,7 +99,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
                 inset: 0,
                 opacity: isActive ? 1 : 0,
                 zIndex: isActive ? 1 : 0,
-                transition: 'opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                transition: 'opacity 2.5s cubic-bezier(0.16, 1, 0.3, 1)',
                 pointerEvents: 'none',
               }}
             >
@@ -114,34 +114,48 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
                   height: '100%',
                   objectFit: 'cover',
                   objectPosition: '85% center',
-                  transform: isActive ? 'scale(1)' : 'scale(1.05)',
-                  transition: 'transform 6s ease',
                 }}
               />
             </div>
           );
         })}
+        {/* Subtle left-side gradient layer for crisp hero text readability */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 2,
+            pointerEvents: 'none',
+            background: 'linear-gradient(90deg, rgba(9, 13, 22, 0.25) 0%, rgba(9, 13, 22, 0.08) 22%, rgba(9, 13, 22, 0) 38%)',
+          }}
+        />
       </div>
 
       <div className="container" style={{ position: 'relative', zIndex: 3 }}>
         <div className="home-hero-content">
           <span className="home-kicker">Private label manufacturing in Sialkot, Pakistan</span>
-          <h1>Private Label Activewear Manufacturer for Custom Fitness and Gym Wear</h1>
-          <p className="home-hero-copy">
-            Build premium custom activewear with a low MOQ private label manufacturer in Sialkot, Pakistan. We help startups and growing fitness brands with sampling, custom branding, performance fabrics and worldwide shipping.
-          </p>
-          <div className="home-hero-actions">
-            <Link href="/contact-us" className="btn btn-primary">
+          <h1 style={{ fontSize: 'clamp(2.75rem, 4.6vw, 4.1rem)', lineHeight: 1.12 }}>Private Label Activewear Manufacturer for Custom Fitness and Gym Wear</h1>
+          <div className="home-hero-actions" style={{ marginTop: '24px' }}>
+            <Link href="/contact-us" className="btn btn-primary" style={{ minHeight: '42px', padding: '10px 20px', fontSize: '14px' }}>
               Request a Manufacturing Quote
             </Link>
-            <Link href="/manufacturing-process" className="btn btn-outline">
+            <Link href="/manufacturing-process" className="btn btn-outline" style={{ minHeight: '42px', padding: '10px 20px', fontSize: '14px' }}>
               View Manufacturing Capabilities
             </Link>
           </div>
           <p className="hero-cta-microcopy">
             Get practical MOQ guidance, sampling support and a production plan matched to your first or next collection.
           </p>
-          <ul className="home-hero-points" aria-label="Key manufacturing benefits">
+          <ul
+            className="home-hero-points"
+            aria-label="Key manufacturing benefits"
+            style={{
+              fontWeight: 400,
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, minmax(0, max-content))',
+              gap: '10px 48px',
+            }}
+          >
             <li>Typical MOQ from 50 pieces</li>
             <li>Samples before bulk production</li>
             <li>Custom labels and packaging</li>
@@ -161,8 +175,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
               gap: '12px',
               marginTop: '32px',
               paddingTop: '20px',
-              borderTop: '1px solid rgba(255, 255, 255, 0.12)',
-            }}
+              }}
           >
             {/* Live Category Pill */}
             <div

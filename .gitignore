@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Runtime visitor analytics (stored in Supabase DB)
+data/visitor_sessions.json
