@@ -57,8 +57,8 @@ export async function getAllBlogs(): Promise<BlogPost[]> {
     }
   }
 
-  ensureFileExists();
   try {
+    if (!fs.existsSync(BLOGS_FILE)) return [];
     const raw = fs.readFileSync(BLOGS_FILE, 'utf-8');
     const items: BlogPost[] = JSON.parse(raw || '[]');
     return items.sort((a, b) => new Date(b.created_at || b.date).getTime() - new Date(a.created_at || a.date).getTime());
