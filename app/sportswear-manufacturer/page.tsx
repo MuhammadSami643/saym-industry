@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Sportswear Manufacturer | Custom Teamwear & Uniforms | Bin Rasool Enterprises",
     description: "Export manufacturer for custom teamwear, soccer jerseys, basketball uniforms, tracksuits, training wear and sublimation sports apparel from Sialkot.",
     url: "/sportswear-manufacturer",
-    images: [{ url: "/images/categories/1776540279_sports-wear.webp", width: 1200, height: 630 }],
+    images: [{ url: "/images/categories/custom-sportswear-craftsmanship.jpg", width: 1200, height: 630 }],
   },
 };
 

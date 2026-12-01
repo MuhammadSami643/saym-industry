@@ -66,26 +66,18 @@ async function getSessions(): Promise<VisitorSession[]> {
 }
 
 async function saveSessions(sessions: VisitorSession[]) {
-  if (isSupabaseConfigured) {
-    if (sessions.length > 0) {
-      try {
-        const rows = sessions.slice(0, 100).map((s) => ({
-          id: s.id,
-          data: s,
-          timestamp: s.timestamp || Date.now(),
-          updated_at: new Date().toISOString(),
-        }));
-        await supabase.from('visitor_sessions').upsert(rows, { onConflict: 'id' });
-      } catch (error) {
-        console.error('Supabase visitor_sessions save error:', error);
-      }
+  if (isSupabaseConfigured && sessions.length > 0) {
+    try {
+      const rows = sessions.slice(0, 100).map((s) => ({
+        id: s.id,
+        data: s,
+        timestamp: s.timestamp || Date.now(),
+        updated_at: new Date().toISOString(),
+      }));
+      await supabase.from('visitor_sessions').upsert(rows, { onConflict: 'id' });
+    } catch (error) {
+      console.error('Supabase visitor_sessions save error:', error);
     }
-    return;
-  }
-  try {
-    fs.writeFileSync(DATA_FILE, JSON.stringify(sessions, null, 2), 'utf-8');
-  } catch (error) {
-    console.error('Error writing visitor sessions:', error);
   }
 }
 

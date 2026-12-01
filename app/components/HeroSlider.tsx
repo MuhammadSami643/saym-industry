@@ -16,7 +16,7 @@ const DEFAULT_SLIDES: SlideItem[] = [
     id: "slide-1",
     title: "Sialkot Export Factory Floor",
     subtitle: "State-of-the-art garment manufacturing facility in Sialkot, Pakistan",
-    image_url: '/images/site/hero-slide-factory-craft.webp',
+    image_url: '/images/site/hero-slide-factory-craft-wide.webp',
     alt: 'Private label activewear manufacturing facility Sialkot'
   },
   {

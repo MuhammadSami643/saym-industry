@@ -243,7 +243,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/images/site/hero-slide-factory-craft.webp"
+          href="/images/site/hero-slide-factory-craft-wide.webp"
           type="image/webp"
           fetchPriority="high"
         />

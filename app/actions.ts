@@ -105,7 +105,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: '450 GSM Heavyweight Streetwear Hoodie',
     category: 'Heavyweight Hoodies & Fleece',
     description: 'Custom 450 GSM 100% combed cotton French Terry pullover with double-layer hood, kangaroo pocket and 2x2 ribbed hems.',
-    image_url: '/images/catalog/hoodies/heavyweight-pullover-hoodie.webp',
+    image_url: '/images/catalog/hoodies/500gsm-boxy-pullover-hoodie-flatlay.jpg',
     created_at: new Date().toISOString()
   },
   {
@@ -113,7 +113,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Minimalist French Terry Studio Hoodie',
     category: 'Heavyweight Hoodies & Fleece',
     description: '380 GSM pre-shrunk French Terry hoodie with dyed-to-match flat drawstrings and custom woven neck label.',
-    image_url: '/images/catalog/hoodies/minimalist-french-terry-hoodie.webp',
+    image_url: '/images/catalog/hoodies/500gsm-boxy-pullover-hoodie-flatlay.jpg',
     created_at: new Date().toISOString()
   },
 
@@ -123,7 +123,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Oversized Boxy Streetwear Fleece Hoodie',
     category: 'Streetwear & Outerwear',
     description: 'Drop-shoulder boxy cut fleece streetwear hoodie with 3D high-density puff print and relaxed silhouette.',
-    image_url: '/images/catalog/hoodies/minimalist-oversized-hoodie.webp',
+    image_url: '/images/catalog/hoodies/3d-puff-print-heavyweight-hoodie-flatlay.jpg',
     created_at: new Date().toISOString()
   },
   {
@@ -131,7 +131,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Vintage Acid Washed Streetwear Hoodie',
     category: 'Streetwear & Outerwear',
     description: 'Mineral-washed vintage streetwear pullover with reinforced seam detailing and custom branded hangtags.',
-    image_url: '/images/catalog/hoodies/vintage-washed-black-hoodie.webp',
+    image_url: '/images/catalog/hoodies/3d-puff-print-heavyweight-hoodie-flatlay.jpg',
     created_at: new Date().toISOString()
   },
 
@@ -141,7 +141,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Slim Fit Tapered Gym Joggers',
     category: 'Fitness & Activewear',
     description: 'Custom slim fit gym joggers in 4-way stretch fleece with concealed zipper pockets, metal aglets and embroidered logo.',
-    image_url: '/images/catalog/tracksuits/tapered-fleece-training-pants.webp',
+    image_url: '/images/catalog/tracksuits/athletic-tricot-stand-collar-track-jacket-flatlay.jpg',
     created_at: new Date().toISOString()
   },
   {
@@ -159,7 +159,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Pro Leather Sparring Boxing Gloves',
     category: 'Boxing Gloves & Fight Gear',
     description: '100% full-grain cowhide leather 14oz/16oz sparring gloves with multi-layer latex foam and anatomical thumb lock.',
-    image_url: '/images/catalog/boxing-gear/pro-leather-boxing-gloves.webp',
+    image_url: '/images/catalog/boxing-gear/pro-cowhide-sparring-boxing-gloves-flatlay.jpg',
     created_at: new Date().toISOString()
   },
   {
@@ -167,7 +167,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Custom Pro Competition Fight Gloves',
     category: 'Boxing Gloves & Fight Gear',
     description: 'Pro fight gloves with lace-up wrist closure, custom metallic piping and high-density impact padding.',
-    image_url: '/images/catalog/boxing-gear/competition-boxing-gloves.webp',
+    image_url: '/images/catalog/boxing-gear/pro-cowhide-sparring-boxing-gloves-flatlay.jpg',
     created_at: new Date().toISOString()
   },
 
@@ -177,7 +177,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Competition BJJ Gi Kimono (450 GSM)',
     category: 'MMA, BJJ Gis & Rashguards',
     description: '450 GSM pearl weave cotton jacket with 10oz ripstop pants, reinforced knee panels and EVA foam lapel.',
-    image_url: '/images/catalog/mma-bjj/bjj-gi-kimono-450gsm.webp',
+    image_url: '/images/catalog/mma-bjj/competition-gold-weave-bjj-gi-flatlay.jpg',
     created_at: new Date().toISOString()
   },
   {
@@ -185,7 +185,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Pro MMA Compression Rashguard',
     category: 'MMA, BJJ Gis & Rashguards',
     description: '85/15 Polyester Spandex 220 GSM rashguard with 6-panel anatomical flatlock stitching and full sublimation graphics.',
-    image_url: '/images/catalog/mma-bjj/pro-mma-compression-rashguard.webp',
+    image_url: '/images/catalog/mma-bjj/competition-gold-weave-bjj-gi-flatlay.jpg',
     created_at: new Date().toISOString()
   },
 
@@ -195,7 +195,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Performance Athletic Tracksuit Set',
     category: 'Tracksuits & Warmups',
     description: 'Full-zip athletic polyester tricot tracksuit jacket and tapered warmup pants with custom piping and ribbed cuffs.',
-    image_url: '/images/catalog/tracksuits/mens-athletic-warmup-tracksuit.webp',
+    image_url: '/images/catalog/tracksuits/athletic-tricot-stand-collar-track-jacket-flatlay.jpg',
     created_at: new Date().toISOString()
   },
   {
@@ -203,7 +203,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Tapered Fleece Training Pants',
     category: 'Tracksuits & Warmups',
     description: '320 GSM cotton-poly fleece training pants with elasticated ankle cuffs, drawstring waist and side zip pockets.',
-    image_url: '/images/catalog/tracksuits/tapered-fleece-training-pants.webp',
+    image_url: '/images/catalog/tracksuits/athletic-tricot-stand-collar-track-jacket-flatlay.jpg',
     created_at: new Date().toISOString()
   },
 
@@ -213,7 +213,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Sublimated Soccer Team Uniform Kit',
     category: 'Sublimated Teamwear & Kits',
     description: '150 GSM moisture-wicking bird-eye poly mesh soccer jersey and athletic shorts with Italian sublimation inks.',
-    image_url: '/images/categories/1780941233_soccer-jersey.webp',
+    image_url: '/images/catalog/teamwear/royal-blue-soccer-match-kit-flatlay.jpg',
     created_at: new Date().toISOString()
   },
   {
@@ -221,7 +221,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Pro Mesh Basketball Uniform Kit',
     category: 'Sublimated Teamwear & Kits',
     description: 'Reversible moisture-wicking interlock mesh basketball jersey and shorts with custom team numbers and names.',
-    image_url: '/images/original-generated/category-basketball-uniform.webp',
+    image_url: '/images/catalog/teamwear/black-crimson-basketball-uniform-set-flatlay.jpg',
     created_at: new Date().toISOString()
   },
 
@@ -241,7 +241,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Raw Selvedge Denim Jeans & Jackets',
     category: 'Custom Denim & Jeans',
     description: '13.5oz ring-spun raw cotton selvedge denim with copper hardware, chainstitched hems and custom leather back patch.',
-    image_url: '/images/catalog/denim-jeans/raw-denim-jeans-stack.webp',
+    image_url: '/images/catalog/denim-jeans/acid-wash-distressed-streetwear-jeans-flatlay.jpg',
     created_at: new Date().toISOString()
   },
   {
@@ -249,7 +249,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     name: 'Classic Vintage Washed Tapered Denim',
     category: 'Custom Denim & Jeans',
     description: '12oz comfort stretch denim with authentic stone wash, whiskering, custom embossed rivets and YKK zipper fly.',
-    image_url: '/images/catalog/denim-jeans/vintage-washed-tapered-denim.webp',
+    image_url: '/images/catalog/denim-jeans/acid-wash-distressed-streetwear-jeans-flatlay.jpg',
     created_at: new Date().toISOString()
   },
 

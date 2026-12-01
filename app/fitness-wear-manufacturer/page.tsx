@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "Fitness Wear & Activewear Manufacturer | Bin Rasool Enterprises",
     description: "Factory-direct custom seamless gym leggings, sports bras, pump covers, compression wear and gym joggers.",
     url: "/fitness-wear-manufacturer",
-    images: [{ url: "/images/categories/1776540259_fitness-wear.webp", width: 1200, height: 630 }],
+    images: [{ url: "/images/categories/custom-fitness-wear-craftsmanship.jpg", width: 1200, height: 630 }],
   },
 };
 

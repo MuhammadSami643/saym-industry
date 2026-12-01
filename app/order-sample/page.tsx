@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Order a Custom Activewear Sample Prototype | Bin Rasool Enterprises",
     description: "Develop your physical garment sample with custom labels, tags and packaging in 7–10 days via DHL Priority.",
     url: "/order-sample",
-    images: [{ url: "/images/site/hero-slide-factory-craft.webp", width: 1200, height: 630 }],
+    images: [{ url: "/images/site/hero-slide-factory-craft-wide.webp", width: 1200, height: 630 }],
   },
 };
 
