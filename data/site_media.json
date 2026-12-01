@@ -1,46 +1,18 @@
 {
   "hero_slides": [
     {
-      "id": "slide-1",
-      "title": "Sialkot Export Factory Floor",
-      "subtitle": "State-of-the-art garment manufacturing facility in Sialkot, Pakistan",
-      "image_url": "/images/site/hero-slide-factory-craft.webp",
-      "alt": "Private label activewear manufacturing facility Sialkot"
-    },
-    {
       "id": "slide-2",
       "title": "Pro Boxing Gloves & Fight Gear",
       "subtitle": "A-grade cowhide leather gloves, combat fight kits and championship fight equipment",
-      "image_url": "/images/categories/custom-boxing-gear-craftsmanship.jpg",
+      "image_url": "/images/site/hero-slide-boxing-gear.webp",
       "alt": "Custom boxing gear and combat fight equipment manufacturing Sialkot"
-    },
-    {
-      "id": "slide-3",
-      "title": "Heavyweight Hoodies & Streetwear",
-      "subtitle": "450–500 GSM luxury French terry, custom oversized silhouettes and streetwear drops",
-      "image_url": "/images/categories/custom-hoodies-craftsmanship.jpg",
-      "alt": "Custom streetwear and heavyweight fleece hoodies manufacturer"
     },
     {
       "id": "slide-4",
       "title": "Athletic Tracksuits & Teamwear",
       "subtitle": "Technical athletic tracksuits, club warmups and performance team training sets",
-      "image_url": "/images/categories/custom-tracksuits-craftsmanship.jpg",
+      "image_url": "/images/site/hero-slide-tracksuits.webp",
       "alt": "Custom tracksuits and teamwear athletic apparel manufacturing Sialkot"
-    },
-    {
-      "id": "slide-5",
-      "title": "Turnkey Private Label Trims & Packaging",
-      "subtitle": "50D woven neck labels, 600 GSM foil hangtags, frosted EVA polybags from 50 pcs MOQ",
-      "image_url": "/images/categories/custom-private-label-trims-craftsmanship.jpg",
-      "alt": "Private label trims, woven labels, hang tags and custom frosted polybags"
-    },
-    {
-      "id": "slide-6",
-      "title": "Custom Denim & Selvedge Jeans",
-      "subtitle": "14.5 oz raw selvedge, vintage enzyme washes, carpenter denim and custom hardware",
-      "image_url": "/images/categories/custom-denim-jeans-craftsmanship.jpg",
-      "alt": "Custom jeans and selvedge denim manufacturing Sialkot"
     }
   ],
   "category_cards": [
@@ -51,7 +23,11 @@
       "image_url": "/images/categories/custom-fitness-wear-craftsmanship.jpg",
       "link": "/fitness-wear-manufacturer",
       "alt": "Private label fitness wear and gym activewear manufacturer in Sialkot Pakistan",
-      "tags": ["75/25 Nylon Spandex", "4-Needle Flatlock", "240 GSM Squat-Proof"],
+      "tags": [
+        "75/25 Nylon Spandex",
+        "4-Needle Flatlock",
+        "240 GSM Squat-Proof"
+      ],
       "action_text": "Explore Fitness Wear"
     },
     {
@@ -61,7 +37,11 @@
       "image_url": "/images/categories/custom-sportswear-craftsmanship.jpg",
       "link": "/sportswear-manufacturer",
       "alt": "Custom sportswear and sublimated teamwear manufacturer in Sialkot Pakistan",
-      "tags": ["Italian Sublimation Inks", "Moisture-Wicking Poly", "Reinforced Seams"],
+      "tags": [
+        "Italian Sublimation Inks",
+        "Moisture-Wicking Poly",
+        "Reinforced Seams"
+      ],
       "action_text": "Explore Sports Wear"
     },
     {
@@ -71,7 +51,11 @@
       "image_url": "/images/categories/custom-boxing-gear-craftsmanship.jpg",
       "link": "/boxing-gear-manufacturer",
       "alt": "Custom boxing gloves and fight gear manufacturer in Sialkot Pakistan",
-      "tags": ["1.2mm Cowhide Leather", "Multi-Layer Foam", "Anatomical Thumb Lock"],
+      "tags": [
+        "1.2mm Cowhide Leather",
+        "Multi-Layer Foam",
+        "Anatomical Thumb Lock"
+      ],
       "action_text": "Explore Boxing Gear"
     },
     {
@@ -81,7 +65,11 @@
       "image_url": "/images/categories/custom-hoodies-craftsmanship.jpg",
       "link": "/hoodies-manufacturer",
       "alt": "Custom heavyweight hoodies and fleece manufacturer in Sialkot Pakistan",
-      "tags": ["450–500 GSM French Terry", "Double-Layered Hood", "Chenille & 3D Puff"],
+      "tags": [
+        "450–500 GSM French Terry",
+        "Double-Layered Hood",
+        "Chenille & 3D Puff"
+      ],
       "action_text": "Explore Hoodies & Fleece"
     },
     {
@@ -91,7 +79,11 @@
       "image_url": "/images/categories/custom-streetwear-craftsmanship.jpg",
       "link": "/streetwear-manufacturer",
       "alt": "Custom streetwear and outerwear clothing manufacturer in Sialkot Pakistan",
-      "tags": ["Vintage Mineral Wash", "280 GSM Combed Cotton", "Boxy Drop-Shoulder"],
+      "tags": [
+        "Vintage Mineral Wash",
+        "280 GSM Combed Cotton",
+        "Boxy Drop-Shoulder"
+      ],
       "action_text": "Explore Streetwear"
     },
     {
@@ -101,7 +93,11 @@
       "image_url": "/images/categories/custom-mma-gear-craftsmanship.jpg",
       "link": "/mma-gear",
       "alt": "Custom MMA gear, BJJ gis and rashguards manufacturer in Sialkot Pakistan",
-      "tags": ["450 GSM Pearl Weave", "Sublimated Rashguards", "Triple-Reinforced Seams"],
+      "tags": [
+        "450 GSM Pearl Weave",
+        "Sublimated Rashguards",
+        "Triple-Reinforced Seams"
+      ],
       "action_text": "Explore MMA & BJJ Gear"
     },
     {
@@ -111,7 +107,11 @@
       "image_url": "/images/categories/custom-tracksuits-craftsmanship.jpg",
       "link": "/tracksuits-manufacturer",
       "alt": "Custom athletic tracksuits and warmup suits manufacturer in Sialkot Pakistan",
-      "tags": ["Crinkle Nylon & Tricot", "Custom Ribbed Collars", "Water-Repellent DWR"],
+      "tags": [
+        "Crinkle Nylon & Tricot",
+        "Custom Ribbed Collars",
+        "Water-Repellent DWR"
+      ],
       "action_text": "Explore Tracksuits"
     },
     {
@@ -121,7 +121,11 @@
       "image_url": "/images/categories/custom-compression-wear-craftsmanship.jpg",
       "link": "/compression-wear",
       "alt": "Custom compression wear and athletic baselayers manufacturer in Sialkot Pakistan",
-      "tags": ["Graduated Compression", "Flatlock Seam Stitch", "Thermal Fleece Backing"],
+      "tags": [
+        "Graduated Compression",
+        "Flatlock Seam Stitch",
+        "Thermal Fleece Backing"
+      ],
       "action_text": "Explore Compression Wear"
     },
     {
@@ -131,7 +135,11 @@
       "image_url": "/images/categories/custom-denim-jeans-craftsmanship.jpg",
       "link": "/jeans-manufacturer",
       "alt": "Custom denim jeans and selvedge jacket manufacturer in Sialkot Pakistan",
-      "tags": ["14.5 oz Redline Selvedge", "Custom Shank Hardware", "Vintage Stone Wash"],
+      "tags": [
+        "14.5 oz Redline Selvedge",
+        "Custom Shank Hardware",
+        "Vintage Stone Wash"
+      ],
       "action_text": "Explore Denim & Jeans"
     },
     {
@@ -141,7 +149,11 @@
       "image_url": "/images/categories/custom-private-label-trims-craftsmanship.jpg",
       "link": "/private-label-manufacturing",
       "alt": "Private label apparel trims, woven labels and custom packaging manufacturer in Sialkot",
-      "tags": ["50D Damask Woven", "600 GSM Foil Hangtags", "Frosted EVA Zipper Bags"],
+      "tags": [
+        "50D Damask Woven",
+        "600 GSM Foil Hangtags",
+        "Frosted EVA Zipper Bags"
+      ],
       "action_text": "Explore Trims & Packaging"
     }
   ],

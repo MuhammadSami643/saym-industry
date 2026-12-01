@@ -70,7 +70,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
     if (activeSlides.length <= 1) return;
     timerRef.current = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % activeSlides.length);
-    }, 5500);
+    }, 5000);
   }, [activeSlides.length]);
 
   useEffect(() => {
