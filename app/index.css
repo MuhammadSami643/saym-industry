@@ -358,8 +358,8 @@ select.form-control {
    ========================================================================== */
 .wa-floating-container {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 14px;
+  right: 14px;
   z-index: 9999;
   font-family: inherit;
   max-width: calc(100vw - 32px);
@@ -1137,7 +1137,7 @@ select.form-control {
   position: relative;
   z-index: 3;
   max-width: 680px;
-  padding: 28px 0 22px;
+  padding: 56px 0 28px;
 }
 
 .home-hero h1 {
@@ -1197,7 +1197,7 @@ select.form-control {
 .proof-strip {
   position: relative;
   z-index: 3;
-  margin-top: -76px;
+  margin-top: -90px;
 }
 
 .proof-grid {
