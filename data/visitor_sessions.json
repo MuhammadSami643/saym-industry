@@ -14,108 +14,8 @@
     "referrer": "http://localhost:3001/",
     "pagesVisited": [
       {
-        "path": "/private-label-manufacturing",
-        "title": "/private-label-manufacturing",
-        "durationSeconds": 195
-      },
-      {
-        "path": "/about-us",
-        "title": "/about-us",
-        "durationSeconds": 60
-      },
-      {
-        "path": "/contact-us",
-        "title": "/contact-us",
-        "durationSeconds": 15
-      },
-      {
-        "path": "/order-sample",
-        "title": "/order-sample",
-        "durationSeconds": 60
-      },
-      {
-        "path": "/manufacturing-process",
-        "title": "/manufacturing-process",
-        "durationSeconds": 45
-      },
-      {
-        "path": "/private-label-activewear-manufacturer-europe",
-        "title": "Private Label Activewear Manufacturer for European Brands | Bin Rasool Enterprises | Bin Rasool Enterprises Sialkot",
-        "durationSeconds": 15
-      },
-      {
-        "path": "/private-label-activewear-manufacturer-germany",
-        "title": "/private-label-activewear-manufacturer-germany",
-        "durationSeconds": 15
-      },
-      {
-        "path": "/sportswear-manufacturer",
-        "title": "/sportswear-manufacturer",
-        "durationSeconds": 15
-      },
-      {
-        "path": "/private-label-activewear-manufacturer-australia",
-        "title": "/private-label-activewear-manufacturer-australia",
-        "durationSeconds": 285
-      },
-      {
         "path": "/",
         "title": "Private Label Activewear Manufacturer Pakistan | Bin Rasool",
-        "durationSeconds": 15
-      }
-    ],
-    "totalDurationSeconds": 720,
-    "downloadedPdf": false,
-    "clickedWhatsApp": false,
-    "formSubmitted": false,
-    "status": "dropped_off",
-    "lastActive": "Just now",
-    "timestamp": 1796110348086
-  },
-  {
-    "id": "vis-6247",
-    "ip": "198.51.100.42",
-    "country": "United States",
-    "city": "Los Angeles, CA",
-    "countryCode": "US",
-    "flag": "🇺🇸",
-    "device": "Windows • Chrome",
-    "deviceType": "desktop",
-    "channel": "direct",
-    "channelLabel": "Direct WhatsApp & RFQ Clicks",
-    "channelIcon": "💬",
-    "referrer": "http://localhost:3001/compression-wear",
-    "pagesVisited": [
-      {
-        "path": "/private-label-manufacturing",
-        "title": "/private-label-manufacturing",
-        "durationSeconds": 45
-      }
-    ],
-    "totalDurationSeconds": 45,
-    "downloadedPdf": false,
-    "clickedWhatsApp": false,
-    "formSubmitted": false,
-    "status": "dropped_off",
-    "lastActive": "Just now",
-    "timestamp": 1796075787861
-  },
-  {
-    "id": "vis-5577",
-    "ip": "198.51.100.42",
-    "country": "United States",
-    "city": "Los Angeles, CA",
-    "countryCode": "US",
-    "flag": "🇺🇸",
-    "device": "Windows • Chrome",
-    "deviceType": "desktop",
-    "channel": "direct",
-    "channelLabel": "Direct WhatsApp & RFQ Clicks",
-    "channelIcon": "💬",
-    "pagesVisited": [
-      {
-        "path": "/tracksuits-manufacturer",
-        "title": "Custom Tracksuits Manufacturer | Athletic Warm-Ups & Sweat Suits Factory Pakistan | Bin Rasool Enterprises Sialkot",
         "durationSeconds": 30
       }
     ],
@@ -125,6 +25,6 @@
     "formSubmitted": false,
     "status": "dropped_off",
     "lastActive": "Just now",
-    "timestamp": 1796073475128
+    "timestamp": 1796118240503
   }
 ]

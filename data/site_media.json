@@ -1,6 +1,13 @@
 {
   "hero_slides": [
     {
+      "id": "slide-factory-floor",
+      "title": "Sialkot Export Factory Floor",
+      "subtitle": "Direct OEM & Private Label Apparel Manufacturing",
+      "image_url": "/images/site/hero-slide-factory-craft-wide.webp",
+      "link": "/manufacturing-process"
+    },
+    {
       "id": "slide-2",
       "title": "Pro Boxing Gloves & Fight Gear",
       "subtitle": "A-grade cowhide leather gloves, combat fight kits and championship fight equipment",
@@ -13,6 +20,34 @@
       "subtitle": "Technical athletic tracksuits, club warmups and performance team training sets",
       "image_url": "/images/site/hero-slide-tracksuits.webp",
       "alt": "Custom tracksuits and teamwear athletic apparel manufacturing Sialkot"
+    },
+    {
+      "id": "slide-fitness-wear",
+      "title": "Private Label Fitness & Activewear",
+      "subtitle": "Squat-Proof 75/25 Nylon-Spandex, Seamless Bras & Compression Wear",
+      "image_url": "/images/site/hero-slide-fitness-wear.webp",
+      "link": "/fitness-wear-manufacturer"
+    },
+    {
+      "id": "slide-hoodies-streetwear",
+      "title": "Heavyweight Hoodies & Streetwear",
+      "subtitle": "500 GSM French Terry, Boxy Tees, Cargo Sweatpants & 3D Puff Print",
+      "image_url": "/images/site/hero-slide-hoodies.webp",
+      "link": "/hoodies-manufacturer"
+    },
+    {
+      "id": "slide-private-label-trims",
+      "title": "Turnkey Private Label Trims & Packaging",
+      "subtitle": "Woven Neck Labels, 600 GSM Hang Tags, Leather Patches & EVA Bags",
+      "image_url": "/images/site/hero-slide-private-label.webp",
+      "link": "/private-label-manufacturing"
+    },
+    {
+      "id": "slide-custom-denim",
+      "title": "Custom Denim & Selvedge Jeans",
+      "subtitle": "14oz Raw Selvedge, Enzyme Stone Washes, Brass Rivets & Leather Patches",
+      "image_url": "/images/site/hero-slide-denim.webp",
+      "link": "/jeans-manufacturer"
     }
   ],
   "category_cards": [
