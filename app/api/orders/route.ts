@@ -1,3 +1,4 @@
+import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
 import {
   getAllProductionOrders,
@@ -31,6 +32,8 @@ export async function GET(request: Request) {
 // POST /api/orders -> Convert Inquiry to Production Order
 export async function POST(request: Request) {
   try {
+  const authErr = await requireAdminAuth();
+  if (authErr) return authErr;
     const body = await request.json();
     const { inquiryId, clientName, brand, country, item, quantity, fabricSpec, targetDays, carrier } = body;
 
@@ -76,6 +79,8 @@ export async function POST(request: Request) {
 // PATCH /api/orders -> Advance or update order stage
 export async function PATCH(request: Request) {
   try {
+  const authErr = await requireAdminAuth();
+  if (authErr) return authErr;
     const body = await request.json();
     const { orderId, stage } = body;
     if (!orderId || !stage) {

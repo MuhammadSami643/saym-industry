@@ -1,3 +1,4 @@
+import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
 import { supabase, isSupabaseConfigured } from '@/app/lib/supabase';
 import { getAllInquiries, addInquiry } from '@/app/lib/inquiriesStore';
@@ -28,6 +29,8 @@ const MOCK_INQUIRIES = [
 // GET /api/inquiries -> Fetch all inquiries (Admin / Backend)
 export async function GET(request: Request) {
   try {
+  const authErr = await requireAdminAuth();
+  if (authErr) return authErr;
     const { searchParams } = new URL(request.url);
     const status = searchParams.get('status');
 

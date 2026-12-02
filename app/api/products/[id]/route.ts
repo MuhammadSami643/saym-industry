@@ -1,3 +1,4 @@
+import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
 import { supabase } from '@/app/lib/supabase';
 
@@ -67,6 +68,8 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+  const authErr = await requireAdminAuth();
+  if (authErr) return authErr;
     const { id } = await params;
 
     const { error } = await supabase

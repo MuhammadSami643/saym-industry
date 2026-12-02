@@ -1,3 +1,4 @@
+import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
@@ -31,6 +32,8 @@ const ALLOWED_EXTENSIONS = new Set([
 
 export async function POST(request: Request) {
   try {
+  const authErr = await requireAdminAuth();
+  if (authErr) return authErr;
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
 

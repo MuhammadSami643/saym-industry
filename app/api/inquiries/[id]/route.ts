@@ -1,3 +1,4 @@
+import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
 import { getAllInquiries, updateInquiryStatus, deleteInquiry } from '@/app/lib/inquiriesStore';
 
@@ -27,6 +28,8 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+  const authErr = await requireAdminAuth();
+  if (authErr) return authErr;
     const { id } = await params;
     const body = await request.json();
     const { status } = body;
@@ -60,6 +63,8 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+  const authErr = await requireAdminAuth();
+  if (authErr) return authErr;
     const { id } = await params;
     const ok = await deleteInquiry(id);
 

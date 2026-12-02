@@ -1,3 +1,4 @@
+import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
 import { getBlogBySlug, updateBlog, deleteBlog, getAllBlogs } from '@/app/lib/blogsStore';
 
@@ -25,6 +26,8 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+  const authErr = await requireAdminAuth();
+  if (authErr) return authErr;
     const { id } = await params;
     const body = await request.json();
 
@@ -48,6 +51,8 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+  const authErr = await requireAdminAuth();
+  if (authErr) return authErr;
     const { id } = await params;
     const deleted = await deleteBlog(id);
 

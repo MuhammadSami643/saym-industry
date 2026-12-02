@@ -1,3 +1,4 @@
+import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
 import { supabase, isSupabaseConfigured } from '@/app/lib/supabase';
 
@@ -225,6 +226,8 @@ export async function GET(request: Request) {
 // POST /api/products -> Add a new product to the catalog
 export async function POST(request: Request) {
   try {
+  const authErr = await requireAdminAuth();
+  if (authErr) return authErr;
     const body = await request.json();
     const { name, category, description, image_url } = body;
 
