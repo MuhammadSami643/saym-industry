@@ -711,11 +711,11 @@ export default function Footer() {
           <div>
             <p className="footer-title">Company</p>
             <ul className="footer-list">
-              <li><Link href="/about-us">About Bin Rasool Enterprises</Link></li>
+              <li><Link href="/about-us">About Us</Link></li>
               <li><Link href="/manufacturing-process">Manufacturing Process</Link></li>
-              <li><Link href="/about-us#quality">Quality Control</Link></li>
-              <li><Link href="/about-us#shipping">Shipping &amp; Export</Link></li>
-              <li><Link href="/blog">Manufacturing Blog &amp; Insights</Link></li>
+              <li><Link href="/manufacturing-process">Quality Control</Link></li>
+              <li><Link href="/private-label-manufacturing">Shipping &amp; Export</Link></li>
+              <li><Link href="/blog">Blogs</Link></li>
             </ul>
           </div>
 
@@ -725,34 +725,64 @@ export default function Footer() {
               <li><Link href="/private-label-manufacturing">Private Label</Link></li>
               <li><Link href="/fitness-wear">Custom Activewear</Link></li>
               <li><Link href="/linesheet">📄 2026 Line Sheet (PDF)</Link></li>
-              <li><Link href="/private-label-manufacturing#low-moq">Low MOQ Production</Link></li>
-              <li><Link href="/manufacturing-process#sampling">Sampling</Link></li>
+              <li><Link href="/activewear-manufacturer-for-startups">Low MOQ Production</Link></li>
+              <li><Link href="/order-sample">Sampling</Link></li>
               <li><Link href="/product-catalog">Product Catalog</Link></li>
             </ul>
           </div>
 
           <div>
+            <p className="footer-title">What We Make</p>
+            <ul className="footer-list">
+              <li><Link href="/fitness-wear-manufacturer">Fitness &amp; Gym Wear</Link></li>
+              <li><Link href="/sportswear-manufacturer">Sportswear &amp; Teamwear</Link></li>
+              <li><Link href="/boxing-gear-manufacturer">Boxing &amp; Fight Gear</Link></li>
+              <li><Link href="/mma-gear">MMA &amp; BJJ Gear</Link></li>
+              <li><Link href="/compression-wear">Compression Wear</Link></li>
+              <li><Link href="/hoodies-manufacturer">Heavyweight Hoodies</Link></li>
+              <li><Link href="/streetwear-manufacturer">Streetwear</Link></li>
+              <li><Link href="/tracksuits-manufacturer">Athletic Tracksuits</Link></li>
+              <li><Link href="/jeans-manufacturer">Custom Denim Jeans</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="footer-title">Markets</p>
+            <ul className="footer-list">
+              <li><Link href="/private-label-activewear-manufacturer-usa">United States</Link></li>
+              <li><Link href="/private-label-activewear-manufacturer-uk">United Kingdom</Link></li>
+              <li><Link href="/private-label-activewear-manufacturer-europe">Europe</Link></li>
+              <li><Link href="/private-label-activewear-manufacturer-germany">Germany</Link></li>
+              <li><Link href="/private-label-activewear-manufacturer-france">France</Link></li>
+              <li><Link href="/private-label-activewear-manufacturer-netherlands">Netherlands</Link></li>
+              <li><Link href="/private-label-activewear-manufacturer-italy">Italy</Link></li>
+              <li><Link href="/private-label-activewear-manufacturer-australia">Australia</Link></li>
+              <li><Link href="/private-label-activewear-manufacturer-new-zealand">New Zealand</Link></li>
+            </ul>
+          </div>
+
+          <div>
             <p className="footer-title">Contact</p>
-            <div className="footer-contact" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div>Pakki Kotli, Daska Road, Sialkot 51310, Pakistan</div>
+            <div className="footer-contact" style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start', fontSize: '13.5px' }}>
+              <div><strong style={{ fontWeight: 600, color: '#e2e8f0' }}>Address:</strong> Pakki Kotli, Daska Road,<br />Sialkot 51310, Pakistan</div>
               <div>
-                <a href="https://wa.me/923133599241" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', padding: '4px 0' }}>
-                  WhatsApp: +92 313 3599241
+                <a href="https://wa.me/923133599241" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block' }}>
+                  <strong style={{ fontWeight: 600, color: '#e2e8f0' }}>WhatsApp:</strong> +92 313 3599241
                 </a>
               </div>
               <div>
-                <a href="tel:+923133599241" style={{ display: 'inline-block', padding: '4px 0' }}>Call: +92 313 3599241</a>
+                <a href="tel:+923133599241" style={{ display: 'inline-block' }}><strong style={{ fontWeight: 600, color: '#e2e8f0' }}>Call:</strong> +92 313 3599241</a>
               </div>
               <div>
-                <a href="mailto:sales@binrasoolenterprises.com" style={{ display: 'inline-block', padding: '4px 0' }}>Sales: sales@binrasoolenterprises.com</a>
+                <a href="mailto:sales@binrasoolenterprises.com" style={{ display: 'inline-block' }}><strong style={{ fontWeight: 600, color: '#e2e8f0' }}>Sales:</strong> sales@binrasoolenterprises.com</a>
               </div>
               <div>
-                <a href="mailto:info@binrasoolenterprises.com" style={{ display: 'inline-block', padding: '4px 0' }}>General: info@binrasoolenterprises.com</a>
+                <a href="mailto:info@binrasoolenterprises.com" style={{ display: 'inline-block' }}><strong style={{ fontWeight: 600, color: '#e2e8f0' }}>General:</strong> info@binrasoolenterprises.com</a>
               </div>
               <div style={{ marginTop: '8px' }}>
-                <Link href="/contact-us" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '6px 0', color: '#fbbf24', fontWeight: 700 }}>
-                  <span>Submit Production Inquiry</span>
-                  <ArrowRightIcon size={15} />
+                <Link href="/contact-us" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '6px 0', color: '#fbbf24', fontWeight: 700, lineHeight: 1 }}>
+                  <span style={{ lineHeight: 1 }}>Submit Production Inquiry</span>
+                  <ArrowRightIcon size={15} style={{ transform: 'translateY(1px)' }} />
                 </Link>
               </div>
             </div>
@@ -760,7 +790,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Bin Rasool Enterprises. All rights reserved.</span>
+          <span>&copy; 2024 Bin Rasool Enterprises. All rights reserved.</span>
           <span>Private label manufacturing for international activewear brands.</span>
         </div>
       </div>

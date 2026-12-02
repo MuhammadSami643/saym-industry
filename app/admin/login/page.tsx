@@ -89,9 +89,8 @@ export default function AdminLogin() {
             transition={{ duration: 0.28, ease: "easeOut" }}
             style={{
               position: 'fixed',
-              top: '28px',
-              left: '50%',
-              transform: 'translateX(-50%)',
+              top: '24px',
+              right: '24px',
               zIndex: 999999,
               background: '#11171a',
               border: '1px solid #00e599',

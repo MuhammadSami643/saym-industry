@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { ArrowRightIcon, WhatsAppIcon } from '../components/AdminIcons';
 
 const PRODUCT_MATRIX = [
   {
@@ -110,16 +111,28 @@ export default function LineSheetView() {
         gap: '12px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <Link href="/products" style={{ color: '#94a3b8', fontSize: '13px', textDecoration: 'none', fontWeight: 600 }}>
-            ← Back to Products
+          <Link
+            href="/product-catalog"
+            style={{
+              color: '#cbd5e1',
+              fontSize: '13px',
+              textDecoration: 'none',
+              fontWeight: 600,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <ArrowRightIcon size={15} style={{ transform: 'rotate(180deg)' }} />
+            <span>Back to Products</span>
           </Link>
           <span style={{ color: 'rgba(255,255,255,0.2)' }}>|</span>
           <span style={{ fontSize: '13px', fontWeight: 700, color: '#f3a626' }}>
-            📄 2026 Export Line Sheet (Print &amp; PDF Export Ready)
+            2026 Export Line Sheet (Print &amp; PDF Export Ready)
           </span>
         </div>
 
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
           <a
             href="https://wa.me/923133599241?text=Hi%20Bin%20Rasool%20Enterprises,%20I%20am%20reviewing%20your%202026%20Line%20Sheet%20and%20want%20to%20discuss%20a%20sample%20order."
             target="_blank"
@@ -127,33 +140,42 @@ export default function LineSheetView() {
             style={{
               background: '#22c55e',
               color: '#ffffff',
-              padding: '8px 16px',
+              height: '36px',
+              padding: '0 14px',
               borderRadius: '6px',
               fontSize: '13px',
-              fontWeight: 800,
+              fontWeight: 700,
               textDecoration: 'none',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '6px'
+              gap: '7px',
+              whiteSpace: 'nowrap',
             }}
           >
-            <span>💬</span> Discuss via WhatsApp
+            <WhatsAppIcon size={15} />
+            <span>Discuss via WhatsApp</span>
           </a>
 
           <Link
-            href="/contact"
+            href="/contact-us"
             style={{
               background: 'rgba(255,255,255,0.1)',
               color: '#ffffff',
               border: '1px solid rgba(255,255,255,0.2)',
-              padding: '8px 16px',
+              height: '36px',
+              padding: '0 14px',
               borderRadius: '6px',
               fontSize: '13px',
               fontWeight: 700,
-              textDecoration: 'none'
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              whiteSpace: 'nowrap',
             }}
           >
-            📋 Request a Quote
+            <span>Request a Quote</span>
+            <ArrowRightIcon size={14} />
           </Link>
 
           <a
@@ -163,7 +185,8 @@ export default function LineSheetView() {
               background: '#0f172a',
               color: '#ffffff',
               border: '1px solid rgba(255,255,255,0.25)',
-              padding: '8px 16px',
+              height: '36px',
+              padding: '0 14px',
               borderRadius: '6px',
               fontSize: '13px',
               fontWeight: 700,
@@ -171,9 +194,10 @@ export default function LineSheetView() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
+              whiteSpace: 'nowrap',
             }}
           >
-            <span>📥</span> Download Full Catalog Lookbook (PDF)
+            <span>Download Full Catalog (PDF)</span>
           </a>
 
           <button
@@ -279,7 +303,6 @@ export default function LineSheetView() {
                 <th style={{ padding: '10px 12px', fontWeight: 800 }}>Category &amp; Style</th>
                 <th style={{ padding: '10px 12px', fontWeight: 800 }}>Fabric Blend &amp; Weight</th>
                 <th style={{ padding: '10px 12px', fontWeight: 800 }}>MOQ</th>
-                <th style={{ padding: '10px 12px', fontWeight: 800 }}>FOB Sialkot (USD)</th>
                 <th style={{ padding: '10px 12px', fontWeight: 800 }}>Lead Time</th>
               </tr>
             </thead>
@@ -295,14 +318,13 @@ export default function LineSheetView() {
                     <strong style={{ color: '#b45309', fontSize: '11px' }}>{item.gsm}</strong>
                   </td>
                   <td style={{ padding: '10px 12px', fontWeight: 700, color: '#334155' }}>{item.moq}</td>
-                  <td style={{ padding: '10px 12px', fontWeight: 900, color: '#166534', fontSize: '13px' }}>{item.basePriceFOB}</td>
                   <td style={{ padding: '10px 12px', color: '#64748b' }}>{item.leadTime}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           <div style={{ fontSize: '10px', color: '#64748b', marginTop: '6px', fontStyle: 'italic' }}>
-            * Note: FOB unit costs vary based on exact custom branding techniques, GSM, order volume and packaging configurations.
+            * Note: Custom factory quotes are provided within 24 hours based on your tech pack, GSM, branding techniques, and order volume.
           </div>
         </div>
 
