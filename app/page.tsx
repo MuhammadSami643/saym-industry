@@ -3,11 +3,16 @@ import HeroSlider from './components/HeroSlider';
 import FaqSection from './components/FaqSection';
 import { ArrowRightIcon } from './components/AdminIcons';
 import { getSiteMedia } from './lib/siteMediaStore';
+import { getPublishedBlogs } from './lib/blogsStore';
 
 export const revalidate = 60;
 
 export default async function Home() {
   const siteMedia = await getSiteMedia();
+  const publishedBlogs = await getPublishedBlogs();
+  const latestTwo = publishedBlogs.slice(0, 2);
+  const topThree = publishedBlogs.slice(2, 5);
+  const displayBlogs = [...topThree, ...latestTwo].slice(0, 5);
   return (
     <div className="home-page">
       {/* 1. Hero Section with Interactive Background Slides */}
@@ -481,11 +486,12 @@ export default async function Home() {
                 <p className="muted">Explore fabric GSM breakdowns, low-MOQ launch playbooks and dedicated export programs for Australia, New Zealand, USA, UK and Europe.</p>
             </div>
             <div className="link-grid">
-                <a className="intent-link" href="/blog/french-terry-vs-brushed-fleece-hoodie-manufacturing-guide"><strong>French Terry vs. Brushed Fleece</strong><span>Choosing 380–500 GSM cotton knits for luxury streetwear hoodies.</span></a>
-                <a className="intent-link" href="/blog/squat-proof-activewear-fabric-guide-nylon-spandex-vs-polyester"><strong>Squat-Proof Activewear Guide</strong><span>75/25 Nylon-Spandex vs. Polyester and 4-needle flatlock seams.</span></a>
-                <a className="intent-link" href="/blog/how-to-start-a-private-label-activewear-brand-low-moq-50-pcs"><strong>50-Piece Low MOQ Brand Guide</strong><span>How to launch a private label activewear line in 2026.</span></a>
-                <a className="intent-link" href="/blog/cut-and-sew-vs-sublimation-sportswear-manufacturing"><strong>Cut &amp; Sew vs. Sublimation</strong><span>Choosing the right production method for teamwear &amp; gym brands.</span></a>
-                <a className="intent-link" href="/blog/importing-custom-apparel-from-sialkot-pakistan-dhl-ddp-guide"><strong>Sialkot to USA, UK &amp; AU/NZ</strong><span>DHL Express, AQL 2.5 inspection &amp; DDP door-to-door logistics.</span></a>
+                {displayBlogs.map((post) => (
+                  <a key={post.slug} className="intent-link" href={`/blog/${post.slug}`}>
+                    <strong>{post.title}</strong>
+                    <span>{post.excerpt.slice(0, 95)}{post.excerpt.length > 95 ? '...' : ''}</span>
+                  </a>
+                ))}
                 <a className="intent-link" href="/private-label-activewear-manufacturer-new-zealand"><strong>New Zealand &amp; Australia Hubs</strong><span>Dedicated activewear &amp; rugby apparel manufacturing for AU &amp; NZ.</span></a>
             </div>
         </div>
