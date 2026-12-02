@@ -478,7 +478,7 @@ export default async function Home() {
                     <span className="home-kicker">Technical Guides &amp; Export Resources</span>
                     <h2>Manufacturing guides &amp; regional sourcing hubs</h2>
                 </div>
-                <p className="muted">Explore fabric GSM breakdowns, low-MOQ launch playbooks, and dedicated export programs for Australia, New Zealand, USA, UK and Europe.</p>
+                <p className="muted">Explore fabric GSM breakdowns, low-MOQ launch playbooks and dedicated export programs for Australia, New Zealand, USA, UK and Europe.</p>
             </div>
             <div className="link-grid">
                 <a className="intent-link" href="/blog/french-terry-vs-brushed-fleece-hoodie-manufacturing-guide"><strong>French Terry vs. Brushed Fleece</strong><span>Choosing 380–500 GSM cotton knits for luxury streetwear hoodies.</span></a>

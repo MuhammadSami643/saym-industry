@@ -2295,7 +2295,7 @@ a.trust-card:first-child .muted {
 .footer-list {
   display: grid;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: 15px;
   margin: 0;
   padding: 0;
   list-style: none;

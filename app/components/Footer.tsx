@@ -689,7 +689,7 @@ export default function Footer() {
               <BrandLogo size={38} theme="dark" />
               <div className="footer-brand" style={{ margin: 0 }}>Bin Rasool Enterprises</div>
             </div>
-            <p className="footer-copy">
+            <p className="footer-copy" style={{ fontSize: '15px' }}>
               Private label activewear, fitness wear, sportswear and gym apparel manufacturing from Sialkot, Pakistan for startup brands and established international buyers.
             </p>
             <div className="footer-social">
@@ -713,9 +713,9 @@ export default function Footer() {
             <ul className="footer-list">
               <li><Link href="/about-us">About Us</Link></li>
               <li><Link href="/manufacturing-process">Manufacturing Process</Link></li>
-              <li><Link href="/manufacturing-process">Quality Control</Link></li>
-              <li><Link href="/private-label-manufacturing">Shipping &amp; Export</Link></li>
-              <li><Link href="/blog">Blogs</Link></li>
+              <li><Link href="/quality-control">Quality Control</Link></li>
+              <li><Link href="/shipping-export">Shipping &amp; Export</Link></li>
+              <li><Link href="/blog">Insights</Link></li>
             </ul>
           </div>
 
@@ -724,9 +724,9 @@ export default function Footer() {
             <ul className="footer-list">
               <li><Link href="/private-label-manufacturing">Private Label</Link></li>
               <li><Link href="/fitness-wear">Custom Activewear</Link></li>
-              <li><Link href="/linesheet">📄 2026 Line Sheet (PDF)</Link></li>
-              <li><Link href="/activewear-manufacturer-for-startups">Low MOQ Production</Link></li>
-              <li><Link href="/order-sample">Sampling</Link></li>
+              <li><Link href="/linesheet">2026 Line Sheet (PDF)</Link></li>
+              <li><Link href="/low-moq-activewear-manufacturer">Low MOQ Production</Link></li>
+              <li><Link href="/sampling-process">Order Sampling</Link></li>
               <li><Link href="/product-catalog">Product Catalog</Link></li>
             </ul>
           </div>
@@ -763,7 +763,7 @@ export default function Footer() {
 
           <div>
             <p className="footer-title">Contact</p>
-            <div className="footer-contact" style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start', fontSize: '13.5px' }}>
+            <div className="footer-contact" style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start', fontSize: '15px' }}>
               <div><strong style={{ fontWeight: 600, color: '#e2e8f0' }}>Address:</strong> Pakki Kotli, Daska Road,<br />Sialkot 51310, Pakistan</div>
               <div>
                 <a href="https://wa.me/923133599241" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block' }}>

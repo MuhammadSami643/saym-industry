@@ -324,7 +324,7 @@ export default function LineSheetView() {
             </tbody>
           </table>
           <div style={{ fontSize: '10px', color: '#64748b', marginTop: '6px', fontStyle: 'italic' }}>
-            * Note: Custom factory quotes are provided within 24 hours based on your tech pack, GSM, branding techniques, and order volume.
+            * Note: Custom factory quotes are provided within 24 hours based on your tech pack, GSM, branding techniques and order volume.
           </div>
         </div>
 

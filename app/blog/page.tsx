@@ -7,7 +7,7 @@ export const revalidate = 60;
 
 export const metadata = {
   title: "B2B Apparel Manufacturing Guides & Insights",
-  description: "Expert manufacturing guides for fashion founders & gym brands: fabric GSM selection, cut & sew vs sublimation, and Sialkot export logistics explained."
+  description: "Expert manufacturing guides for fashion founders & gym brands: fabric GSM selection, cut & sew vs sublimation and Sialkot export logistics explained."
 };
 
 export default async function BlogPage() {

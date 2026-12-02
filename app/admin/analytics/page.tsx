@@ -274,7 +274,7 @@ export default function AnalyticsPage() {
               Real-Time Buyer Drop-Off &amp; Live Traffic Radar
             </div>
             <div style={{ fontSize: '12px', color: '#94a3b8' }}>
-              Detect live buyer sessions, who downloaded the 13-page B2B catalog, and who exited without submitting RFQ.
+              Detect live buyer sessions, who downloaded the 13-page B2B catalog and who exited without submitting RFQ.
             </div>
           </div>
         </div>

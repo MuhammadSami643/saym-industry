@@ -623,7 +623,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
         answer: "Our minimum order quantity is 50 pieces per style, which can be split across standard Kiwi sizes (XS to 2XL), allowing independent labels to launch collections without heavy inventory risk."
       },
       {
-        question: "Do you supply rugby, teamwear, and outdoor fitness apparel for NZ clubs?",
+        question: "Do you supply rugby, teamwear and outdoor fitness apparel for NZ clubs?",
         answer: "Yes. Sialkot is globally renowned for durable sportswear. We manufacture heavy-duty rugby jerseys, training bibs, gym tracksuits, weather-resistant windbreakers and club merchandise with high-definition sublimation and reinforced stitching."
       }
     ]
