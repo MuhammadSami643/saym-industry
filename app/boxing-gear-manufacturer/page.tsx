@@ -132,7 +132,7 @@ const BOXING_CATEGORIES = [
 ];
 
 const RELATED_SERVICES = [
-  { name: "Boxing Wear Workshop", href: "/boxing-wear-manufacturer" },
+  { name: "Boxing Wear Workshop", href: "/boxing-gear-manufacturer" },
   { name: "Private Label Activewear", href: "/private-label-manufacturing" },
   { name: "Sportswear Manufacturer", href: "/sportswear-manufacturer" },
   { name: "Fitness Wear Manufacturer", href: "/fitness-wear-manufacturer" },
@@ -140,7 +140,7 @@ const RELATED_SERVICES = [
   { name: "Streetwear Manufacturer", href: "/streetwear-manufacturer" },
   { name: "USA Combat Brands", href: "/private-label-activewear-manufacturer-usa" },
   { name: "UK Sports Brands", href: "/private-label-activewear-manufacturer-uk" },
-  { name: "Full Product Catalog", href: "/products" },
+  { name: "Full Product Catalog", href: "/product-catalog" },
 ];
 
 export default function BoxingGearPage() {
@@ -167,7 +167,7 @@ export default function BoxingGearPage() {
                 <Link href="/contact-us" className="btn btn-primary">
                   Request Fight Equipment Quote
                 </Link>
-                <Link href="/products" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
+                <Link href="/product-catalog" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
                   Explore Product Catalog
                 </Link>
               </div>
@@ -193,11 +193,11 @@ export default function BoxingGearPage() {
                 As a leading Sialkot boxing gloves manufacturer and custom fightwear manufacturer, Bin Rasool Enterprises supplies combat sports promotions, gyms and fight gear brands worldwide. We engineer boxing gloves with multi-layer foam padding (EVA, latex, horsehair blends), premium cowhide or microfibre leather, reinforced wrist enclosures and triple-stitched seams.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
-                <li><strong>Pro Sparring Gloves 14 oz / 16 oz &amp; 10 oz Fight Gloves</strong> – Multi-layer foam padding, hook-and-loop or lace-up.</li>
-                <li><strong>Satin Boxing Trunks &amp; Custom Boxing Shorts</strong> – Deep waistband, side split seams, custom embroidery.</li>
-                <li><strong>Ring Walk Robes &amp; Corner Jackets</strong> – Heavyweight satin or velour with tackle twill embroidery.</li>
-                <li><strong>Custom Hand Wraps &amp; Shin Guards</strong> – Elastic cotton-spandex wraps with rubber logo patches.</li>
-                <li><strong>Combat Gym Equipment &amp; MMA Promotion Gear</strong> – Focus mitts, kick shields, heavy bags &amp; gym apparel.</li>
+                <li><strong>Pro Sparring Gloves 14 oz / 16 oz &amp; 10 oz Fight Gloves</strong> Ã¢â‚¬â€œ Multi-layer foam padding, hook-and-loop or lace-up.</li>
+                <li><strong>Satin Boxing Trunks &amp; Custom Boxing Shorts</strong> Ã¢â‚¬â€œ Deep waistband, side split seams, custom embroidery.</li>
+                <li><strong>Ring Walk Robes &amp; Corner Jackets</strong> Ã¢â‚¬â€œ Heavyweight satin or velour with tackle twill embroidery.</li>
+                <li><strong>Custom Hand Wraps &amp; Shin Guards</strong> Ã¢â‚¬â€œ Elastic cotton-spandex wraps with rubber logo patches.</li>
+                <li><strong>Combat Gym Equipment &amp; MMA Promotion Gear</strong> Ã¢â‚¬â€œ Focus mitts, kick shields, heavy bags &amp; gym apparel.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Boxing Gear Production

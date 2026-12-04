@@ -85,11 +85,11 @@ const MANUFACTURING_FAQS = [
     },
     {
         question: "What is your sample lead time before authorizing bulk production?",
-        answer: "Proto samples are completed within 7 to 10 business days upon receiving your tech pack or reference sample. We ship samples globally via DHL Express (4-5 days delivery)."
+        answer: "Proto samples are completed within 7 to 10 business days upon receiving your tech pack or reference sample. We ship samples globally via DHL Express (4–6 Days delivery)."
     },
     {
         question: "What are your minimum order quantities (MOQs) for custom manufacturing?",
-        answer: "Our standard MOQ starts from 50 pieces per style/colorway across standard size ranges (XS–3XL). For custom-knitted or mill-dyed fabrics, MOQs align with fabric batch requirements."
+        answer: "Our standard MOQ starts from 50 pieces per style/colorway across standard size ranges (XSâ€“3XL). For custom-knitted or mill-dyed fabrics, MOQs align with fabric batch requirements."
     },
     {
         question: "How do you ensure export quality control (AQL 2.5)?",
@@ -128,10 +128,10 @@ const MANUFACTURED_CATEGORIES = [
     },
     {
         title: "Heavyweight Hoodies & Fleece",
-        description: "380–500 GSM luxury French terry hoodies, oversized streetwear cuts, custom dye lots and high-density 3D puff embroidery.",
+        description: "380â€“500 GSM luxury French terry hoodies, oversized streetwear cuts, custom dye lots and high-density 3D puff embroidery.",
         image: "/images/categories/custom-hoodies-craftsmanship.jpg",
         link: "/hoodies-manufacturer",
-        specs: ["450–500 GSM French Terry", "Double-Layer Hood", "3D Puff / Chenille"],
+        specs: ["450â€“500 GSM French Terry", "Double-Layer Hood", "3D Puff / Chenille"],
         cta: "Explore Hoodies Manufacturing",
     },
     {
@@ -144,10 +144,10 @@ const MANUFACTURED_CATEGORIES = [
     },
     {
         title: "Custom Denim & Selvedge Jeans",
-        description: "12–14oz raw selvedge denim, vintage enzyme stone washes, 3D whisker distressing, custom embossed leather patches and metal rivets.",
+        description: "12â€“14oz raw selvedge denim, vintage enzyme stone washes, 3D whisker distressing, custom embossed leather patches and metal rivets.",
         image: "/images/categories/custom-denim-jeans-craftsmanship.jpg",
         link: "/jeans-manufacturer",
-        specs: ["12–14oz Raw Denim", "Enzyme Stone Wash", "Embossed Leather Patches"],
+        specs: ["12â€“14oz Raw Denim", "Enzyme Stone Wash", "Embossed Leather Patches"],
         cta: "Explore Denim Manufacturing",
     },
 ];
@@ -298,7 +298,7 @@ export default function ManufacturingPage() {
                                         </div>
                                     </div>
                                     <h3>Inline Checking &amp; Quality Review</h3>
-                                    <p className="muted">Every batch is audited under AQL 2.5 standards for seam burst strength, grading tolerance adherence (±0.5 cm), thread trimming, print fastness and 100% metal detector safety scanning.</p>
+                                    <p className="muted">Every batch is audited under AQL 2.5 standards for seam burst strength, grading tolerance adherence (Â±0.5 cm), thread trimming, print fastness and 100% metal detector safety scanning.</p>
                                 </div>
                             </article>
 
@@ -481,7 +481,7 @@ export default function ManufacturingPage() {
                             <div className="qa-bento-card">
                                 <span className="qa-bento-badge">Logistics</span>
                                 <h3>DDP, FOB &amp; CIF Shipping</h3>
-                                <p>Express courier air freight via DHL/FedEx (4-5 days door-to-door delivery) and ocean container shipping via Karachi port with full customs paperwork.</p>
+                                <p>Express courier air freight via DHL/FedEx (4–6 Days door-to-door delivery) and ocean container shipping via Karachi port with full customs paperwork.</p>
                             </div>
                         </div>
                     </div>

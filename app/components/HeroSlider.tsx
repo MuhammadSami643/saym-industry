@@ -91,6 +91,8 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
       <div className="home-hero-slides" aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 1 }}>
         {activeSlides.map((slide, idx) => {
           const isActive = idx === currentIndex;
+          // Only render slide 0 initially so the other 6 slides don't compete for bandwidth on LCP
+          if (idx !== 0 && !isActive) return null;
           return (
             <div
               key={slide.id || slide.image_url || idx}
@@ -106,7 +108,9 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
               <img
                 src={slide.image_url}
                 alt={slide.alt || slide.title || "Bin Rasool Enterprises"}
-                loading={idx <= 1 ? "eager" : "lazy"}
+                width={1920}
+                height={1080}
+                loading={idx === 0 ? "eager" : "lazy"}
                 fetchPriority={idx === 0 ? "high" : "low"}
                 decoding="async"
                 style={{

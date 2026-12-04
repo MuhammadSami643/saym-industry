@@ -7,7 +7,16 @@ export const revalidate = 60;
 
 export const metadata = {
   title: "B2B Apparel Manufacturing Guides & Insights",
-  description: "Expert manufacturing guides for fashion founders & gym brands: fabric GSM selection, cut & sew vs sublimation and Sialkot export logistics explained."
+  description: "Expert manufacturing guides for fashion founders & gym brands: fabric GSM selection, cut & sew vs sublimation and Sialkot export logistics explained.",
+  alternates: {
+    canonical: '/blog',
+  },
+  openGraph: {
+    title: "B2B Apparel Manufacturing Guides & Insights | Bin Rasool",
+    description: "Expert manufacturing guides for fashion founders & gym brands: fabric GSM selection, cut & sew vs sublimation and Sialkot export logistics explained.",
+    url: '/blog',
+    images: [{ url: '/images/site/hero-slide-factory-craft-wide.webp', width: 1200, height: 630 }],
+  },
 };
 
 export default async function BlogPage() {

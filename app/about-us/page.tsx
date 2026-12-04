@@ -8,7 +8,16 @@ export const revalidate = 60;
 
 export const metadata = {
   title: "Ethical OEM Apparel Factory in Sialkot",
-  description: "Learn about Bin Rasool Enterprises: ethical OEM apparel & gear manufacturer in Sialkot, Pakistan. 15+ years craftsmanship, zero child labor & worldwide export."
+  description: "Learn about Bin Rasool Enterprises: ethical OEM apparel & gear manufacturer in Sialkot, Pakistan. 15+ years craftsmanship, zero child labor & worldwide export.",
+  alternates: {
+    canonical: '/about-us',
+  },
+  openGraph: {
+    title: "Ethical OEM Apparel Factory in Sialkot | Bin Rasool",
+    description: "Learn about Bin Rasool Enterprises: ethical OEM apparel & gear manufacturer in Sialkot, Pakistan. 15+ years craftsmanship, zero child labor & worldwide export.",
+    url: '/about-us',
+    images: [{ url: '/images/site/hero-slide-factory-craft-wide.webp', width: 1200, height: 630 }],
+  },
 };
 
 const ABOUT_FAQS = [
@@ -139,7 +148,7 @@ export default async function AboutPage() {
                             {[
                               { num: "01", title: "Our Vision", desc: "To be the most dependable OEM & private label athletic manufacturer in Pakistan, trusted by high-growth USA, UK and European labels." },
                               { num: "02", title: "Our Promise", desc: "No middleman guesswork. Direct access to floor managers, verified tech packs, accurate fabric weights and scheduled production milestones." },
-                              { num: "03", title: "Our Standard", desc: "Strict ISO and AQL 2.5 quality audits at every stage: tensile seam pull testing, needle-detector scanning and wash colorfastness." },
+                              { num: "03", title: "Our Standard", desc: "In-house AQL 2.5 quality inspections at every stage: tensile seam pull testing, needle-detector scanning and wash colorfastness." },
                               { num: "04", title: "Our Focus", desc: "Dedicated production cells for activewear, French Terry luxury hoodies and professional boxing combat gear tailored to brand specs." }
                             ].map((item, idx) => (
                               <div
@@ -295,7 +304,7 @@ export default async function AboutPage() {
                                           {
                                             step: "04",
                                             title: "AQL 2.5 Inspection & Dispatch",
-                                            desc: "Independent quality audits, 100% needle-detector scanning, industrial steam tunnel finishing, custom polybagging and worldwide express air or sea freight."
+                                            desc: "In-house AQL 2.5 final inspection (third-party inspection available at buyer request), 100% needle-detector scanning, industrial steam tunnel finishing, custom polybagging and worldwide express air or sea freight."
                                           }
                                         ].map((item, idx) => (
                 <div
@@ -381,7 +390,7 @@ export default async function AboutPage() {
                                           },
                                           {
                                             title: "FOB Karachi & Express Freight",
-                                            desc: "4–7 business day express delivery via DHL/FedEx plus consolidated air and ocean cargo support."
+                                            desc: "4–6 business day express delivery via DHL/FedEx plus consolidated air and ocean cargo support."
                                           }
                                         ].map((item, idx) => (
                                           <div

@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/boxing-wear-manufacturer',
+        destination: '/boxing-gear-manufacturer',
+        permanent: true,
+      },
+      {
         source: '/categories',
         destination: '/product-catalog',
         permanent: true,
@@ -54,6 +59,41 @@ const nextConfig: NextConfig = {
       {
         source: '/private-label',
         destination: '/private-label-manufacturing',
+        permanent: true,
+      },
+      {
+        source: '/custom-hoodies',
+        destination: '/hoodies-manufacturer',
+        permanent: true,
+      },
+      {
+        source: '/streetwear',
+        destination: '/streetwear-manufacturer',
+        permanent: true,
+      },
+      {
+        source: '/fitness-wear',
+        destination: '/fitness-wear-manufacturer',
+        permanent: true,
+      },
+      {
+        source: '/tracksuits',
+        destination: '/tracksuits-manufacturer',
+        permanent: true,
+      },
+      {
+        source: '/sportswear',
+        destination: '/sportswear-manufacturer',
+        permanent: true,
+      },
+      {
+        source: '/custom-jeans',
+        destination: '/jeans-manufacturer',
+        permanent: true,
+      },
+      {
+        source: '/sportswear-manufacturer-exporter',
+        destination: '/sportswear-manufacturer',
         permanent: true,
       },
       {

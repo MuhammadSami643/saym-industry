@@ -140,7 +140,7 @@ const FITNESS_CATEGORIES = [
 const FITNESS_SPECS = [
   {
     title: "Squat-Proof Fabric Density & Opacity Testing",
-    content: "We test every roll of 220–280 GSM nylon-spandex interlock on high-stretch mannequins under bright studio lighting to guarantee 100% opacity and zero shear across squat and lunging motions.",
+    content: "We test every roll of 220Ã¢â‚¬â€œ280 GSM nylon-spandex interlock on high-stretch mannequins under bright studio lighting to guarantee 100% opacity and zero shear across squat and lunging motions.",
   },
   {
     title: "Flatlock 4-Needle 6-Thread Anti-Chafe Seaming",
@@ -167,13 +167,13 @@ const FITNESS_SPECS = [
 const RELATED_SERVICES = [
   { name: "Private Label Activewear", href: "/private-label-manufacturing" },
   { name: "Sportswear Manufacturer", href: "/sportswear-manufacturer" },
-  { name: "Boxing Wear Manufacturer", href: "/boxing-wear-manufacturer" },
+  { name: "Boxing Wear Manufacturer", href: "/boxing-gear-manufacturer" },
   { name: "Custom Hoodies & Streetwear", href: "/hoodies-manufacturer" },
   { name: "USA Activewear Brands", href: "/private-label-activewear-manufacturer-usa" },
   { name: "UK Sports Brands", href: "/private-label-activewear-manufacturer-uk" },
   { name: "Europe Activewear Buyers", href: "/private-label-activewear-manufacturer-europe" },
   { name: "Startups Low MOQ Activewear", href: "/activewear-manufacturer-for-startups" },
-  { name: "Full Product Catalog", href: "/products" },
+  { name: "Full Product Catalog", href: "/product-catalog" },
 ];
 
 export default function FitnessWearManufacturerPage() {
@@ -201,7 +201,7 @@ export default function FitnessWearManufacturerPage() {
                 <Link href="/contact" className="btn btn-primary">
                   Request Activewear Quote
                 </Link>
-                <Link href="/products" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
+                <Link href="/product-catalog" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
                   Explore Product Catalog
                 </Link>
               </div>

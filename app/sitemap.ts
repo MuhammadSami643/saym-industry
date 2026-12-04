@@ -1,99 +1,49 @@
+import fs from 'fs';
+import path from 'path';
 import type { MetadataRoute } from 'next';
 import { getPublishedBlogs } from './lib/blogsStore';
 
+function getFileMtime(relPath: string): Date | undefined {
+  try {
+    const full = path.join(process.cwd(), relPath);
+    if (fs.existsSync(full)) {
+      return fs.statSync(full).mtime;
+    }
+  } catch {
+    // omit lastModified if file stat fails
+  }
+  return undefined;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://binrasoolenterprises.com';
-  const currentDate = new Date();
 
-  // 1. Static Core Pages (Clean Canonical URLs)
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about-us`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/manufacturing-process`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/shipping-export`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/quality-control`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/sampling-process`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/low-moq-activewear-manufacturer`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/private-label-manufacturing`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/product-catalog`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/order-sample`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/track-order`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/contact-us`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/linesheet`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.85,
-    },
+  // 1. Static Core Pages (Real per-file mtime)
+  const staticRoutes: Array<{ route: string; file: string }> = [
+    { route: '', file: 'app/page.tsx' },
+    { route: '/about-us', file: 'app/about-us/page.tsx' },
+    { route: '/manufacturing-process', file: 'app/manufacturing-process/page.tsx' },
+    { route: '/shipping-export', file: 'app/shipping-export/page.tsx' },
+    { route: '/quality-control', file: 'app/quality-control/page.tsx' },
+    { route: '/sampling-process', file: 'app/sampling-process/page.tsx' },
+    { route: '/low-moq-activewear-manufacturer', file: 'app/low-moq-activewear-manufacturer/page.tsx' },
+    { route: '/private-label-manufacturing', file: 'app/private-label-manufacturing/page.tsx' },
+    { route: '/product-catalog', file: 'app/product-catalog/page.tsx' },
+    { route: '/order-sample', file: 'app/order-sample/page.tsx' },
+    { route: '/contact-us', file: 'app/contact-us/page.tsx' },
+    { route: '/linesheet', file: 'app/linesheet/page.tsx' },
+    { route: '/blog', file: 'app/blog/page.tsx' },
   ];
 
-  // 2. Primary B2B Category Divisions (Clean Canonical Pages ONLY - Zero Duplicate Aliases)
+  const staticPages: MetadataRoute.Sitemap = staticRoutes.map((item) => {
+    const mtime = getFileMtime(item.file);
+    return {
+      url: `${baseUrl}${item.route}`,
+      ...(mtime ? { lastModified: mtime } : {}),
+    };
+  });
+
+  // 2. Primary B2B Category Divisions & Geo-Targeted Export Hubs
   const categorySlugs = [
     'hoodies-manufacturer',
     'streetwear-manufacturer',
@@ -104,8 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'boxing-gear-manufacturer',
     'mma-gear',
     'compression-wear',
-
-    // Dedicated Geo-Targeted Standalone Export Hubs (Real Standalone Pages)
+    'tracksuits-manufacturer',
     'activewear-manufacturer-for-startups',
     'private-label-activewear-manufacturer-usa',
     'private-label-activewear-manufacturer-uk',
@@ -120,21 +69,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'private-label-activewear-manufacturer-south-africa',
   ];
 
-  const categoryPages: MetadataRoute.Sitemap = categorySlugs.map((slug) => ({
-    url: `${baseUrl}/${slug}`,
-    lastModified: currentDate,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
+  const regionalMtime = getFileMtime('app/lib/regionalMarketData.ts');
+  const categoryPages: MetadataRoute.Sitemap = categorySlugs.map((slug) => {
+    const pageMtime = getFileMtime(`app/${slug}/page.tsx`) || regionalMtime;
+    return {
+      url: `${baseUrl}/${slug}`,
+      ...(pageMtime ? { lastModified: pageMtime } : {}),
+    };
+  });
 
-  // 3. Dynamic Blog Articles (Informational & Top-of-Funnel SEO)
+  // 3. Dynamic Blog Articles (Real DB updated_at / created_at)
   const publishedBlogs = await getPublishedBlogs();
-  const blogPages: MetadataRoute.Sitemap = publishedBlogs.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: currentDate,
-    changeFrequency: 'monthly',
-    priority: 0.75,
-  }));
+  const blogPages: MetadataRoute.Sitemap = publishedBlogs.map((post) => {
+    const rawDate = post.updated_at || post.created_at;
+    const parsed = rawDate ? new Date(rawDate) : undefined;
+    const validDate = parsed && !isNaN(parsed.getTime()) ? parsed : undefined;
+    return {
+      url: `${baseUrl}/blog/${post.slug}`,
+      ...(validDate ? { lastModified: validDate } : {}),
+    };
+  });
 
   return [...staticPages, ...categoryPages, ...blogPages];
 }

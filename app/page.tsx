@@ -1,9 +1,29 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import HeroSlider from './components/HeroSlider';
 import FaqSection from './components/FaqSection';
 import { ArrowRightIcon } from './components/AdminIcons';
 import { getSiteMedia } from './lib/siteMediaStore';
 import { getPublishedBlogs } from './lib/blogsStore';
+import { PRODUCTION_TIMELINES } from './lib/productionConfig';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: 'Custom Sportswear & Apparel Manufacturer Sialkot | Bin Rasool',
+  },
+  description:
+    'Direct OEM & private label apparel manufacturer in Sialkot, Pakistan for sportswear, activewear, streetwear hoodies & combat gear. Low 50-piece MOQ, global export.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'Custom Sportswear & Apparel Manufacturer Sialkot | Bin Rasool',
+    description:
+      'Direct OEM & private label apparel manufacturer in Sialkot, Pakistan for sportswear, activewear, streetwear hoodies & combat gear. Low 50-piece MOQ, global export.',
+    url: '/',
+    images: [{ url: '/images/site/site-og-cover.webp', width: 1200, height: 630 }],
+  },
+};
 
 export const revalidate = 60;
 
@@ -22,9 +42,9 @@ export default async function Home() {
       <div className="proof-strip">
         <div className="container">
             <div className="proof-grid">
-                <div className="proof-item"><strong>From 50 Pieces</strong><span>Typical MOQ per style, confirmed after the product brief is reviewed.</span></div>
-                <div className="proof-item"><strong>1-2 Week Samples</strong><span>Typical planning range after specifications are confirmed.</span></div>
-                <div className="proof-item"><strong>4-5 Week Production</strong><span>Typical bulk range after sample and order approval.</span></div>
+                <div className="proof-item"><strong>From 50 Pieces</strong><span>From 50 pcs on standard fabrics; custom-dyed or special-GSM MOQs confirmed per mill.</span></div>
+                <div className="proof-item"><strong>{PRODUCTION_TIMELINES.sample}</strong><span>Typical sample planning range after specifications are confirmed.</span></div>
+                <div className="proof-item"><strong>{PRODUCTION_TIMELINES.bulk}</strong><span>Typical bulk production range after sample and order approval.</span></div>
                 <div className="proof-item"><strong>Private Label Ready</strong><span>Labels, hang tags, logos, packaging and carton markings.</span></div>
                 <div className="proof-item"><strong>Multiple Branding Methods</strong><span>Print, heat transfer, sublimation and embroidery options.</span></div>
                 <div className="proof-item"><strong>International Markets</strong><span>Export support for the USA, UK, Europe and buyers worldwide.</span></div>

@@ -99,7 +99,7 @@ const JEANS_CATEGORIES = [
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Bleach-Splattered%20Raw-Edge%20Skater%20Jeans",
   },
   {
-    title: "Women’s High-Waisted Wide-Leg Denim",
+    title: "Womenâ€™s High-Waisted Wide-Leg Denim",
     description: "High-waisted relaxed wide-leg denim in vintage enzyme wash with contour waist shaping, 5-pocket layout and leather back patch.",
     image: "/images/catalog/denim-jeans/womens-high-waisted-wide-leg-jeans-flatlay.jpg",
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Women%E2%80%99s%20High-Waisted%20Wide-Leg%20Denim",
@@ -118,7 +118,7 @@ const RELATED_SERVICES = [
   { name: "Custom Tracksuits & Warmups", href: "/tracksuits-manufacturer" },
   { name: "Sportswear & Teamwear", href: "/sportswear-manufacturer" },
   { name: "Fitness & Activewear", href: "/fitness-wear-manufacturer" },
-  { name: "Boxing Gear & Fightwear", href: "/boxing-wear-manufacturer" },
+  { name: "Boxing Gear & Fightwear", href: "/boxing-gear-manufacturer" },
   { name: "Private Label Manufacturing", href: "/private-label-manufacturing" },
   { name: "USA Clothing Brands", href: "/private-label-activewear-manufacturer-usa" },
   { name: "Full Product Catalog", href: "/product-catalog" },
@@ -172,17 +172,17 @@ export default function JeansPage() {
             <div>
               <span className="pl-label">Denim Craftsmanship</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                12–14oz Raw Selvedge &amp; Custom Denim Jeans Manufacturer
+                12â€“14oz Raw Selvedge &amp; Custom Denim Jeans Manufacturer
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
                 From Japanese-style shuttle-loom selvedge outseams to heavy garment enzyme stone washes, our denim master craftsmen engineer authentic jeans that stand the test of time. Every pair is cut with precision, sewn using heavy-gauge contrast threads and finished with custom cast trims.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
-                <li><strong>12 oz to 16 oz Rigid &amp; Stretch Denim</strong> – 100% cotton ring-spun yarn or 98/2 elastane flexible comfort denim.</li>
-                <li><strong>Classic Redline &amp; Custom Colored Selvedge ID</strong> – Authentic shuttle-loom woven outseams with clean selvage edges.</li>
-                <li><strong>Industrial Laundry Washes</strong> – Acid wash, stone wash, enzyme wash, bleach splatters and silicone softener baths.</li>
-                <li><strong>Custom Cast Metal Hardware</strong> – Embossed donut shank buttons, pocket rivets and heavy-duty YKK denim zippers.</li>
-                <li><strong>Genuine Leather &amp; Jacron Back Patches</strong> – Hot stamped, debossed, foiled, or laser-etched custom brand patches.</li>
+                <li><strong>12 oz to 16 oz Rigid &amp; Stretch Denim</strong> â€“ 100% cotton ring-spun yarn or 98/2 elastane flexible comfort denim.</li>
+                <li><strong>Classic Redline &amp; Custom Colored Selvedge ID</strong> â€“ Authentic shuttle-loom woven outseams with clean selvage edges.</li>
+                <li><strong>Industrial Laundry Washes</strong> â€“ Acid wash, stone wash, enzyme wash, bleach splatters and silicone softener baths.</li>
+                <li><strong>Custom Cast Metal Hardware</strong> â€“ Embossed donut shank buttons, pocket rivets and heavy-duty YKK denim zippers.</li>
+                <li><strong>Genuine Leather &amp; Jacron Back Patches</strong> â€“ Hot stamped, debossed, foiled, or laser-etched custom brand patches.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Custom Jeans
@@ -212,7 +212,7 @@ export default function JeansPage() {
               Custom Denim &amp; Jeans Flatlay Catalog
             </h2>
             <p style={{ color: '#475569', fontSize: '15.5px', margin: 0 }}>
-              Customizable with your target denim weights (12–16 oz), custom wash recipes, brand-embossed shanks and bespoke private label packaging.
+              Customizable with your target denim weights (12â€“16 oz), custom wash recipes, brand-embossed shanks and bespoke private label packaging.
             </p>
           </div>
 
@@ -257,7 +257,7 @@ export default function JeansPage() {
                 <tbody style={{ color: '#475569' }}>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 16px', fontWeight: 600, color: '#0f172a' }}>Denim Fabric Weights</td>
-                    <td style={{ padding: '14px 16px' }}>10 oz light chambray, 12–14 oz standard twill, 15–16 oz heavy selvedge, 98/2 stretch</td>
+                    <td style={{ padding: '14px 16px' }}>10 oz light chambray, 12â€“14 oz standard twill, 15â€“16 oz heavy selvedge, 98/2 stretch</td>
                     <td style={{ padding: '14px 16px' }}>100% ring-spun cotton, slub yarn, cross-hatch texture, raw unwashed or pre-shrunk</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>

@@ -10,6 +10,7 @@ export interface RegionalMarketConfig {
   badge: string;
   title: string;
   description: string;
+  heroIntro?: string;
   keywords?: string[];
   metrics: { val: string; lbl: string }[];
   marketFocus: {
@@ -48,7 +49,7 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
               <div>
                 <span className="pl-kicker">{config.badge}</span>
                 <h1>{config.title}</h1>
-                <p>{config.description}</p>
+                <p>{config.heroIntro || config.description}</p>
               </div>
 
               <div className="pl-summary">
@@ -107,6 +108,40 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
           <div className="container content">
             <span className="pl-label">Commercial Specifications</span>
             <h2>Export terms &amp; production workflow for {config.countryName}</h2>
+
+            {['USA', 'Europe', 'Germany', 'France', 'Netherlands', 'Italy', 'Spain'].includes(config.countryName) && (
+              <div
+                style={{
+                  marginTop: '16px',
+                  padding: '14px 18px',
+                  borderRadius: '10px',
+                  background: '#f8fafc',
+                  border: '1px solid #cbd5e1',
+                  fontSize: '13.5px',
+                  color: '#334155',
+                  lineHeight: 1.6,
+                }}
+              >
+                <strong>Trade &amp; Duties Notice (Updated Dec 2026):</strong>{' '}
+                {config.countryName === 'USA' ? (
+                  <>
+                    US import duties depend on HTS classification and current tariff schedules (see{' '}
+                    <a href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer" style={{ color: '#0f172a', textDecoration: 'underline' }}>
+                      USITC HTS
+                    </a>
+                    ). DDP quotes reflect duties at quote time and may change; FOB Karachi is always available.
+                  </>
+                ) : (
+                  <>
+                    EU imports from Pakistan may qualify for GSP+ preferential tariff treatment with valid origin documentation (see{' '}
+                    <a href="https://trade.ec.europa.eu/" target="_blank" rel="noopener noreferrer" style={{ color: '#0f172a', textDecoration: 'underline' }}>
+                      European Commission Trade
+                    </a>
+                    ). DDP quotes reflect duties at quote time; FOB Karachi is always available.
+                  </>
+                )}
+              </div>
+            )}
             
             <div className="pl-table-wrapper" style={{ marginTop: '24px' }}>
               <table className="pl-table">
@@ -159,12 +194,12 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
               <Link className="pl-category" href="/fitness-wear-manufacturer">
                 <h3>Gym &amp; Activewear</h3>
                 <p className="muted">Squat-proof compression leggings, seamless sports bras, tapered fleece joggers and dry-fit performance tops.</p>
-                <span className="category-mfg-link"><span>Explore Fitness Wear</span><ArrowRightIcon size={15} /></span>
+                <span className="category-mfg-link"><span>Custom Gym &amp; Activewear</span><ArrowRightIcon size={15} /></span>
               </Link>
-              <Link className="pl-category" href="/sportswear-manufacturer-exporter">
+              <Link className="pl-category" href="/sportswear-manufacturer">
                 <h3>Sportswear &amp; Teamwear</h3>
                 <p className="muted">Sublimated club soccer jerseys, basketball kits, warm-up tracksuits and custom coach athletic jackets.</p>
-                <span className="category-mfg-link"><span>Explore Sports Wear</span><ArrowRightIcon size={15} /></span>
+                <span className="category-mfg-link"><span>OEM Sportswear &amp; Team Kits</span><ArrowRightIcon size={15} /></span>
               </Link>
               <Link className="pl-category" href="/boxing-gear-manufacturer-bulk">
                 <h3>Boxing &amp; Combat Fightwear</h3>

@@ -23,7 +23,6 @@ import {
   BellIcon,
 } from '@/app/components/AdminIcons';
 import BrandLogo from '@/app/components/BrandLogo';
-
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [currentDateTime, setCurrentDateTime] = useState('• WED 14 NOV • 17:30 PKT');
@@ -38,14 +37,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const fetchLiveMetrics = () => {
     // 1. Fetch live new inquiries count (status = 'new')
-    fetch('/api/inquiries?status=new')
-      .then(res => res.json())
-      .then(data => {
-        if (data && typeof data.count === 'number') {
-          setNewInquiriesCount(data.count);
+    import('../actions')
+      .then(({ getInquiries }) => getInquiries())
+      .then(list => {
+        if (Array.isArray(list)) {
+          const unread = list.filter((i: any) => (i.status || 'new').toLowerCase() === 'new').length;
+          setNewInquiriesCount(unread);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     // 2. Fetch live production orders & floor stats
     fetch('/api/orders')
@@ -78,13 +78,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           });
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   };
 
   useEffect(() => {
     fetchLiveMetrics();
-    const interval = setInterval(fetchLiveMetrics, 15000);
-    return () => clearInterval(interval);
   }, [pathname]);
 
   useEffect(() => {
@@ -320,8 +318,30 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           <Link href="/admin/inquiries" style={navItemClass('/admin/inquiries')}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/inquiries') ? '#00e599' : '#94a3b8' }}>
+              <span style={{ position: 'relative', width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/inquiries') ? '#00e599' : '#94a3b8' }}>
                 <MailInboxIcon size={16} />
+                {newInquiriesCount > 0 && (
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: '-6px',
+                      right: '-7px',
+                      minWidth: '16px',
+                      height: '16px',
+                      padding: '0 4px',
+                      borderRadius: '9999px',
+                      background: '#ef4444',
+                      color: '#ffffff',
+                      fontSize: '10px',
+                      fontWeight: 800,
+                      lineHeight: '16px',
+                      textAlign: 'center',
+                      boxShadow: '0 0 0 2px #0b1116',
+                    }}
+                  >
+                    {newInquiriesCount}
+                  </span>
+                )}
               </span>
               <span>Inquiries &amp; RFQs</span>
             </span>
@@ -580,7 +600,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* 3. RIGHT COLUMN: FIXED DARK TOPBAR + SCROLLABLE DASHBOARD */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', minWidth: 0, overflow: 'hidden' }}>
-        
+
         {/* Top Navigation Bar from Reel (Glassmorphic) */}
         <header
           style={{

@@ -1,19 +1,24 @@
 "use client";
 
-import { useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import TechPackUploader from './TechPackUploader';
 import { ArrowRightIcon, WhatsAppIcon } from './AdminIcons';
 
 export default function ContactForm() {
-  const searchParams = useSearchParams();
-  const categoryParam = searchParams.get('category');
-  const productParam = searchParams.get('product');
+  const [defaultCategory, setDefaultCategory] = useState("Heavyweight Hoodies & Fleece");
+  const [defaultDetails, setDefaultDetails] = useState("");
 
-  const defaultCategory = categoryParam || "Heavyweight Hoodies & Fleece";
-  const defaultDetails = productParam
-    ? `Inquiry for custom OEM production of: ${productParam}.\n\nPlease share MOQ tiers, available fabric swatches, sample development lead time and bulk wholesale pricing.`
-    : "";
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const categoryParam = params.get('category');
+    const productParam = params.get('product');
+    if (categoryParam) setDefaultCategory(categoryParam);
+    if (productParam) {
+      setDefaultDetails(
+        `Inquiry for custom OEM production of: ${productParam}.\n\nPlease share MOQ tiers, available fabric swatches, sample development lead time and bulk wholesale pricing.`
+      );
+    }
+  }, []);
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -64,7 +69,7 @@ ${notes}
           referrer: parsed.referrer,
           sessionId: sess,
         };
-      } catch {}
+      } catch { }
     }
 
     try {
@@ -97,7 +102,7 @@ ${notes}
           // Instant direct open WhatsApp for buyer
           try {
             window.open(data.whatsAppDirectUrl, '_blank');
-          } catch (e) {}
+          } catch (e) { }
         }
         form.reset();
       }
@@ -109,6 +114,9 @@ ${notes}
 
   return (
     <form
+      method="post"
+      action="/api/contact"
+      encType="multipart/form-data"
       onSubmit={handleSubmit}
       className="card contact-form-card"
       style={{
@@ -124,7 +132,7 @@ ${notes}
           Send an Inquiry
         </h2>
         <p style={{ color: '#64748b', fontSize: '13px', margin: 0, lineHeight: 1.4 }}>
-          Provide your specifications below and our factory team will review and reply within 24 hours.
+          Provide your specifications below and our factory team will review and reply within 24 business hours.
         </p>
       </div>
 
@@ -190,6 +198,16 @@ ${notes}
           {error}
         </div>
       )}
+
+      {/* Honeypot field for spam bots */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+      />
 
       {/* Row 1: Name & Brand Name */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', marginBottom: '12px' }}>
@@ -431,6 +449,13 @@ ${notes}
       />
 
       {/* Submit Button */}
+      <p style={{ fontSize: '12px', color: '#64748b', margin: '0 0 12px', lineHeight: 1.5 }}>
+        By submitting this inquiry, you agree to our{' '}
+        <a href="/privacy-policy" style={{ color: '#0f172a', textDecoration: 'underline' }}>Privacy Policy</a>{' '}
+        and{' '}
+        <a href="/terms" style={{ color: '#0f172a', textDecoration: 'underline' }}>Terms &amp; Conditions</a>.
+      </p>
+
       <button
         type="submit"
         disabled={loading}

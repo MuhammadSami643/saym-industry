@@ -287,7 +287,7 @@ export const INITIAL_FAQS_DATA: Record<string, FaqItem[]> = {
     {
       id: 'tracksuits-1',
       question: "What fabrics do you offer for custom tracksuits and warmups?",
-      answer: "We offer high-density poly-tricot, 380–450 GSM combed cotton French Terry and brushed fleece, lightweight crinkle taslan nylon, 4-way stretch poly-spandex double-knits and plush luxury velour/velvet."
+      answer: "We offer high-density poly-tricot, 380â€“450 GSM combed cotton French Terry and brushed fleece, lightweight crinkle taslan nylon, 4-way stretch poly-spandex double-knits and plush luxury velour/velvet."
     },
     {
       id: 'tracksuits-2',
@@ -309,7 +309,7 @@ export const INITIAL_FAQS_DATA: Record<string, FaqItem[]> = {
     {
       id: 'compression-1',
       question: "What compression pressure and fabric composition do you use?",
-      answer: "We manufacture 20–25 mmHg graduated compression gear using 75% Nylon / 25% Spandex circular knit fabrics (250–280 GSM) engineered to stabilize muscle oscillation and improve circulation."
+      answer: "We manufacture 20â€“25 mmHg graduated compression gear using 75% Nylon / 25% Spandex circular knit fabrics (250â€“280 GSM) engineered to stabilize muscle oscillation and improve circulation."
     },
     {
       id: 'compression-2',
@@ -319,7 +319,7 @@ export const INITIAL_FAQS_DATA: Record<string, FaqItem[]> = {
     {
       id: 'compression-3',
       question: "Can you produce padded impact compression wear for football and rugby?",
-      answer: "Yes. We manufacture compression shirts and shorts with molded 9mm–10mm high-density EVA foam impact zones heat-laminated over the ribs, shoulders, sternum and thighs."
+      answer: "Yes. We manufacture compression shirts and shorts with molded 9mmâ€“10mm high-density EVA foam impact zones heat-laminated over the ribs, shoulders, sternum and thighs."
     },
     {
       id: 'compression-4',
@@ -385,7 +385,7 @@ export const INITIAL_FAQS_DATA: Record<string, FaqItem[]> = {
     {
       id: 'private-label-4',
       question: "What are your Minimum Order Quantities (MOQs) for custom private label orders?",
-      answer: "We support emerging labels and established brands with an accessible MOQ starting from 50 pieces per style/colorway across standard size ranges (XS–3XL). For custom mill-dyed fabrics, MOQs align with fabric batch dyeing limits."
+      answer: "We support emerging labels and established brands with an accessible MOQ starting from 50 pieces per style/colorway across standard size ranges (XSâ€“3XL). For custom mill-dyed fabrics, MOQs align with fabric batch dyeing limits."
     },
     {
       id: 'private-label-5',
@@ -402,12 +402,12 @@ export const INITIAL_FAQS_DATA: Record<string, FaqItem[]> = {
     {
       id: 'manufacturing-2',
       question: "What is your sample lead time before authorizing bulk production?",
-      answer: "Proto samples are completed within 7 to 10 business days upon receiving your tech pack or reference sample. We ship samples globally via DHL Express (4-5 days delivery)."
+      answer: "Proto samples are completed within 7 to 10 business days upon receiving your tech pack or reference sample. We ship samples globally via DHL Express (4–6 Days delivery)."
     },
     {
       id: 'manufacturing-3',
       question: "What are your minimum order quantities (MOQs) for custom manufacturing?",
-      answer: "Our standard MOQ starts from 50 pieces per style/colorway across standard size ranges (XS–3XL). For custom-knitted or mill-dyed fabrics, MOQs align with fabric batch requirements."
+      answer: "Our standard MOQ starts from 50 pieces per style/colorway across standard size ranges (XSâ€“3XL). For custom-knitted or mill-dyed fabrics, MOQs align with fabric batch requirements."
     },
     {
       id: 'manufacturing-4',

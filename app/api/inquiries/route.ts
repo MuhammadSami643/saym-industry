@@ -1,7 +1,7 @@
 import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
-import { supabase, isSupabaseConfigured } from '@/app/lib/supabase';
-import { getAllInquiries, addInquiry } from '@/app/lib/inquiriesStore';
+import { getInquiries } from '@/app/actions';
+import { addInquiry } from '@/app/lib/inquiriesStore';
 
 const MOCK_INQUIRIES = [
   {
@@ -34,10 +34,10 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get('status');
 
-    let all = getAllInquiries();
+    let all = await getInquiries();
 
     if (status) {
-      all = all.filter(item => item.status.toLowerCase() === status.toLowerCase());
+      all = all.filter(item => (item.status || 'new').toLowerCase() === status.toLowerCase());
     }
 
     return NextResponse.json({

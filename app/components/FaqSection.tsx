@@ -86,8 +86,9 @@ export default function FaqSection({
           {items.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
+              <details
                 key={idx}
+                open={idx === 0}
                 className={`faq-item ${isOpen ? 'is-open' : ''}`}
                 style={{
                   width: '100%',
@@ -99,11 +100,12 @@ export default function FaqSection({
                   boxShadow: isOpen ? '0 6px 20px rgba(245, 158, 11, 0.08)' : '0 1px 3px rgba(0,0,0,0.02)',
                 }}
               >
-                <button
-                  type="button"
+                <summary
                   className="faq-question"
-                  aria-expanded={isOpen}
-                  onClick={() => toggle(idx)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    toggle(idx);
+                  }}
                   style={{
                     width: '100%',
                     display: 'flex',
@@ -115,6 +117,7 @@ export default function FaqSection({
                     border: 'none',
                     cursor: 'pointer',
                     textAlign: 'left',
+                    listStyle: 'none',
                   }}
                 >
                   <span
@@ -158,30 +161,28 @@ export default function FaqSection({
                       </svg>
                     )}
                   </span>
-                </button>
-                {isOpen && (
-                  <div
-                    className="faq-answer"
+                </summary>
+                <div
+                  className="faq-answer"
+                  style={{
+                    padding: '0 20px 20px 20px',
+                    borderTop: '1px solid rgba(245, 158, 11, 0.15)',
+                    paddingTop: '14px',
+                  }}
+                >
+                  <p
+                    className="muted"
                     style={{
-                      padding: '0 20px 20px 20px',
-                      borderTop: '1px solid rgba(245, 158, 11, 0.15)',
-                      paddingTop: '14px',
+                      margin: 0,
+                      fontSize: '14.5px',
+                      lineHeight: 1.75,
+                      color: '#475569',
                     }}
                   >
-                    <p
-                      className="muted"
-                      style={{
-                        margin: 0,
-                        fontSize: '14.5px',
-                        lineHeight: 1.75,
-                        color: '#475569',
-                      }}
-                    >
-                      {faq.answer}
-                    </p>
-                  </div>
-                )}
-              </div>
+                    {faq.answer}
+                  </p>
+                </div>
+              </details>
             );
           })}
         </div>

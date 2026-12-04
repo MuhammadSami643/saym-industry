@@ -7,6 +7,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "check:links": "node scripts/check-canonical-links.mjs",
     "qa": "node scripts/qa-inspector.js"
   },
   "dependencies": {

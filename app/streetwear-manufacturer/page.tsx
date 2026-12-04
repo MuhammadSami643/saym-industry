@@ -120,10 +120,10 @@ const RELATED_SERVICES = [
   { name: "Private Label Activewear", href: "/private-label-manufacturing" },
   { name: "Sportswear Manufacturer", href: "/sportswear-manufacturer" },
   { name: "Fitness Wear Manufacturer", href: "/fitness-wear-manufacturer" },
-  { name: "Boxing Wear Manufacturer", href: "/boxing-wear-manufacturer" },
+  { name: "Boxing Wear Manufacturer", href: "/boxing-gear-manufacturer" },
   { name: "USA Streetwear Brands", href: "/private-label-activewear-manufacturer-usa" },
   { name: "UK Clothing Labels", href: "/private-label-activewear-manufacturer-uk" },
-  { name: "Product Catalog", href: "/products" },
+  { name: "Product Catalog", href: "/product-catalog" },
 ];
 
 export default function StreetwearPage() {
@@ -151,7 +151,7 @@ export default function StreetwearPage() {
                 <Link href="/contact-us" className="btn btn-primary">
                   Request Streetwear Quote
                 </Link>
-                <Link href="/products" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
+                <Link href="/product-catalog" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
                   Explore Product Catalog
                 </Link>
               </div>
@@ -178,11 +178,11 @@ export default function StreetwearPage() {
                 We translate streetwear tech packs into retail-grade garments with proprietary boxy fits, drop-shoulder silhouettes, thick 1-inch neck collars and high-end wash treatments.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
-                <li><strong>240–280 GSM Heavyweight Combed Cotton Tees</strong> – Pre-shrunk, compact weave with thick neck ribbing.</li>
-                <li><strong>Heavyweight Cargo &amp; Utility Sweatpants</strong> – 3D gusset pockets, adjustable bungee cords and metal eyelets.</li>
-                <li><strong>Melton Wool &amp; Genuine Leather Varsity Jackets</strong> – Quilted diamond lining and chenille chest crests.</li>
-                <li><strong>Water-Resistant Technical Windbreakers &amp; Puffers</strong> – Bonded ripstop shells with concealed storm zippers.</li>
-                <li><strong>Acid Wash, Mineral Wash &amp; Enzyme Distress</strong> – Authentic vintage fade and unique artisan wash effects.</li>
+                <li><strong>240Ã¢â‚¬â€œ280 GSM Heavyweight Combed Cotton Tees</strong> Ã¢â‚¬â€œ Pre-shrunk, compact weave with thick neck ribbing.</li>
+                <li><strong>Heavyweight Cargo &amp; Utility Sweatpants</strong> Ã¢â‚¬â€œ 3D gusset pockets, adjustable bungee cords and metal eyelets.</li>
+                <li><strong>Melton Wool &amp; Genuine Leather Varsity Jackets</strong> Ã¢â‚¬â€œ Quilted diamond lining and chenille chest crests.</li>
+                <li><strong>Water-Resistant Technical Windbreakers &amp; Puffers</strong> Ã¢â‚¬â€œ Bonded ripstop shells with concealed storm zippers.</li>
+                <li><strong>Acid Wash, Mineral Wash &amp; Enzyme Distress</strong> Ã¢â‚¬â€œ Authentic vintage fade and unique artisan wash effects.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Streetwear Production

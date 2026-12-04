@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./index.css";
 import SiteShell from "./components/SiteShell";
 
@@ -30,47 +31,6 @@ export const metadata: Metadata = {
       { url: '/apple-icon.png?v=6', sizes: '180x180', type: 'image/png' },
     ],
   },
-  keywords: [
-    "clothing manufacturer Pakistan",
-    "apparel manufacturer Pakistan export",
-    "garment manufacturer Sialkot",
-    "OEM clothing manufacturer Pakistan",
-    "ODM clothing manufacturer Pakistan",
-    "custom clothing manufacturer low MOQ",
-    "clothing manufacturer for startups",
-    "cut and sew manufacturer Pakistan",
-    "tech pack to production clothing",
-    "sample to bulk clothing manufacturer",
-    "small batch clothing manufacturer",
-    "clothing manufacturer for Shopify brands",
-    "clothing manufacturer for Amazon FBA sellers",
-    "China alternative clothing manufacturer",
-    "Pakistan vs China clothing manufacturer",
-    "Pakistan vs Bangladesh garment manufacturer",
-    "clothing manufacturer Pakistan for USA brands",
-    "clothing manufacturer Pakistan for UK brands",
-    "clothing manufacturer Pakistan for Europe",
-    "clothing manufacturer Pakistan for Canada",
-    "clothing manufacturer Pakistan for Australia",
-    "clothing manufacturer Pakistan for Germany",
-    "clothing manufacturer Pakistan for UAE",
-    "AQL 2.5 quality garment factory",
-    "custom clothing manufacturer Pakistan",
-    "verified garment exporter Sialkot",
-    "ethical clothing manufacturer Pakistan",
-    "verified garment exporter Pakistan",
-    "private label activewear manufacturer",
-    "hoodies manufacturer",
-    "custom hoodies manufacturer",
-    "fitness wear manufacturer pakistan",
-    "sportswear sialkot",
-    "gym wear wholesale",
-    "custom sportswear manufacturer",
-    "hoodies manufacturer sialkot",
-    "custom jeans pakistan",
-    "bjj gi manufacturer pakistan",
-    "custom tracksuits manufacturer",
-  ],
   robots: {
     index: true,
     follow: true,
@@ -84,9 +44,13 @@ export const metadata: Metadata = {
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'google4c5916710aa3c49c',
-    other: {
-      'msvalidate.01': [process.env.NEXT_PUBLIC_BING_VERIFICATION || 'bre-bing-webmaster-verification'],
-    },
+    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? {
+          other: {
+            'msvalidate.01': [process.env.NEXT_PUBLIC_BING_VERIFICATION],
+          },
+        }
+      : {}),
   },
   openGraph: {
     title: "Bin Rasool Enterprises | Custom Apparel Manufacturer Sialkot",
@@ -106,9 +70,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bin Rasool Enterprises | Sialkot Apparel Manufacturer",
-    description: "Private label activewear, combat gear, tracksuits and heavyweight streetwear. Low MOQ export factory.",
-    images: ["/images/site/site-og-cover.webp"],
   },
 };
 
@@ -251,8 +212,26 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              name: 'Bin Rasool Enterprises',
+              url: siteUrl,
+            }),
+          }}
+        />
       </head>
       <body>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-KEZLZTX19H"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-KEZLZTX19H');`}
+        </Script>
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

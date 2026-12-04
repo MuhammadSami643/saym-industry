@@ -46,7 +46,7 @@ async function getSessions(): Promise<VisitorSession[]> {
         .select('data')
         .order('timestamp', { ascending: false })
         .limit(100);
-      if (!error && Array.isArray(data)) {
+      if (!error && Array.isArray(data) && data.length > 0) {
         return data.map((r: any) => r.data as VisitorSession);
       }
     } catch (error) {
@@ -78,6 +78,13 @@ async function saveSessions(sessions: VisitorSession[]) {
     } catch (error) {
       console.error('Supabase visitor_sessions save error:', error);
     }
+  }
+  try {
+    const dir = path.dirname(DATA_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(DATA_FILE, JSON.stringify(sessions.slice(0, 100), null, 2));
+  } catch (err) {
+    console.error('Error writing visitor sessions:', err);
   }
 }
 

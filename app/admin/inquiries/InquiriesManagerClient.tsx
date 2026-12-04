@@ -134,7 +134,7 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
 
 Thank you for reaching out to Bin Rasool Enterprises regarding "${subject}".
 
-Our factory merchandising team in Sialkot, Pakistan has reviewed your specifications. We can produce your garments under strict ISO and AQL 2.5 export compliance.
+Our factory merchandising team in Sialkot, Pakistan has reviewed your specifications. We can produce your garments under AQL 2.5 export compliance.
 
 Our Standard Production Terms:
 - Minimum Order Quantity (MOQ): 50 pieces per style / colorway

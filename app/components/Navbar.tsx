@@ -49,19 +49,15 @@ export default function Navbar() {
     '/sportswear-manufacturer-pakistan',
     '/fitness-wear-manufacturer',
     '/fitness-wear-manufacturer-sialkot',
-    '/boxing-wear-manufacturer',
     '/boxing-wear-manufacturer-pakistan',
-    '/sportswear-manufacturer-exporter',
     '/boxing-gear-manufacturer',
-    '/custom-hoodies',
-    '/streetwear',
-    '/fitness-wear',
+    '/hoodies-manufacturer',
+    '/streetwear-manufacturer',
     '/boxing-gear',
     '/mma-gear',
-    '/tracksuits',
-    '/sportswear',
+    '/tracksuits-manufacturer',
     '/compression-wear',
-    '/custom-jeans',
+    '/jeans-manufacturer',
     '/product-catalog',
   ].some(p => pathname === p || pathname?.startsWith(p + '/'));
   const isTrackOrder = pathname === '/track-order';
@@ -209,7 +205,7 @@ export default function Navbar() {
                   <Link href="/sportswear-manufacturer" className={pathname === '/sportswear-manufacturer' || pathname === '/sportswear-manufacturer-pakistan' ? 'is-active' : ''} onClick={handleLinkClick}>
                     Sportswear &amp; Teamwear Division
                   </Link>
-                  <Link href="/boxing-wear-manufacturer" className={pathname === '/boxing-wear-manufacturer' || pathname === '/boxing-wear-manufacturer-pakistan' ? 'is-active' : ''} onClick={handleLinkClick}>
+                  <Link href="/boxing-gear-manufacturer" className={pathname === '/boxing-gear-manufacturer' || pathname === '/boxing-wear-manufacturer-pakistan' ? 'is-active' : ''} onClick={handleLinkClick}>
                     Boxing &amp; Fight Gear Workshop
                   </Link>
 
@@ -218,13 +214,13 @@ export default function Navbar() {
                   <div style={{ padding: '6px 16px 4px', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#64748b' }}>
                     Production Lines &amp; Capabilities
                   </div>
-                  <Link href="/custom-hoodies" className={pathname === '/custom-hoodies' ? 'is-active' : ''} onClick={handleLinkClick}>
+                  <Link href="/hoodies-manufacturer" className={pathname === '/hoodies-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
                     Heavyweight Hoodies &amp; Fleece
                   </Link>
-                  <Link href="/streetwear" className={pathname === '/streetwear' ? 'is-active' : ''} onClick={handleLinkClick}>
+                  <Link href="/streetwear-manufacturer" className={pathname === '/streetwear-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
                     Streetwear &amp; Outerwear
                   </Link>
-                  <Link href="/fitness-wear" className={pathname === '/fitness-wear' ? 'is-active' : ''} onClick={handleLinkClick}>
+                  <Link href="/fitness-wear-manufacturer" className={pathname === '/fitness-wear-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
                     Gym &amp; Activewear
                   </Link>
                   <Link href="/boxing-gear-manufacturer" className={pathname === '/boxing-gear-manufacturer' || pathname === '/boxing-gear' ? 'is-active' : ''} onClick={handleLinkClick}>
@@ -233,16 +229,16 @@ export default function Navbar() {
                   <Link href="/mma-gear" className={pathname === '/mma-gear' ? 'is-active' : ''} onClick={handleLinkClick}>
                     MMA, BJJ Gis &amp; Rashguards
                   </Link>
-                  <Link href="/tracksuits" className={pathname === '/tracksuits' ? 'is-active' : ''} onClick={handleLinkClick}>
+                  <Link href="/tracksuits-manufacturer" className={pathname === '/tracksuits-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
                     Tracksuits &amp; Warmups
                   </Link>
-                  <Link href="/sportswear" className={pathname === '/sportswear' ? 'is-active' : ''} onClick={handleLinkClick}>
+                  <Link href="/sportswear-manufacturer" className={pathname === '/sportswear-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
                     Sublimated Teamwear &amp; Kits
                   </Link>
                   <Link href="/compression-wear" className={pathname === '/compression-wear' ? 'is-active' : ''} onClick={handleLinkClick}>
                     Compression &amp; Baselayers
                   </Link>
-                  <Link href="/custom-jeans" className={pathname === '/custom-jeans' ? 'is-active' : ''} onClick={handleLinkClick}>
+                  <Link href="/jeans-manufacturer" className={pathname === '/jeans-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
                     Custom Denim &amp; Jeans
                   </Link>
                   <Link href="/private-label-manufacturing" className={pathname === '/private-label-manufacturing' || pathname === '/private-label' ? 'is-active' : ''} onClick={handleLinkClick}>
@@ -251,7 +247,7 @@ export default function Navbar() {
 
                   <div style={{ margin: '8px 12px', borderTop: '1px solid #e2e8f0' }}></div>
 
-                  <Link href="/product-catalog" className={pathname?.startsWith('/product-catalog') || pathname?.startsWith('/products') ? 'is-active' : ''} onClick={handleLinkClick} style={{ fontWeight: 800, color: '#0f172a', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <Link href="/product-catalog" className={pathname?.startsWith('/product-catalog') ? 'is-active' : ''} onClick={handleLinkClick} style={{ fontWeight: 800, color: '#0f172a', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                     <span>Explore All Products Catalog</span>
                     <ArrowRightIcon size={13} />
                   </Link>

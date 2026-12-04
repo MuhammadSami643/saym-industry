@@ -23,10 +23,12 @@ export async function POST(request: Request) {
     let utmCampaign = '';
     let referrer = '';
     let sessionId = '';
+    let website = '';
 
     const contentType = request.headers.get('content-type') || '';
+    const isJson = contentType.includes('application/json');
 
-    if (contentType.includes('application/json')) {
+    if (isJson) {
       const body = await request.json();
       name = body.name || '';
       email = body.email || '';
@@ -42,6 +44,7 @@ export async function POST(request: Request) {
       utmCampaign = body.utmCampaign || '';
       referrer = body.referrer || '';
       sessionId = body.sessionId || '';
+      website = body.website || '';
     } else if (contentType.includes('multipart/form-data') || contentType.includes('application/x-www-form-urlencoded')) {
       const formData = await request.formData();
       name = (formData.get('name') as string) || '';
@@ -58,6 +61,19 @@ export async function POST(request: Request) {
       utmCampaign = (formData.get('utmCampaign') as string) || '';
       referrer = (formData.get('referrer') as string) || '';
       sessionId = (formData.get('sessionId') as string) || '';
+      website = (formData.get('website') as string) || '';
+    }
+
+    // Honeypot check: silently accept bot submissions without processing
+    if (website.trim() !== '') {
+      if (!isJson) {
+        return NextResponse.redirect(new URL('/contact-us/thank-you', request.url), 303);
+      }
+      if (!isJson) {
+      return NextResponse.redirect(new URL('/contact-us/thank-you', request.url), 303);
+    }
+
+    return NextResponse.json({ success: true });
     }
 
     name = name.trim();
@@ -165,6 +181,10 @@ export async function POST(request: Request) {
     }
 
     const whatsAppDirectUrl = generateWhatsAppDirectLink(waPayload);
+
+    if (!isJson) {
+      return NextResponse.redirect(new URL('/contact-us/thank-you', request.url), 303);
+    }
 
     return NextResponse.json({
       success: true,

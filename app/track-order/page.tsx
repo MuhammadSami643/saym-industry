@@ -140,6 +140,7 @@ export default function TrackOrderPage() {
 
   return (
     <div className="track-order-page">
+      <meta name="robots" content="noindex,follow" />
       {/* Universal Hero Header */}
       <section className="hero">
         <div className="container">

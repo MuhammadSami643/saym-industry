@@ -112,7 +112,7 @@ const BOXING_CATEGORIES = [
 const BOXING_SPECS = [
   {
     title: "Heavyweight Poly-Satin & Velvet Fabrics",
-    content: "We source tear-resistant, non-snag heavy poly-satin (180–220 GSM) and plush stretch velvets that drape perfectly under arena lighting and withstand repeated championship bouts.",
+    content: "We source tear-resistant, non-snag heavy poly-satin (180â€“220 GSM) and plush stretch velvets that drape perfectly under arena lighting and withstand repeated championship bouts.",
   },
   {
     title: "Reinforced 4-Needle Elastic Waistbands",
@@ -145,7 +145,7 @@ const RELATED_SERVICES = [
   { name: "USA Combat Brands", href: "/private-label-activewear-manufacturer-usa" },
   { name: "UK Sports Brands", href: "/private-label-activewear-manufacturer-uk" },
   { name: "Europe Gym Importers", href: "/private-label-activewear-manufacturer-europe" },
-  { name: "Full Product Catalog", href: "/products" },
+  { name: "Full Product Catalog", href: "/product-catalog" },
 ];
 
 export default function BoxingWearManufacturerPage() {
@@ -173,7 +173,7 @@ export default function BoxingWearManufacturerPage() {
                 <Link href="/contact-us" className="btn btn-primary">
                   Request a Fight Gear Quote
                 </Link>
-                <Link href="/products" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
+                <Link href="/product-catalog" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
                   Explore Product Catalog
                 </Link>
               </div>

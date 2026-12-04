@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import ContactForm from '../components/ContactForm';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import { WhatsAppIcon, MailIcon, MapPinIcon, ClockIcon } from '../components/AdminIcons';
@@ -42,7 +41,7 @@ export default function ContactPage() {
           <h1>Contact Us</h1>
           <p>
             Have a project in mind, need pricing or want to submit your tech pack?
-            Reach out to our merchandising desk in Sialkot, Pakistan. We reply within 24 hours.
+            Reach out to our merchandising desk in Sialkot, Pakistan. We reply within 24 business hours.
           </p>
         </div>
       </section>
@@ -60,9 +59,7 @@ export default function ContactPage() {
           >
             {/* Left Column: Clean Contact Form */}
             <div style={{ flex: '1 1 540px' }}>
-              <Suspense fallback={<div style={{ padding: '30px', background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0' }}>Loading inquiry form...</div>}>
-                <ContactForm />
-              </Suspense>
+              <ContactForm />
             </div>
 
             {/* Right Column: Unified Single Contact Card */}

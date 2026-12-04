@@ -163,9 +163,9 @@ const SPEC_CARDS = [
 
 const RELATED_SERVICES = [
   { name: "Private Label Activewear", href: "/private-label-manufacturing" },
-  { name: "Custom Tracksuits", href: "/products" },
+  { name: "Custom Tracksuits", href: "/product-catalog" },
   { name: "Fitness Wear Manufacturer", href: "/fitness-wear-manufacturer" },
-  { name: "Boxing Wear Manufacturer", href: "/boxing-wear-manufacturer" },
+  { name: "Boxing Wear Manufacturer", href: "/boxing-gear-manufacturer" },
   { name: "Custom Hoodies & Streetwear", href: "/hoodies-manufacturer" },
   { name: "USA Activewear Brands", href: "/private-label-activewear-manufacturer-usa" },
   { name: "UK Sports Brands", href: "/private-label-activewear-manufacturer-uk" },

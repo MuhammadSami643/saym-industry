@@ -683,7 +683,7 @@ export default function Footer() {
       )}
 
       <div className="container footer-shell">
-        <div className="footer-main">
+        <div className="footer-main" style={{ gap: '48px' }}>
           <div className="footer-brand-column">
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
               <BrandLogo size={38} theme="dark" />
@@ -723,7 +723,6 @@ export default function Footer() {
             <p className="footer-title">Services</p>
             <ul className="footer-list">
               <li><Link href="/private-label-manufacturing">Private Label</Link></li>
-              <li><Link href="/fitness-wear">Custom Activewear</Link></li>
               <li><Link href="/linesheet">2026 Line Sheet (PDF)</Link></li>
               <li><Link href="/low-moq-activewear-manufacturer">Low MOQ Production</Link></li>
               <li><Link href="/sampling-process">Order Sampling</Link></li>
@@ -743,21 +742,6 @@ export default function Footer() {
               <li><Link href="/streetwear-manufacturer">Streetwear</Link></li>
               <li><Link href="/tracksuits-manufacturer">Athletic Tracksuits</Link></li>
               <li><Link href="/jeans-manufacturer">Custom Denim Jeans</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="footer-title">Markets</p>
-            <ul className="footer-list">
-              <li><Link href="/private-label-activewear-manufacturer-usa">United States</Link></li>
-              <li><Link href="/private-label-activewear-manufacturer-uk">United Kingdom</Link></li>
-              <li><Link href="/private-label-activewear-manufacturer-europe">Europe</Link></li>
-              <li><Link href="/private-label-activewear-manufacturer-germany">Germany</Link></li>
-              <li><Link href="/private-label-activewear-manufacturer-france">France</Link></li>
-              <li><Link href="/private-label-activewear-manufacturer-netherlands">Netherlands</Link></li>
-              <li><Link href="/private-label-activewear-manufacturer-italy">Italy</Link></li>
-              <li><Link href="/private-label-activewear-manufacturer-australia">Australia</Link></li>
-              <li><Link href="/private-label-activewear-manufacturer-new-zealand">New Zealand</Link></li>
             </ul>
           </div>
 
@@ -790,8 +774,11 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; 2024 Bin Rasool Enterprises. All rights reserved.</span>
-          <span>Private label manufacturing for international activewear brands.</span>
+          <span>&copy; {new Date().getFullYear()} Bin Rasool Enterprises. All rights reserved.</span>
+          <span style={{ display: 'inline-flex', gap: '16px', flexWrap: 'wrap' }}>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms">Terms &amp; Conditions</Link>
+          </span>
         </div>
       </div>
     </footer>
