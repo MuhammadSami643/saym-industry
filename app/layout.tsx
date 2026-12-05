@@ -75,7 +75,7 @@ export const metadata: Metadata = {
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "ManufacturingBusiness",
+  "@type": "Organization",
   name: "Bin Rasool Enterprises",
   legalName: "Bin Rasool Enterprises (Pvt) Ltd",
   url: siteUrl,

@@ -24,7 +24,7 @@ const manufacturingSchema = {
     "@type": "Service",
     serviceType: "Custom Apparel & Activewear OEM/ODM Manufacturing",
     provider: {
-        "@type": "ManufacturingBusiness",
+        "@type": "Organization",
         name: "Bin Rasool Enterprises",
         address: {
             "@type": "PostalAddress",
