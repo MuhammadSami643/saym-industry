@@ -194,13 +194,18 @@ export async function POST(req: Request) {
       current.timestamp = Date.now();
       sessions[existingIndex] = current;
     } else {
+      const forwardedFor = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+      const realIp = req.headers.get('x-real-ip')?.trim();
+      const detectedCountry = req.headers.get('cf-ipcountry') || req.headers.get('x-vercel-ip-country') || '';
+      const detectedCity = req.headers.get('x-vercel-ip-city') || '';
+
       const newSession: VisitorSession = {
         id: sessionId,
-        ip: body.ip || '198.51.100.42',
-        country: body.country || 'United States',
-        city: body.city || 'Los Angeles, CA',
-        countryCode: body.countryCode || 'US',
-        flag: body.flag || '🇺🇸',
+        ip: body.ip || forwardedFor || realIp || 'Local / Unknown',
+        country: body.country || detectedCountry || 'Unknown',
+        city: body.city || detectedCity || 'Unknown',
+        countryCode: body.countryCode || detectedCountry || 'UN',
+        flag: body.flag || '🌐',
         device: body.device || 'Desktop • Chrome',
         deviceType: body.deviceType || 'desktop',
         channel: body.channel || 'direct',
