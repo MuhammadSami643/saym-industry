@@ -112,7 +112,7 @@ const BOXING_CATEGORIES = [
 const BOXING_SPECS = [
   {
     title: "Heavyweight Poly-Satin & Velvet Fabrics",
-    content: "We source tear-resistant, non-snag heavy poly-satin (180â€“220 GSM) and plush stretch velvets that drape perfectly under arena lighting and withstand repeated championship bouts.",
+    content: "We source tear-resistant, non-snag heavy poly-satin (180–220 GSM) and plush stretch velvets that drape perfectly under arena lighting and withstand repeated championship bouts.",
   },
   {
     title: "Reinforced 4-Needle Elastic Waistbands",

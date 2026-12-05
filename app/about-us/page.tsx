@@ -84,7 +84,7 @@ export default async function AboutPage() {
                     <span>Sialkot Factory Floor</span>
                   </div>
                   <div className="about-metric">
-                    <strong>7â€“10 Day Proto</strong>
+                    <strong>7–10 Day Proto</strong>
                     <span>Rapid Sampling Turnaround</span>
                   </div>
                   <div className="about-metric">
@@ -294,7 +294,7 @@ export default async function AboutPage() {
                                           {
                                             step: "02",
                                             title: "Rapid Sampling & Fit Approval",
-                                            desc: "Physical prototypes produced within 7â€“10 business days. We confirm grading tolerance (Â±0.5 cm), fabric drape, stitch density and custom labeling."
+                                            desc: "Physical prototypes produced within 7–10 business days. We confirm grading tolerance (Â±0.5 cm), fabric drape, stitch density and custom labeling."
                                           },
                                           {
                                             step: "03",
@@ -390,7 +390,7 @@ export default async function AboutPage() {
                                           },
                                           {
                                             title: "FOB Karachi & Express Freight",
-                                            desc: "4â€“6 business day express delivery via DHL/FedEx plus consolidated air and ocean cargo support."
+                                            desc: "4–6 business day express delivery via DHL/FedEx plus consolidated air and ocean cargo support."
                                           }
                                         ].map((item, idx) => (
                                           <div

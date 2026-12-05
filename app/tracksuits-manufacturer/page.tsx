@@ -169,11 +169,11 @@ export default function TracksuitsManufacturerPage() {
                 Whether you need sideline presentation suits for professional sports clubs or high-end oversized French Terry tracksuits for a designer streetwear label, we manufacture matching two-piece sets with custom ribbing, YKK hardware and tailored fits.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
-                <li><strong>High-Density Poly-Tricot &amp; Interlock</strong> â€“ Smooth athletic sheen, snag-resistant weave with brushed inner comfort.</li>
-                <li><strong>380â€“450 GSM Heavy French Terry &amp; Fleece</strong> â€“ 100% combed ringspun cotton for luxury streetwear silhouettes.</li>
-                <li><strong>Concealed Ankle Zippers &amp; Reverse-Coil Pockets</strong> â€“ Engineered for rapid sideline changes and secure storage.</li>
-                <li><strong>Custom Trims, Aglets &amp; Multi-Color Piping</strong> â€“ Laser-engraved metal aglets, jacquard elastics and 3M reflective accents.</li>
-                <li><strong>Dye Sublimation &amp; 3D Embroidery</strong> â€“ Sharp club badges, sponsor branding and durable silicone heat seals.</li>
+                <li><strong>High-Density Poly-Tricot &amp; Interlock</strong> – Smooth athletic sheen, snag-resistant weave with brushed inner comfort.</li>
+                <li><strong>380–450 GSM Heavy French Terry &amp; Fleece</strong> – 100% combed ringspun cotton for luxury streetwear silhouettes.</li>
+                <li><strong>Concealed Ankle Zippers &amp; Reverse-Coil Pockets</strong> – Engineered for rapid sideline changes and secure storage.</li>
+                <li><strong>Custom Trims, Aglets &amp; Multi-Color Piping</strong> – Laser-engraved metal aglets, jacquard elastics and 3M reflective accents.</li>
+                <li><strong>Dye Sublimation &amp; 3D Embroidery</strong> – Sharp club badges, sponsor branding and durable silicone heat seals.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Tracksuit Production

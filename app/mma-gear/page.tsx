@@ -192,11 +192,11 @@ export default function MmaGearPage() {
                 Combat athletes put gear through extreme friction and stress. As an OEM MMA gear manufacturer, we utilize heavy-duty 4-way stretch crotch gussets, reinforced waistband closures and indestructible triple-needle lock stitching. For rashguards, our high-density Italian sublimation ink guarantees zero cracking or fading even after hundreds of wash and roll sessions.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
-                <li><strong>Custom BJJ Gis (Pearl &amp; Gold Weave)</strong> Ã¢â‚¬â€œ 350Ã¢â‚¬â€œ550 GSM preshrunk cotton jackets with ripstop pants, EVA foam collar and custom brand patches.</li>
-                <li><strong>Sublimated Compression Rashguards</strong> Ã¢â‚¬â€œ 220Ã¢â‚¬â€œ250 GSM poly-spandex with anti-microbial finish, flatlock stitching and all-over sublimated graphics.</li>
-                <li><strong>MMA Board Shorts &amp; Fight Shorts</strong> Ã¢â‚¬â€œ 4-way stretch microfibre with high side slits, Lycra flex crotch panel and secure double Velcro fly.</li>
-                <li><strong>Grappling Spats &amp; Vale Tudo Shorts</strong> Ã¢â‚¬â€œ Multi-panel construction with reinforced knee zones and non-slip silicone inner waistband.</li>
-                <li><strong>Muay Thai Shorts &amp; MMA Gloves</strong> Ã¢â‚¬â€œ Traditional satin kick shorts, 7 oz sparring gloves and official 4 oz competition fight gloves.</li>
+                <li><strong>Custom BJJ Gis (Pearl &amp; Gold Weave)</strong> Ã¢â‚¬" 350Ã¢â‚¬"550 GSM preshrunk cotton jackets with ripstop pants, EVA foam collar and custom brand patches.</li>
+                <li><strong>Sublimated Compression Rashguards</strong> Ã¢â‚¬" 220Ã¢â‚¬"250 GSM poly-spandex with anti-microbial finish, flatlock stitching and all-over sublimated graphics.</li>
+                <li><strong>MMA Board Shorts &amp; Fight Shorts</strong> Ã¢â‚¬" 4-way stretch microfibre with high side slits, Lycra flex crotch panel and secure double Velcro fly.</li>
+                <li><strong>Grappling Spats &amp; Vale Tudo Shorts</strong> Ã¢â‚¬" Multi-panel construction with reinforced knee zones and non-slip silicone inner waistband.</li>
+                <li><strong>Muay Thai Shorts &amp; MMA Gloves</strong> Ã¢â‚¬" Traditional satin kick shorts, 7 oz sparring gloves and official 4 oz competition fight gloves.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Start Private Label Combat Order
@@ -210,7 +210,7 @@ export default function MmaGearPage() {
                 style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
               />
               <div style={{ padding: '24px', background: '#fff' }}>
-                <span className="card-tag">Low MOQ from 30Ã¢â‚¬â€œ50 pcs</span>
+                <span className="card-tag">Low MOQ from 30Ã¢â‚¬"50 pcs</span>
                 <h3 style={{ margin: '8px 0 6px', color: '#0f172a' }}>Private Label BJJ &amp; MMA Uniforms</h3>
                 <p className="muted" style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
                   Custom woven patches, silicone interior waistbands, custom embroidery and individual branded frosted zipper polybag packaging.
@@ -272,19 +272,19 @@ export default function MmaGearPage() {
                 <tbody style={{ color: '#334155' }}>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 12px', fontWeight: '700', color: '#0f172a' }}>BJJ Brazilian Jiu Jitsu Gi</td>
-                    <td style={{ padding: '14px 12px' }}>350Ã¢â‚¬â€œ550 GSM Pearl Weave, Gold Weave, Ripstop Pants</td>
+                    <td style={{ padding: '14px 12px' }}>350Ã¢â‚¬"550 GSM Pearl Weave, Gold Weave, Ripstop Pants</td>
                     <td style={{ padding: '14px 12px' }}>Triple reinforced armpits, vulcanized rubber lapel, tape cuffs</td>
                     <td style={{ padding: '14px 12px' }}>Direct high-density embroidery, woven lapel patches, inner jacket sublimation</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 12px', fontWeight: '700', color: '#0f172a' }}>Compression Rashguard</td>
-                    <td style={{ padding: '14px 12px' }}>220Ã¢â‚¬â€œ260 GSM Polyester/Spandex or Nylon/Spandex</td>
+                    <td style={{ padding: '14px 12px' }}>220Ã¢â‚¬"260 GSM Polyester/Spandex or Nylon/Spandex</td>
                     <td style={{ padding: '14px 12px' }}>4-needle 6-thread flatlock anti-chafing seams</td>
                     <td style={{ padding: '14px 12px' }}>All-over digital sublimation (Italian ink, zero cracking), silicone hem grip</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 12px', fontWeight: '700', color: '#0f172a' }}>MMA Fight Shorts</td>
-                    <td style={{ padding: '14px 12px' }}>150Ã¢â‚¬â€œ180 GSM 4-Way Stretch Micro Poly + Spandex Flex Crotch</td>
+                    <td style={{ padding: '14px 12px' }}>150Ã¢â‚¬"180 GSM 4-Way Stretch Micro Poly + Spandex Flex Crotch</td>
                     <td style={{ padding: '14px 12px' }}>Triple lock reinforced side splits and crotch seams</td>
                     <td style={{ padding: '14px 12px' }}>Full sublimation, rubberized Velcro tab, internal branded drawstring</td>
                   </tr>
@@ -320,7 +320,7 @@ export default function MmaGearPage() {
           <div className="sw-cta-box" style={{ marginTop: '48px' }}>
             <h2>Ready to produce custom MMA gear or BJJ Gis for your brand?</h2>
             <p>
-              Send your tech pack, gym vector logo or sample request. Our combat apparel production line provides physical proto samples in 7Ã¢â‚¬â€œ10 days with worldwide DHL export.
+              Send your tech pack, gym vector logo or sample request. Our combat apparel production line provides physical proto samples in 7Ã¢â‚¬"10 days with worldwide DHL export.
             </p>
             <div>
               <Link href="/contact-us" className="sw-btn-primary" style={{ padding: '16px 36px', fontSize: '16px' }}>

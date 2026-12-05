@@ -17,6 +17,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.binrasoolenterprises.com',
+          },
+        ],
+        destination: 'https://binrasoolenterprises.com/:path*',
+        permanent: true,
+      },
+      {
         source: '/contact',
         destination: '/contact-us',
         permanent: true,

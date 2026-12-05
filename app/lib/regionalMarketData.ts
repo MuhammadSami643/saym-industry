@@ -5,10 +5,10 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'private-label-activewear-manufacturer-usa',
     marketName: 'USA Brands',
     countryName: 'USA',
-    badge: 'USA Export & Sourcing Program â€¢ Sialkot Factory',
+    badge: 'USA Export & Sourcing Program • Sialkot Factory',
     title: 'Private Label Activewear Manufacturer USA',
     description: 'Direct OEM activewear manufacturer for US fitness brands & Amazon FBA sellers. Custom branding, ASTM seam standards & DDP express air to USA. 50 pcs MOQ.',
-    heroIntro: 'Partner directly with our Sialkot export factory for US-spec activewear, gym apparel, and streetwearâ€”built to ASTM sizing and seam standards with 50-piece startup MOQs and door-to-door DDP air freight.',
+    heroIntro: 'Partner directly with our Sialkot export factory for US-spec activewear, gym apparel, and streetwear—built to ASTM sizing and seam standards with 50-piece startup MOQs and door-to-door DDP air freight.',
     keywords: [
       'private label activewear manufacturer usa',
       'custom gym wear manufacturer usa',
@@ -67,7 +67,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
       },
       {
         question: "Are your gym wear fabrics squat-proof and opaque?",
-        answer: "Yes. For US fitness labels we utilize 240â€“320 GSM Nylon-Spandex interlock blends and custom circular knits that undergo stringent light-transmission stretch testing to guarantee 100% opacity when squatting."
+        answer: "Yes. For US fitness labels we utilize 240–320 GSM Nylon-Spandex interlock blends and custom circular knits that undergo stringent light-transmission stretch testing to guarantee 100% opacity when squatting."
       }
     ]
   },
@@ -76,7 +76,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'private-label-activewear-manufacturer-uk',
     marketName: 'UK Brands',
     countryName: 'United Kingdom',
-    badge: 'UK Export & Sourcing Program â€¢ Sialkot Factory',
+    badge: 'UK Export & Sourcing Program • Sialkot Factory',
     title: 'Private Label Activewear Manufacturer UK',
     description: 'Custom apparel manufacturing for UK streetwear brands & gym boutiques. British sizing, OEKO-TEX reactive dyes & fast DHL air to London. 50 pcs low MOQ.',
     keywords: [
@@ -109,7 +109,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
         },
         {
           title: 'Premium Heavyweight Streetwear Blends',
-          desc: '380â€“500 GSM loopback French terry, heavy brushed fleece and acid wash tees tailored for UK streetwear fashion drops.'
+          desc: '380–500 GSM loopback French terry, heavy brushed fleece and acid wash tees tailored for UK streetwear fashion drops.'
         },
         {
           title: 'Custom Brand Trims & Packaging',
@@ -141,7 +141,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'private-label-activewear-manufacturer-europe',
     marketName: 'European Union',
     countryName: 'Europe',
-    badge: 'EU Export Sourcing â€¢ Sialkot Factory',
+    badge: 'EU Export Sourcing • Sialkot Factory',
     title: 'Private Label Activewear Manufacturer Europe',
     description: 'Private label activewear manufacturer for EU fitness brands & importers. REACH compliance, custom trims & DDP air cargo across Europe. 50 pcs opening MOQ.',
     keywords: [
@@ -177,12 +177,12 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
         },
         {
           title: 'Direct Freight to Frankfurt, Amsterdam & Rotterdam',
-          desc: 'Express air freight arriving in 4â€“5 business days, plus reliable sea container shipments to Rotterdam and Hamburg ports.'
+          desc: 'Express air freight arriving in 4–5 business days, plus reliable sea container shipments to Rotterdam and Hamburg ports.'
         }
       ]
     },
     commercials: {
-      moq: '50 pieces per style/colorway across EU sizes (XSâ€“3XL).',
+      moq: '50 pieces per style/colorway across EU sizes (XS–3XL).',
       sampleLeadTime: '7 to 10 business days with express tracking to EU.',
       bulkLeadTime: '3 to 4 weeks after counter-sample approval.',
       shippingMode: 'Air Cargo DDP (4–6 Days) or Sea Freight (20-24 days).',
@@ -205,7 +205,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'private-label-activewear-manufacturer-germany',
     marketName: 'German Brands',
     countryName: 'Germany',
-    badge: 'German Market Precision Sourcing â€¢ Sialkot Factory',
+    badge: 'German Market Precision Sourcing • Sialkot Factory',
     title: 'Sportswear & Gym Apparel Manufacturer Germany',
     description: 'Precision sportswear & gym apparel manufacturer for German brands. DIN sizing specs, OEKO-TEX certified fabrics & express air to Frankfurt. 50 pcs MOQ.',
     keywords: [
@@ -264,7 +264,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'private-label-activewear-manufacturer-france',
     marketName: 'French Brands',
     countryName: 'France',
-    badge: 'French Fashion & Activewear Sourcing â€¢ Sialkot Factory',
+    badge: 'French Fashion & Activewear Sourcing • Sialkot Factory',
     title: 'Luxury Athleisure & Activewear Factory France',
     description: 'Luxury athleisure & activewear manufacturer for French boutique brands. French sizing grids, peach-skin interlock & express air cargo to Paris. 50 pcs MOQ.',
     keywords: [
@@ -290,7 +290,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
         },
         {
           title: 'French Sizing Grids',
-          desc: 'Pattern grading calibrated to French national sizing specifications across menâ€™s and womenâ€™s performance lines.'
+          desc: 'Pattern grading calibrated to French national sizing specifications across men’s and women’s performance lines.'
         },
         {
           title: 'Boutique Branding & Trims',
@@ -322,7 +322,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'private-label-activewear-manufacturer-netherlands',
     marketName: 'Netherlands Brands',
     countryName: 'Netherlands',
-    badge: 'Benelux Sourcing & Logistics Hub â€¢ Sialkot Factory',
+    badge: 'Benelux Sourcing & Logistics Hub • Sialkot Factory',
     title: 'Activewear Manufacturer Netherlands (50 MOQ)',
     description: 'Direct activewear & cycling apparel manufacturer for Dutch brands. Extended tall inseams, custom branding & fast air cargo to Amsterdam. 50 pcs low MOQ.',
     keywords: [
@@ -380,7 +380,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'private-label-activewear-manufacturer-italy',
     marketName: 'Italy Brands',
     countryName: 'Italy',
-    badge: 'Italian Boutique Fitness & Combat Sourcing â€¢ Sialkot Factory',
+    badge: 'Italian Boutique Fitness & Combat Sourcing • Sialkot Factory',
     title: 'Custom Activewear & Sportswear Factory Italy',
     description: 'Custom luxury activewear & padel sportswear factory for Italian brands. Bespoke sizing, seamless knits & express air freight to Milan & Rome. 50 pcs MOQ.',
     keywords: [
@@ -414,7 +414,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
         },
         {
           title: 'Air Freight to Milan Malpensa',
-          desc: 'Express customs-cleared air shipments landing directly in Northern Italyâ€™s commercial hub.'
+          desc: 'Express customs-cleared air shipments landing directly in Northern Italy’s commercial hub.'
         }
       ]
     },
@@ -438,7 +438,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'private-label-activewear-manufacturer-spain',
     marketName: 'Spain Brands',
     countryName: 'Spain',
-    badge: 'Spanish Market Activewear Sourcing â€¢ Sialkot Factory',
+    badge: 'Spanish Market Activewear Sourcing • Sialkot Factory',
     title: 'Sportswear & Activewear Manufacturer Spain',
     description: 'Technical sportswear & moisture-wicking activewear manufacturer for Spanish athletic clubs & fitness labels. Fast DHL air to Madrid & Barcelona. 50 MOQ.',
     keywords: [
@@ -460,11 +460,11 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
       points: [
         {
           title: 'Padel & Teamwear Manufacturing',
-          desc: 'Sublimated athletic jerseys, quick-dry shorts and technical training gear designed for Spainâ€™s booming sports culture.'
+          desc: 'Sublimated athletic jerseys, quick-dry shorts and technical training gear designed for Spain’s booming sports culture.'
         },
         {
           title: 'Warm Climate Lightweight Fabrics',
-          desc: '135â€“160 GSM moisture-wicking micro-mesh and ultra-breathable polyester-spandex blends engineered for warmer Mediterranean climates.'
+          desc: '135–160 GSM moisture-wicking micro-mesh and ultra-breathable polyester-spandex blends engineered for warmer Mediterranean climates.'
         },
         {
           title: 'Full Private Label Trims & Packaging',
@@ -496,7 +496,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'private-label-activewear-manufacturer-australia',
     marketName: 'Australia Brands',
     countryName: 'Australia',
-    badge: 'Australia Export Program â€¢ Sialkot Factory',
+    badge: 'Australia Export Program • Sialkot Factory',
     title: 'Private Label Activewear Manufacturer Australia',
     description: 'Custom activewear manufacturer for Australian gymwear labels. UPF 50+ sun protection, sweat-wicking knits & express DHL air to Sydney & Melbourne. 50 MOQ.',
     keywords: [
@@ -565,7 +565,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'private-label-activewear-manufacturer-new-zealand',
     marketName: 'New Zealand Brands',
     countryName: 'New Zealand',
-    badge: 'New Zealand Export Program â€¢ Sialkot Factory',
+    badge: 'New Zealand Export Program • Sialkot Factory',
     title: 'Activewear & Rugby Apparel Manufacturer NZ',
     description: 'Direct activewear manufacturer for Kiwi fitness brands. Thermal all-weather knits, merino blends & express DHL air to Auckland & Wellington. 50 pcs low MOQ.',
     keywords: [
@@ -590,7 +590,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
       points: [
         {
           title: 'All-Weather & Thermal Technical Fabrics',
-          desc: 'High-density micro-poly, thermal merino blends and water-repellent DWR finishes tailored for New Zealandâ€™s shifting maritime weather and active outdoor lifestyles.'
+          desc: 'High-density micro-poly, thermal merino blends and water-repellent DWR finishes tailored for New Zealand’s shifting maritime weather and active outdoor lifestyles.'
         },
         {
           title: 'Rugby, Netball & High-Impact Teamwear',
@@ -598,7 +598,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
         },
         {
           title: 'Sustainable & Recycled Performance Fibers',
-          desc: 'OEKO-TEX certified recycled polyester (GRS) and breathable organic blends matching New Zealandâ€™s high eco-conscious consumer standards.'
+          desc: 'OEKO-TEX certified recycled polyester (GRS) and breathable organic blends matching New Zealand’s high eco-conscious consumer standards.'
         },
         {
           title: 'Direct Door-to-Door Delivery to New Zealand',
@@ -634,7 +634,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'activewear-manufacturer-for-startups',
     marketName: 'Startup Brands',
     countryName: 'Startups & Emerging Labels',
-    badge: 'Low MOQ Startup Launchpad â€¢ Sialkot Factory',
+    badge: 'Low MOQ Startup Launchpad • Sialkot Factory',
     title: 'Low MOQ Activewear Manufacturer for Startups',
     description: 'Accessible 50 pcs low MOQ activewear manufacturer for startup clothing brands, fitness creators & gym owners. CAD tech packs & fast 7-day proto sampling.',
     keywords: [
@@ -662,7 +662,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
         },
         {
           title: 'Tech Pack & Design Assistance',
-          desc: 'Donâ€™t have a full technical tech pack? Our pattern masters help translate your sketches, reference photos or benchmark garments into production-ready CAD patterns.'
+          desc: 'Don’t have a full technical tech pack? Our pattern masters help translate your sketches, reference photos or benchmark garments into production-ready CAD patterns.'
         },
         {
           title: 'Complete Private Label Packaging from Day One',
@@ -702,7 +702,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
     slug: 'private-label-activewear-manufacturer-south-africa',
     marketName: 'South Africa Brands',
     countryName: 'South Africa',
-    badge: 'South Africa Export & Sourcing Program â€¢ Sialkot Factory',
+    badge: 'South Africa Export & Sourcing Program • Sialkot Factory',
     title: 'Activewear & Sportswear Manufacturer SA',
     description: 'Rugged gymwear & rugby apparel manufacturer for South African brands. SABS sizing blocks, reinforced stitching & express air cargo to OR Tambo. 50 pcs MOQ.',
     keywords: [
@@ -748,7 +748,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
       moq: '50 pieces per style/colorway across standard size ranges.',
       sampleLeadTime: '7 to 10 business days dispatched via DHL Express.',
       bulkLeadTime: '3 to 4 weeks after physical sample approval.',
-      shippingMode: 'Priority Air Cargo (5â€“7 days to JNB/CPT) or Sea Freight to Durban / Cape Town Port.',
+      shippingMode: 'Priority Air Cargo (5–7 days to JNB/CPT) or Sea Freight to Durban / Cape Town Port.',
       paymentTerms: 'Bank Wire (T/T), Letter of Credit (L/C).',
       compliance: 'SABS sizing alignment, OEKO-TEX certified reactive dyes, 100% Non-Disclosure Agreement (NDA).'
     },
@@ -763,7 +763,7 @@ export const REGIONAL_MARKETS: Record<string, RegionalMarketConfig> = {
       },
       {
         question: "Can you manufacture rugby uniforms and high-contact sportswear?",
-        answer: "Yes. Sialkot has decades of world-class rugby and teamwear manufacturing heritage. We produce 280â€“320 GSM heavyweight rugby jerseys with reinforced collar plackets, sublimation printing and high-tensile polyester blends built to withstand intense match play."
+        answer: "Yes. Sialkot has decades of world-class rugby and teamwear manufacturing heritage. We produce 280–320 GSM heavyweight rugby jerseys with reinforced collar plackets, sublimation printing and high-tensile polyester blends built to withstand intense match play."
       },
       {
         question: "Do you supply complete private label branding for South African clients?",

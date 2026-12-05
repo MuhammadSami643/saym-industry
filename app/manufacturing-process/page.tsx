@@ -89,7 +89,7 @@ const MANUFACTURING_FAQS = [
     },
     {
         question: "What are your minimum order quantities (MOQs) for custom manufacturing?",
-        answer: "Our standard MOQ starts from 50 pieces per style/colorway across standard size ranges (XSâ€“3XL). For custom-knitted or mill-dyed fabrics, MOQs align with fabric batch requirements."
+        answer: "Our standard MOQ starts from 50 pieces per style/colorway across standard size ranges (XS–3XL). For custom-knitted or mill-dyed fabrics, MOQs align with fabric batch requirements."
     },
     {
         question: "How do you ensure export quality control (AQL 2.5)?",
@@ -128,10 +128,10 @@ const MANUFACTURED_CATEGORIES = [
     },
     {
         title: "Heavyweight Hoodies & Fleece",
-        description: "380â€“500 GSM luxury French terry hoodies, oversized streetwear cuts, custom dye lots and high-density 3D puff embroidery.",
+        description: "380–500 GSM luxury French terry hoodies, oversized streetwear cuts, custom dye lots and high-density 3D puff embroidery.",
         image: "/images/categories/custom-hoodies-craftsmanship.jpg",
         link: "/hoodies-manufacturer",
-        specs: ["450â€“500 GSM French Terry", "Double-Layer Hood", "3D Puff / Chenille"],
+        specs: ["450–500 GSM French Terry", "Double-Layer Hood", "3D Puff / Chenille"],
         cta: "Explore Hoodies Manufacturing",
     },
     {
@@ -144,10 +144,10 @@ const MANUFACTURED_CATEGORIES = [
     },
     {
         title: "Custom Denim & Selvedge Jeans",
-        description: "12â€“14oz raw selvedge denim, vintage enzyme stone washes, 3D whisker distressing, custom embossed leather patches and metal rivets.",
+        description: "12–14oz raw selvedge denim, vintage enzyme stone washes, 3D whisker distressing, custom embossed leather patches and metal rivets.",
         image: "/images/categories/custom-denim-jeans-craftsmanship.jpg",
         link: "/jeans-manufacturer",
-        specs: ["12â€“14oz Raw Denim", "Enzyme Stone Wash", "Embossed Leather Patches"],
+        specs: ["12–14oz Raw Denim", "Enzyme Stone Wash", "Embossed Leather Patches"],
         cta: "Explore Denim Manufacturing",
     },
 ];

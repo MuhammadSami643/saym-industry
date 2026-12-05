@@ -160,7 +160,7 @@ export default function HoodiesPage() {
             </div>
 
             <div className="pl-summary">
-              <strong>380Ã¢â‚¬â€œ500+ GSM Luxury Fleece</strong>
+              <strong>380Ã¢â‚¬"500+ GSM Luxury Fleece</strong>
               <p>100% combed ringspun cotton, drop-shoulder boxy cuts, 3D puff print, custom woven neck labels and 50 pcs low MOQ with fast DHL sampling.</p>
             </div>
           </div>
@@ -174,17 +174,17 @@ export default function HoodiesPage() {
             <div>
               <span className="pl-label">Custom Hoodies Craftsmanship</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                450Ã¢â‚¬â€œ500 GSM Heavyweight Hoodies Manufacturer (50 Pcs Low MOQ)
+                450Ã¢â‚¬"500 GSM Heavyweight Hoodies Manufacturer (50 Pcs Low MOQ)
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
                 From oversized drop-shoulder pullovers to YKK metal two-way zip hoodies, we knit, cut, dye and sew premium hoodies with custom-dyed 2x2 ribbed cuffs, deep kangaroo pockets and high-density branding.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
-                <li><strong>450 GSM 100% Combed Cotton French Terry</strong> Ã¢â‚¬â€œ Heavy drape, zero synthetic pilling.</li>
-                <li><strong>Heavyweight Brushed-Back Fleece</strong> Ã¢â‚¬â€œ Maximum interior warmth and cloud-soft hand feel.</li>
-                <li><strong>Custom Laser-Engraved Metal Eyelets &amp; Aglets</strong> Ã¢â‚¬â€œ Matte black, chrome and antique brass.</li>
-                <li><strong>Double-Layer 3-Panel Hood</strong> Ã¢â‚¬â€œ Sits erect and structured without flopping flat.</li>
-                <li><strong>3D Puff Print &amp; Chenille Patches</strong> Ã¢â‚¬â€œ High-density raised tactile branding.</li>
+                <li><strong>450 GSM 100% Combed Cotton French Terry</strong> Ã¢â‚¬" Heavy drape, zero synthetic pilling.</li>
+                <li><strong>Heavyweight Brushed-Back Fleece</strong> Ã¢â‚¬" Maximum interior warmth and cloud-soft hand feel.</li>
+                <li><strong>Custom Laser-Engraved Metal Eyelets &amp; Aglets</strong> Ã¢â‚¬" Matte black, chrome and antique brass.</li>
+                <li><strong>Double-Layer 3-Panel Hood</strong> Ã¢â‚¬" Sits erect and structured without flopping flat.</li>
+                <li><strong>3D Puff Print &amp; Chenille Patches</strong> Ã¢â‚¬" High-density raised tactile branding.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Custom Hoodies
