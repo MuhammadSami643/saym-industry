@@ -140,7 +140,7 @@ const FITNESS_CATEGORIES = [
 const FITNESS_SPECS = [
   {
     title: "Squat-Proof Fabric Density & Opacity Testing",
-    content: "We test every roll of 220Ã¢â‚¬â€œ280 GSM nylon-spandex interlock on high-stretch mannequins under bright studio lighting to guarantee 100% opacity and zero shear across squat and lunging motions.",
+    content: "We test every roll of 220ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“280 GSM nylon-spandex interlock on high-stretch mannequins under bright studio lighting to guarantee 100% opacity and zero shear across squat and lunging motions.",
   },
   {
     title: "Flatlock 4-Needle 6-Thread Anti-Chafe Seaming",
@@ -167,7 +167,7 @@ const FITNESS_SPECS = [
 const RELATED_SERVICES = [
   { name: "Private Label Activewear", href: "/private-label-manufacturing" },
   { name: "Sportswear Manufacturer", href: "/sportswear-manufacturer" },
-  { name: "Boxing Wear Manufacturer", href: "/boxing-gear-manufacturer" },
+  { name: "Boxing Gear Manufacturer", href: "/boxing-gear-manufacturer" },
   { name: "Custom Hoodies & Streetwear", href: "/hoodies-manufacturer" },
   { name: "USA Activewear Brands", href: "/private-label-activewear-manufacturer-usa" },
   { name: "UK Sports Brands", href: "/private-label-activewear-manufacturer-uk" },
@@ -198,7 +198,7 @@ export default function FitnessWearManufacturerPage() {
                 Bin Rasool Enterprises is a premier OEM activewear and fitness clothing manufacturer in Sialkot, Pakistan. We engineer squat-proof leggings, supportive sports bras, seamless sets, tapered joggers and oversized gym tees for emerging fitness brands, creators and international gym chains.
               </p>
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '26px' }}>
-                <Link href="/contact" className="btn btn-primary">
+                <Link href="/contact-us" className="btn btn-primary">
                   Request Activewear Quote
                 </Link>
                 <Link href="/product-catalog" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
@@ -317,7 +317,7 @@ export default function FitnessWearManufacturerPage() {
               Send your tech packs, reference garments or moodboard. Our product development team will evaluate fabric weights, trims and provide clear sample pricing within 24 hours.
             </p>
             <div>
-              <Link href="/contact" className="sw-btn-primary" style={{ padding: '16px 36px', fontSize: '16px' }}>
+              <Link href="/contact-us" className="sw-btn-primary" style={{ padding: '16px 36px', fontSize: '16px' }}>
                 Request Activewear Quote
               </Link>
             </div>

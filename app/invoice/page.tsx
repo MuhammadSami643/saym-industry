@@ -43,7 +43,7 @@ function InvoiceContent() {
       {/* Action Header - Hidden during print */}
       <div className="no-print" style={{ maxWidth: '900px', margin: '0 auto 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <Link
-          href="/contact"
+          href="/contact-us"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -54,7 +54,7 @@ function InvoiceContent() {
             textDecoration: 'none'
           }}
         >
-          ← Back to RFQ Estimator
+          â† Back to RFQ Estimator
         </Link>
 
         <div style={{ display: 'flex', gap: '10px' }}>
@@ -76,7 +76,7 @@ function InvoiceContent() {
               boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
             }}
           >
-            <span>🖨️</span> Print / Save as PDF
+            <span>ðŸ–¨ï¸</span> Print / Save as PDF
           </button>
         </div>
       </div>

@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms & Conditions | Bin Rasool Enterprises',
+  title: 'Terms & Conditions',
   description:
     'B2B manufacturing terms and conditions for custom apparel quotations, sample development, bulk production, and export shipping.',
   alternates: {
     canonical: '/terms',
+  },
+  openGraph: {
+    title: 'Terms & Conditions | Bin Rasool Enterprises',
+    description:
+      'B2B manufacturing terms and conditions for custom apparel quotations, sample development, bulk production, and export shipping.',
+    url: '/terms',
+    images: [{ url: '/images/site/site-og-cover.webp', width: 1200, height: 630 }],
   },
 };
 

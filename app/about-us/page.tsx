@@ -84,7 +84,7 @@ export default async function AboutPage() {
                     <span>Sialkot Factory Floor</span>
                   </div>
                   <div className="about-metric">
-                    <strong>7–10 Day Proto</strong>
+                    <strong>7â€“10 Day Proto</strong>
                     <span>Rapid Sampling Turnaround</span>
                   </div>
                   <div className="about-metric">
@@ -294,7 +294,7 @@ export default async function AboutPage() {
                                           {
                                             step: "02",
                                             title: "Rapid Sampling & Fit Approval",
-                                            desc: "Physical prototypes produced within 7–10 business days. We confirm grading tolerance (±0.5 cm), fabric drape, stitch density and custom labeling."
+                                            desc: "Physical prototypes produced within 7â€“10 business days. We confirm grading tolerance (Â±0.5 cm), fabric drape, stitch density and custom labeling."
                                           },
                                           {
                                             step: "03",
@@ -390,7 +390,7 @@ export default async function AboutPage() {
                                           },
                                           {
                                             title: "FOB Karachi & Express Freight",
-                                            desc: "4–6 business day express delivery via DHL/FedEx plus consolidated air and ocean cargo support."
+                                            desc: "4â€“6 business day express delivery via DHL/FedEx plus consolidated air and ocean cargo support."
                                           }
                                         ].map((item, idx) => (
                                           <div
@@ -422,7 +422,7 @@ export default async function AboutPage() {
                                                 marginTop: '2px'
                                               }}
                                             >
-                                              ✓
+                                              âœ“
                                             </div>
                                             <div>
                                               <div style={{ fontWeight: 700, fontSize: '14.5px', color: '#0f172a', marginBottom: '2px' }}>{item.title}</div>
@@ -444,7 +444,7 @@ export default async function AboutPage() {
                                         <p>Share your product category, quantity, reference images and branding needs. We will guide you toward
                                           the right starting point for sampling or bulk production.</p>
                                       </div>
-                                      <Link href="/contact" className="btn btn-primary" style={{ whiteSpace: 'nowrap' }}>
+                                      <Link href="/contact-us" className="btn btn-primary" style={{ whiteSpace: 'nowrap' }}>
                                         Contact Bin Rasool Enterprises
                                       </Link>
                                     </div>

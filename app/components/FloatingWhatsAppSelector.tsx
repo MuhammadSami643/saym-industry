@@ -11,18 +11,18 @@ interface CategoryOption {
 }
 
 const CATEGORIES: CategoryOption[] = [
-  { id: 'hoodies', label: 'Heavyweight Hoodies', icon: '🧥', spec: '450–500 GSM French Terry' },
-  { id: 'activewear', label: 'Gym & Activewear', icon: '🏃', spec: '4-Way Stretch Interlock' },
-  { id: 'boxing', label: 'Boxing & Fight Gear', icon: '🥊', spec: 'Cowhide Leather & IMF Foam' },
-  { id: 'tracksuits', label: 'Custom Tracksuits', icon: '🥋', spec: 'Poly-Tricot & Micro-Taslan' },
-  { id: 'denim', label: 'Custom Denim & Jeans', icon: '👖', spec: '12–14oz Raw Selvedge' },
-  { id: 'other', label: 'Custom Tech Pack / Other', icon: '📋', spec: 'Full Cut & Sew OEM' },
+  { id: 'hoodies', label: 'Heavyweight Hoodies', icon: 'ðŸ§¥', spec: '450â€“500 GSM French Terry' },
+  { id: 'activewear', label: 'Gym & Activewear', icon: 'ðŸƒ', spec: '4-Way Stretch Interlock' },
+  { id: 'boxing', label: 'Boxing & Fight Gear', icon: 'ðŸ¥Š', spec: 'Cowhide Leather & IMF Foam' },
+  { id: 'tracksuits', label: 'Custom Tracksuits', icon: 'ðŸ¥‹', spec: 'Poly-Tricot & Micro-Taslan' },
+  { id: 'denim', label: 'Custom Denim & Jeans', icon: 'ðŸ‘–', spec: '12â€“14oz Raw Selvedge' },
+  { id: 'other', label: 'Custom Tech Pack / Other', icon: 'ðŸ“‹', spec: 'Full Cut & Sew OEM' },
 ];
 
 const ORDER_TIERS = [
-  { id: 'sample', label: 'Prototype Sample', range: '1–5 pcs', desc: 'Pre-production tech review', leadTime: '⚡ 7–10 Days Sample' },
-  { id: 'starter', label: 'Brand Starter Run', range: '50–100 pcs', desc: 'Low MOQ private label', leadTime: '⚡ 14–18 Days Batch' },
-  { id: 'bulk', label: 'Bulk Commercial', range: '200–500+ pcs', desc: 'Best FOB factory rate', leadTime: '⚡ 20–25 Days Bulk' },
+  { id: 'sample', label: 'Prototype Sample', range: '1â€“5 pcs', desc: 'Pre-production tech review', leadTime: 'âš¡ 7â€“10 Days Sample' },
+  { id: 'starter', label: 'Brand Starter Run', range: '50â€“100 pcs', desc: 'Low MOQ private label', leadTime: 'âš¡ 14â€“18 Days Batch' },
+  { id: 'bulk', label: 'Bulk Commercial', range: '200â€“500+ pcs', desc: 'Best FOB factory rate', leadTime: 'âš¡ 20â€“25 Days Bulk' },
 ];
 
 const CUSTOMIZATIONS = [
@@ -272,15 +272,15 @@ export default function FloatingWhatsAppSelector() {
       selectedCustoms.length > 0 ? selectedCustoms.join(', ') : 'Standard Finishing';
 
     const message = [
-      `DIRECT FACTORY RFQ • BIN RASOOL ENTERPRISES`,
+      `DIRECT FACTORY RFQ â€¢ BIN RASOOL ENTERPRISES`,
       ``,
       `Hello Production Desk, I would like an official factory quotation for custom manufacturing:`,
       ``,
-      `• Product Silhouette: ${selectedCategory.label} (${selectedCategory.spec})`,
-      `• Order Volume: ${selectedTier.label} [${selectedTier.range}]`,
-      `• Custom Branding: ${customString}`,
-      `• Destination Country: ${selectedCountry.name}`,
-      techPackNote.trim() ? `• Specific Fabric / Fit Notes: ${techPackNote.trim()}` : null,
+      `â€¢ Product Silhouette: ${selectedCategory.label} (${selectedCategory.spec})`,
+      `â€¢ Order Volume: ${selectedTier.label} [${selectedTier.range}]`,
+      `â€¢ Custom Branding: ${customString}`,
+      `â€¢ Destination Country: ${selectedCountry.name}`,
+      techPackNote.trim() ? `â€¢ Specific Fabric / Fit Notes: ${techPackNote.trim()}` : null,
       ``,
       `Please provide bulk FOB/DDP export pricing, fabric availability and current sample lead time.`,
     ]
@@ -356,7 +356,7 @@ export default function FloatingWhatsAppSelector() {
               Direct OEM Desk
             </span>
             <span className="wa-btn-title">
-              Instant Factory Quote
+              24h Factory Quote
             </span>
           </div>
 
@@ -452,7 +452,7 @@ export default function FloatingWhatsAppSelector() {
                 (e.currentTarget as HTMLElement).style.background = 'rgba(255, 255, 255, 0.08)';
               }}
             >
-              ✕
+              âœ•
             </button>
           </div>
 
@@ -587,7 +587,7 @@ export default function FloatingWhatsAppSelector() {
                         gap: '5px',
                       }}
                     >
-                      <span>{isChecked ? '✓' : '+'}</span>
+                      <span>{isChecked ? 'âœ“' : '+'}</span>
                       <span>{custom}</span>
                     </button>
                   );
@@ -708,7 +708,7 @@ export default function FloatingWhatsAppSelector() {
                               <CountryFlag code={c.code} />
                               <span>{c.name}</span>
                             </div>
-                            {isSelected && <span style={{ color: '#00e599', fontSize: '11px', fontWeight: 700 }}>✓</span>}
+                            {isSelected && <span style={{ color: '#00e599', fontSize: '11px', fontWeight: 700 }}>âœ“</span>}
                           </button>
                         );
                       })}
@@ -739,7 +739,7 @@ export default function FloatingWhatsAppSelector() {
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {selectedTier.leadTime || '⚡ 14–18 Days Batch'}
+                  {selectedTier.leadTime || 'âš¡ 14â€“18 Days Batch'}
                 </div>
               </div>
             </div>
@@ -839,9 +839,9 @@ export default function FloatingWhatsAppSelector() {
                 fontWeight: 450,
               }}
             >
-              <span>🔒 Direct Factory Line</span>
+              <span>ðŸ”’ Direct Factory Line</span>
               <span style={{ opacity: 0.35 }}>&bull;</span>
-              <span>⚡ 5-Min Reply</span>
+              <span>âš¡ 5-Min Reply</span>
               <span style={{ opacity: 0.35 }}>&bull;</span>
               <span>Sialkot Export</span>
             </div>

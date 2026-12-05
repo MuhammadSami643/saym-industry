@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Bin Rasool Enterprises',
+  title: 'Privacy Policy',
   description:
-    'Privacy policy for Bin Rasool Enterprises regarding B2B apparel manufacturing inquiries, tech-pack files, and contact details.',
+    'Privacy policy for Bin Rasool Enterprises regarding B2B apparel manufacturing inquiries, tech-pack files, analytics, and data retention.',
   alternates: {
     canonical: '/privacy-policy',
+  },
+  openGraph: {
+    title: 'Privacy Policy | Bin Rasool Enterprises',
+    description:
+      'Privacy policy for Bin Rasool Enterprises regarding B2B apparel manufacturing inquiries, tech-pack files, analytics, and data retention.',
+    url: '/privacy-policy',
+    images: [{ url: '/images/site/site-og-cover.webp', width: 1200, height: 630 }],
   },
 };
 
@@ -37,7 +44,14 @@ export default function PrivacyPolicyPage() {
             pattern making, and production at our Sialkot facility.
           </p>
 
-          <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginTop: '24px' }}>4. Contact Us</h2>
+          <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginTop: '24px' }}>4. Analytics, Data Retention &amp; Your Rights</h2>
+          <p style={{ color: '#475569', lineHeight: 1.7 }}>
+            We use Google Analytics 4 (GA4) to understand aggregate site traffic. Inquiry records are retained only as long as
+            needed for B2B quoting and order fulfillment (legitimate business interest / contract preparation). EU, UK, and
+            international buyers may request access, correction, or deletion of their data at any time.
+          </p>
+
+          <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginTop: '24px' }}>5. Contact Us</h2>
           <p style={{ color: '#475569', lineHeight: 1.7 }}>
             For privacy or data removal requests, email{' '}
             <a href="mailto:sales@binrasoolenterprises.com" style={{ color: '#0f172a', fontWeight: 600 }}>

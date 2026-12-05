@@ -85,7 +85,7 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
                   Sourcing apparel from Pakistan for {config.countryName} brands requires strict adherence to local sizing standards, textile compliance, fast DHL sampling and retail-ready packaging. Bin Rasool Enterprises provides complete end-to-end support from Sialkot.
                 </p>
                 <div style={{ marginTop: '24px' }}>
-                  <Link href="/contact" className="btn btn-primary" style={{ padding: '12px 24px' }}>
+                  <Link href="/contact-us" className="btn btn-primary" style={{ padding: '12px 24px' }}>
                     Request {config.countryName} Price Quote
                   </Link>
                 </div>
@@ -218,7 +218,7 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
                 <h2>Ready to manufacture for {config.countryName}?</h2>
                 <p>Send your tech pack, reference photos, target quantities and branding requirements. We will provide a direct factory quotation within 24 hours.</p>
               </div>
-              <Link href="/contact" className="btn btn-primary" style={{ whiteSpace: 'nowrap', padding: '14px 28px' }}>
+              <Link href="/contact-us" className="btn btn-primary" style={{ whiteSpace: 'nowrap', padding: '14px 28px' }}>
                 Contact Factory Team
               </Link>
             </div>

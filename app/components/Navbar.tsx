@@ -62,7 +62,7 @@ export default function Navbar() {
   ].some(p => pathname === p || pathname?.startsWith(p + '/'));
   const isTrackOrder = pathname === '/track-order';
   const isBlog = pathname === '/blog' || pathname?.startsWith('/blog/');
-  const isContact = pathname === '/contact-us' || pathname === '/contact';
+  const isContact = pathname === '/contact-us';
 
   // Close dropdown on outside click
   useEffect(() => {

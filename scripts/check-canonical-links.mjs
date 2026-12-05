@@ -10,6 +10,7 @@ const OLD_SLUGS = [
   '/custom-jeans',
   '/sportswear-manufacturer-exporter',
   '/products',
+  '/contact',
 ];
 
 const SLUG_PATTERN = new RegExp(

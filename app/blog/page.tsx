@@ -56,7 +56,7 @@ export default async function BlogPage() {
 
           {publishedPosts.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '64px 20px', background: '#ffffff', borderRadius: '12px', border: '1px solid var(--border)' }}>
-              <div style={{ fontSize: '36px', marginBottom: '12px' }}>📝</div>
+              <div style={{ fontSize: '36px', marginBottom: '12px' }}>ðŸ“</div>
               <h3 style={{ fontSize: '1.25rem', marginBottom: '8px', color: 'var(--text-main)' }}>Articles Coming Soon</h3>
               <p className="muted" style={{ maxWidth: '480px', margin: '0 auto' }}>
                 We are currently preparing informative manufacturing guides, industry analysis and sourcing insights.
@@ -117,7 +117,7 @@ export default async function BlogPage() {
               </p>
             </div>
             <div className="home-cta-actions">
-              <Link href="/contact" className="btn btn-primary">
+              <Link href="/contact-us" className="btn btn-primary">
                 Contact Our Production Team
               </Link>
             </div>

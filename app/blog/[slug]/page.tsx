@@ -238,7 +238,7 @@ export default async function BlogPostPage({ params }: Props) {
               </p>
             </div>
             <div className="home-cta-actions">
-              <Link href="/contact" className="btn btn-primary">
+              <Link href="/contact-us" className="btn btn-primary">
                 Request a Factory Quote
               </Link>
             </div>

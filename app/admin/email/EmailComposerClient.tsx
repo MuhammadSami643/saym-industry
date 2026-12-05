@@ -29,7 +29,7 @@ We are pleased to confirm that our Sialkot manufacturing floor can accommodate y
 
 Please review your attached proforma quotation details and let us know your preferred courier delivery schedule so our sampling team can initiate the pre-production prototype.`,
     buttonText: 'CONTACT FACTORY DESK',
-    buttonUrl: '/contact',
+    buttonUrl: '/contact-us',
   },
   {
     name: 'Update',
@@ -55,7 +55,7 @@ Once you have inspected the fabric drape, seam strength, sizing fit and embroide
 
 Feel free to reply directly to this email or connect with our production head on WhatsApp.`,
     buttonText: 'CONFIRM SAMPLE FEEDBACK',
-    buttonUrl: '/contact',
+    buttonUrl: '/contact-us',
   },
 ];
 

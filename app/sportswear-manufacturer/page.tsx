@@ -195,7 +195,7 @@ export default function SportswearManufacturerPage() {
                 Looking for a verified custom sportswear manufacturer in Sialkot? Bin Rasool Enterprises is an OEM custom sportswear manufacturer and exporter in Sialkot, Pakistan, making custom teamwear, soccer jerseys, basketball uniforms, presentation tracksuits, athletic training wear and dye-sublimation apparel for clubs, brands and wholesalers worldwide.
               </p>
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '26px' }}>
-                <Link href="/contact" className="btn btn-primary">
+                <Link href="/contact-us" className="btn btn-primary">
                   Request a Sportswear Quote
                 </Link>
                 <a href="#collection" className="btn btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>
@@ -292,7 +292,7 @@ export default function SportswearManufacturerPage() {
               Include the sport, garment list, size chart, team artwork, roster requirements and intended order quantities. Our merchandising team will confirm fabric suitability, sampling terms and deliver a transparent factory quote within 24 hours.
             </p>
             <div>
-              <Link href="/contact" className="sw-btn-primary" style={{ padding: '16px 36px', fontSize: '16px' }}>
+              <Link href="/contact-us" className="sw-btn-primary" style={{ padding: '16px 36px', fontSize: '16px' }}>
                 Request Wholesale Quote
               </Link>
             </div>

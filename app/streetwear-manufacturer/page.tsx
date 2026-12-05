@@ -120,7 +120,7 @@ const RELATED_SERVICES = [
   { name: "Private Label Activewear", href: "/private-label-manufacturing" },
   { name: "Sportswear Manufacturer", href: "/sportswear-manufacturer" },
   { name: "Fitness Wear Manufacturer", href: "/fitness-wear-manufacturer" },
-  { name: "Boxing Wear Manufacturer", href: "/boxing-gear-manufacturer" },
+  { name: "Boxing Gear Manufacturer", href: "/boxing-gear-manufacturer" },
   { name: "USA Streetwear Brands", href: "/private-label-activewear-manufacturer-usa" },
   { name: "UK Clothing Labels", href: "/private-label-activewear-manufacturer-uk" },
   { name: "Product Catalog", href: "/product-catalog" },

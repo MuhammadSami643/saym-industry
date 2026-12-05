@@ -726,6 +726,7 @@ export default function Footer() {
               <li><Link href="/linesheet">2026 Line Sheet (PDF)</Link></li>
               <li><Link href="/low-moq-activewear-manufacturer">Low MOQ Production</Link></li>
               <li><Link href="/sampling-process">Order Sampling</Link></li>
+              <li><Link href="/markets">Export Markets</Link></li>
               <li><Link href="/product-catalog">Product Catalog</Link></li>
             </ul>
           </div>
