@@ -83,6 +83,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     fetchLiveMetrics();
+    const onUpdate = () => fetchLiveMetrics();
+    window.addEventListener('inquiries-updated', onUpdate);
+    return () => window.removeEventListener('inquiries-updated', onUpdate);
   }, [pathname]);
 
   useEffect(() => {

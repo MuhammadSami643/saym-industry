@@ -1571,7 +1571,10 @@ export default function AdminBlogsPage() {
                       }}
                     >
                       {newBlog.contentRaw.trim() ? (
-                        newBlog.contentRaw.split('\n\n').map((block, idx) => {
+                        /<[a-z][\s\S]*>/i.test(newBlog.contentRaw) ? (
+                          <div dangerouslySetInnerHTML={{ __html: newBlog.contentRaw }} />
+                        ) : (
+                          newBlog.contentRaw.split('\n\n').map((block, idx) => {
                           const trimmed = block.trim();
                           if (trimmed.startsWith('### ')) {
                             return <h4 key={idx} style={{ fontSize: '15px', fontWeight: 800, color: '#f3a626', margin: '14px 0 6px' }}>{trimmed.replace('### ', '')}</h4>;
@@ -1593,6 +1596,7 @@ export default function AdminBlogsPage() {
                           }
                           return <p key={idx} style={{ margin: '0 0 10px', color: '#cbd5e1' }}>{trimmed}</p>;
                         })
+                        )
                       ) : (
                         <p style={{ color: '#64748b', fontStyle: 'italic', margin: 0 }}>
                           Paste content in the editor tab to see the live formatted preview here.

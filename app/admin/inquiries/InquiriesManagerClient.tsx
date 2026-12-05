@@ -99,6 +99,7 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
 
       if (res.ok) {
         setInquiries(prev => prev.map(inq => inq.id === id ? { ...inq, status: newStatus } : inq));
+        window.dispatchEvent(new Event('inquiries-updated'));
       } else {
         const err = await res.json();
         if (res.status === 401) { window.location.href = '/admin/login'; return; }
@@ -110,6 +111,7 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
   }
 
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+  const [deleteToast, setDeleteToast] = useState<string | null>(null);
 
   function handleDelete(id: string) {
     setDeleteConfirmId(id);
@@ -124,6 +126,9 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
       const res = await fetch(`/api/inquiries/${id}`, { method: 'DELETE' });
       if (res.ok) {
         setInquiries(prev => prev.filter(inq => inq.id !== id));
+        window.dispatchEvent(new Event('inquiries-updated'));
+        setDeleteToast('Inquiry deleted successfully.');
+        setTimeout(() => setDeleteToast(null), 3000);
       } else {
         const err = await res.json();
         if (res.status === 401) { window.location.href = '/admin/login'; return; }
@@ -1504,6 +1509,27 @@ WhatsApp: +92 313 3599241`
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {deleteToast && (
+        <div
+          style={{
+            position: 'fixed',
+            bottom: '24px',
+            right: '24px',
+            background: '#0f172a',
+            border: '1px solid rgba(0, 229, 153, 0.45)',
+            color: '#00e599',
+            padding: '12px 18px',
+            borderRadius: '10px',
+            fontSize: '13.5px',
+            fontWeight: 700,
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4)',
+            zIndex: 9999,
+          }}
+        >
+          ✓ {deleteToast}
         </div>
       )}
 
