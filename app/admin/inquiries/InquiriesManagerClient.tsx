@@ -101,15 +101,24 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
         setInquiries(prev => prev.map(inq => inq.id === id ? { ...inq, status: newStatus } : inq));
       } else {
         const err = await res.json();
-        alert(err.error || 'Failed to update status');
+        if (res.status === 401) { window.location.href = '/admin/login'; return; }
+      alert(err.error || 'Failed to update status');
       }
     } catch (e: any) {
       alert(e.message || 'Error updating status');
     }
   }
 
-  async function handleDelete(id: string) {
-    if (!confirm('Are you sure you want to delete this inquiry?')) return;
+  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+
+  function handleDelete(id: string) {
+    setDeleteConfirmId(id);
+  }
+
+  async function confirmDelete() {
+    if (!deleteConfirmId) return;
+    const id = deleteConfirmId;
+    setDeleteConfirmId(null);
 
     try {
       const res = await fetch(`/api/inquiries/${id}`, { method: 'DELETE' });
@@ -117,7 +126,8 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
         setInquiries(prev => prev.filter(inq => inq.id !== id));
       } else {
         const err = await res.json();
-        alert(err.error || 'Failed to delete inquiry');
+        if (res.status === 401) { window.location.href = '/admin/login'; return; }
+      alert(err.error || 'Failed to delete inquiry');
       }
     } catch (e: any) {
       alert(e.message || 'Error deleting inquiry');
@@ -335,7 +345,8 @@ WhatsApp: +92 313 3599241`
           setInquiries(prev => prev.map(item => item.id === prodInquiry.id ? { ...item, status: 'completed' } : item));
         }
       } else {
-        alert(data.error || 'Failed to push order to production floor');
+        if (res.status === 401) { window.location.href = '/admin/login'; return; }
+      alert(data.error || 'Failed to push order to production floor');
       }
     } catch (e: any) {
       alert(e.message || 'Error creating production order');
@@ -1492,6 +1503,75 @@ WhatsApp: +92 313 3599241`
                 </div>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {deleteConfirmId && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(2, 6, 23, 0.75)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 9999,
+            padding: '16px',
+          }}
+        >
+          <div
+            style={{
+              background: '#0f172a',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              borderRadius: '14px',
+              padding: '24px',
+              maxWidth: '400px',
+              width: '100%',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+            }}
+          >
+            <h3 style={{ margin: '0 0 8px', fontSize: '17px', fontWeight: 700, color: '#f8fafc' }}>
+              Delete Inquiry?
+            </h3>
+            <p style={{ margin: '0 0 20px', fontSize: '13.5px', color: '#94a3b8', lineHeight: 1.5 }}>
+              Are you sure you want to permanently delete this inquiry? This action cannot be undone.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => setDeleteConfirmId(null)}
+                style={{
+                  background: 'transparent',
+                  border: '1px solid rgba(255, 255, 255, 0.18)',
+                  color: '#cbd5e1',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDelete}
+                style={{
+                  background: '#ef4444',
+                  border: 'none',
+                  color: '#ffffff',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Delete
+              </button>
+            </div>
           </div>
         </div>
       )}
