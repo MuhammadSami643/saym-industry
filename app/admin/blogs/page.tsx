@@ -225,8 +225,17 @@ export default function AdminBlogsPage() {
         body: JSON.stringify({ ...postPayload, relatedSlugs: newBlog.relatedSlugs }),
       });
 
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
       const json = await res.json();
-      const created = json.data || postPayload;
+      if (!res.ok) {
+        setNotification(json.error || 'Failed to save blog to database.');
+        setTimeout(() => setNotification(null), 5000);
+        return;
+      }
+      const created = json.data || json.blog || postPayload;
 
       if (publishImmediately) {
         setBlogs((prev) => [created, ...prev]);
