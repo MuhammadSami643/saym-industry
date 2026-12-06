@@ -61,6 +61,7 @@ export default function AdminBlogsPage() {
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [relatedSearch, setRelatedSearch] = useState('');
   const [relatedDropdownOpen, setRelatedDropdownOpen] = useState(false);
+  const [deleteBlogSlug, setDeleteBlogSlug] = useState<string | null>(null);
 
   const categories = ['All', ...Array.from(new Set([...blogs, ...drafts].map((b) => b.category)))];
 
@@ -98,11 +99,13 @@ export default function AdminBlogsPage() {
         setNotification('Cover image uploaded successfully!');
         setTimeout(() => setNotification(null), 3500);
       } else {
-        alert(json.error || 'Failed to upload image.');
+        setNotification(json.error || 'Failed to upload image.');
+        setTimeout(() => setNotification(null), 4000);
       }
     } catch (err) {
       console.error('Upload error:', err);
-      alert('Upload failed. Check console.');
+      setNotification('Upload failed. Check console.');
+      setTimeout(() => setNotification(null), 4000);
     } finally {
       setUploadingImage(false);
     }
@@ -151,14 +154,27 @@ export default function AdminBlogsPage() {
     }
   };
 
-  const handleDeleteDraft = async (slug: string) => {
-    if (!confirm('Are you sure you want to delete this article?')) return;
+  const handleDeleteDraft = (slug: string) => {
+    setDeleteBlogSlug(slug);
+  };
+
+  const confirmDeleteBlog = async () => {
+    if (!deleteBlogSlug) return;
+    const slug = deleteBlogSlug;
+    setDeleteBlogSlug(null);
     try {
       const res = await fetch(`/api/blogs/${slug}`, { method: 'DELETE' });
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
       if (res.ok) {
         setDrafts((prev) => prev.filter((d) => d.slug !== slug));
         setBlogs((prev) => prev.filter((b) => b.slug !== slug));
         setNotification('Article deleted permanently from database.');
+        setTimeout(() => setNotification(null), 4000);
+      } else {
+        setNotification('Failed to delete article.');
         setTimeout(() => setNotification(null), 4000);
       }
     } catch (err) {
@@ -240,7 +256,8 @@ export default function AdminBlogsPage() {
       setEditingSlug(null);
     } catch (err) {
       console.error('Error saving blog to database:', err);
-      alert('Could not save to database. Please try again.');
+      setNotification('Could not save to database. Please try again.');
+      setTimeout(() => setNotification(null), 4000);
     } finally {
       setIsSubmitting(false);
     }
@@ -1826,6 +1843,75 @@ export default function AdminBlogsPage() {
           </div>
         )}
       </AnimatePresence>
+
+      {deleteBlogSlug && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(2, 6, 23, 0.75)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 9999,
+            padding: '16px',
+          }}
+        >
+          <div
+            style={{
+              background: '#0f172a',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              borderRadius: '14px',
+              padding: '24px',
+              maxWidth: '400px',
+              width: '100%',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+            }}
+          >
+            <h3 style={{ margin: '0 0 8px', fontSize: '17px', fontWeight: 700, color: '#f8fafc' }}>
+              Delete Article?
+            </h3>
+            <p style={{ margin: '0 0 20px', fontSize: '13.5px', color: '#94a3b8', lineHeight: 1.5 }}>
+              Are you sure you want to permanently delete this article? This action cannot be undone.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => setDeleteBlogSlug(null)}
+                style={{
+                  background: 'transparent',
+                  border: '1px solid rgba(255, 255, 255, 0.18)',
+                  color: '#cbd5e1',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDeleteBlog}
+                style={{
+                  background: '#ef4444',
+                  border: 'none',
+                  color: '#ffffff',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
