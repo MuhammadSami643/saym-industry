@@ -3,7 +3,7 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import { getPublishedBlogs } from '../lib/blogsStore';
 import { ArrowRightIcon } from '../components/AdminIcons';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: "B2B Apparel Manufacturing Guides & Insights",
