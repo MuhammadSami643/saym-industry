@@ -308,31 +308,7 @@ export default async function BlogPostPage({ params }: Props) {
             />
           </div>
 
-          {/* Related Articles */}
-          <div style={{ marginTop: '64px' }}>
-            <h3 style={{ fontSize: '1.3rem', marginBottom: '20px' }}>Related Manufacturing Guides</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
-              {relatedPosts.map((rel) => (
-                <Link
-                  key={rel.slug}
-                  href={`/blog/${rel.slug}`}
-                  className="card clickable-card"
-                  style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column' }}
-                >
-                  <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--brand-orange-dark)', textTransform: 'uppercase', marginBottom: '8px' }}>
-                    {rel.category}
-                  </span>
-                  <h4 style={{ margin: '0 0 8px', fontSize: '15px', color: 'var(--text-main)', lineHeight: 1.4 }}>
-                    {rel.title}
-                  </h4>
-                  <span style={{ marginTop: 'auto', fontSize: '12px', color: 'var(--brand-orange-dark)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                    <span>Read Guide</span>
-                    <ArrowRightIcon size={12} />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
+
 
         </div>
       </section>
