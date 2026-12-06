@@ -46,7 +46,7 @@ export async function getAllBlogs(): Promise<BlogPost[]> {
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (!error && Array.isArray(data)) {
+      if (!error && Array.isArray(data) && data.length > 0) {
         return data.map(mapDbRowToBlogPost);
       }
       if (error) {
@@ -77,7 +77,7 @@ export async function getPublishedBlogs(): Promise<BlogPost[]> {
         .eq('status', 'published')
         .order('created_at', { ascending: false });
 
-      if (!error && Array.isArray(data)) {
+      if (!error && Array.isArray(data) && data.length > 0) {
         return data.map(mapDbRowToBlogPost);
       }
       if (error) {
