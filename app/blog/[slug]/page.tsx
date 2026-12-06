@@ -129,7 +129,10 @@ export default async function BlogPostPage({ params }: Props) {
 
           {/* Article Paragraphs */}
           <div style={{ fontSize: '16px', lineHeight: 1.85, color: '#334155' }}>
-            {post.content.map((paragraph, idx) => {
+            {post.content.some((p) => /<[a-z][\s\S]*>/i.test(p)) ? (
+              <div dangerouslySetInnerHTML={{ __html: post.content.join('\n\n') }} />
+            ) : (
+              post.content.map((paragraph, idx) => {
               if (paragraph.startsWith('## ')) {
                 const [heading, ...rest] = paragraph.replace('## ', '').split('\n');
                 return (
@@ -177,7 +180,8 @@ export default async function BlogPostPage({ params }: Props) {
                   {paragraph}
                 </p>
               );
-            })}
+            })
+            )}
           </div>
 
           {/* Tags */}
