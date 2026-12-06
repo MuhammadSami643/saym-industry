@@ -57,7 +57,7 @@ export default async function BlogPostPage({ params }: Props) {
     <article className="blog-post-page">
       {/* Article Header */}
       <section className="hero" style={{ padding: '80px 0 50px' }}>
-        <div className="container" style={{ maxWidth: '900px' }}>
+        <div className="container">
           <BreadcrumbJsonLd
             items={[
               { label: 'Home', href: '/' },
@@ -99,7 +99,9 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* Main Content Body */}
       <section className="section" style={{ background: '#ffffff', padding: '60px 0' }}>
-        <div className="container" style={{ maxWidth: '860px' }}>
+        <div className="container">
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '36px', alignItems: 'flex-start' }}>
+            <div style={{ flex: '1 1 620px', minWidth: 0 }}>
           
           {/* Featured Image */}
           <div style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden', borderRadius: '14px', marginBottom: '40px', boxShadow: 'var(--shadow)' }}>
@@ -230,6 +232,34 @@ export default async function BlogPostPage({ params }: Props) {
                 Direct manufacturing team located in Sialkot, Pakistan. We guide startup activewear brands and established international labels through low MOQ production, fabric sourcing and export delivery.
               </p>
             </div>
+          </div>
+            </div>
+
+            <aside style={{ flex: '0 1 320px', width: '100%' }}>
+              <div
+                style={{
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '14px',
+                  padding: '24px',
+                }}
+              >
+                <h3 style={{ margin: '0 0 8px', fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
+                  Related Links
+                </h3>
+                <p style={{ margin: '0 0 16px', fontSize: '14px', color: '#64748b', lineHeight: 1.6 }}>
+                  Explore useful Bin Rasool Enterprises pages for apparel sourcing and manufacturing support.
+                </p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px', fontSize: '14px', fontWeight: 600 }}>
+                  <li><Link href="/hoodies-manufacturer" style={{ color: '#0284c7', textDecoration: 'none' }}>Custom Heavyweight Hoodies →</Link></li>
+                  <li><Link href="/fitness-wear-manufacturer" style={{ color: '#0284c7', textDecoration: 'none' }}>Gym &amp; Activewear Manufacturing →</Link></li>
+                  <li><Link href="/sportswear-manufacturer" style={{ color: '#0284c7', textDecoration: 'none' }}>Sublimated Sportswear &amp; Teamwear →</Link></li>
+                  <li><Link href="/boxing-gear-manufacturer" style={{ color: '#0284c7', textDecoration: 'none' }}>Boxing &amp; Combat Gear →</Link></li>
+                  <li><Link href="/manufacturing-process" style={{ color: '#0284c7', textDecoration: 'none' }}>Factory Production Process →</Link></li>
+                  <li><Link href="/contact-us" style={{ color: '#0284c7', textDecoration: 'none' }}>Request a Factory Quote →</Link></li>
+                </ul>
+              </div>
+            </aside>
           </div>
 
           {/* Bottom Callout Banner */}
