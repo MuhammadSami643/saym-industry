@@ -414,7 +414,7 @@ export default function AdminBlogsPage() {
             AVERAGE READ TIME
           </span>
           <div style={{ fontSize: '28px', fontWeight: 800, color: '#ffffff', margin: '4px 0 2px' }}>
-            {blogs.length > 0 ? '7.0' : '0'} <span style={{ fontSize: '16px', color: '#94a3b8', fontWeight: 600 }}>Mins</span>
+            {blogs.length > 0 ? (blogs.reduce((sum, b) => sum + (parseFloat(b.readTime) || 0), 0) / blogs.length).toFixed(1) : '0'} <span style={{ fontSize: '16px', color: '#94a3b8', fontWeight: 600 }}>Mins</span>
           </div>
           <span style={{ fontSize: '11.5px', color: '#fbbf24', fontWeight: 600 }}>High B2B engagement</span>
         </div>

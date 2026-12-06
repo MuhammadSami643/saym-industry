@@ -271,10 +271,19 @@ export default async function BlogPostPage({ params }: Props) {
                 Get direct factory pricing, low MOQ advice and a custom sample development plan matched to your target delivery date.
               </p>
             </div>
-            <div className="home-cta-actions">
+            <div className="home-cta-actions" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <Link href="/contact-us" className="btn btn-primary">
-                Request a Factory Quote
+                Get a quote
               </Link>
+              <a
+                href="https://wa.me/923133599241"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+                style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.25)' }}
+              >
+                WhatsApp
+              </a>
             </div>
           </div>
 
