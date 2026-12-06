@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd';
+import FaqSection from '../../components/FaqSection';
 import { BLOG_POSTS, getBlogPost } from '../../lib/blogs';
 import { getBlogBySlug, getPublishedBlogs } from '../../lib/blogsStore';
 import { ArrowRightIcon } from '../../components/AdminIcons';
@@ -285,6 +286,26 @@ export default async function BlogPostPage({ params }: Props) {
                 WhatsApp
               </a>
             </div>
+          </div>
+
+          <div style={{ marginTop: '48px' }}>
+            <FaqSection
+              title={`${post.title} FAQs`}
+              items={[
+                {
+                  question: 'What is your minimum order quantity (MOQ) for custom apparel?',
+                  answer: 'Our standard MOQ starts from 50 pieces per style on stock fabrics, split across standard sizes (XS–3XL). Custom-dyed or special-GSM mill runs are confirmed per order.',
+                },
+                {
+                  question: 'How long do proto samples and bulk production take?',
+                  answer: 'Proto samples typically take 7–10 business days after tech-pack confirmation, and bulk production takes 3–4 weeks after sample approval.',
+                },
+                {
+                  question: 'Do you ship worldwide with DDP and FOB options?',
+                  answer: 'Yes. We ship globally via DHL/FedEx Air Express (4–6 business days) and Sea Freight (25–35 days) under EXW, FOB Karachi, or DDP terms.',
+                },
+              ]}
+            />
           </div>
 
           {/* Related Articles */}
