@@ -264,7 +264,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           {/* Bottom Callout Banner */}
-          <div className="home-cta" style={{ marginTop: '54px' }}>
+          <div className="home-cta" style={{ marginTop: '36px', padding: '24px 32px' }}>
             <div>
               <span className="home-kicker">Start Production</span>
               <h2>Ready to build your activewear collection?</h2>
