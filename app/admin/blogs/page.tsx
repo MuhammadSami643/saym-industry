@@ -56,7 +56,11 @@ export default function AdminBlogsPage() {
     excerpt: '',
     contentRaw: '',
     tagsRaw: 'Activewear, Private Label, Sialkot',
+    relatedSlugs: [] as string[],
   });
+  const [editingSlug, setEditingSlug] = useState<string | null>(null);
+  const [relatedSearch, setRelatedSearch] = useState('');
+  const [relatedDropdownOpen, setRelatedDropdownOpen] = useState(false);
 
   const categories = ['All', ...Array.from(new Set([...blogs, ...drafts].map((b) => b.category)))];
 
@@ -197,10 +201,12 @@ export default function AdminBlogsPage() {
     };
 
     try {
-      const res = await fetch('/api/blogs', {
-        method: 'POST',
+      const url = editingSlug ? `/api/blogs/${editingSlug}` : '/api/blogs';
+      const method = editingSlug ? 'PUT' : 'POST';
+      const res = await fetch(url, {
+        method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(postPayload),
+        body: JSON.stringify({ ...postPayload, relatedSlugs: newBlog.relatedSlugs }),
       });
 
       const json = await res.json();
@@ -229,7 +235,9 @@ export default function AdminBlogsPage() {
         excerpt: '',
         contentRaw: '',
         tagsRaw: 'Activewear, Private Label, Sialkot',
+        relatedSlugs: [],
       });
+      setEditingSlug(null);
     } catch (err) {
       console.error('Error saving blog to database:', err);
       alert('Could not save to database. Please try again.');
@@ -1010,6 +1018,37 @@ export default function AdminBlogsPage() {
 
                     <button
                       type="button"
+                      onClick={() => {
+                        setEditingSlug(b.slug);
+                        setNewBlog({
+                          title: b.title,
+                          category: b.category,
+                          readTime: b.readTime || '4 min read',
+                          author: b.author || 'Bin Rasool Technical Team',
+                          image: b.image || '/images/blog/heavyweight-hoodie-gsm-guide.jpg',
+                          excerpt: b.excerpt || '',
+                          contentRaw: Array.isArray(b.content) ? b.content.join('\n\n') : (b.content || ''),
+                          tagsRaw: Array.isArray(b.tags) ? b.tags.join(', ') : '',
+                          relatedSlugs: Array.isArray((b as any).relatedSlugs) ? (b as any).relatedSlugs : [],
+                        });
+                        setShowAddModal(true);
+                      }}
+                      style={{
+                        background: 'rgba(56, 189, 248, 0.14)',
+                        color: '#38bdf8',
+                        border: '1px solid rgba(56, 189, 248, 0.35)',
+                        borderRadius: '8px',
+                        padding: '6px 12px',
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      ✏️ Edit
+                    </button>
+
+                    <button
+                      type="button"
                       onClick={() => handleDeleteDraft(b.slug)}
                       style={{
                         background: 'transparent',
@@ -1617,6 +1656,114 @@ export default function AdminBlogsPage() {
                     placeholder="Hoodies, GSM, Streetwear, Sialkot"
                     style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '13px' }}
                   />
+                </div>
+
+                <div style={{ position: 'relative' }}>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '6px' }}>
+                    Related Articles (Search &amp; Select Multiple)
+                  </label>
+                  {newBlog.relatedSlugs.length > 0 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
+                      {newBlog.relatedSlugs.map((rs) => {
+                        const match = [...blogs, ...drafts].find((item) => item.slug === rs);
+                        return (
+                          <span
+                            key={rs}
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '6px',
+                              background: 'rgba(0, 229, 153, 0.14)',
+                              color: '#00e599',
+                              border: '1px solid rgba(0, 229, 153, 0.35)',
+                              borderRadius: '999px',
+                              padding: '3px 10px',
+                              fontSize: '12px',
+                              fontWeight: 600,
+                            }}
+                          >
+                            {match?.title || rs}
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setNewBlog({
+                                  ...newBlog,
+                                  relatedSlugs: newBlog.relatedSlugs.filter((x) => x !== rs),
+                                })
+                              }
+                              style={{ background: 'none', border: 'none', color: '#00e599', cursor: 'pointer', fontWeight: 800, padding: 0 }}
+                            >
+                              ×
+                            </button>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
+                  <input
+                    type="text"
+                    value={relatedSearch}
+                    onFocus={() => setRelatedDropdownOpen(true)}
+                    onChange={(e) => {
+                      setRelatedSearch(e.target.value);
+                      setRelatedDropdownOpen(true);
+                    }}
+                    placeholder="Search existing blogs to link..."
+                    style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '13px' }}
+                  />
+                  {relatedDropdownOpen && (
+                    <div
+                      style={{
+                        marginTop: '6px',
+                        maxHeight: '160px',
+                        overflowY: 'auto',
+                        background: '#0b1116',
+                        border: '1px solid rgba(255,255,255,0.12)',
+                        borderRadius: '10px',
+                        padding: '6px',
+                      }}
+                    >
+                      {[...blogs, ...drafts]
+                        .filter(
+                          (item) =>
+                            item.slug !== editingSlug &&
+                            item.title.toLowerCase().includes(relatedSearch.toLowerCase())
+                        )
+                        .map((item) => {
+                          const selected = newBlog.relatedSlugs.includes(item.slug);
+                          return (
+                            <button
+                              key={item.slug}
+                              type="button"
+                              onClick={() => {
+                                setNewBlog({
+                                  ...newBlog,
+                                  relatedSlugs: selected
+                                    ? newBlog.relatedSlugs.filter((x) => x !== item.slug)
+                                    : [...newBlog.relatedSlugs, item.slug],
+                                });
+                              }}
+                              style={{
+                                width: '100%',
+                                textAlign: 'left',
+                                padding: '8px 10px',
+                                borderRadius: '6px',
+                                border: 'none',
+                                background: selected ? 'rgba(0, 229, 153, 0.12)' : 'transparent',
+                                color: selected ? '#00e599' : '#cbd5e1',
+                                fontSize: '12.5px',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                              }}
+                            >
+                              <span>{item.title}</span>
+                              <span>{selected ? '✓' : '+'}</span>
+                            </button>
+                          );
+                        })}
+                    </div>
+                  )}
                 </div>
 
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '12px' }}>
