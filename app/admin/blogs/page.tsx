@@ -1956,6 +1956,28 @@ export default function AdminBlogsPage() {
           </div>
         </div>
       )}
+
+      {notification && (
+        <div
+          style={{
+            position: 'fixed',
+            top: '24px',
+            right: '24px',
+            zIndex: 99999,
+            background: notification.toLowerCase().includes('fail') || notification.toLowerCase().includes('error')
+              ? 'rgba(239, 68, 68, 0.95)'
+              : 'rgba(16, 185, 129, 0.95)',
+            color: '#ffffff',
+            padding: '12px 18px',
+            borderRadius: '10px',
+            fontSize: '13px',
+            fontWeight: 700,
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.45)',
+          }}
+        >
+          {notification}
+        </div>
+      )}
     </div>
   );
 }
