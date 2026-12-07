@@ -4,6 +4,10 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { BlogPost } from '../../lib/blogs';
+import BlogMediaLibraryModal from '../../components/BlogMediaLibraryModal';
+import RichTextBlogEditor from '../../components/RichTextBlogEditor';
+import BlogSeoPanel, { type BlogSeoFields } from '../../components/BlogSeoPanel';
+import { legacyContentToHtml } from '../../lib/sanitizeBlogHtml';
 import AnimatedCounter from '../../components/AnimatedCounter';
 import { PlusIcon, ExternalLinkIcon, ArrowRightIcon, TrashIcon, SearchIcon } from '../../components/AdminIcons';
 
@@ -21,13 +25,14 @@ const TOP_PERFORMING_ARTICLES: Array<{
 export default function AdminBlogsPage() {
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [drafts, setDrafts] = useState<BlogPost[]>([]);
-  const [activeTab, setActiveTab] = useState<'published' | 'drafts'>('drafts');
+  const [activeTab, setActiveTab] = useState<'published' | 'drafts' | 'media'>('drafts');
+  const [showMediaPicker, setShowMediaPicker] = useState(false);
   const [previewDraft, setPreviewDraft] = useState<BlogPost | null>(null);
   const [notification, setNotification] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [showAddModal, setShowAddModal] = useState(false);
-  const [modalTab, setModalTab] = useState<'editor' | 'preview'>('editor');
+  const [modalTab, setModalTab] = useState<'editor' | 'seo' | 'preview'>('editor');
   const [uploadingImage, setUploadingImage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -66,11 +71,39 @@ export default function AdminBlogsPage() {
     readTime: '6 min read',
     author: 'Bin Rasool Technical Team',
     image: '/images/blog/how-to-start-a-private-label-activewear-brand-2026.jpg',
+    featuredImageAlt: '',
+    featuredImageCaption: '',
     excerpt: '',
     contentRaw: '',
+    contentHtml: '',
     tagsRaw: 'Activewear, Private Label, Sialkot',
     relatedSlugs: [] as string[],
+    seoTitle: '',
+    metaDescription: '',
+    focusKeyword: '',
+    secondaryKeywordsRaw: '',
+    searchIntent: 'Commercial / B2B',
+    canonicalUrl: '',
+    ogTitle: '',
+    ogDescription: '',
+    ogImage: '',
+    twitterImage: '',
+    robotsIndex: true,
+    robotsFollow: true,
+    faqs: [] as Array<{ question: string; answer: string }>,
   });
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+
+  useEffect(() => {
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (showAddModal && hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [showAddModal, hasUnsavedChanges]);
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [relatedSearch, setRelatedSearch] = useState('');
   const [relatedDropdownOpen, setRelatedDropdownOpen] = useState(false);
@@ -227,10 +260,20 @@ export default function AdminBlogsPage() {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '');
 
-    const paragraphs = newBlog.contentRaw
-      .split('\n\n')
-      .map((p) => p.trim())
+    const plainFromHtml = (newBlog.contentHtml || '')
+      .replace(/<\/(p|h1|h2|h3|h4|li|blockquote|tr)>/gi, '\n\n')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+\n/g, '\n')
+      .split(/\n{2,}/)
+      .map((p) => p.replace(/\s+/g, ' ').trim())
       .filter(Boolean);
+
+    const paragraphs = plainFromHtml.length > 0
+      ? plainFromHtml
+      : newBlog.contentRaw
+          .split('\n\n')
+          .map((p) => p.trim())
+          .filter(Boolean);
 
     const tags = newBlog.tagsRaw
       .split(',')
@@ -245,9 +288,25 @@ export default function AdminBlogsPage() {
       readTime: newBlog.readTime,
       author: newBlog.author,
       image: newBlog.image,
+      featuredImageAlt: newBlog.featuredImageAlt.trim(),
+      featuredImageCaption: newBlog.featuredImageCaption.trim(),
       excerpt: newBlog.excerpt.trim(),
       content: paragraphs.length > 0 ? paragraphs : [newBlog.excerpt.trim()],
+      contentHtml: newBlog.contentHtml,
       tags: tags.length > 0 ? tags : ['Manufacturing', 'Sialkot'],
+      seoTitle: newBlog.seoTitle,
+      metaDescription: newBlog.metaDescription,
+      focusKeyword: newBlog.focusKeyword,
+      secondaryKeywords: newBlog.secondaryKeywordsRaw.split(',').map((k) => k.trim()).filter(Boolean),
+      searchIntent: newBlog.searchIntent,
+      canonicalUrl: newBlog.canonicalUrl,
+      ogTitle: newBlog.ogTitle,
+      ogDescription: newBlog.ogDescription,
+      ogImage: newBlog.ogImage,
+      twitterImage: newBlog.twitterImage,
+      robotsIndex: newBlog.robotsIndex,
+      robotsFollow: newBlog.robotsFollow,
+      faqs: newBlog.faqs.filter((f) => f.question.trim() && f.answer.trim()),
       status: publishImmediately ? 'published' : 'draft',
     };
 
@@ -283,6 +342,7 @@ export default function AdminBlogsPage() {
       }
 
       setShowAddModal(false);
+      setHasUnsavedChanges(false);
       setTimeout(() => setNotification(null), 4000);
 
       // Reset form
@@ -292,10 +352,26 @@ export default function AdminBlogsPage() {
         readTime: '6 min read',
         author: 'Bin Rasool Technical Team',
         image: '/images/blog/how-to-start-a-private-label-activewear-brand-2026.jpg',
+        featuredImageAlt: '',
+        featuredImageCaption: '',
         excerpt: '',
         contentRaw: '',
+        contentHtml: '',
         tagsRaw: 'Activewear, Private Label, Sialkot',
         relatedSlugs: [],
+        seoTitle: '',
+        metaDescription: '',
+        focusKeyword: '',
+        secondaryKeywordsRaw: '',
+        searchIntent: 'Commercial / B2B',
+        canonicalUrl: '',
+        ogTitle: '',
+        ogDescription: '',
+        ogImage: '',
+        twitterImage: '',
+        robotsIndex: true,
+        robotsFollow: true,
+        faqs: [],
       });
       setEditingSlug(null);
     } catch (err) {
@@ -417,7 +493,30 @@ export default function AdminBlogsPage() {
 
       {/* Toast Notification */}
       <AnimatePresence>
-        {notification && (
+        {showMediaPicker && (
+        <BlogMediaLibraryModal
+          isModal
+          onClose={() => setShowMediaPicker(false)}
+          onSelect={(item) => {
+            setNewBlog((prev) => ({
+              ...prev,
+              image: item.public_url,
+              featuredImageAlt: prev.featuredImageAlt || item.alt_text || item.file_name,
+              featuredImageCaption: prev.featuredImageCaption || item.caption || '',
+            }));
+            setHasUnsavedChanges(true);
+            setShowMediaPicker(false);
+            setNotification('Featured image selected from Media Library!');
+            setTimeout(() => setNotification(null), 3500);
+          }}
+          onNotify={(msg) => {
+            setNotification(msg);
+            setTimeout(() => setNotification(null), 4000);
+          }}
+        />
+      )}
+
+      {notification && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -833,7 +932,38 @@ export default function AdminBlogsPage() {
             {drafts.length}
           </span>
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('media')}
+          style={{
+            padding: '10px 22px',
+            borderRadius: '9999px',
+            border: activeTab === 'media' ? '1px solid rgba(56, 189, 248, 0.5)' : '1px solid rgba(255, 255, 255, 0.08)',
+            background: activeTab === 'media' ? 'linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(14, 165, 233, 0.12) 100%)' : 'rgba(255, 255, 255, 0.03)',
+            color: activeTab === 'media' ? '#38bdf8' : '#94a3b8',
+            fontWeight: 800,
+            fontSize: '13.5px',
+            cursor: 'pointer',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            transition: 'all 0.2s ease',
+          }}
+        >
+          <span>Media Library</span>
+        </button>
       </div>
+
+      {activeTab === 'media' ? (
+        <BlogMediaLibraryModal
+          onNotify={(msg) => {
+            setNotification(msg);
+            setTimeout(() => setNotification(null), 4000);
+          }}
+        />
+      ) : (
+        <>
 
       {/* Filter and Search Bar */}
       <div style={{ background: 'rgba(14, 21, 26, 0.65)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '14px', padding: '14px 18px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
@@ -1087,11 +1217,28 @@ export default function AdminBlogsPage() {
                           readTime: b.readTime || '4 min read',
                           author: b.author || 'Bin Rasool Technical Team',
                           image: b.image || '/images/blog/heavyweight-hoodie-gsm-guide.jpg',
+                          featuredImageAlt: b.featuredImageAlt || '',
+                          featuredImageCaption: b.featuredImageCaption || '',
                           excerpt: b.excerpt || '',
                           contentRaw: Array.isArray(b.content) ? b.content.join('\n\n') : (b.content || ''),
+                          contentHtml: b.contentHtml || legacyContentToHtml(b.content),
                           tagsRaw: Array.isArray(b.tags) ? b.tags.join(', ') : '',
                           relatedSlugs: Array.isArray((b as any).relatedSlugs) ? (b as any).relatedSlugs : [],
+                          seoTitle: b.seoTitle || '',
+                          metaDescription: b.metaDescription || '',
+                          focusKeyword: b.focusKeyword || '',
+                          secondaryKeywordsRaw: Array.isArray(b.secondaryKeywords) ? b.secondaryKeywords.join(', ') : '',
+                          searchIntent: b.searchIntent || 'Commercial / B2B',
+                          canonicalUrl: b.canonicalUrl || '',
+                          ogTitle: b.ogTitle || '',
+                          ogDescription: b.ogDescription || '',
+                          ogImage: b.ogImage || '',
+                          twitterImage: b.twitterImage || '',
+                          robotsIndex: typeof b.robotsIndex === 'boolean' ? b.robotsIndex : true,
+                          robotsFollow: typeof b.robotsFollow === 'boolean' ? b.robotsFollow : true,
+                          faqs: Array.isArray(b.faqs) ? b.faqs : [],
                         });
+                        setHasUnsavedChanges(false);
                         setShowAddModal(true);
                       }}
                       style={{
@@ -1425,6 +1572,8 @@ export default function AdminBlogsPage() {
           </div>
         )}
       </AnimatePresence>
+        </>
+      )}
 
       {/* Write New Article Modal */}
       <AnimatePresence>
@@ -1534,22 +1683,42 @@ export default function AdminBlogsPage() {
 
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '6px' }}>
-                    Featured Cover Image (Upload from PC or Paste URL)
+                    Featured Cover Image (Recommended: 1200 × 630 px)
                   </label>
-                  <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
                     <input
                       type="text"
                       value={newBlog.image}
-                      onChange={(e) => setNewBlog({ ...newBlog, image: e.target.value })}
+                      onChange={(e) => {
+                        setNewBlog({ ...newBlog, image: e.target.value });
+                        setHasUnsavedChanges(true);
+                      }}
                       placeholder="/images/blog/..."
-                      style={{ flex: 1, padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '13px' }}
+                      style={{ flex: '1 1 220px', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '13px' }}
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowMediaPicker(true)}
+                      style={{
+                        padding: '10px 14px',
+                        borderRadius: '10px',
+                        background: 'rgba(56, 189, 248, 0.14)',
+                        border: '1px solid rgba(56, 189, 248, 0.35)',
+                        color: '#38bdf8',
+                        fontSize: '12.5px',
+                        fontWeight: 800,
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      Open Media Library
+                    </button>
                     <label
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '6px',
-                        padding: '10px 16px',
+                        padding: '10px 14px',
                         borderRadius: '10px',
                         background: uploadingImage ? 'rgba(0, 229, 153, 0.3)' : 'rgba(0, 229, 153, 0.15)',
                         border: '1px solid rgba(0, 229, 153, 0.4)',
@@ -1558,10 +1727,9 @@ export default function AdminBlogsPage() {
                         fontWeight: 800,
                         cursor: uploadingImage ? 'not-allowed' : 'pointer',
                         whiteSpace: 'nowrap',
-                        transition: 'all 0.15s ease',
                       }}
                     >
-                      <span>{uploadingImage ? '⏳ Uploading...' : '📷 Upload From PC'}</span>
+                      <span>{uploadingImage ? '⏳ Uploading...' : '📷 Upload'}</span>
                       <input
                         type="file"
                         accept="image/*"
@@ -1570,15 +1738,58 @@ export default function AdminBlogsPage() {
                         style={{ display: 'none' }}
                       />
                     </label>
+                    {newBlog.image && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setNewBlog({ ...newBlog, image: '', featuredImageAlt: '', featuredImageCaption: '' });
+                          setHasUnsavedChanges(true);
+                        }}
+                        style={{
+                          padding: '10px 12px',
+                          borderRadius: '10px',
+                          background: 'rgba(248, 113, 113, 0.12)',
+                          border: '1px solid rgba(248, 113, 113, 0.3)',
+                          color: '#f87171',
+                          fontSize: '12px',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Remove
+                      </button>
+                    )}
                   </div>
                   {newBlog.image && (
                     <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                      <div style={{ width: '80px', height: '45px', borderRadius: '8px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.2)', background: '#000' }}>
-                        <img src={newBlog.image} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      <div style={{ width: '96px', height: '54px', borderRadius: '8px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.2)', background: '#000' }}>
+                        <img src={newBlog.image} alt={newBlog.featuredImageAlt || 'Preview'} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
                       <span style={{ fontSize: '11px', color: '#00e599', fontWeight: 600 }}>✓ Cover Image Ready</span>
                     </div>
                   )}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginTop: '10px' }}>
+                    <input
+                      type="text"
+                      value={newBlog.featuredImageAlt}
+                      onChange={(e) => {
+                        setNewBlog({ ...newBlog, featuredImageAlt: e.target.value });
+                        setHasUnsavedChanges(true);
+                      }}
+                      placeholder="Featured image alt text (SEO)..."
+                      style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '12.5px' }}
+                    />
+                    <input
+                      type="text"
+                      value={newBlog.featuredImageCaption}
+                      onChange={(e) => {
+                        setNewBlog({ ...newBlog, featuredImageCaption: e.target.value });
+                        setHasUnsavedChanges(true);
+                      }}
+                      placeholder="Featured image caption (optional)..."
+                      style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '12.5px' }}
+                    />
+                  </div>
                 </div>
 
                 <div>
@@ -1619,6 +1830,22 @@ export default function AdminBlogsPage() {
                       </button>
                       <button
                         type="button"
+                        onClick={() => setModalTab('seo')}
+                        style={{
+                          padding: '4px 12px',
+                          borderRadius: '6px',
+                          fontSize: '11px',
+                          fontWeight: 800,
+                          background: modalTab === 'seo' ? '#00e599' : 'rgba(255,255,255,0.06)',
+                          color: modalTab === 'seo' ? '#070b0d' : '#94a3b8',
+                          border: 'none',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        🔍 SEO &amp; Social
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => setModalTab('preview')}
                         style={{
                           padding: '4px 12px',
@@ -1637,24 +1864,117 @@ export default function AdminBlogsPage() {
                   </div>
 
                   {modalTab === 'editor' ? (
-                    <textarea
-                      rows={9}
-                      value={newBlog.contentRaw}
-                      onChange={(e) => setNewBlog({ ...newBlog, contentRaw: e.target.value })}
-                      placeholder={`Paste formatted article text or HTML here...\n\nAntigravity can generate this for you directly.\nExample:\n## Step 1: Fabric Selection\nChoose 75/25 Nylon Spandex interlock...\n\n* **Squat-proof opacity**\n* **4-way stretch**`}
-                      style={{
-                        width: '100%',
-                        padding: '12px 14px',
-                        borderRadius: '10px',
-                        border: '1px solid rgba(255,255,255,0.1)',
-                        background: 'rgba(255,255,255,0.04)',
-                        color: '#fff',
-                        fontSize: '13px',
-                        fontFamily: 'monospace',
-                        lineHeight: 1.6,
-                        resize: 'vertical',
+                    <RichTextBlogEditor
+                      value={newBlog.contentHtml}
+                      onChange={(html) => {
+                        setNewBlog((prev) => ({ ...prev, contentHtml: html }));
+                        setHasUnsavedChanges(true);
+                      }}
+                      onNotify={(msg) => {
+                        setNotification(msg);
+                        setTimeout(() => setNotification(null), 4000);
                       }}
                     />
+                  ) : modalTab === 'seo' ? (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                      <BlogSeoPanel
+                        title={newBlog.title}
+                        slug={editingSlug || newBlog.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}
+                        excerpt={newBlog.excerpt}
+                        contentHtml={newBlog.contentHtml}
+                        featuredImage={newBlog.image}
+                        featuredImageAlt={newBlog.featuredImageAlt}
+                        status={editingSlug && blogs.some((b) => b.slug === editingSlug) ? 'published' : 'draft'}
+                        existingSlugs={[...blogs, ...drafts].map((b) => b.slug)}
+                        seo={{
+                          seoTitle: newBlog.seoTitle,
+                          metaDescription: newBlog.metaDescription,
+                          focusKeyword: newBlog.focusKeyword,
+                          secondaryKeywordsRaw: newBlog.secondaryKeywordsRaw,
+                          searchIntent: newBlog.searchIntent,
+                          canonicalUrl: newBlog.canonicalUrl,
+                          ogTitle: newBlog.ogTitle,
+                          ogDescription: newBlog.ogDescription,
+                          ogImage: newBlog.ogImage,
+                          twitterImage: newBlog.twitterImage,
+                          robotsIndex: newBlog.robotsIndex,
+                          robotsFollow: newBlog.robotsFollow,
+                        }}
+                        onChange={(updated: Partial<BlogSeoFields>) => {
+                          setNewBlog((prev) => ({ ...prev, ...updated }));
+                          setHasUnsavedChanges(true);
+                        }}
+                        onNotify={(msg) => {
+                          setNotification(msg);
+                          setTimeout(() => setNotification(null), 4000);
+                        }}
+                      />
+
+                      {/* Per-Article FAQs Editor */}
+                      <div style={{ background: '#0d1316', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '16px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                          <span style={{ fontSize: '12.5px', fontWeight: 800, color: '#ffffff' }}>
+                            Article FAQs ({newBlog.faqs.length})
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setNewBlog((prev) => ({ ...prev, faqs: [...prev.faqs, { question: '', answer: '' }] }));
+                              setHasUnsavedChanges(true);
+                            }}
+                            style={{ padding: '5px 12px', borderRadius: '6px', background: 'rgba(0, 229, 153, 0.16)', border: '1px solid rgba(0, 229, 153, 0.4)', color: '#00e599', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer' }}
+                          >
+                            + Add FAQ
+                          </button>
+                        </div>
+                        {newBlog.faqs.length === 0 ? (
+                          <div style={{ fontSize: '12px', color: '#64748b' }}>No custom FAQs added yet.</div>
+                        ) : (
+                          <div style={{ display: 'grid', gap: '10px' }}>
+                            {newBlog.faqs.map((faq, idx) => (
+                              <div key={idx} style={{ background: '#090d0f', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '10px', display: 'grid', gap: '8px' }}>
+                                <div style={{ display: 'flex', gap: '8px' }}>
+                                  <input
+                                    type="text"
+                                    value={faq.question}
+                                    onChange={(e) => {
+                                      const next = [...newBlog.faqs];
+                                      next[idx] = { ...next[idx], question: e.target.value };
+                                      setNewBlog({ ...newBlog, faqs: next });
+                                      setHasUnsavedChanges(true);
+                                    }}
+                                    placeholder="FAQ Question..."
+                                    style={{ flex: 1, padding: '7px 10px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: '#11171a', color: '#fff', fontSize: '12.5px' }}
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setNewBlog({ ...newBlog, faqs: newBlog.faqs.filter((_, i) => i !== idx) });
+                                      setHasUnsavedChanges(true);
+                                    }}
+                                    style={{ padding: '0 10px', borderRadius: '6px', background: 'rgba(248,113,113,0.12)', border: 'none', color: '#f87171', fontSize: '12px', cursor: 'pointer' }}
+                                  >
+                                    Remove
+                                  </button>
+                                </div>
+                                <textarea
+                                  rows={2}
+                                  value={faq.answer}
+                                  onChange={(e) => {
+                                    const next = [...newBlog.faqs];
+                                    next[idx] = { ...next[idx], answer: e.target.value };
+                                    setNewBlog({ ...newBlog, faqs: next });
+                                    setHasUnsavedChanges(true);
+                                  }}
+                                  placeholder="FAQ Answer..."
+                                  style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: '#11171a', color: '#fff', fontSize: '12.5px' }}
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
                   ) : (
                     <div
                       style={{
@@ -1955,6 +2275,29 @@ export default function AdminBlogsPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {showMediaPicker && (
+        <BlogMediaLibraryModal
+          isModal
+          onClose={() => setShowMediaPicker(false)}
+          onSelect={(item) => {
+            setNewBlog((prev) => ({
+              ...prev,
+              image: item.public_url,
+              featuredImageAlt: prev.featuredImageAlt || item.alt_text || item.file_name,
+              featuredImageCaption: prev.featuredImageCaption || item.caption || '',
+            }));
+            setHasUnsavedChanges(true);
+            setShowMediaPicker(false);
+            setNotification('Featured image selected from Media Library!');
+            setTimeout(() => setNotification(null), 3500);
+          }}
+          onNotify={(msg) => {
+            setNotification(msg);
+            setTimeout(() => setNotification(null), 4000);
+          }}
+        />
       )}
 
       {notification && (

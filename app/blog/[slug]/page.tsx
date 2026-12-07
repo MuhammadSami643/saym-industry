@@ -1,10 +1,11 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd';
 import FaqSection from '../../components/FaqSection';
-import { getBlogBySlug, getPublishedBlogs } from '../../lib/blogsStore';
+import { getBlogBySlug, getPublishedBlogs, getRedirectTargetSlug } from '../../lib/blogsStore';
 import { getFaqsByPage } from '../../lib/faqsStore';
+import { sanitizeBlogHtml } from '../../lib/sanitizeBlogHtml';
 import { ArrowRightIcon } from '../../components/AdminIcons';
 
 export const dynamic = 'force-dynamic';
@@ -21,16 +22,47 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) {
     return {
       title: 'Post Not Found | Bin Rasool Enterprises',
+      robots: { index: false, follow: false },
     };
   }
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://binrasoolenterprises.com').replace(/\/+$/, '');
+  const title = (post.seoTitle || post.title).trim();
+  const description = (post.metaDescription || post.excerpt).trim();
+  const canonical = (post.canonicalUrl || `${siteUrl}/blog/${post.slug}`).trim();
+  const ogTitle = (post.ogTitle || title).trim();
+  const ogDescription = (post.ogDescription || description).trim();
+  const ogImage = (post.ogImage || post.image).trim();
+  const twitterImage = (post.twitterImage || ogImage).trim();
+  const isPublished = post.status === 'published';
+
   return {
-    title: `${post.title} | Bin Rasool Enterprises`,
-    description: post.excerpt,
+    title,
+    description,
+    alternates: {
+      canonical,
+    },
+    robots: isPublished
+      ? {
+          index: post.robotsIndex !== false,
+          follow: post.robotsFollow !== false,
+        }
+      : {
+          index: false,
+          follow: false,
+        },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      images: [post.image],
+      type: 'article',
+      url: canonical,
+      title: ogTitle,
+      description: ogDescription,
+      images: ogImage ? [{ url: ogImage, alt: post.featuredImageAlt || ogTitle }] : [],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: ogTitle,
+      description: ogDescription,
+      images: twitterImage ? [twitterImage] : [],
     },
   };
 }
@@ -40,6 +72,10 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getBlogBySlug(slug);
 
   if (!post) {
+    const redirectSlug = await getRedirectTargetSlug(slug);
+    if (redirectSlug) {
+      permanentRedirect(`/blog/${redirectSlug}`);
+    }
     notFound();
   }
 
@@ -55,8 +91,49 @@ export default async function BlogPostPage({ params }: Props) {
   const remainingRelated = otherPublished.filter((p) => !preferredRelated.some((r) => r.slug === p.slug));
   const relatedPosts = [...preferredRelated, ...remainingRelated].slice(0, 2);
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://binrasoolenterprises.com').replace(/\/+$/, '');
+  const articleUrl = `${siteUrl}/blog/${post.slug}`;
+  const blogPostingSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.seoTitle || post.title,
+    description: post.metaDescription || post.excerpt,
+    image: post.ogImage || post.image ? [post.ogImage || post.image] : [],
+    datePublished: post.created_at || post.date,
+    dateModified: post.updated_at || post.created_at || post.date,
+    author: {
+      '@type': 'Organization',
+      name: post.author || 'Bin Rasool Enterprises',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Bin Rasool Enterprises',
+      url: siteUrl,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
+  };
+
+  const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
+  const tocItems: Array<{ id: string; text: string }> = [];
+  const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
+    const text = String(inner).replace(/<[^>]+>/g, '').trim();
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${tocItems.length + 1}`;
+    if (text) tocItems.push({ id, text });
+    if (/id=["']/i.test(attrs)) return `<h2${attrs}>${inner}</h2>`;
+    return `<h2${attrs} id="${id}">${inner}</h2>`;
+  });
+
+  const articleFaqs = Array.isArray(post.faqs) && post.faqs.length > 0 ? post.faqs : homeFaqs;
+
   return (
     <article className="blog-post-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}
+      />
       {/* Article Header */}
       <section className="hero" style={{ padding: '80px 0 50px' }}>
         <div className="container">
@@ -131,15 +208,72 @@ export default async function BlogPostPage({ params }: Props) {
             {post.excerpt}
           </div>
 
+          {/* Table of Contents (when 2+ H2 headings exist) */}
+          {tocItems.length >= 2 && (
+            <nav
+              aria-label="Table of Contents"
+              style={{
+                marginBottom: '28px',
+                padding: '18px 22px',
+                borderRadius: '12px',
+                background: 'var(--bg-light)',
+                border: '1px solid var(--border)',
+              }}
+            >
+              <div style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '10px' }}>
+                Table of Contents
+              </div>
+              <ol style={{ margin: 0, paddingLeft: '18px', display: 'grid', gap: '6px', fontSize: '14px' }}>
+                {tocItems.map((item) => (
+                  <li key={item.id}>
+                    <a href={`#${item.id}`} style={{ color: 'var(--text-main)', fontWeight: 600, textDecoration: 'none' }}>
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
           {/* Article Paragraphs */}
-          <div style={{ fontSize: '16px', lineHeight: 1.85, color: '#334155' }}>
-            {post.content.some((p) => /<[a-z][\s\S]*>/i.test(p)) ? (
-              <div dangerouslySetInnerHTML={{ __html: post.content.join('\n\n') }} />
+          <style>{`
+            .blog-rich-content h1, .blog-rich-content h2 { font-size: 1.65rem; font-weight: 800; color: var(--text-main); margin: 38px 0 14px; line-height: 1.3; }
+            .blog-rich-content h3 { font-size: 1.28rem; font-weight: 700; color: var(--text-main); margin: 28px 0 10px; line-height: 1.35; }
+            .blog-rich-content p { margin: 0 0 20px; }
+            .blog-rich-content ul, .blog-rich-content ol { padding-left: 24px; margin: 0 0 22px; display: grid; gap: 8px; }
+            .blog-rich-content blockquote { border-left: 4px solid var(--brand-orange); padding: 12px 18px; margin: 24px 0; background: var(--bg-light); color: var(--text-main); font-style: italic; border-radius: 0 8px 8px 0; }
+            .blog-rich-content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+            .blog-rich-content a { color: var(--brand-orange-dark, #b45309); font-weight: 600; text-decoration: underline; }
+            .blog-rich-content img { max-width: 100%; height: auto; border-radius: 12px; margin: 20px auto; display: block; }
+            .blog-rich-content img[data-align="left"] { margin-left: 0; margin-right: auto; }
+            .blog-rich-content img[data-align="right"] { margin-left: auto; margin-right: 0; }
+            .blog-rich-content table { width: 100%; border-collapse: collapse; margin: 24px 0; display: block; overflow-x: auto; }
+            .blog-rich-content th, .blog-rich-content td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; font-size: 14px; }
+            .blog-rich-content th { background: var(--bg-light); font-weight: 700; color: var(--text-main); }
+            .blog-rich-content iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 12px; margin: 24px 0; border: none; }
+          `}</style>
+          <div className="blog-rich-content" style={{ fontSize: '16px', lineHeight: 1.85, color: '#334155' }}>
+            {htmlWithTocIds ? (
+              <div dangerouslySetInnerHTML={{ __html: htmlWithTocIds }} />
+            ) : post.content.some((p) => /<[a-z][\s\S]*>/i.test(p)) ? (
+              <div dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(post.content.join('\n\n')) }} />
             ) : (
               post.content.map((paragraph, idx) => {
               if (paragraph.startsWith('## ')) {
                 const [heading, ...rest] = paragraph.replace('## ', '').split('\n');
-                return (
+                const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
+  const tocItems: Array<{ id: string; text: string }> = [];
+  const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
+    const text = String(inner).replace(/<[^>]+>/g, '').trim();
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${tocItems.length + 1}`;
+    if (text) tocItems.push({ id, text });
+    if (/id=["']/i.test(attrs)) return `<h2${attrs}>${inner}</h2>`;
+    return `<h2${attrs} id="${id}">${inner}</h2>`;
+  });
+
+  const articleFaqs = Array.isArray(post.faqs) && post.faqs.length > 0 ? post.faqs : homeFaqs;
+
+  return (
                   <div key={idx} style={{ marginTop: '42px', marginBottom: '18px' }}>
                     <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 12px', lineHeight: 1.3 }}>
                       {heading}
@@ -151,7 +285,19 @@ export default async function BlogPostPage({ params }: Props) {
 
               if (paragraph.startsWith('### ')) {
                 const [heading, ...rest] = paragraph.replace('### ', '').split('\n');
-                return (
+                const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
+  const tocItems: Array<{ id: string; text: string }> = [];
+  const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
+    const text = String(inner).replace(/<[^>]+>/g, '').trim();
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${tocItems.length + 1}`;
+    if (text) tocItems.push({ id, text });
+    if (/id=["']/i.test(attrs)) return `<h2${attrs}>${inner}</h2>`;
+    return `<h2${attrs} id="${id}">${inner}</h2>`;
+  });
+
+  const articleFaqs = Array.isArray(post.faqs) && post.faqs.length > 0 ? post.faqs : homeFaqs;
+
+  return (
                   <div key={idx} style={{ marginTop: '30px', marginBottom: '14px' }}>
                     <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 10px', lineHeight: 1.35 }}>
                       {heading}
@@ -163,12 +309,36 @@ export default async function BlogPostPage({ params }: Props) {
 
               if (paragraph.includes('* **') || paragraph.startsWith('* ')) {
                 const lines = paragraph.split('\n').filter(Boolean);
-                return (
+                const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
+  const tocItems: Array<{ id: string; text: string }> = [];
+  const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
+    const text = String(inner).replace(/<[^>]+>/g, '').trim();
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${tocItems.length + 1}`;
+    if (text) tocItems.push({ id, text });
+    if (/id=["']/i.test(attrs)) return `<h2${attrs}>${inner}</h2>`;
+    return `<h2${attrs} id="${id}">${inner}</h2>`;
+  });
+
+  const articleFaqs = Array.isArray(post.faqs) && post.faqs.length > 0 ? post.faqs : homeFaqs;
+
+  return (
                   <div key={idx} style={{ margin: '24px 0' }}>
                     <ul style={{ paddingLeft: '22px', display: 'grid', gap: '10px' }}>
                       {lines.map((line, lIdx) => {
                         const clean = line.replace(/^\*\s*/, '');
-                        return (
+                        const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
+  const tocItems: Array<{ id: string; text: string }> = [];
+  const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
+    const text = String(inner).replace(/<[^>]+>/g, '').trim();
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${tocItems.length + 1}`;
+    if (text) tocItems.push({ id, text });
+    if (/id=["']/i.test(attrs)) return `<h2${attrs}>${inner}</h2>`;
+    return `<h2${attrs} id="${id}">${inner}</h2>`;
+  });
+
+  const articleFaqs = Array.isArray(post.faqs) && post.faqs.length > 0 ? post.faqs : homeFaqs;
+
+  return (
                           <li key={lIdx} style={{ color: '#1e293b' }}>
                             <span dangerouslySetInnerHTML={{ __html: clean.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                           </li>
@@ -179,7 +349,19 @@ export default async function BlogPostPage({ params }: Props) {
                 );
               }
 
-              return (
+              const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
+  const tocItems: Array<{ id: string; text: string }> = [];
+  const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
+    const text = String(inner).replace(/<[^>]+>/g, '').trim();
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${tocItems.length + 1}`;
+    if (text) tocItems.push({ id, text });
+    if (/id=["']/i.test(attrs)) return `<h2${attrs}>${inner}</h2>`;
+    return `<h2${attrs} id="${id}">${inner}</h2>`;
+  });
+
+  const articleFaqs = Array.isArray(post.faqs) && post.faqs.length > 0 ? post.faqs : homeFaqs;
+
+  return (
                 <p key={idx} style={{ marginBottom: '22px' }}>
                   {paragraph}
                 </p>
@@ -292,7 +474,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div style={{ marginTop: '48px' }}>
             <FaqSection
               title={`${post.title} FAQs`}
-              items={homeFaqs}
+              items={articleFaqs}
             />
           </div>
 

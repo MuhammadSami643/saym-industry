@@ -8,11 +8,19 @@ const FAQS_ROW_ID = 'global_faqs';
 
 export async function getAllPagesFaqs(): Promise<Record<string, FaqItem[]>> {
   const db = getSupabaseAdmin();
-  const { data, error } = await db
+  let { data, error } = await db
     .from('faqs')
     .select('data')
     .eq('id', FAQS_ROW_ID)
     .maybeSingle();
+
+  if (error && error.message?.includes('AbortError')) {
+    ({ data, error } = await db
+      .from('faqs')
+      .select('data')
+      .eq('id', FAQS_ROW_ID)
+      .maybeSingle());
+  }
 
   if (error) {
     throw new Error(`[FaqsStore] Failed to fetch FAQs from Supabase: ${error.message}`);

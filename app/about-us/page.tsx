@@ -403,7 +403,7 @@ export default async function AboutPage() {
                                                 marginTop: '2px'
                                               }}
                                             >
-                                              âœ“
+                                              ✓
                                             </div>
                                             <div>
                                               <div style={{ fontWeight: 700, fontSize: '14.5px', color: '#0f172a', marginBottom: '2px' }}>{item.title}</div>

@@ -142,7 +142,7 @@ const FITNESS_CATEGORIES = [
 const FITNESS_SPECS = [
   {
     title: "Squat-Proof Fabric Density & Opacity Testing",
-    content: "We test every roll of 220ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“280 GSM nylon-spandex interlock on high-stretch mannequins under bright studio lighting to guarantee 100% opacity and zero shear across squat and lunging motions.",
+    content: "We test every roll of 220–280 GSM nylon-spandex interlock on high-stretch mannequins under bright studio lighting to guarantee 100% opacity and zero shear across squat and lunging motions.",
   },
   {
     title: "Flatlock 4-Needle 6-Thread Anti-Chafe Seaming",

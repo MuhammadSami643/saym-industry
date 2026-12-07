@@ -1,5 +1,6 @@
 import { getSupabaseAdmin } from './supabase';
 import type { BlogPost } from './blogs';
+import { sanitizeBlogHtml } from './sanitizeBlogHtml';
 
 function mapDbRowToBlogPost(row: any): BlogPost {
   return {
@@ -19,8 +20,24 @@ function mapDbRowToBlogPost(row: any): BlogPost {
     image: row.image || '/images/blog/how-to-start-a-private-label-activewear-brand-2026.jpg',
     excerpt: row.excerpt || '',
     content: Array.isArray(row.content) ? row.content : [row.excerpt || ''],
+    contentHtml: typeof row.content_html === 'string' ? row.content_html : undefined,
+    featuredImageAlt: typeof row.featured_image_alt === 'string' ? row.featured_image_alt : '',
+    featuredImageCaption: typeof row.featured_image_caption === 'string' ? row.featured_image_caption : '',
     tags: Array.isArray(row.tags) ? row.tags : ['Manufacturing', 'Sialkot'],
     relatedSlugs: Array.isArray(row.related_slugs) ? row.related_slugs : [],
+    seoTitle: typeof row.seo_title === 'string' ? row.seo_title : '',
+    metaDescription: typeof row.meta_description === 'string' ? row.meta_description : '',
+    focusKeyword: typeof row.focus_keyword === 'string' ? row.focus_keyword : '',
+    secondaryKeywords: Array.isArray(row.secondary_keywords) ? row.secondary_keywords : [],
+    searchIntent: typeof row.search_intent === 'string' ? row.search_intent : 'Commercial / B2B',
+    canonicalUrl: typeof row.canonical_url === 'string' ? row.canonical_url : '',
+    ogTitle: typeof row.og_title === 'string' ? row.og_title : '',
+    ogDescription: typeof row.og_description === 'string' ? row.og_description : '',
+    ogImage: typeof row.og_image === 'string' ? row.og_image : '',
+    twitterImage: typeof row.twitter_image === 'string' ? row.twitter_image : '',
+    robotsIndex: typeof row.robots_index === 'boolean' ? row.robots_index : true,
+    robotsFollow: typeof row.robots_follow === 'boolean' ? row.robots_follow : true,
+    faqs: Array.isArray(row.faqs) ? row.faqs : [],
     status: row.status === 'published' ? 'published' : 'draft',
     created_at: row.created_at,
     updated_at: row.updated_at,
@@ -132,8 +149,30 @@ export async function createBlog(post: Partial<BlogPost>): Promise<BlogPost> {
       '/images/blog/how-to-start-a-private-label-activewear-brand-2026.jpg',
     excerpt: post.excerpt?.trim() || '',
     content: Array.isArray(post.content) ? post.content : [post.excerpt || ''],
+    content_html: post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : null,
+    featured_image_alt: (post.featuredImageAlt || '').trim(),
+    featured_image_caption: (post.featuredImageCaption || '').trim(),
     tags: Array.isArray(post.tags) ? post.tags : ['Manufacturing', 'Sialkot'],
     related_slugs: Array.isArray(post.relatedSlugs) ? post.relatedSlugs : [],
+    seo_title: (post.seoTitle || '').trim(),
+    meta_description: (post.metaDescription || '').trim(),
+    focus_keyword: (post.focusKeyword || '').trim(),
+    secondary_keywords: Array.isArray(post.secondaryKeywords)
+      ? post.secondaryKeywords.map((k) => String(k).trim()).filter(Boolean)
+      : [],
+    search_intent: (post.searchIntent || 'Commercial / B2B').trim(),
+    canonical_url: (post.canonicalUrl || '').trim(),
+    og_title: (post.ogTitle || '').trim(),
+    og_description: (post.ogDescription || '').trim(),
+    og_image: (post.ogImage || '').trim(),
+    twitter_image: (post.twitterImage || '').trim(),
+    robots_index: typeof post.robotsIndex === 'boolean' ? post.robotsIndex : true,
+    robots_follow: typeof post.robotsFollow === 'boolean' ? post.robotsFollow : true,
+    faqs: Array.isArray(post.faqs)
+      ? post.faqs
+          .map((f) => ({ question: String(f.question || '').trim(), answer: String(f.answer || '').trim() }))
+          .filter((f) => f.question && f.answer)
+      : [],
     status: post.status === 'published' ? 'published' : 'draft',
     created_at: now,
     updated_at: now,
@@ -155,20 +194,67 @@ export async function createBlog(post: Partial<BlogPost>): Promise<BlogPost> {
   return mapDbRowToBlogPost(data);
 }
 
+export async function getRedirectTargetSlug(oldSlug: string): Promise<string | null> {
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('blog_redirects')
+    .select('new_slug')
+    .eq('old_slug', oldSlug)
+    .maybeSingle();
+
+  if (error || !data?.new_slug || data.new_slug === oldSlug) {
+    return null;
+  }
+
+  return data.new_slug;
+}
+
 export async function updateBlog(idOrSlug: string, updates: Partial<BlogPost>): Promise<BlogPost | null> {
   const targetId = await resolveBlogId(idOrSlug);
   if (!targetId) return null;
 
   const db = getSupabaseAdmin();
+  const { data: existingRow } = await db
+    .from('blogs')
+    .select('slug')
+    .eq('id', targetId)
+    .maybeSingle();
+  const previousSlug = existingRow?.slug;
   const dbUpdates: Record<string, any> = { updated_at: new Date().toISOString() };
   if (updates.title !== undefined) dbUpdates.title = updates.title.trim();
   if (updates.slug !== undefined) dbUpdates.slug = updates.slug.trim();
   if (updates.status !== undefined) dbUpdates.status = updates.status === 'published' ? 'published' : 'draft';
   if (updates.content !== undefined) dbUpdates.content = updates.content;
+  if (updates.contentHtml !== undefined) dbUpdates.content_html = sanitizeBlogHtml(updates.contentHtml);
+  if (updates.featuredImageAlt !== undefined) dbUpdates.featured_image_alt = updates.featuredImageAlt.trim();
+  if (updates.featuredImageCaption !== undefined) dbUpdates.featured_image_caption = updates.featuredImageCaption.trim();
   if (updates.excerpt !== undefined) dbUpdates.excerpt = updates.excerpt;
   if (updates.image !== undefined) dbUpdates.image = updates.image;
   if (updates.tags !== undefined) dbUpdates.tags = updates.tags;
   if (updates.relatedSlugs !== undefined) dbUpdates.related_slugs = updates.relatedSlugs;
+  if (updates.seoTitle !== undefined) dbUpdates.seo_title = updates.seoTitle.trim();
+  if (updates.metaDescription !== undefined) dbUpdates.meta_description = updates.metaDescription.trim();
+  if (updates.focusKeyword !== undefined) dbUpdates.focus_keyword = updates.focusKeyword.trim();
+  if (updates.secondaryKeywords !== undefined) {
+    dbUpdates.secondary_keywords = Array.isArray(updates.secondaryKeywords)
+      ? updates.secondaryKeywords.map((k) => String(k).trim()).filter(Boolean)
+      : [];
+  }
+  if (updates.searchIntent !== undefined) dbUpdates.search_intent = updates.searchIntent.trim();
+  if (updates.canonicalUrl !== undefined) dbUpdates.canonical_url = updates.canonicalUrl.trim();
+  if (updates.ogTitle !== undefined) dbUpdates.og_title = updates.ogTitle.trim();
+  if (updates.ogDescription !== undefined) dbUpdates.og_description = updates.ogDescription.trim();
+  if (updates.ogImage !== undefined) dbUpdates.og_image = updates.ogImage.trim();
+  if (updates.twitterImage !== undefined) dbUpdates.twitter_image = updates.twitterImage.trim();
+  if (updates.robotsIndex !== undefined) dbUpdates.robots_index = Boolean(updates.robotsIndex);
+  if (updates.robotsFollow !== undefined) dbUpdates.robots_follow = Boolean(updates.robotsFollow);
+  if (updates.faqs !== undefined) {
+    dbUpdates.faqs = Array.isArray(updates.faqs)
+      ? updates.faqs
+          .map((f) => ({ question: String(f.question || '').trim(), answer: String(f.answer || '').trim() }))
+          .filter((f) => f.question && f.answer)
+      : [];
+  }
   if (updates.category !== undefined) dbUpdates.category = updates.category;
   if (updates.readTime !== undefined) dbUpdates.read_time = updates.readTime;
   if (updates.author !== undefined) dbUpdates.author = updates.author;
@@ -195,6 +281,21 @@ export async function updateBlog(idOrSlug: string, updates: Partial<BlogPost>): 
 
   if (error) {
     throw new Error(`[BlogsStore] Supabase update failed: ${error.message}`);
+  }
+
+  // Record permanent slug redirect if slug changed
+  if (data && updates.slug && previousSlug && updates.slug.trim() !== previousSlug) {
+    const nextSlug = updates.slug.trim();
+    try {
+      await db.from('blog_redirects').delete().eq('old_slug', nextSlug);
+      await db.from('blog_redirects').update({ new_slug: nextSlug }).eq('new_slug', previousSlug);
+      await db.from('blog_redirects').upsert(
+        { old_slug: previousSlug, new_slug: nextSlug, blog_id: targetId },
+        { onConflict: 'old_slug' }
+      );
+    } catch (redirErr) {
+      console.warn('[BlogsStore] Slug redirect warning:', redirErr);
+    }
   }
 
   return data ? mapDbRowToBlogPost(data) : null;

@@ -65,10 +65,14 @@ export const hasServiceRoleKey: boolean =
 
 const timeoutFetch: typeof fetch = (url, options = {}) => {
   const controller = new AbortController();
-  const id = setTimeout(() => controller.abort(), 12000);
+  const id = setTimeout(() => controller.abort(), 25000);
+  const signal =
+    options.signal && typeof AbortSignal.any === 'function'
+      ? AbortSignal.any([options.signal, controller.signal])
+      : controller.signal;
   return fetch(url, {
     ...options,
-    signal: controller.signal,
+    signal,
   }).finally(() => clearTimeout(id));
 };
 
