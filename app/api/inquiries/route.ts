@@ -1,49 +1,26 @@
-import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
-import { getInquiries } from '@/app/actions';
-import { addInquiry } from '@/app/lib/inquiriesStore';
+import { requireAdminAuth } from '@/app/lib/adminAuth';
+import { getAllInquiries, addInquiry } from '@/app/lib/inquiriesStore';
 
-const MOCK_INQUIRIES = [
-  {
-    id: 'mock-1',
-    name: 'Marcus Vance',
-    email: 'marcus@peakfitness.com',
-    phone: '+1 415 889 0122',
-    subject: 'Custom Joggers & Gym Hoodies (500 pcs)',
-    details: 'Looking for 300 GSM French Terry gym hoodies and matching slim-fit joggers with custom silicone heat transfer logo.',
-    date: new Date().toISOString(),
-    status: 'new'
-  },
-  {
-    id: 'mock-2',
-    name: 'Sarah Jenkins',
-    email: 'sarah@athletixstudio.co.uk',
-    phone: '+44 20 7946 0919',
-    subject: 'Private Label Leggings & Sports Bras',
-    details: 'Hi Bin Rasool Enterprises, we want to launch a 4-colorway activewear capsule: 75% Nylon 25% Spandex squat proof leggings with matching bra tops.',
-    date: new Date(Date.now() - 86400000).toISOString(),
-    status: 'contacted'
-  }
-];
-
-// GET /api/inquiries -> Fetch all inquiries (Admin / Backend)
+// GET /api/inquiries -> Fetch all inquiries directly from Supabase (Admin required)
 export async function GET(request: Request) {
   try {
-  const authErr = await requireAdminAuth();
-  if (authErr) return authErr;
+    const authErr = await requireAdminAuth();
+    if (authErr) return authErr;
+
     const { searchParams } = new URL(request.url);
     const status = searchParams.get('status');
 
-    let all = await getInquiries();
+    let all = await getAllInquiries();
 
     if (status) {
-      all = all.filter(item => (item.status || 'new').toLowerCase() === status.toLowerCase());
+      all = all.filter((item) => item.status.toLowerCase() === status.toLowerCase());
     }
 
     return NextResponse.json({
       success: true,
       count: all.length,
-      data: all
+      data: all,
     });
   } catch (err: any) {
     console.error('API /api/inquiries GET error:', err);
@@ -54,15 +31,27 @@ export async function GET(request: Request) {
   }
 }
 
-// POST /api/inquiries -> Create a new customer inquiry / quote request
+// POST /api/inquiries -> Create a new customer inquiry / quote request in Supabase
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, phone, company, country, subject, details, message } = body;
+    const {
+      name,
+      email,
+      phone,
+      whatsapp,
+      company,
+      country,
+      category,
+      quantity,
+      subject,
+      details,
+      message,
+    } = body;
 
     const messageContent = (details || message || '').trim();
 
-    if (!name || !email || !messageContent) {
+    if (!name?.trim() || !email?.trim() || !messageContent) {
       return NextResponse.json(
         { error: 'Name, email and details/message are required fields.' },
         { status: 400 }
@@ -73,17 +62,20 @@ export async function POST(request: Request) {
       name,
       email,
       phone,
+      whatsapp,
       company,
       country,
+      category,
+      quantity,
       subject,
-      details: messageContent
+      details: messageContent,
     });
 
     return NextResponse.json(
       {
         success: true,
         message: 'Inquiry submitted successfully.',
-        data: saved
+        data: saved,
       },
       { status: 201 }
     );
@@ -95,4 +87,3 @@ export async function POST(request: Request) {
     );
   }
 }
-

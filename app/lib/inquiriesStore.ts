@@ -1,165 +1,174 @@
-import fs from 'fs';
-import path from 'path';
-import { supabase, isSupabaseConfigured } from './supabase';
+import { getSupabaseAdmin } from './supabase';
+
+export type InquiryStatus = 'new' | 'contacted' | 'quoted' | 'closed' | 'completed';
 
 export interface StoredInquiry {
   id: string;
   name: string;
   email: string;
   phone?: string;
+  whatsapp?: string;
   company?: string;
   country?: string;
+  category?: string;
+  quantity?: string;
   subject?: string;
   details: string;
-  status: 'new' | 'contacted' | 'quoted' | 'closed';
+  message?: string;
+  status: InquiryStatus;
   date: string;
 }
 
-const DATA_DIR = path.join(process.cwd(), 'data');
-const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
+const VALID_STATUSES: ReadonlySet<string> = new Set(['new', 'contacted', 'quoted', 'closed', 'completed']);
 
-const SEED_INQUIRIES: StoredInquiry[] = [];
-
-function ensureFileExists() {
-  try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(INQUIRIES_FILE)) {
-      fs.writeFileSync(INQUIRIES_FILE, JSON.stringify(SEED_INQUIRIES, null, 2), 'utf-8');
-    }
-  } catch (err) {
-    console.error('[InquiriesStore] Error ensuring file exists:', err);
-  }
+function normalizeStatus(raw?: string | null): InquiryStatus {
+  const val = (raw || 'new').toLowerCase().trim();
+  return (VALID_STATUSES.has(val) ? val : 'new') as InquiryStatus;
 }
 
-export function getAllInquiries(): StoredInquiry[] {
-  ensureFileExists();
-  try {
-    const raw = fs.readFileSync(INQUIRIES_FILE, 'utf-8');
-    const items: StoredInquiry[] = JSON.parse(raw || '[]');
-    if (items.length === 0) {
-      return SEED_INQUIRIES;
-    }
-    return items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  } catch (err) {
-    console.error('[InquiriesStore] Error reading inquiries.json:', err);
-    return SEED_INQUIRIES;
+function parseNumericId(id: string): number | null {
+  const cleaned = String(id || '').trim();
+  if (!/^\d+$/.test(cleaned)) return null;
+  const parsed = Number(cleaned);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
+}
+
+function mapRowToInquiry(row: any): StoredInquiry {
+  const message = row.message || '';
+  const category = row.category || 'Custom Manufacturing Inquiry';
+  return {
+    id: String(row.id),
+    name: row.name || '',
+    email: row.email || '',
+    phone: row.whatsapp || undefined,
+    whatsapp: row.whatsapp || undefined,
+    company: row.company || undefined,
+    country: row.country || undefined,
+    category: row.category || undefined,
+    quantity: row.quantity || undefined,
+    subject: category,
+    details: message,
+    message,
+    status: normalizeStatus(row.status),
+    date: row.created_at || new Date().toISOString(),
+  };
+}
+
+export async function getAllInquiries(): Promise<StoredInquiry[]> {
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('inquiries')
+    .select('id, name, email, company, country, whatsapp, category, quantity, message, status, created_at')
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false });
+
+  if (error) {
+    throw new Error(`[InquiriesStore] Failed to fetch inquiries from Supabase: ${error.message}`);
   }
+
+  return (data || []).map(mapRowToInquiry);
+}
+
+export async function getInquiryById(id: string): Promise<StoredInquiry | null> {
+  const numericId = parseNumericId(id);
+  if (numericId === null) return null;
+
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('inquiries')
+    .select('id, name, email, company, country, whatsapp, category, quantity, message, status, created_at')
+    .eq('id', numericId)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`[InquiriesStore] Failed to fetch inquiry "${id}": ${error.message}`);
+  }
+
+  return data ? mapRowToInquiry(data) : null;
 }
 
 export async function addInquiry(payload: {
   name: string;
   email: string;
   phone?: string;
+  whatsapp?: string;
   company?: string;
   country?: string;
+  category?: string;
+  quantity?: string;
   subject?: string;
   details: string;
 }): Promise<StoredInquiry> {
-  ensureFileExists();
+  const db = getSupabaseAdmin();
 
-  const newId = `INQ-${Date.now().toString().slice(-6)}`;
-  const record: StoredInquiry = {
-    id: newId,
-    name: payload.name.trim(),
-    email: payload.email.trim().toLowerCase(),
-    phone: payload.phone?.trim() || undefined,
-    company: payload.company?.trim() || undefined,
-    country: payload.country?.trim() || undefined,
-    subject: payload.subject?.trim() || 'Custom Manufacturing Inquiry',
-    details: payload.details.trim(),
-    status: 'new',
-    date: new Date().toISOString()
-  };
+  const whatsapp = (payload.whatsapp || payload.phone)?.trim() || null;
+  const category = (payload.category || payload.subject)?.trim() || 'Custom Manufacturing Inquiry';
+  const quantity = payload.quantity?.trim() || null;
+  const message = payload.details.trim();
 
-  try {
-    let existing: StoredInquiry[] = [];
-    try {
-      const raw = fs.readFileSync(INQUIRIES_FILE, 'utf-8');
-      existing = JSON.parse(raw || '[]');
-    } catch {
-      existing = [];
-    }
+  const { data, error } = await db
+    .from('inquiries')
+    .insert([
+      {
+        name: payload.name.trim(),
+        email: payload.email.trim().toLowerCase(),
+        company: payload.company?.trim() || null,
+        country: payload.country?.trim() || null,
+        whatsapp,
+        category,
+        quantity,
+        message,
+        status: 'new',
+      },
+    ])
+    .select('id, name, email, company, country, whatsapp, category, quantity, message, status, created_at')
+    .single();
 
-    const updated = [record, ...existing];
-    fs.writeFileSync(INQUIRIES_FILE, JSON.stringify(updated, null, 2), 'utf-8');
-  } catch (fsErr) {
-    console.error('[InquiriesStore] Error writing new inquiry to file:', fsErr);
+  if (error || !data) {
+    throw new Error(`[InquiriesStore] Failed to insert inquiry into Supabase: ${error?.message || 'No row returned'}`);
   }
 
-  // Also push to Supabase if active
-  if (isSupabaseConfigured) {
-    try {
-      await supabase.from('inquiries').insert([
-        {
-          id: record.id,
-          name: record.name,
-          email: record.email,
-          phone: record.phone || null,
-          subject: record.subject,
-          details: record.details,
-          status: record.status
-        }
-      ]);
-    } catch (dbErr) {
-      console.warn('[InquiriesStore] Supabase sync skipped:', dbErr);
-    }
-  }
-
-  return record;
+  return mapRowToInquiry(data);
 }
 
-export async function updateInquiryStatus(id: string, status: StoredInquiry['status']): Promise<StoredInquiry | null> {
-  ensureFileExists();
-  try {
-    const raw = fs.readFileSync(INQUIRIES_FILE, 'utf-8');
-    const items: StoredInquiry[] = JSON.parse(raw || '[]');
-    const idx = items.findIndex(item => item.id === id);
+export async function updateInquiryStatus(
+  id: string,
+  status: InquiryStatus
+): Promise<StoredInquiry | null> {
+  const numericId = parseNumericId(id);
+  if (numericId === null) return null;
 
-    if (idx === -1) {
-      // If mock item not yet in file, find in SEED
-      const seedItem = SEED_INQUIRIES.find(item => item.id === id);
-      if (seedItem) {
-        seedItem.status = status;
-        const updated = [seedItem, ...items];
-        fs.writeFileSync(INQUIRIES_FILE, JSON.stringify(updated, null, 2), 'utf-8');
-        return seedItem;
-      }
-      return null;
-    }
+  const normalized = normalizeStatus(status);
+  const db = getSupabaseAdmin();
 
-    items[idx].status = status;
-    fs.writeFileSync(INQUIRIES_FILE, JSON.stringify(items, null, 2), 'utf-8');
+  const { data, error } = await db
+    .from('inquiries')
+    .update({ status: normalized })
+    .eq('id', numericId)
+    .select('id, name, email, company, country, whatsapp, category, quantity, message, status, created_at')
+    .maybeSingle();
 
-    if (isSupabaseConfigured) {
-      await supabase.from('inquiries').update({ status }).eq('id', id);
-    }
-
-    return items[idx];
-  } catch (err) {
-    console.error('[InquiriesStore] Error updating inquiry status:', err);
-    return null;
+  if (error) {
+    throw new Error(`[InquiriesStore] Failed to update inquiry "${id}": ${error.message}`);
   }
+
+  return data ? mapRowToInquiry(data) : null;
 }
 
 export async function deleteInquiry(id: string): Promise<boolean> {
-  ensureFileExists();
-  try {
-    const raw = fs.readFileSync(INQUIRIES_FILE, 'utf-8');
-    let items: StoredInquiry[] = JSON.parse(raw || '[]');
-    const initialLen = items.length;
-    items = items.filter(item => item.id !== id);
+  const numericId = parseNumericId(id);
+  if (numericId === null) return false;
 
-    fs.writeFileSync(INQUIRIES_FILE, JSON.stringify(items, null, 2), 'utf-8');
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('inquiries')
+    .delete()
+    .eq('id', numericId)
+    .select('id');
 
-    if (isSupabaseConfigured) {
-      await supabase.from('inquiries').delete().eq('id', id);
-    }
-
-    return items.length < initialLen || id.startsWith('mock-');
-  } catch (err) {
-    console.error('[InquiriesStore] Error deleting inquiry:', err);
-    return false;
+  if (error) {
+    throw new Error(`[InquiriesStore] Failed to delete inquiry "${id}": ${error.message}`);
   }
+
+  return Boolean(data && data.length > 0);
 }

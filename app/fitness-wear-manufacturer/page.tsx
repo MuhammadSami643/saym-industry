@@ -1,5 +1,7 @@
 import FaqSection from '../components/FaqSection';
-import { FITNESS_WEAR_FAQS } from '../lib/faqs';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
@@ -176,7 +178,8 @@ const RELATED_SERVICES = [
   { name: "Full Product Catalog", href: "/product-catalog" },
 ];
 
-export default function FitnessWearManufacturerPage() {
+export default async function FitnessWearManufacturerPage() {
+  const faqs = await getFaqsByPage('fitness-wear');
   return (
     <div className="fitness-wear-page">
       {/* Section 1: Hero (Matching Private Label Theme) */}
@@ -329,7 +332,7 @@ export default function FitnessWearManufacturerPage() {
       <FaqSection
         title="Fitness Wear & Leggings FAQs"
         categoryBadge="Fitness Wear"
-        items={FITNESS_WEAR_FAQS}
+        items={faqs}
       />
     </div>
   );

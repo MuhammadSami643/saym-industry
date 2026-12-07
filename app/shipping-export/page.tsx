@@ -3,6 +3,9 @@ import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import FaqSection from '../components/FaqSection';
 import { ArrowRightIcon } from '../components/AdminIcons';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Global Shipping & Export Logistics',
@@ -58,26 +61,8 @@ const EXPORT_DOCS = [
   },
 ];
 
-const SHIPPING_FAQS = [
-  {
-    question: 'How long does DHL Express shipping take from Sialkot, Pakistan?',
-    answer: 'Express air shipments via DHL or FedEx typically arrive in 4 to 6 business days to the USA, UK, Europe, Australia and New Zealand once dispatched from our Sialkot facility.',
-  },
-  {
-    question: 'Do you offer DDP (Delivered Duty Paid) door-to-door shipping?',
-    answer: 'Yes. For USA, UK, European Union and Australian brands, we can arrange DDP air freight so your shipment clears customs smoothly and delivers straight to your warehouse or 3PL.',
-  },
-  {
-    question: 'What export documents do you provide with bulk orders?',
-    answer: 'Every bulk shipment includes a Commercial Invoice, detailed Packing List (with size/color carton breakdown) and Airway Bill / Bill of Lading.',
-  },
-  {
-    question: 'How are garments packed to prevent moisture damage during transit?',
-    answer: 'Each garment is individually packed in frosted EVA zipper polybags or clear polybags with silica gel packets where needed, then sealed inside heavy-duty 5-ply export master cartons.',
-  },
-];
-
-export default function ShippingExportPage() {
+export default async function ShippingExportPage() {
+  const faqs = await getFaqsByPage('shipping-export');
   return (
     <div className="shipping-export-page">
       {/* Hero */}
@@ -185,7 +170,7 @@ export default function ShippingExportPage() {
       <FaqSection
         title="Shipping &amp; Export FAQs"
         subtitle="Answers on transit times, DDP customs clearance, packaging and export documentation."
-        items={SHIPPING_FAQS}
+        items={faqs}
         categoryBadge="Global Logistics"
       />
     </div>

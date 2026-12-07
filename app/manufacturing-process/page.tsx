@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import FaqSection from '../components/FaqSection';
-import { getFaqsForPage } from '../lib/faqs';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 import { ArrowRightIcon } from '../components/AdminIcons';
 import type { Metadata } from 'next';
 
@@ -78,29 +80,6 @@ const manufacturingSchema = {
     },
 };
 
-const MANUFACTURING_FAQS = [
-    {
-        question: "What manufacturing capabilities does Bin Rasool Enterprises operate in-house?",
-        answer: "We operate dedicated production lines for CAD grading, automated fabric cutting, 4-needle 6-thread flatlock stitching, multi-head Tajima embroidery, screen printing, heat transfers and AQL 2.5 quality control."
-    },
-    {
-        question: "What is your sample lead time before authorizing bulk production?",
-        answer: "Proto samples are completed within 7 to 10 business days upon receiving your tech pack or reference sample. We ship samples globally via DHL Express (4–6 Days delivery)."
-    },
-    {
-        question: "What are your minimum order quantities (MOQs) for custom manufacturing?",
-        answer: "Our standard MOQ starts from 50 pieces per style/colorway across standard size ranges (XS–3XL). For custom-knitted or mill-dyed fabrics, MOQs align with fabric batch requirements."
-    },
-    {
-        question: "How do you ensure export quality control (AQL 2.5)?",
-        answer: "Every production batch undergoes raw fabric inspection (GSM & shrinkage testing), in-line seam tensile testing, 100% garment measurement audit against grading sheets and needle-detector safety scanning."
-    },
-    {
-        question: "What Incoterms and global freight options do you support?",
-        answer: "We support FOB Karachi, CIF and door-to-door DDP air freight via DHL/FedEx for urgent collections, as well as consolidated ocean container freight for bulk wholesale shipments."
-    }
-];
-
 const MANUFACTURED_CATEGORIES = [
     {
         title: "Fitness & Activewear",
@@ -152,8 +131,8 @@ const MANUFACTURED_CATEGORIES = [
     },
 ];
 
-export default function ManufacturingPage() {
-    const faqs = getFaqsForPage('manufacturing-process');
+export default async function ManufacturingPage() {
+    const faqs = await getFaqsByPage('manufacturing-process');
     return (
         <div className="manufacturing-page">
             <script

@@ -2,7 +2,9 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import FaqSection from '../components/FaqSection';
-import { getFaqsForPage } from '../lib/faqs';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 import { ArrowRightIcon } from '../components/AdminIcons';
 
 export const metadata: Metadata = {
@@ -203,8 +205,8 @@ const REGIONAL_EXPORT_MARKETS = [
   },
 ];
 
-export default function PrivateLabelPage() {
-  const faqs = getFaqsForPage('private-label');
+export default async function PrivateLabelPage() {
+  const faqs = await getFaqsByPage('private-label');
 
   return (
     <div className="private-label-page">

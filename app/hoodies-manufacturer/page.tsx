@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import FaqSection from '../components/FaqSection';
-import { HOODIES_FAQS } from '../lib/faqs';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
@@ -128,7 +130,8 @@ const RELATED_SERVICES = [
   { name: "Product Catalog", href: "/product-catalog" },
 ];
 
-export default function HoodiesPage() {
+export default async function HoodiesPage() {
+  const faqs = await getFaqsByPage('hoodies');
   return (
     <div className="hoodies-page">
       {/* Hero Banner */}
@@ -276,7 +279,7 @@ export default function HoodiesPage() {
       <FaqSection
         title="Custom Hoodies &amp; Sweatshirts Manufacturing FAQs"
         categoryBadge="Hoodies &amp; Fleece"
-        items={HOODIES_FAQS}
+        items={faqs}
       />
     </div>
   );

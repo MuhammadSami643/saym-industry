@@ -11,6 +11,7 @@ export default function AdminMediaManager() {
   const [statusMsg, setStatusMsg] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
   const [activeTab, setActiveTab] = useState<'hero' | 'categories' | 'featured'>('hero');
   const [uploadingTarget, setUploadingTarget] = useState<string | null>(null);
+  const [showResetModal, setShowResetModal] = useState(false);
 
   // Hidden file input refs
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -52,8 +53,12 @@ export default function AdminMediaManager() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(media),
       });
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
       const json = await res.json();
-      if (json.success) {
+      if (res.ok && json.success) {
         setMedia(json.data);
         showNotification('✅ Website images and content saved and published live!', 'success');
       } else {
@@ -66,10 +71,12 @@ export default function AdminMediaManager() {
     }
   };
 
-  const handleReset = async () => {
-    if (!window.confirm('Reset all hero slides and category cards to original factory defaults?')) {
-      return;
-    }
+  const handleReset = () => {
+    setShowResetModal(true);
+  };
+
+  const confirmReset = async () => {
+    setShowResetModal(false);
     try {
       setSaving(true);
       const res = await fetch('/api/media', {
@@ -77,10 +84,16 @@ export default function AdminMediaManager() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ reset: true }),
       });
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
       const json = await res.json();
-      if (json.success) {
+      if (res.ok && json.success) {
         setMedia(json.data);
         showNotification('🔄 Reset to default images successfully!', 'success');
+      } else {
+        showNotification('❌ Failed to reset: ' + (json.error || 'Server error'), 'error');
       }
     } catch (err: any) {
       showNotification('❌ Failed to reset: ' + err.message, 'error');
@@ -936,6 +949,74 @@ export default function AdminMediaManager() {
           </div>
         )}
       </div>
+
+      {showResetModal && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.78)',
+            backdropFilter: 'blur(6px)',
+            display: 'grid',
+            placeItems: 'center',
+            zIndex: 99999,
+            padding: '20px',
+          }}
+        >
+          <div
+            style={{
+              background: '#11171a',
+              borderRadius: '16px',
+              border: '1px solid rgba(251, 191, 36, 0.35)',
+              maxWidth: '460px',
+              width: '100%',
+              padding: '24px',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.85)',
+            }}
+          >
+            <h3 style={{ margin: '0 0 8px', fontSize: '17px', fontWeight: 800, color: '#ffffff' }}>
+              Reset Media to Factory Defaults?
+            </h3>
+            <p style={{ margin: '0 0 18px', fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
+              This will restore all hero slides, category cards, and featured products to the original factory media preset in Supabase.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => setShowResetModal(false)}
+                style={{
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  color: '#cbd5e1',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmReset}
+                style={{
+                  padding: '8px 18px',
+                  borderRadius: '8px',
+                  background: '#fbbf24',
+                  border: 'none',
+                  color: '#070b0d',
+                  fontSize: '13px',
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                }}
+              >
+                Confirm Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

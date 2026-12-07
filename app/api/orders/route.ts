@@ -1,47 +1,60 @@
-import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
+import { requireAdminAuth } from '@/app/lib/adminAuth';
 import {
   getAllProductionOrders,
   getProductionOrderById,
   createProductionOrderFromInquiry,
   updateProductionOrderStage,
+  deleteProductionOrder,
 } from '@/app/lib/ordersStore';
 import { updateInquiryStatus } from '@/app/lib/inquiriesStore';
 
-// GET /api/orders -> Fetch single order by query ?id=... or all
+// GET /api/orders -> Fetch single order publicly via ?id=... OR list all orders (Admin required)
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const orderId = searchParams.get('id');
 
     if (orderId) {
-      const order = getProductionOrderById(orderId);
+      const order = await getProductionOrderById(orderId);
       if (!order) {
         return NextResponse.json({ error: 'Order not found' }, { status: 404 });
       }
       return NextResponse.json({ success: true, order });
     }
 
-    const all = getAllProductionOrders();
-    return NextResponse.json({ success: true, count: Object.keys(all).length, orders: all });
+    const authErr = await requireAdminAuth();
+    if (authErr) return authErr;
+
+    const all = await getAllProductionOrders();
+    return NextResponse.json({
+      success: true,
+      count: Object.keys(all).length,
+      orders: all,
+    });
   } catch (err: any) {
+    console.error('API /api/orders GET error:', err);
     return NextResponse.json({ error: err.message || 'Internal Server Error' }, { status: 500 });
   }
 }
 
-// POST /api/orders -> Convert Inquiry to Production Order
+// POST /api/orders -> Create Production Order (Admin required)
 export async function POST(request: Request) {
   try {
-  const authErr = await requireAdminAuth();
-  if (authErr) return authErr;
+    const authErr = await requireAdminAuth();
+    if (authErr) return authErr;
+
     const body = await request.json();
     const { inquiryId, clientName, brand, country, item, quantity, fabricSpec, targetDays, carrier } = body;
 
-    if (!clientName || !item) {
-      return NextResponse.json({ error: 'Client name and garment item are required.' }, { status: 400 });
+    if (!clientName?.trim() || !item?.trim()) {
+      return NextResponse.json(
+        { error: 'Client name and garment item are required.' },
+        { status: 400 }
+      );
     }
 
-    const newOrder = createProductionOrderFromInquiry({
+    const newOrder = await createProductionOrderFromInquiry({
       inquiryId,
       clientName,
       brand: brand || clientName,
@@ -50,13 +63,12 @@ export async function POST(request: Request) {
       quantity,
       fabricSpec,
       targetDays: targetDays ? parseInt(targetDays, 10) : 18,
-      carrier
+      carrier,
     });
 
-    // If an inquiry was converted, update its status to 'closed' or 'completed'
     if (inquiryId) {
       try {
-        await updateInquiryStatus(inquiryId, 'closed');
+        await updateInquiryStatus(String(inquiryId), 'completed');
       } catch (inqErr) {
         console.warn('Could not update inquiry status on order creation:', inqErr);
       }
@@ -65,33 +77,65 @@ export async function POST(request: Request) {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://binrasoolenterprises.com';
     const trackingUrl = `${siteUrl}/track-order?id=${newOrder.orderId}`;
 
-    return NextResponse.json({
-      success: true,
-      message: `Production Order ${newOrder.orderId} created successfully!`,
-      order: newOrder,
-      trackingUrl
-    }, { status: 201 });
+    return NextResponse.json(
+      {
+        success: true,
+        message: `Production Order ${newOrder.orderId} created successfully!`,
+        order: newOrder,
+        trackingUrl,
+      },
+      { status: 201 }
+    );
   } catch (err: any) {
+    console.error('API /api/orders POST error:', err);
     return NextResponse.json({ error: err.message || 'Failed to create order' }, { status: 500 });
   }
 }
 
-// PATCH /api/orders -> Advance or update order stage
+// PATCH /api/orders -> Advance or update order stage (Admin required)
 export async function PATCH(request: Request) {
   try {
-  const authErr = await requireAdminAuth();
-  if (authErr) return authErr;
+    const authErr = await requireAdminAuth();
+    if (authErr) return authErr;
+
     const body = await request.json();
     const { orderId, stage } = body;
     if (!orderId || !stage) {
       return NextResponse.json({ error: 'orderId and stage are required' }, { status: 400 });
     }
-    const updated = updateProductionOrderStage(orderId, stage);
+
+    const updated = await updateProductionOrderStage(orderId, stage);
     if (!updated) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
     }
+
     return NextResponse.json({ success: true, order: updated });
   } catch (err: any) {
+    console.error('API /api/orders PATCH error:', err);
     return NextResponse.json({ error: err.message || 'Failed to update order' }, { status: 500 });
+  }
+}
+
+// DELETE /api/orders?id=... -> Delete a production order (Admin required)
+export async function DELETE(request: Request) {
+  try {
+    const authErr = await requireAdminAuth();
+    if (authErr) return authErr;
+
+    const { searchParams } = new URL(request.url);
+    const orderId = searchParams.get('id');
+    if (!orderId) {
+      return NextResponse.json({ error: 'Order id parameter is required.' }, { status: 400 });
+    }
+
+    const deleted = await deleteProductionOrder(orderId);
+    if (!deleted) {
+      return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true, message: 'Production order deleted.' });
+  } catch (err: any) {
+    console.error('API /api/orders DELETE error:', err);
+    return NextResponse.json({ error: err.message || 'Failed to delete order' }, { status: 500 });
   }
 }

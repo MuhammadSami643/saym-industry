@@ -1,75 +1,69 @@
-import fs from 'fs';
-import path from 'path';
-import { supabase, isSupabaseConfigured } from './supabase';
-import {
-  FaqItem,
-  PageFaqConfig,
-  PAGE_CONFIGS,
-  INITIAL_FAQS_DATA,
-} from './faqs';
+import { getSupabaseAdmin } from './supabase';
+import { type FaqItem, type PageFaqConfig, PAGE_CONFIGS } from './faqs';
 
 export type { FaqItem, PageFaqConfig };
-export { PAGE_CONFIGS, INITIAL_FAQS_DATA };
+export { PAGE_CONFIGS };
 
-const DATA_DIR = path.join(process.cwd(), 'data');
-const FAQS_FILE = path.join(DATA_DIR, 'faqs.json');
+const FAQS_ROW_ID = 'global_faqs';
 
-export function ensureFaqsFileExists(): void {
-  try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+export async function getAllPagesFaqs(): Promise<Record<string, FaqItem[]>> {
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('faqs')
+    .select('data')
+    .eq('id', FAQS_ROW_ID)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`[FaqsStore] Failed to fetch FAQs from Supabase: ${error.message}`);
+  }
+
+  const stored = (data?.data && typeof data.data === 'object' ? data.data : {}) as Record<string, FaqItem[]>;
+  const result: Record<string, FaqItem[]> = { ...stored };
+
+  PAGE_CONFIGS.forEach((p) => {
+    if (!Array.isArray(result[p.key])) {
+      result[p.key] = [];
     }
-    if (!fs.existsSync(FAQS_FILE)) {
-      fs.writeFileSync(FAQS_FILE, JSON.stringify(INITIAL_FAQS_DATA, null, 2), 'utf-8');
-    }
-  } catch (err) {
-    console.error('[FaqsStore] Error ensuring faqs file exists:', err);
-  }
+  });
+
+  return result;
 }
 
-export function getAllPagesFaqs(): Record<string, FaqItem[]> {
-  ensureFaqsFileExists();
-  try {
-    const raw = fs.readFileSync(FAQS_FILE, 'utf-8');
-    const data = JSON.parse(raw || '{}');
-    PAGE_CONFIGS.forEach((p) => {
-      if (!data[p.key]) {
-        data[p.key] = INITIAL_FAQS_DATA[p.key] || [];
-      }
-    });
-    return data;
-  } catch (err) {
-    console.error('[FaqsStore] Error reading faqs.json:', err);
-    return INITIAL_FAQS_DATA;
-  }
+export async function getFaqsByPage(pageKey: string): Promise<FaqItem[]> {
+  const all = await getAllPagesFaqs();
+  return Array.isArray(all[pageKey]) ? all[pageKey] : [];
 }
 
-export function getFaqsByPage(pageKey: string): FaqItem[] {
-  const all = getAllPagesFaqs();
-  if (all[pageKey]) {
-    return all[pageKey];
-  }
-  return INITIAL_FAQS_DATA[pageKey] || [];
-}
-
-export function saveFaqsForPage(pageKey: string, items: FaqItem[]): FaqItem[] {
-  ensureFaqsFileExists();
-  const all = getAllPagesFaqs();
-  const sanitized = items
+export async function saveFaqsForPage(pageKey: string, items: FaqItem[]): Promise<FaqItem[]> {
+  const all = await getAllPagesFaqs();
+  const sanitized: FaqItem[] = items
     .map((item, idx) => ({
-      id: item.id || `${pageKey}-${Date.now()}-${idx + 1}`,
+      id: item.id?.trim() || `${pageKey}-${Date.now()}-${idx + 1}`,
       question: (item.question || '').trim(),
       answer: (item.answer || '').trim(),
     }))
     .filter((i) => i.question.length > 0 && i.answer.length > 0);
 
   all[pageKey] = sanitized;
-
-  fs.writeFileSync(FAQS_FILE, JSON.stringify(all, null, 2), 'utf-8');
+  await saveAllFaqs(all);
   return sanitized;
 }
 
-export function saveAllFaqs(data: Record<string, FaqItem[]>): void {
-  ensureFaqsFileExists();
-  fs.writeFileSync(FAQS_FILE, JSON.stringify(data, null, 2), 'utf-8');
+export async function saveAllFaqs(data: Record<string, FaqItem[]>): Promise<void> {
+  const db = getSupabaseAdmin();
+  const { error } = await db
+    .from('faqs')
+    .upsert(
+      {
+        id: FAQS_ROW_ID,
+        data,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'id' }
+    );
+
+  if (error) {
+    throw new Error(`[FaqsStore] Failed to save FAQs to Supabase: ${error.message}`);
+  }
 }

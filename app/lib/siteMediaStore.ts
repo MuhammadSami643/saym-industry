@@ -1,6 +1,4 @@
-import { readFile, writeFile } from 'fs/promises';
-import path from 'path';
-import { supabase, isSupabaseConfigured } from './supabase';
+import { getSupabaseAdmin } from './supabase';
 
 export interface HeroSlide {
   id: string;
@@ -240,61 +238,58 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
   }
 };
 
-const DATA_FILE = path.join(process.cwd(), 'data', 'site_media.json');
+const MEDIA_ROW_ID = 'global_media';
 
 export async function getSiteMedia(): Promise<SiteMediaData> {
-  if (isSupabaseConfigured) {
-    try {
-      const { data, error } = await supabase
-        .from('site_media')
-        .select('data')
-        .eq('id', 'global_media')
-        .maybeSingle();
-      if (!error && data?.data) {
-        const parsed = data.data;
-        return {
-          hero_slides: Array.isArray(parsed.hero_slides) && parsed.hero_slides.length > 0 ? parsed.hero_slides : DEFAULT_SITE_MEDIA.hero_slides,
-          category_cards: Array.isArray(parsed.category_cards) && parsed.category_cards.length > 0 ? parsed.category_cards : DEFAULT_SITE_MEDIA.category_cards,
-          featured_products: Array.isArray(parsed.featured_products) && parsed.featured_products.length > 0 ? parsed.featured_products : DEFAULT_SITE_MEDIA.featured_products,
-          featured_product: parsed.featured_product || DEFAULT_SITE_MEDIA.featured_product,
-        };
-      }
-    } catch (err) {
-      console.warn('[SiteMediaStore] Supabase read failed, falling back to JSON', err);
-    }
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('site_media')
+    .select('data')
+    .eq('id', MEDIA_ROW_ID)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`[SiteMediaStore] Failed to fetch site media from Supabase: ${error.message}`);
   }
-  try {
-    const raw = await readFile(DATA_FILE, 'utf-8');
-    const parsed = JSON.parse(raw);
-    return {
-      hero_slides: Array.isArray(parsed.hero_slides) && parsed.hero_slides.length > 0 ? parsed.hero_slides : DEFAULT_SITE_MEDIA.hero_slides,
-      category_cards: Array.isArray(parsed.category_cards) && parsed.category_cards.length > 0 ? parsed.category_cards : DEFAULT_SITE_MEDIA.category_cards,
-      featured_products: Array.isArray(parsed.featured_products) && parsed.featured_products.length > 0 ? parsed.featured_products : DEFAULT_SITE_MEDIA.featured_products,
-      featured_product: parsed.featured_product || DEFAULT_SITE_MEDIA.featured_product,
-    };
-  } catch (err) {
-    console.warn('[SiteMediaStore] Could not read site_media.json, using default media', err);
-    return DEFAULT_SITE_MEDIA;
+
+  if (!data?.data || typeof data.data !== 'object') {
+    throw new Error('[SiteMediaStore] Missing global_media record in Supabase site_media table.');
   }
+
+  const parsed = data.data as Partial<SiteMediaData>;
+  return {
+    hero_slides: Array.isArray(parsed.hero_slides) ? parsed.hero_slides : [],
+    category_cards: Array.isArray(parsed.category_cards) ? parsed.category_cards : [],
+    featured_products: Array.isArray(parsed.featured_products) ? parsed.featured_products : [],
+    featured_product: parsed.featured_product || {
+      id: '',
+      title: '',
+      tag: '',
+      description: '',
+      image_url: '',
+      link: '',
+    },
+  };
 }
 
-export async function saveSiteMedia(media: SiteMediaData): Promise<boolean> {
-  let dbSaved = false;
-  if (isSupabaseConfigured) {
-    try {
-      const { error } = await supabase
-        .from('site_media')
-        .upsert({ id: 'global_media', data: media, updated_at: new Date().toISOString() }, { onConflict: 'id' });
-      if (!error) dbSaved = true;
-    } catch (err) {
-      console.error('[SiteMediaStore] Error saving to Supabase:', err);
-    }
+export async function saveSiteMedia(media: SiteMediaData): Promise<SiteMediaData> {
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('site_media')
+    .upsert(
+      {
+        id: MEDIA_ROW_ID,
+        data: media,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'id' }
+    )
+    .select('data')
+    .single();
+
+  if (error || !data?.data) {
+    throw new Error(`[SiteMediaStore] Failed to save site media to Supabase: ${error?.message || 'No row returned'}`);
   }
-  try {
-    await writeFile(DATA_FILE, JSON.stringify(media, null, 2), 'utf-8');
-    return true;
-  } catch (err) {
-    console.error('[SiteMediaStore] Error saving site_media.json', err);
-    return dbSaved;
-  }
+
+  return data.data as SiteMediaData;
 }

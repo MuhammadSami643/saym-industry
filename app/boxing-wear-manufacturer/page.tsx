@@ -1,5 +1,7 @@
 import FaqSection from '../components/FaqSection';
-import { BOXING_WEAR_FAQS } from '../lib/faqs';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
@@ -148,7 +150,8 @@ const RELATED_SERVICES = [
   { name: "Full Product Catalog", href: "/product-catalog" },
 ];
 
-export default function BoxingWearManufacturerPage() {
+export default async function BoxingWearManufacturerPage() {
+  const faqs = await getFaqsByPage('boxing-wear');
   return (
     <div className="boxing-wear-page">
       {/* Section 1: Hero (Matching Private Label Theme) */}
@@ -301,7 +304,7 @@ export default function BoxingWearManufacturerPage() {
       <FaqSection
         title="Boxing Wear & Fight Gear FAQs"
         categoryBadge="Combat Gear"
-        items={BOXING_WEAR_FAQS}
+        items={faqs}
       />
     </div>
   );

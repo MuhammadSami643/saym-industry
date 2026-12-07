@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { ArrowRightIcon } from '../components/AdminIcons';
 import FaqSection from '../components/FaqSection';
-import { TRACKSUITS_FAQS } from '../lib/faqs';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
@@ -119,7 +121,8 @@ const RELATED_SERVICES = [
   { name: "Full Product Catalog", href: "/product-catalog" },
 ];
 
-export default function TracksuitsManufacturerPage() {
+export default async function TracksuitsManufacturerPage() {
+  const faqs = await getFaqsByPage('tracksuits');
   return (
     <div className="tracksuits-page">
       {/* Hero Banner */}
@@ -264,7 +267,7 @@ export default function TracksuitsManufacturerPage() {
       <FaqSection
         title="Custom Tracksuits & Warmups FAQs"
         categoryBadge="Tracksuits"
-        items={TRACKSUITS_FAQS}
+        items={faqs}
       />
     </div>
   );

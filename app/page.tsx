@@ -5,6 +5,7 @@ import FaqSection from './components/FaqSection';
 import { ArrowRightIcon } from './components/AdminIcons';
 import { getSiteMedia } from './lib/siteMediaStore';
 import { getPublishedBlogs } from './lib/blogsStore';
+import { getFaqsByPage } from './lib/faqsStore';
 import { PRODUCTION_TIMELINES } from './lib/productionConfig';
 
 export const metadata: Metadata = {
@@ -25,11 +26,14 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function Home() {
-  const siteMedia = await getSiteMedia();
-  const publishedBlogs = await getPublishedBlogs();
+  const [siteMedia, publishedBlogs, homeFaqs] = await Promise.all([
+    getSiteMedia(),
+    getPublishedBlogs(),
+    getFaqsByPage('home'),
+  ]);
   const latestTwo = publishedBlogs.slice(0, 2);
   const topThree = publishedBlogs.slice(2, 5);
   const displayBlogs = [...topThree, ...latestTwo].slice(0, 5);
@@ -518,7 +522,7 @@ export default async function Home() {
     </section>
 
       {/* 16. Interactive Accordion FAQ Section */}
-      <FaqSection />
+      <FaqSection items={homeFaqs} />
     </div>
   );
 }

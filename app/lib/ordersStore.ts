@@ -1,6 +1,4 @@
-import fs from 'fs';
-import path from 'path';
-import { supabase, isSupabaseConfigured } from './supabase';
+import { getSupabaseAdmin } from './supabase';
 
 export interface OrderMilestone {
   stage: string;
@@ -24,49 +22,59 @@ export interface OrderRecord {
   estimatedRemainingTime: string;
   carrier: string;
   trackingNumber: string;
-  overallStatus: 'Tech Pack' | 'Cutting' | 'Stitching & Branding' | 'Quality Control' | 'Steam Pressing' | 'Packaging' | 'Dispatched';
+  overallStatus:
+    | 'Tech Pack'
+    | 'Cutting'
+    | 'Stitching & Branding'
+    | 'Quality Control'
+    | 'Steam Pressing'
+    | 'Packaging'
+    | 'Dispatched';
   milestones: OrderMilestone[];
   createdAt?: string;
   inquiryId?: string;
 }
 
-const DATA_DIR = path.join(process.cwd(), 'data');
-const ORDERS_FILE = path.join(DATA_DIR, 'production_orders.json');
+export async function getAllProductionOrders(): Promise<Record<string, OrderRecord>> {
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('production_orders')
+    .select('id, data, updated_at')
+    .order('updated_at', { ascending: false });
 
-export const DEFAULT_PRODUCTION_ORDERS: Record<string, OrderRecord> = {};
-
-function ensureOrdersFileExists() {
-  try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(ORDERS_FILE)) {
-      fs.writeFileSync(ORDERS_FILE, JSON.stringify(DEFAULT_PRODUCTION_ORDERS, null, 2), 'utf-8');
-    }
-  } catch (err) {
-    console.error('[OrdersStore] Error ensuring file exists:', err);
+  if (error) {
+    throw new Error(`[OrdersStore] Failed to fetch production orders from Supabase: ${error.message}`);
   }
+
+  const recordMap: Record<string, OrderRecord> = {};
+  (data || []).forEach((row: any) => {
+    if (row?.id && row?.data) {
+      recordMap[row.id] = row.data as OrderRecord;
+    }
+  });
+
+  return recordMap;
 }
 
-export function getAllProductionOrders(): Record<string, OrderRecord> {
-  ensureOrdersFileExists();
-  try {
-    const raw = fs.readFileSync(ORDERS_FILE, 'utf-8');
-    const stored = JSON.parse(raw || '{}');
-    return { ...DEFAULT_PRODUCTION_ORDERS, ...stored };
-  } catch (err) {
-    console.error('[OrdersStore] Error reading production_orders.json:', err);
-    return DEFAULT_PRODUCTION_ORDERS;
-  }
-}
-
-export function getProductionOrderById(orderId: string): OrderRecord | null {
-  const all = getAllProductionOrders();
+export async function getProductionOrderById(orderId: string): Promise<OrderRecord | null> {
   const normalizedId = orderId.trim().toUpperCase();
-  return all[normalizedId] || null;
+  if (!normalizedId) return null;
+
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('production_orders')
+    .select('data')
+    .eq('id', normalizedId)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`[OrdersStore] Failed to fetch order "${normalizedId}": ${error.message}`);
+  }
+
+  return data?.data ? (data.data as OrderRecord) : null;
 }
 
-export function createProductionOrderFromInquiry(payload: {
+export async function createProductionOrderFromInquiry(payload: {
   inquiryId?: string;
   clientName: string;
   brand: string;
@@ -76,9 +84,7 @@ export function createProductionOrderFromInquiry(payload: {
   fabricSpec?: string;
   targetDays?: number;
   carrier?: string;
-}): OrderRecord {
-  ensureOrdersFileExists();
-
+}): Promise<OrderRecord> {
   const year = new Date().getFullYear();
   const randomSuffix = Math.floor(1000 + Math.random() * 9000);
   const orderId = `BRE-${year}-${randomSuffix}`;
@@ -86,10 +92,14 @@ export function createProductionOrderFromInquiry(payload: {
   const dispatchDate = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',
-    year: 'numeric'
+    year: 'numeric',
   });
 
-  const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const today = new Date().toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
 
   const record: OrderRecord = {
     orderId,
@@ -114,7 +124,7 @@ export function createProductionOrderFromInquiry(payload: {
         completed: false,
         active: true,
         date: `In Progress (${today})`,
-        estimatedDuration: '2-3 Business Days'
+        estimatedDuration: '2-3 Business Days',
       },
       {
         stage: '02',
@@ -123,7 +133,7 @@ export function createProductionOrderFromInquiry(payload: {
         completed: false,
         active: false,
         date: 'Scheduled',
-        estimatedDuration: '3-4 Business Days'
+        estimatedDuration: '3-4 Business Days',
       },
       {
         stage: '03',
@@ -132,7 +142,7 @@ export function createProductionOrderFromInquiry(payload: {
         completed: false,
         active: false,
         date: 'Scheduled',
-        estimatedDuration: '5-7 Business Days'
+        estimatedDuration: '5-7 Business Days',
       },
       {
         stage: '04',
@@ -141,7 +151,7 @@ export function createProductionOrderFromInquiry(payload: {
         completed: false,
         active: false,
         date: 'Scheduled',
-        estimatedDuration: '2 Business Days'
+        estimatedDuration: '2 Business Days',
       },
       {
         stage: '05',
@@ -150,7 +160,7 @@ export function createProductionOrderFromInquiry(payload: {
         completed: false,
         active: false,
         date: 'Scheduled',
-        estimatedDuration: '24-48 Hours'
+        estimatedDuration: '24-48 Hours',
       },
       {
         stage: '06',
@@ -159,7 +169,7 @@ export function createProductionOrderFromInquiry(payload: {
         completed: false,
         active: false,
         date: 'Scheduled',
-        estimatedDuration: '24 Hours'
+        estimatedDuration: '24 Hours',
       },
       {
         stage: '07',
@@ -168,37 +178,35 @@ export function createProductionOrderFromInquiry(payload: {
         completed: false,
         active: false,
         date: `Est. ${dispatchDate}`,
-        estimatedDuration: '1-2 Days'
-      }
-    ]
+        estimatedDuration: '1-2 Days',
+      },
+    ],
   };
 
-  try {
-    let existing: Record<string, OrderRecord> = {};
-    try {
-      const raw = fs.readFileSync(ORDERS_FILE, 'utf-8');
-      existing = JSON.parse(raw || '{}');
-    } catch {
-      existing = {};
-    }
+  const db = getSupabaseAdmin();
+  const { error } = await db
+    .from('production_orders')
+    .insert([
+      {
+        id: orderId,
+        data: record,
+        updated_at: new Date().toISOString(),
+      },
+    ]);
 
-    existing[orderId] = record;
-    fs.writeFileSync(ORDERS_FILE, JSON.stringify(existing, null, 2), 'utf-8');
-  } catch (fsErr) {
-    console.error('[OrdersStore] Error saving production order:', fsErr);
+  if (error) {
+    throw new Error(`[OrdersStore] Failed to create production order in Supabase: ${error.message}`);
   }
 
   return record;
 }
 
-export function updateProductionOrderStage(
+export async function updateProductionOrderStage(
   orderId: string,
   newStage: OrderRecord['overallStatus']
-): OrderRecord | null {
-  ensureOrdersFileExists();
-  const all = getAllProductionOrders();
+): Promise<OrderRecord | null> {
   const normalizedId = orderId.trim().toUpperCase();
-  const order = all[normalizedId];
+  const order = await getProductionOrderById(normalizedId);
   if (!order) return null;
 
   order.overallStatus = newStage;
@@ -209,9 +217,12 @@ export function updateProductionOrderStage(
     'Quality Control',
     'Steam Pressing',
     'Packaging',
-    'Dispatched'
+    'Dispatched',
   ];
   const stageIndex = STAGES_LIST.indexOf(newStage);
+  if (stageIndex === -1) {
+    throw new Error(`[OrdersStore] Invalid stage "${newStage}"`);
+  }
 
   const todayStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
@@ -243,12 +254,34 @@ export function updateProductionOrderStage(
     }
   }
 
-  all[normalizedId] = order;
-  try {
-    fs.writeFileSync(ORDERS_FILE, JSON.stringify(all, null, 2), 'utf-8');
-  } catch (fsErr) {
-    console.error('[OrdersStore] Error updating order stage:', fsErr);
+  const db = getSupabaseAdmin();
+  const { error } = await db
+    .from('production_orders')
+    .update({
+      data: order,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', normalizedId);
+
+  if (error) {
+    throw new Error(`[OrdersStore] Failed to update production order "${normalizedId}": ${error.message}`);
   }
 
   return order;
+}
+
+export async function deleteProductionOrder(orderId: string): Promise<boolean> {
+  const normalizedId = orderId.trim().toUpperCase();
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('production_orders')
+    .delete()
+    .eq('id', normalizedId)
+    .select('id');
+
+  if (error) {
+    throw new Error(`[OrdersStore] Failed to delete production order "${normalizedId}": ${error.message}`);
+  }
+
+  return Boolean(data && data.length > 0);
 }

@@ -3,6 +3,8 @@ import path from 'path';
 import type { MetadataRoute } from 'next';
 import { getPublishedBlogs } from './lib/blogsStore';
 
+export const dynamic = 'force-dynamic';
+
 function getFileMtime(relPath: string): Date | undefined {
   try {
     const full = path.join(process.cwd(), relPath);

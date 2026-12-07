@@ -3,7 +3,7 @@
 import { useState, useTransition, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PageFaqConfig, FaqItem, PAGE_CONFIGS, INITIAL_FAQS_DATA } from '@/app/lib/faqs';
+import { PageFaqConfig, FaqItem, PAGE_CONFIGS } from '@/app/lib/faqs';
 import { ExternalLinkIcon, PlusIcon, ChevronDownIcon, ChevronUpIcon, EditIcon, TrashIcon } from '@/app/components/AdminIcons';
 
 interface FaqsManagerClientProps {
@@ -16,7 +16,8 @@ export default function FaqsManagerClient({
   initialFaqs,
 }: FaqsManagerClientProps) {
   const [pages] = useState<PageFaqConfig[]>(initialPages && initialPages.length > 0 ? initialPages : PAGE_CONFIGS);
-  const [faqsByPage, setFaqsByPage] = useState<Record<string, FaqItem[]>>(initialFaqs || INITIAL_FAQS_DATA);
+  const [faqsByPage, setFaqsByPage] = useState<Record<string, FaqItem[]>>(initialFaqs || {});
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; question: string } | null>(null);
   const [selectedPageKey, setSelectedPageKey] = useState<string>(initialPages?.[0]?.key || 'home');
   const [searchQuery, setSearchQuery] = useState('');
   const [isPending, startTransition] = useTransition();
@@ -119,6 +120,10 @@ export default function FaqsManagerClient({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ pageKey, items: newItems }),
       });
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        throw new Error('Session expired. Redirecting to login.');
+      }
       const data = await res.json();
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Failed to update FAQs on server');
@@ -177,12 +182,16 @@ export default function FaqsManagerClient({
     });
   };
 
-  // Delete FAQ
-  const handleDeleteFaq = async (id: string | undefined, question: string) => {
+  // Delete FAQ (opens custom confirmation modal)
+  const handleDeleteFaq = (id: string | undefined, question: string) => {
     if (!id) return;
-    if (!window.confirm(`Are you sure you want to delete this FAQ?\n\n"${question}"`)) {
-      return;
-    }
+    setDeleteTarget({ id, question });
+  };
+
+  const confirmDeleteFaq = () => {
+    if (!deleteTarget) return;
+    const { id } = deleteTarget;
+    setDeleteTarget(null);
 
     startTransition(async () => {
       try {
@@ -193,8 +202,8 @@ export default function FaqsManagerClient({
           [selectedPageKey]: saved,
         }));
         showToast('FAQ deleted successfully.');
-      } catch (err) {
-        // Handled
+      } catch {
+        // Handled in persistFaqs
       }
     });
   };
@@ -947,6 +956,75 @@ export default function FaqsManagerClient({
           </div>
         )}
       </AnimatePresence>
+
+      {/* Custom Delete Confirmation Modal */}
+      {deleteTarget && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.78)',
+            backdropFilter: 'blur(6px)',
+            display: 'grid',
+            placeItems: 'center',
+            zIndex: 99999,
+            padding: '20px',
+          }}
+        >
+          <div
+            style={{
+              background: '#11171a',
+              borderRadius: '16px',
+              border: '1px solid rgba(248, 113, 113, 0.35)',
+              maxWidth: '460px',
+              width: '100%',
+              padding: '24px',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.85)',
+            }}
+          >
+            <h3 style={{ margin: '0 0 8px', fontSize: '17px', fontWeight: 800, color: '#ffffff' }}>
+              Delete FAQ Item?
+            </h3>
+            <p style={{ margin: '0 0 18px', fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
+              &ldquo;{deleteTarget.question}&rdquo; will be removed permanently from Supabase and the live website.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                style={{
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  color: '#cbd5e1',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDeleteFaq}
+                style={{
+                  padding: '8px 18px',
+                  borderRadius: '8px',
+                  background: '#ef4444',
+                  border: 'none',
+                  color: '#ffffff',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Delete FAQ
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

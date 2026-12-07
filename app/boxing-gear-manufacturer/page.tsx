@@ -1,5 +1,7 @@
 import FaqSection from '../components/FaqSection';
-import { BOXING_GEAR_BULK_FAQS } from '../lib/faqs';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 import Link from 'next/link';
 import { ArrowRightIcon } from '../components/AdminIcons';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
@@ -143,7 +145,8 @@ const RELATED_SERVICES = [
   { name: "Full Product Catalog", href: "/product-catalog" },
 ];
 
-export default function BoxingGearPage() {
+export default async function BoxingGearPage() {
+  const faqs = await getFaqsByPage('boxing-gear');
   return (
     <div className="boxing-gear-page">
       {/* Hero Banner */}
@@ -288,7 +291,7 @@ export default function BoxingGearPage() {
       <FaqSection
         title="Boxing Gloves & Fight Equipment Wholesale FAQs"
         categoryBadge="Combat Equipment"
-        items={BOXING_GEAR_BULK_FAQS}
+        items={faqs}
       />
     </div>
   );

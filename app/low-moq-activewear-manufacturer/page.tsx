@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import FaqSection from '../components/FaqSection';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Low MOQ Activewear Manufacturer (50 Pcs)',
@@ -38,26 +41,8 @@ const MOQ_BENEFITS = [
   },
 ];
 
-const MOQ_FAQS = [
-  {
-    question: 'What is your exact Minimum Order Quantity (MOQ) for activewear?',
-    answer: 'Our standard opening MOQ is 50 pieces per style/colorway, which can be split across your chosen size curve (XS to 2XL).',
-  },
-  {
-    question: 'Can I order a physical sample before committing to 50 pieces?',
-    answer: 'Yes. We manufacture custom proto samples in 7 to 10 business days and ship worldwide via DHL Express (4–6 days) so you can verify fit and fabric first.',
-  },
-  {
-    question: 'Are custom logos, labels and packaging available at 50 pieces?',
-    answer: 'Yes. Screen printing, silicone heat transfers, 3D puff print, embroidery, custom neck labels and branded polybags are all available starting at 50 pieces.',
-  },
-  {
-    question: 'Do custom mill-dyed fabrics or custom metal hardware have higher MOQs?',
-    answer: 'Stocked mill colors and standard trims start at 50 pieces. Custom Pantone fabric dyeing or custom-molded metal hardware may carry supplier minimums, which we confirm upfront.',
-  },
-];
-
-export default function LowMoqActivewearPage() {
+export default async function LowMoqActivewearPage() {
+  const faqs = await getFaqsByPage('low-moq');
   return (
     <div className="low-moq-page">
       {/* Hero */}
@@ -133,7 +118,7 @@ export default function LowMoqActivewearPage() {
       <FaqSection
         title="Low MOQ Manufacturing FAQs"
         subtitle="Answers on 50-piece minimums, size splits, custom branding and sample lead times."
-        items={MOQ_FAQS}
+        items={faqs}
         categoryBadge="Low MOQ Program"
       />
     </div>

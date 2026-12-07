@@ -40,12 +40,16 @@ export function MonthlyExportChart() {
           const ords = Object.values(data.orders) as any[];
           const monthsMap: Record<number, { volume: number; revenue: number; samples: number }> = {};
           ords.forEach(o => {
-            const d = new Date(o.startDate || o.date || Date.now());
+            const d = new Date(o.createdAt || o.startDate || o.date || Date.now());
             const m = d.getMonth();
             if (!monthsMap[m]) monthsMap[m] = { volume: 0, revenue: 0, samples: 0 };
-            monthsMap[m].volume += (o.quantity || 0) / 1000;
-            monthsMap[m].revenue += (o.totalValue || (o.quantity ? o.quantity * 25 : 0)) / 1000;
-            if (o.type === 'Sample Prototype' || (o.stage || '').includes('sample')) {
+            const parsedQty = typeof o.quantity === 'number'
+              ? o.quantity
+              : parseInt(String(o.quantity || '').replace(/[^0-9]/g, ''), 10) || 100;
+            const stageStr = (o.overallStatus || o.stage || o.currentStage || '').toLowerCase();
+            monthsMap[m].volume += parsedQty / 1000;
+            monthsMap[m].revenue += (o.totalValue || parsedQty * 25) / 1000;
+            if (o.type === 'Sample Prototype' || stageStr.includes('sample') || stageStr.includes('tech pack')) {
               monthsMap[m].samples++;
             }
           });
@@ -552,7 +556,7 @@ export function B2BConversionFunnel() {
         if (d && d.orders) {
           const ords = Object.values(d.orders) as any[];
           setOrdersCount(ords.length);
-          setDispatchedCount(ords.filter(o => (o.stage || '').toLowerCase().includes('dispatch')).length);
+          setDispatchedCount(ords.filter(o => (o.overallStatus || o.stage || o.currentStage || '').toLowerCase().includes('dispatch')).length);
         }
       })
       .catch(() => {});
@@ -630,9 +634,12 @@ export function FactoryCapacityGauges() {
       .then(d => {
         if (d && d.orders && Object.keys(d.orders).length > 0) {
           const ords = Object.values(d.orders) as any[];
-          const hasCutting = ords.some(o => (o.stage || '').includes('Cutting'));
-          const hasStitching = ords.some(o => (o.stage || '').includes('Stitching'));
-          const hasPacking = ords.some(o => (o.stage || '').includes('Pack') || (o.stage || '').includes('Quality'));
+          const hasCutting = ords.some(o => (o.overallStatus || o.stage || '').includes('Cutting'));
+          const hasStitching = ords.some(o => (o.overallStatus || o.stage || '').includes('Stitching'));
+          const hasPacking = ords.some(o => {
+            const st = o.overallStatus || o.stage || '';
+            return st.includes('Pack') || st.includes('Quality') || st.includes('Pressing');
+          });
           setShopMetrics([
             { name: 'Fabric Cutting & Laser CAD', pct: hasCutting ? 85 : 30, target: hasCutting ? 'Active Cutting Floor' : 'Ready for Cut', color: '#38bdf8' },
             { name: '4-Needle Flatlock Stitching', pct: hasStitching ? 90 : 35, target: hasStitching ? 'Active Stitching Lines' : 'Ready for Stitch', color: '#00e599' },

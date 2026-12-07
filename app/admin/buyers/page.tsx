@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import AnimatedCounter from '../../components/AnimatedCounter';
-import { WhatsAppIcon, PlusIcon, SearchIcon } from '../../components/AdminIcons';
+import { WhatsAppIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon } from '../../components/AdminIcons';
 
 interface BuyerRecord {
   id: string;
@@ -20,13 +20,45 @@ interface BuyerRecord {
   notes: string;
 }
 
-const INITIAL_BUYERS: BuyerRecord[] = [];
-
 export default function BuyerCrmPage() {
-  const [buyers, setBuyers] = useState<BuyerRecord[]>(INITIAL_BUYERS);
+  const [buyers, setBuyers] = useState<BuyerRecord[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [toast, setToast] = useState<{ msg: string; type: 'success' | 'error' } | null>(null);
+  const [editingBuyer, setEditingBuyer] = useState<BuyerRecord | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<BuyerRecord | null>(null);
   const [search, setSearch] = useState('');
   const [filterTier, setFilterTier] = useState<string>('all');
   const [showAddModal, setShowAddModal] = useState(false);
+
+  const showToast = (msg: string, type: 'success' | 'error' = 'success') => {
+    setToast({ msg, type });
+    setTimeout(() => {
+      setToast(prev => (prev?.msg === msg ? null : prev));
+    }, 4500);
+  };
+
+  useEffect(() => {
+    fetch('/api/buyers')
+      .then(res => {
+        if (res.status === 401) {
+          window.location.href = '/admin/login';
+          return null;
+        }
+        return res.json();
+      })
+      .then(json => {
+        if (json && json.success && Array.isArray(json.data)) {
+          setBuyers(json.data);
+        } else if (json && json.error) {
+          showToast(json.error, 'error');
+        }
+      })
+      .catch(err => {
+        showToast(err?.message || 'Failed to load buyers from database', 'error');
+      })
+      .finally(() => setLoading(false));
+  }, []);
 
   const [newBuyer, setNewBuyer] = useState({
     name: '',
@@ -55,37 +87,114 @@ export default function BuyerCrmPage() {
     return sum + num;
   }, 0);
 
-  const handleAddBuyer = (e: React.FormEvent) => {
+  const handleAddBuyer = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newBuyer.name || !newBuyer.company) return;
+    if (!newBuyer.name.trim() || !newBuyer.company.trim()) return;
+    setSaving(true);
 
-    const created: BuyerRecord = {
-      id: `BRE-B0${buyers.length + 1}`,
-      name: newBuyer.name,
-      company: newBuyer.company,
-      email: newBuyer.email || 'N/A',
-      phone: newBuyer.phone || 'N/A',
-      country: newBuyer.country,
-      tier: newBuyer.tier,
-      rfqCount: 1,
-      estVolume: '$12,000 USD',
-      category: newBuyer.category,
-      lastContact: 'Just now',
-      notes: newBuyer.notes || 'Newly added buyer profile.'
-    };
+    try {
+      const res = await fetch('/api/buyers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: newBuyer.name,
+          company: newBuyer.company,
+          email: newBuyer.email,
+          phone: newBuyer.phone,
+          country: newBuyer.country,
+          tier: newBuyer.tier,
+          category: newBuyer.category,
+          notes: newBuyer.notes || 'Newly added buyer profile.',
+        }),
+      });
 
-    setBuyers([created, ...buyers]);
-    setShowAddModal(false);
-    setNewBuyer({
-      name: '',
-      company: '',
-      email: '',
-      phone: '',
-      country: 'United States',
-      tier: 'Wholesale Buyer',
-      category: 'Streetwear & Hoodies',
-      notes: ''
-    });
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
+
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        showToast(json.error || 'Failed to save buyer profile to Supabase', 'error');
+        return;
+      }
+
+      if (json.data) {
+        setBuyers(prev => [json.data, ...prev]);
+      }
+      setShowAddModal(false);
+      setNewBuyer({
+        name: '',
+        company: '',
+        email: '',
+        phone: '',
+        country: 'United States',
+        tier: 'Wholesale Buyer',
+        category: 'Streetwear & Hoodies',
+        notes: ''
+      });
+      showToast('Buyer profile saved to Supabase CRM!');
+    } catch (err: any) {
+      showToast(err?.message || 'Error saving buyer profile', 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleSaveEditBuyer = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingBuyer) return;
+    setSaving(true);
+
+    try {
+      const res = await fetch(`/api/buyers/${editingBuyer.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editingBuyer),
+      });
+
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
+
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        showToast(json.error || 'Failed to update buyer profile', 'error');
+        return;
+      }
+
+      setBuyers(prev => prev.map(b => (b.id === editingBuyer.id ? (json.data || editingBuyer) : b)));
+      setEditingBuyer(null);
+      showToast('Buyer profile updated in Supabase!');
+    } catch (err: any) {
+      showToast(err?.message || 'Error updating buyer profile', 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const confirmDeleteBuyer = async () => {
+    if (!deleteTarget) return;
+    const target = deleteTarget;
+    setDeleteTarget(null);
+
+    try {
+      const res = await fetch(`/api/buyers/${target.id}`, { method: 'DELETE' });
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) {
+        showToast(json.error || 'Failed to delete buyer profile', 'error');
+        return;
+      }
+      setBuyers(prev => prev.filter(b => b.id !== target.id));
+      showToast(`"${target.company}" deleted from Buyer CRM.`);
+    } catch (err: any) {
+      showToast(err?.message || 'Error deleting buyer profile', 'error');
+    }
   };
 
   const getTierClass = (tier: string) => {
@@ -310,7 +419,13 @@ export default function BuyerCrmPage() {
               </tr>
             </thead>
             <tbody>
-              {filtered.length === 0 ? (
+              {loading ? (
+                <tr>
+                  <td colSpan={6} style={{ textAlign: 'center', padding: '56px 20px', color: '#94a3b8' }}>
+                    Loading buyer directory from Supabase...
+                  </td>
+                </tr>
+              ) : filtered.length === 0 ? (
                 <tr>
                   <td colSpan={6} style={{ textAlign: 'center', padding: '56px 20px', color: '#94a3b8' }}>
                     <div style={{ fontSize: '15px', fontWeight: 700, color: '#f1f5f9', marginBottom: '6px' }}>No Buyer Accounts Found</div>
@@ -349,31 +464,53 @@ export default function BuyerCrmPage() {
                       <div style={{ fontSize: '11px', color: '#64748b' }}>{b.rfqCount} Batches</div>
                     </td>
                     <td style={{ padding: '14px 18px', textAlign: 'right', whiteSpace: 'nowrap' }}>
-                      <a
-                        href={`https://wa.me/${phoneClean}?text=Hello%20${encodeURIComponent(b.name)},%20this%20is%20Bin%20Rasool%20Enterprises%20following%20up%20on%20your%20production%20account.`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '6px',
-                          whiteSpace: 'nowrap',
-                          background: 'rgba(0, 229, 153, 0.12)',
-                          color: '#00e599',
-                          border: '1px solid rgba(0, 229, 153, 0.28)',
-                          padding: '7px 14px',
-                          borderRadius: '8px',
-                          fontSize: '11.5px',
-                          fontWeight: 700,
-                          textDecoration: 'none',
-                          boxShadow: '0 0 10px rgba(0, 229, 153, 0.12)',
-                          transition: 'all 0.15s ease',
-                        }}
-                      >
-                        <WhatsAppIcon size={13} />
-                        <span>WhatsApp</span>
-                      </a>
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                        {phoneClean && (
+                          <a
+                            href={`https://wa.me/${phoneClean}?text=Hello%20${encodeURIComponent(b.name)},%20this%20is%20Bin%20Rasool%20Enterprises%20following%20up%20on%20your%20production%20account.`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              gap: '6px',
+                              whiteSpace: 'nowrap',
+                              background: 'rgba(0, 229, 153, 0.12)',
+                              color: '#00e599',
+                              border: '1px solid rgba(0, 229, 153, 0.28)',
+                              padding: '7px 14px',
+                              borderRadius: '8px',
+                              fontSize: '11.5px',
+                              fontWeight: 700,
+                              textDecoration: 'none',
+                              boxShadow: '0 0 10px rgba(0, 229, 153, 0.12)',
+                              transition: 'all 0.15s ease',
+                            }}
+                          >
+                            <WhatsAppIcon size={13} />
+                            <span>WhatsApp</span>
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setEditingBuyer({ ...b })}
+                          title="Edit Buyer"
+                          aria-label="Edit Buyer"
+                          style={{ background: 'rgba(56, 189, 248, 0.12)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.28)', padding: '7px 9px', borderRadius: '8px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
+                        >
+                          <EditIcon size={13} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteTarget(b)}
+                          title="Delete Buyer"
+                          aria-label="Delete Buyer"
+                          style={{ background: 'rgba(248, 113, 113, 0.12)', color: '#f87171', border: '1px solid rgba(248, 113, 113, 0.28)', padding: '7px 9px', borderRadius: '8px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
+                        >
+                          <TrashIcon size={13} />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -516,6 +653,138 @@ export default function BuyerCrmPage() {
               </div>
             </form>
           </div>
+        </div>
+      )}
+      {/* Edit Buyer Modal */}
+      {editingBuyer && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(6px)', display: 'grid', placeItems: 'center', zIndex: 99999, padding: '20px' }}>
+          <div style={{ background: '#11171a', borderRadius: '16px', border: '1px solid rgba(56, 189, 248, 0.3)', maxWidth: '520px', width: '100%', padding: '28px', boxShadow: '0 20px 40px rgba(0,0,0,0.8)' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#ffffff', margin: '0 0 16px' }}>
+              Edit Buyer Profile
+            </h2>
+            <form onSubmit={handleSaveEditBuyer} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 700, color: '#94a3b8', marginBottom: '6px' }}>Brand / Company *</label>
+                  <input
+                    type="text"
+                    required
+                    value={editingBuyer.company}
+                    onChange={e => setEditingBuyer({ ...editingBuyer, company: e.target.value })}
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', background: '#090d0f', color: '#fff' }}
+                  />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 700, color: '#94a3b8', marginBottom: '6px' }}>Contact Person *</label>
+                  <input
+                    type="text"
+                    required
+                    value={editingBuyer.name}
+                    onChange={e => setEditingBuyer({ ...editingBuyer, name: e.target.value })}
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', background: '#090d0f', color: '#fff' }}
+                  />
+                </div>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 700, color: '#94a3b8', marginBottom: '6px' }}>Account Tier</label>
+                  <select
+                    value={editingBuyer.tier}
+                    onChange={e => setEditingBuyer({ ...editingBuyer, tier: e.target.value as BuyerRecord['tier'] })}
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', background: '#090d0f', color: '#fff' }}
+                  >
+                    <option value="VIP Partner">VIP Partner</option>
+                    <option value="Wholesale Buyer">Wholesale Buyer</option>
+                    <option value="Sampling">Sampling</option>
+                    <option value="Prospect">Prospect</option>
+                  </select>
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 700, color: '#94a3b8', marginBottom: '6px' }}>Est. Volume</label>
+                  <input
+                    type="text"
+                    value={editingBuyer.estVolume}
+                    onChange={e => setEditingBuyer({ ...editingBuyer, estVolume: e.target.value })}
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', background: '#090d0f', color: '#fff' }}
+                  />
+                </div>
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 700, color: '#94a3b8', marginBottom: '6px' }}>Notes</label>
+                <textarea
+                  rows={2}
+                  value={editingBuyer.notes}
+                  onChange={e => setEditingBuyer({ ...editingBuyer, notes: e.target.value })}
+                  style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', background: '#090d0f', color: '#fff' }}
+                />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '8px' }}>
+                <button
+                  type="button"
+                  onClick={() => setEditingBuyer(null)}
+                  style={{ padding: '8px 18px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.1)', background: 'transparent', color: '#94a3b8', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  style={{ padding: '8px 22px', borderRadius: '9999px', border: 'none', background: '#00e599', color: '#070b0d', fontWeight: 800, fontSize: '12.5px', cursor: saving ? 'wait' : 'pointer' }}
+                >
+                  {saving ? 'Saving...' : 'Save Changes'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Custom Delete Buyer Modal */}
+      {deleteTarget && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.78)', backdropFilter: 'blur(6px)', display: 'grid', placeItems: 'center', zIndex: 99999, padding: '20px' }}>
+          <div style={{ background: '#11171a', borderRadius: '16px', border: '1px solid rgba(248, 113, 113, 0.35)', maxWidth: '440px', width: '100%', padding: '24px', boxShadow: '0 20px 50px rgba(0,0,0,0.85)' }}>
+            <h3 style={{ margin: '0 0 8px', fontSize: '17px', fontWeight: 800, color: '#ffffff' }}>Delete Buyer Account?</h3>
+            <p style={{ margin: '0 0 18px', fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
+              &ldquo;{deleteTarget.company}&rdquo; ({deleteTarget.name}) will be permanently removed from Supabase CRM.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                style={{ padding: '8px 16px', borderRadius: '8px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)', color: '#cbd5e1', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDeleteBuyer}
+                style={{ padding: '8px 18px', borderRadius: '8px', background: '#ef4444', border: 'none', color: '#ffffff', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}
+              >
+                Delete Buyer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Toast Feedback */}
+      {toast && (
+        <div
+          style={{
+            position: 'fixed',
+            bottom: '24px',
+            right: '24px',
+            zIndex: 99999,
+            background: toast.type === 'error' ? 'rgba(239, 68, 68, 0.95)' : 'rgba(16, 185, 129, 0.95)',
+            color: '#ffffff',
+            padding: '12px 18px',
+            borderRadius: '10px',
+            fontSize: '13px',
+            fontWeight: 700,
+            boxShadow: '0 10px 30px rgba(0,0,0,0.45)',
+          }}
+        >
+          {toast.msg}
         </div>
       )}
     </div>

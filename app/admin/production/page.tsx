@@ -61,6 +61,14 @@ function ProductionFloorInner() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<'all' | 'bulk' | 'sample'>('all');
+  const [toast, setToast] = useState<{ msg: string; type: 'success' | 'error' } | null>(null);
+
+  const showToast = (msg: string, type: 'success' | 'error' = 'success') => {
+    setToast({ msg, type });
+    setTimeout(() => {
+      setToast(prev => (prev?.msg === msg ? null : prev));
+    }, 4500);
+  };
 
   // Sync floor from URL search param if URL changes (e.g. clicking sidebar links)
   useEffect(() => {
@@ -72,7 +80,16 @@ function ProductionFloorInner() {
   // Fetch live orders from database API
   const fetchOrders = () => {
     fetch('/api/orders')
-      .then(res => res.json())
+      .then(res => {
+        if (res.status === 401) {
+          window.location.href = '/admin/login';
+          return null;
+        }
+        if (!res.ok) {
+          throw new Error('Failed to load production orders from database');
+        }
+        return res.json();
+      })
       .then(data => {
         if (data && data.orders) {
           const rawOrders = Object.values(data.orders) as any[];
@@ -111,6 +128,7 @@ function ProductionFloorInner() {
       })
       .catch(err => {
         console.error('Error fetching orders:', err);
+        showToast(err?.message || 'Error loading production orders.', 'error');
       })
       .finally(() => {
         setLoading(false);
@@ -134,21 +152,35 @@ function ProductionFloorInner() {
     if (!current) return;
     const currentIndex = STAGES.indexOf(current.stage);
     if (currentIndex < STAGES.length - 1) {
+      const prevStage = current.stage;
+      const prevProgress = current.progress;
       const nextStage = STAGES[currentIndex + 1];
       const nextProgress = Math.round(((currentIndex + 2) / STAGES.length) * 100);
 
-      // Optimistic update
+      // Optimistic update (rolled back if DB update fails)
       setBatches(prev => prev.map(b => b.id === id ? { ...b, stage: nextStage, progress: nextProgress } : b));
 
-      // Persist to database
       try {
-        await fetch('/api/orders', {
+        const res = await fetch('/api/orders', {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ orderId: id, stage: nextStage }),
         });
-      } catch (err) {
+
+        if (res.status === 401) {
+          window.location.href = '/admin/login';
+          return;
+        }
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Failed to update stage in database');
+        }
+        showToast(`Order ${id} advanced to "${nextStage}".`, 'success');
+      } catch (err: any) {
         console.error('Failed to advance order stage:', err);
+        setBatches(prev => prev.map(b => b.id === id ? { ...b, stage: prevStage, progress: prevProgress } : b));
+        showToast(err?.message || 'Failed to update stage in database. Changes reverted.', 'error');
       }
     }
   };
@@ -256,6 +288,27 @@ function ProductionFloorInner() {
           border: 1px solid rgba(56, 189, 248, 0.25);
         }
       `}</style>
+
+      {/* Toast Feedback Banner */}
+      {toast && (
+        <div
+          style={{
+            position: 'fixed',
+            bottom: '24px',
+            right: '24px',
+            zIndex: 99999,
+            background: toast.type === 'error' ? 'rgba(239, 68, 68, 0.95)' : 'rgba(16, 185, 129, 0.95)',
+            color: '#ffffff',
+            padding: '12px 18px',
+            borderRadius: '10px',
+            fontSize: '13px',
+            fontWeight: 700,
+            boxShadow: '0 10px 30px rgba(0,0,0,0.45)',
+          }}
+        >
+          {toast.msg}
+        </div>
+      )}
 
       {/* Header */}
       <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>

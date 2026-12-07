@@ -47,9 +47,15 @@ export default function AdminVisitorIntelligence() {
   const fetchSessions = () => {
     setRefreshing(true);
     fetch('/api/analytics/track')
-      .then(res => res.json())
+      .then(res => {
+        if (res.status === 401) {
+          window.location.href = '/admin/login';
+          return null;
+        }
+        return res.json();
+      })
       .then(data => {
-        if (data.sessions) {
+        if (data && data.sessions) {
           setSessions(data.sessions);
         }
         setLoading(false);

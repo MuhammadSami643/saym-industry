@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { ArrowRightIcon } from '../components/AdminIcons';
 import FaqSection from '../components/FaqSection';
-import { BOXING_WEAR_FAQS } from '../lib/faqs';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
@@ -142,7 +144,8 @@ const RELATED_SERVICES = [
   { name: "Full Product Catalog", href: "/product-catalog" },
 ];
 
-export default function MmaGearPage() {
+export default async function MmaGearPage() {
+  const faqs = await getFaqsByPage('mma-gear');
   return (
     <div className="mma-gear-page">
       {/* Hero Banner */}
@@ -335,7 +338,7 @@ export default function MmaGearPage() {
       <FaqSection
         title="MMA Gear & BJJ Gi Manufacturing FAQs"
         categoryBadge="Combat Sports"
-        items={BOXING_WEAR_FAQS}
+        items={faqs}
       />
     </div>
   );

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BLOG_POSTS, BLOG_DRAFTS, BlogPost } from '../../lib/blogs';
+import type { BlogPost } from '../../lib/blogs';
 import AnimatedCounter from '../../components/AnimatedCounter';
 import { PlusIcon, ExternalLinkIcon, ArrowRightIcon, TrashIcon, SearchIcon } from '../../components/AdminIcons';
 
@@ -19,8 +19,8 @@ const TOP_PERFORMING_ARTICLES: Array<{
 }> = [];
 
 export default function AdminBlogsPage() {
-  const [blogs, setBlogs] = useState<BlogPost[]>(BLOG_POSTS);
-  const [drafts, setDrafts] = useState<BlogPost[]>(BLOG_DRAFTS);
+  const [blogs, setBlogs] = useState<BlogPost[]>([]);
+  const [drafts, setDrafts] = useState<BlogPost[]>([]);
   const [activeTab, setActiveTab] = useState<'published' | 'drafts'>('drafts');
   const [previewDraft, setPreviewDraft] = useState<BlogPost | null>(null);
   const [notification, setNotification] = useState<string | null>(null);
@@ -34,16 +34,29 @@ export default function AdminBlogsPage() {
   // Load from /api/blogs dynamically on mount
   useEffect(() => {
     fetch('/api/blogs')
-      .then((res) => res.json())
+      .then((res) => {
+        if (res.status === 401) {
+          window.location.href = '/admin/login';
+          return null;
+        }
+        return res.json();
+      })
       .then((json) => {
-        if (json.success && Array.isArray(json.data)) {
+        if (json && json.success && Array.isArray(json.data)) {
           const published = json.data.filter((b: BlogPost) => b.status === 'published');
           const draftsList = json.data.filter((b: BlogPost) => b.status === 'draft');
           setBlogs(published);
           setDrafts(draftsList);
+        } else if (json && json.error) {
+          setNotification(json.error);
+          setTimeout(() => setNotification(null), 5000);
         }
       })
-      .catch((err) => console.warn('Could not load blogs from API, using fallback:', err));
+      .catch((err) => {
+        console.error('Could not load blogs from API:', err);
+        setNotification('Failed to load blogs from Supabase database.');
+        setTimeout(() => setNotification(null), 5000);
+      });
   }, []);
 
   // New blog form state
@@ -120,16 +133,27 @@ export default function AdminBlogsPage() {
         body: JSON.stringify({ status: 'published' }),
       });
 
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
+
+      const json = await res.json().catch(() => ({}));
       if (res.ok) {
+        const updated = json.blog || { ...draft, status: 'published' };
         setDrafts((prev) => prev.filter((d) => d.slug !== draft.slug));
-        const publishedItem: BlogPost = { ...draft, status: 'published' };
-        setBlogs((prev) => [publishedItem, ...prev]);
+        setBlogs((prev) => [updated, ...prev]);
         setPreviewDraft(null);
         setNotification(`"${draft.title}" published to live site!`);
         setTimeout(() => setNotification(null), 4000);
+      } else {
+        setNotification(json.error || 'Failed to publish draft to database.');
+        setTimeout(() => setNotification(null), 5000);
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error publishing draft:', err);
+      setNotification(err?.message || 'Error publishing draft.');
+      setTimeout(() => setNotification(null), 5000);
     }
   };
 
@@ -142,15 +166,26 @@ export default function AdminBlogsPage() {
         body: JSON.stringify({ status: 'draft' }),
       });
 
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
+
+      const json = await res.json().catch(() => ({}));
       if (res.ok) {
+        const updated = json.blog || { ...post, status: 'draft' };
         setBlogs((prev) => prev.filter((b) => b.slug !== post.slug));
-        const draftItem: BlogPost = { ...post, status: 'draft' };
-        setDrafts((prev) => [draftItem, ...prev]);
+        setDrafts((prev) => [updated, ...prev]);
         setNotification(`"${post.title}" moved to Drafts.`);
         setTimeout(() => setNotification(null), 4000);
+      } else {
+        setNotification(json.error || 'Failed to move article to drafts.');
+        setTimeout(() => setNotification(null), 5000);
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error unpublishing post:', err);
+      setNotification(err?.message || 'Error unpublishing article.');
+      setTimeout(() => setNotification(null), 5000);
     }
   };
 

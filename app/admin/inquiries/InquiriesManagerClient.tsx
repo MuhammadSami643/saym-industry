@@ -74,8 +74,16 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
   const [creatingOrder, setCreatingOrder] = useState(false);
   const [orderCreatedResult, setOrderCreatedResult] = useState<{ orderId: string; trackingUrl: string } | null>(null);
 
+  const isCompletedStatus = (s?: string) => {
+    const val = (s || 'new').toLowerCase();
+    return val === 'completed' || val === 'closed';
+  };
+
   const filtered = inquiries.filter(inq => {
-    const matchesFilter = filter === 'all' || (inq.status || 'new').toLowerCase() === filter.toLowerCase();
+    const st = (inq.status || 'new').toLowerCase();
+    const matchesFilter =
+      filter === 'all' ||
+      (filter === 'completed' ? isCompletedStatus(st) : st === filter.toLowerCase());
     const matchesSearch =
       search === '' ||
       inq.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -87,7 +95,7 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
 
   const newCount = inquiries.filter(i => (i.status || 'new').toLowerCase() === 'new').length;
   const contactedCount = inquiries.filter(i => (i.status || 'new').toLowerCase() === 'contacted').length;
-  const completedCount = inquiries.filter(i => (i.status || 'new').toLowerCase() === 'completed').length;
+  const completedCount = inquiries.filter(i => isCompletedStatus(i.status)).length;
 
   async function handleStatusChange(id: string, newStatus: string) {
     try {
@@ -98,15 +106,17 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
       });
 
       if (res.ok) {
-        setInquiries(prev => prev.map(inq => inq.id === id ? { ...inq, status: newStatus } : inq));
+        const typedStatus = newStatus as Inquiry['status'];
+        setInquiries(prev => prev.map(inq => inq.id === id ? { ...inq, status: typedStatus } : inq));
         window.dispatchEvent(new Event('inquiries-updated'));
+        showToast(`Inquiry status updated to "${newStatus}".`, 'success');
       } else {
         const err = await res.json();
         if (res.status === 401) { window.location.href = '/admin/login'; return; }
-      alert(err.error || 'Failed to update status');
+        showToast(err.error || 'Failed to update status', 'error');
       }
     } catch (e: any) {
-      alert(e.message || 'Error updating status');
+      showToast(e.message || 'Error updating status', 'error');
     }
   }
 
@@ -132,10 +142,10 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
       } else {
         const err = await res.json();
         if (res.status === 401) { window.location.href = '/admin/login'; return; }
-      alert(err.error || 'Failed to delete inquiry');
+        showToast(err.error || 'Failed to delete inquiry', 'error');
       }
     } catch (e: any) {
-      alert(e.message || 'Error deleting inquiry');
+      showToast(e.message || 'Error deleting inquiry', 'error');
     }
   }
 
@@ -351,10 +361,10 @@ WhatsApp: +92 313 3599241`
         }
       } else {
         if (res.status === 401) { window.location.href = '/admin/login'; return; }
-      alert(data.error || 'Failed to push order to production floor');
+        showToast(data.error || 'Failed to push order to production floor', 'error');
       }
     } catch (e: any) {
-      alert(e.message || 'Error creating production order');
+      showToast(e.message || 'Error creating production order', 'error');
     } finally {
       setCreatingOrder(false);
     }
@@ -362,7 +372,7 @@ WhatsApp: +92 313 3599241`
 
   const exportToCSV = () => {
     if (inquiries.length === 0) {
-      alert('No inquiries available to export.');
+      showToast('No inquiries available to export.', 'error');
       return;
     }
 
@@ -715,7 +725,8 @@ WhatsApp: +92 313 3599241`
             const isYouTube = videoUrl && (videoUrl.includes('youtube.com') || videoUrl.includes('youtu.be'));
             const isLoom = videoUrl && videoUrl.includes('loom.com');
 
-            const status = (inq.status || 'new').toLowerCase();
+            const rawStatus = (inq.status || 'new').toLowerCase();
+            const status = rawStatus === 'closed' ? 'completed' : rawStatus;
             const statusBadgeClass = status === 'completed' ? 'tag-mint' : status === 'contacted' ? 'tag-amber' : 'tag-rose';
 
             return (
@@ -737,7 +748,7 @@ WhatsApp: +92 313 3599241`
                       {/* Status Dropdown with custom centered chevron */}
                       <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
                         <select
-                          value={inq.status || 'new'}
+                          value={status}
                           onChange={(e) => inq.id && handleStatusChange(inq.id, e.target.value)}
                           style={{
                             appearance: 'none',
@@ -1492,7 +1503,7 @@ WhatsApp: +92 313 3599241`
                     onClick={() => {
                       const link = typeof window !== 'undefined' ? `${window.location.origin}${orderCreatedResult.trackingUrl}` : orderCreatedResult.trackingUrl;
                       navigator.clipboard.writeText(link);
-                      alert('Tracking link copied to clipboard! You can paste it into WhatsApp or Email.');
+                      showToast('Tracking link copied to clipboard!', 'success');
                     }}
                     style={{ background: 'rgba(255, 255, 255, 0.1)', color: '#ffffff', border: 'none', padding: '8px 16px', borderRadius: '999px', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}
                   >

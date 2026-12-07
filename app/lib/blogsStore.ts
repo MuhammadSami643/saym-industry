@@ -1,23 +1,5 @@
-import fs from 'fs';
-import path from 'path';
-import { supabase, isSupabaseConfigured } from './supabase';
-import { BlogPost } from './blogs';
-
-const DATA_DIR = path.join(process.cwd(), 'data');
-const BLOGS_FILE = path.join(DATA_DIR, 'blogs.json');
-
-function ensureFileExists() {
-  try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(BLOGS_FILE)) {
-      fs.writeFileSync(BLOGS_FILE, JSON.stringify([], null, 2), 'utf-8');
-    }
-  } catch (err) {
-    console.error('[BlogsStore] Error ensuring blogs file exists:', err);
-  }
-}
+import { getSupabaseAdmin } from './supabase';
+import type { BlogPost } from './blogs';
 
 function mapDbRowToBlogPost(row: any): BlogPost {
   return {
@@ -25,208 +7,213 @@ function mapDbRowToBlogPost(row: any): BlogPost {
     slug: row.slug,
     title: row.title,
     category: row.category || 'Activewear Manufacturing',
-    date: row.date || new Date(row.created_at || Date.now()).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+    date:
+      row.date ||
+      new Date(row.created_at || Date.now()).toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      }),
     readTime: row.read_time || row.readTime || '6 min read',
     author: row.author || 'Bin Rasool Technical Team',
     image: row.image || '/images/blog/how-to-start-a-private-label-activewear-brand-2026.jpg',
     excerpt: row.excerpt || '',
     content: Array.isArray(row.content) ? row.content : [row.excerpt || ''],
     tags: Array.isArray(row.tags) ? row.tags : ['Manufacturing', 'Sialkot'],
+    relatedSlugs: Array.isArray(row.related_slugs) ? row.related_slugs : [],
     status: row.status === 'published' ? 'published' : 'draft',
     created_at: row.created_at,
     updated_at: row.updated_at,
   };
 }
 
+function isMissingRelatedSlugsColumn(errorMessage?: string): boolean {
+  return Boolean(errorMessage && errorMessage.includes('related_slugs'));
+}
+
 export async function getAllBlogs(): Promise<BlogPost[]> {
-  if (isSupabaseConfigured) {
-    try {
-      const { data, error } = await supabase
-        .from('blogs')
-        .select('*')
-        .order('created_at', { ascending: false });
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('blogs')
+    .select('*')
+    .order('created_at', { ascending: false });
 
-      if (!error && Array.isArray(data) && data.length > 0) {
-        return data.map(mapDbRowToBlogPost);
-      }
-      if (error) {
-        console.error('[BlogsStore] Supabase getAllBlogs error:', error.message);
-      }
-    } catch (err) {
-      console.error('[BlogsStore] Supabase getAllBlogs exception:', err);
-    }
+  if (error) {
+    throw new Error(`[BlogsStore] Failed to fetch blogs from Supabase: ${error.message}`);
   }
 
-  try {
-    if (!fs.existsSync(BLOGS_FILE)) return [];
-    const raw = fs.readFileSync(BLOGS_FILE, 'utf-8');
-    const items: BlogPost[] = JSON.parse(raw || '[]');
-    return items.sort((a, b) => new Date(b.created_at || b.date).getTime() - new Date(a.created_at || a.date).getTime());
-  } catch (err) {
-    console.error('[BlogsStore] Error reading blogs.json:', err);
-    return [];
-  }
+  return (data || []).map(mapDbRowToBlogPost);
 }
 
 export async function getPublishedBlogs(): Promise<BlogPost[]> {
-  if (isSupabaseConfigured) {
-    try {
-      const { data, error } = await supabase
-        .from('blogs')
-        .select('*')
-        .eq('status', 'published')
-        .order('created_at', { ascending: false });
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('blogs')
+    .select('*')
+    .eq('status', 'published')
+    .order('created_at', { ascending: false });
 
-      if (!error && Array.isArray(data) && data.length > 0) {
-        return data.map(mapDbRowToBlogPost);
-      }
-      if (error) {
-        console.error('[BlogsStore] Supabase getPublishedBlogs error:', error.message);
-      }
-    } catch (err) {
-      console.error('[BlogsStore] Supabase getPublishedBlogs exception:', err);
-    }
+  if (error) {
+    throw new Error(`[BlogsStore] Failed to fetch published blogs from Supabase: ${error.message}`);
   }
 
-  const all = await getAllBlogs();
-  return all.filter((b) => b.status === 'published');
+  return (data || []).map(mapDbRowToBlogPost);
 }
 
-export async function getBlogBySlug(slug: string): Promise<BlogPost | undefined> {
-  if (isSupabaseConfigured) {
-    try {
-      const { data, error } = await supabase
-        .from('blogs')
-        .select('*')
-        .eq('slug', slug)
-        .maybeSingle();
-
-      if (!error && data) {
-        return mapDbRowToBlogPost(data);
-      }
-    } catch (err) {
-      console.error('[BlogsStore] Supabase getBlogBySlug exception:', err);
-    }
+export async function getBlogBySlug(slug: string, includeDrafts = false): Promise<BlogPost | undefined> {
+  const db = getSupabaseAdmin();
+  let query = db.from('blogs').select('*').eq('slug', slug);
+  if (!includeDrafts) {
+    query = query.eq('status', 'published');
   }
 
-  const all = await getAllBlogs();
-  return all.find((b) => b.slug === slug);
+  const { data, error } = await query.maybeSingle();
+  if (error) {
+    throw new Error(`[BlogsStore] Failed to fetch blog "${slug}": ${error.message}`);
+  }
+
+  return data ? mapDbRowToBlogPost(data) : undefined;
+}
+
+async function resolveBlogId(idOrSlug: string): Promise<string | null> {
+  const db = getSupabaseAdmin();
+
+  const { data: byId, error: byIdErr } = await db
+    .from('blogs')
+    .select('id')
+    .eq('id', idOrSlug)
+    .maybeSingle();
+  if (byIdErr) {
+    throw new Error(`[BlogsStore] Failed looking up blog "${idOrSlug}": ${byIdErr.message}`);
+  }
+  if (byId?.id) return byId.id;
+
+  const { data: bySlug, error: bySlugErr } = await db
+    .from('blogs')
+    .select('id')
+    .eq('slug', idOrSlug)
+    .maybeSingle();
+  if (bySlugErr) {
+    throw new Error(`[BlogsStore] Failed looking up blog slug "${idOrSlug}": ${bySlugErr.message}`);
+  }
+  return bySlug?.id || null;
 }
 
 export async function createBlog(post: Partial<BlogPost>): Promise<BlogPost> {
-  const id = `blog-${Date.now()}`;
+  const db = getSupabaseAdmin();
+  const id = `blog-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
   const now = new Date().toISOString();
 
-  const newPost: BlogPost = {
+  const slug =
+    post.slug?.trim() ||
+    (post.title
+      ? post.title
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '')
+      : `post-${Date.now()}`);
+
+  const baseRow: Record<string, any> = {
     id,
-    slug: post.slug || (post.title ? post.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : `post-${Date.now()}`),
-    title: post.title || 'Untitled Article',
-    category: post.category || 'Activewear Manufacturing',
-    date: post.date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
-    readTime: post.readTime || '6 min read',
-    author: post.author || 'Bin Rasool Technical Team',
-    image: post.image || '/images/blog/how-to-start-a-private-label-activewear-brand-2026.jpg',
-    excerpt: post.excerpt || '',
+    slug,
+    title: (post.title || 'Untitled Article').trim(),
+    category: post.category?.trim() || 'Activewear Manufacturing',
+    date:
+      post.date ||
+      new Date().toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      }),
+    read_time: post.readTime || '6 min read',
+    author: post.author?.trim() || 'Bin Rasool Technical Team',
+    image:
+      post.image?.trim() ||
+      '/images/blog/how-to-start-a-private-label-activewear-brand-2026.jpg',
+    excerpt: post.excerpt?.trim() || '',
     content: Array.isArray(post.content) ? post.content : [post.excerpt || ''],
     tags: Array.isArray(post.tags) ? post.tags : ['Manufacturing', 'Sialkot'],
-    status: post.status || 'draft',
+    related_slugs: Array.isArray(post.relatedSlugs) ? post.relatedSlugs : [],
+    status: post.status === 'published' ? 'published' : 'draft',
     created_at: now,
     updated_at: now,
   };
 
-  if (isSupabaseConfigured) {
-    const { data, error } = await supabase
-      .from('blogs')
-      .insert([{
-        id: newPost.id,
-        slug: newPost.slug,
-        title: newPost.title,
-        category: newPost.category,
-        date: newPost.date,
-        read_time: newPost.readTime,
-        author: newPost.author,
-        image: newPost.image,
-        excerpt: newPost.excerpt,
-        content: newPost.content,
-        tags: newPost.tags,
-        status: newPost.status,
-        created_at: newPost.created_at,
-        updated_at: newPost.updated_at,
-      }])
-      .select()
-      .single();
+  let { data, error } = await db.from('blogs').insert([baseRow]).select().single();
 
-    if (error) {
-      throw new Error(`Supabase insert failed: ${error.message}`);
-    }
-    return data ? mapDbRowToBlogPost(data) : newPost;
+  if (error && isMissingRelatedSlugsColumn(error.message)) {
+    console.warn('[BlogsStore] Column related_slugs missing yet; retrying insert without related_slugs. Run scripts/supabase_migration.sql.');
+    const fallbackRow = { ...baseRow };
+    delete fallbackRow.related_slugs;
+    ({ data, error } = await db.from('blogs').insert([fallbackRow]).select().single());
   }
 
-  ensureFileExists();
-  const all = await getAllBlogs();
-  all.unshift(newPost);
-  fs.writeFileSync(BLOGS_FILE, JSON.stringify(all, null, 2), 'utf-8');
-  return newPost;
+  if (error || !data) {
+    throw new Error(`[BlogsStore] Supabase insert failed: ${error?.message || 'No row returned'}`);
+  }
+
+  return mapDbRowToBlogPost(data);
 }
 
 export async function updateBlog(idOrSlug: string, updates: Partial<BlogPost>): Promise<BlogPost | null> {
-  const now = new Date().toISOString();
+  const targetId = await resolveBlogId(idOrSlug);
+  if (!targetId) return null;
 
-  if (isSupabaseConfigured) {
-    const dbUpdates: Record<string, any> = { updated_at: now };
-    if (updates.title !== undefined) dbUpdates.title = updates.title;
-    if (updates.slug !== undefined) dbUpdates.slug = updates.slug;
-    if (updates.status !== undefined) dbUpdates.status = updates.status;
-    if (updates.content !== undefined) dbUpdates.content = updates.content;
-    if (updates.excerpt !== undefined) dbUpdates.excerpt = updates.excerpt;
-    if (updates.image !== undefined) dbUpdates.image = updates.image;
-    if (updates.tags !== undefined) dbUpdates.tags = updates.tags;
-    if (updates.category !== undefined) dbUpdates.category = updates.category;
-    if (updates.readTime !== undefined) dbUpdates.read_time = updates.readTime;
-    if (updates.author !== undefined) dbUpdates.author = updates.author;
+  const db = getSupabaseAdmin();
+  const dbUpdates: Record<string, any> = { updated_at: new Date().toISOString() };
+  if (updates.title !== undefined) dbUpdates.title = updates.title.trim();
+  if (updates.slug !== undefined) dbUpdates.slug = updates.slug.trim();
+  if (updates.status !== undefined) dbUpdates.status = updates.status === 'published' ? 'published' : 'draft';
+  if (updates.content !== undefined) dbUpdates.content = updates.content;
+  if (updates.excerpt !== undefined) dbUpdates.excerpt = updates.excerpt;
+  if (updates.image !== undefined) dbUpdates.image = updates.image;
+  if (updates.tags !== undefined) dbUpdates.tags = updates.tags;
+  if (updates.relatedSlugs !== undefined) dbUpdates.related_slugs = updates.relatedSlugs;
+  if (updates.category !== undefined) dbUpdates.category = updates.category;
+  if (updates.readTime !== undefined) dbUpdates.read_time = updates.readTime;
+  if (updates.author !== undefined) dbUpdates.author = updates.author;
+  if (updates.date !== undefined) dbUpdates.date = updates.date;
 
-    const { data, error } = await supabase
+  let { data, error } = await db
+    .from('blogs')
+    .update(dbUpdates)
+    .eq('id', targetId)
+    .select()
+    .maybeSingle();
+
+  if (error && isMissingRelatedSlugsColumn(error.message)) {
+    console.warn('[BlogsStore] Column related_slugs missing yet; retrying update without related_slugs. Run scripts/supabase_migration.sql.');
+    const fallbackUpdates = { ...dbUpdates };
+    delete fallbackUpdates.related_slugs;
+    ({ data, error } = await db
       .from('blogs')
-      .update(dbUpdates)
-      .or(`id.eq.${idOrSlug},slug.eq.${idOrSlug}`)
+      .update(fallbackUpdates)
+      .eq('id', targetId)
       .select()
-      .maybeSingle();
-
-    if (error) {
-      throw new Error(`Supabase update failed: ${error.message}`);
-    }
-    return data ? mapDbRowToBlogPost(data) : null;
+      .maybeSingle());
   }
 
-  ensureFileExists();
-  const all = await getAllBlogs();
-  const index = all.findIndex((b) => b.id === idOrSlug || b.slug === idOrSlug);
-  if (index === -1) return null;
+  if (error) {
+    throw new Error(`[BlogsStore] Supabase update failed: ${error.message}`);
+  }
 
-  const updated: BlogPost = { ...all[index], ...updates, updated_at: now };
-  all[index] = updated;
-  fs.writeFileSync(BLOGS_FILE, JSON.stringify(all, null, 2), 'utf-8');
-  return updated;
+  return data ? mapDbRowToBlogPost(data) : null;
 }
 
 export async function deleteBlog(idOrSlug: string): Promise<boolean> {
-  if (isSupabaseConfigured) {
-    const { error } = await supabase
-      .from('blogs')
-      .delete()
-      .or(`id.eq.${idOrSlug},slug.eq.${idOrSlug}`);
+  const targetId = await resolveBlogId(idOrSlug);
+  if (!targetId) return false;
 
-    if (error) {
-      throw new Error(`Supabase delete failed: ${error.message}`);
-    }
-    return true;
+  const db = getSupabaseAdmin();
+  const { data, error } = await db
+    .from('blogs')
+    .delete()
+    .eq('id', targetId)
+    .select('id');
+
+  if (error) {
+    throw new Error(`[BlogsStore] Supabase delete failed: ${error.message}`);
   }
 
-  ensureFileExists();
-  const all = await getAllBlogs();
-  const filtered = all.filter((b) => b.id !== idOrSlug && b.slug !== idOrSlug);
-  if (filtered.length === all.length) return false;
-
-  fs.writeFileSync(BLOGS_FILE, JSON.stringify(filtered, null, 2), 'utf-8');
-  return true;
+  return Boolean(data && data.length > 0);
 }

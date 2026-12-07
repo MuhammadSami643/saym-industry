@@ -1,5 +1,7 @@
 import FaqSection from '../components/FaqSection';
-import { STREETWEAR_FAQS } from '../lib/faqs';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 import Link from 'next/link';
 import { ArrowRightIcon } from '../components/AdminIcons';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
@@ -126,7 +128,8 @@ const RELATED_SERVICES = [
   { name: "Product Catalog", href: "/product-catalog" },
 ];
 
-export default function StreetwearPage() {
+export default async function StreetwearPage() {
+  const faqs = await getFaqsByPage('streetwear');
   return (
     <div className="streetwear-page">
       {/* Hero Banner */}
@@ -272,7 +275,7 @@ export default function StreetwearPage() {
       <FaqSection
         title="Custom Streetwear Manufacturing FAQs"
         categoryBadge="Streetwear"
-        items={STREETWEAR_FAQS}
+        items={faqs}
       />
     </div>
   );

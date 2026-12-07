@@ -1,5 +1,7 @@
 import FaqSection from '../components/FaqSection';
-import { SPORTSWEAR_FAQS } from '../lib/faqs';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
@@ -173,7 +175,8 @@ const RELATED_SERVICES = [
   { name: "Startup Brands Low MOQ", href: "/activewear-manufacturer-for-startups" },
 ];
 
-export default function SportswearManufacturerPage() {
+export default async function SportswearManufacturerPage() {
+  const faqs = await getFaqsByPage('sportswear');
   return (
     <div className="sportswear-page">
       {/* Section 1: Hero (Matching Private Label Theme) */}
@@ -304,7 +307,7 @@ export default function SportswearManufacturerPage() {
       <FaqSection
         title="Sports Wear FAQs"
         categoryBadge="Sportswear"
-        items={SPORTSWEAR_FAQS}
+        items={faqs}
       />
     </div>
   );

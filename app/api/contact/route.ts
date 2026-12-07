@@ -1,19 +1,20 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
-import { supabase } from '@/app/lib/supabase';
+import { getSupabaseAdmin } from '@/app/lib/supabase';
 import { addInquiry } from '@/app/lib/inquiriesStore';
 import { sendInquiryNotificationEmails } from '@/app/lib/mailer';
 import { dispatchWhatsAppAlert, generateWhatsAppDirectLink } from '@/app/lib/whatsapp';
 
-// POST /api/contact -> Public contact form & RFQ submission endpoint with email notifications
+// POST /api/contact -> Public contact form & RFQ submission endpoint
 export async function POST(request: Request) {
   try {
     let name = '';
     let email = '';
     let phone = '';
+    let whatsapp = '';
     let company = '';
     let country = '';
+    let category = '';
+    let quantity = '';
     let subject = '';
     let details = '';
     let techpackUrl = '';
@@ -33,8 +34,11 @@ export async function POST(request: Request) {
       name = body.name || '';
       email = body.email || '';
       phone = body.phone || '';
+      whatsapp = body.whatsapp || '';
       company = body.company || '';
       country = body.country || '';
+      category = body.category || '';
+      quantity = body.quantity || '';
       subject = body.subject || '';
       details = body.details || body.message || '';
       techpackUrl = body.techpackUrl || body.fileUrl || '';
@@ -45,13 +49,19 @@ export async function POST(request: Request) {
       referrer = body.referrer || '';
       sessionId = body.sessionId || '';
       website = body.website || '';
-    } else if (contentType.includes('multipart/form-data') || contentType.includes('application/x-www-form-urlencoded')) {
+    } else if (
+      contentType.includes('multipart/form-data') ||
+      contentType.includes('application/x-www-form-urlencoded')
+    ) {
       const formData = await request.formData();
       name = (formData.get('name') as string) || '';
       email = (formData.get('email') as string) || '';
       phone = (formData.get('phone') as string) || '';
+      whatsapp = (formData.get('whatsapp') as string) || '';
       company = (formData.get('company') as string) || '';
       country = (formData.get('country') as string) || '';
+      category = (formData.get('category') as string) || '';
+      quantity = (formData.get('quantity') as string) || '';
       subject = (formData.get('subject') as string) || '';
       details = (formData.get('details') as string) || (formData.get('message') as string) || '';
       techpackUrl = (formData.get('techpackUrl') as string) || (formData.get('fileUrl') as string) || '';
@@ -69,16 +79,14 @@ export async function POST(request: Request) {
       if (!isJson) {
         return NextResponse.redirect(new URL('/contact-us/thank-you', request.url), 303);
       }
-      if (!isJson) {
-      return NextResponse.redirect(new URL('/contact-us/thank-you', request.url), 303);
-    }
-
-    return NextResponse.json({ success: true });
+      return NextResponse.json({ success: true });
     }
 
     name = name.trim();
     email = email.trim().toLowerCase();
     details = details.trim();
+    const resolvedPhone = (whatsapp || phone).trim();
+    const resolvedCategory = (category || subject).trim() || 'Website Inquiry';
 
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://binrasoolenterprises.com';
 
@@ -104,58 +112,66 @@ export async function POST(request: Request) {
       );
     }
 
-    let insertedId: string | undefined;
+    // 1. Persist inquiry directly to Supabase — MUST succeed before returning success
+    const stored = await addInquiry({
+      name,
+      email,
+      phone: resolvedPhone,
+      whatsapp: resolvedPhone,
+      company,
+      country,
+      category: resolvedCategory,
+      quantity,
+      subject: resolvedCategory,
+      details,
+    });
 
-    // 1. Persist inquiry into local store & database
-    try {
-      const stored = await addInquiry({
-        name,
-        email,
-        phone,
-        company,
-        country,
-        subject: subject.trim() || 'Website Inquiry',
-        details
-      });
-      insertedId = stored.id;
+    // Mark session converted directly in Supabase visitor_sessions if sessionId provided (non-fatal if session missing)
+    if (sessionId) {
+      try {
+        const db = getSupabaseAdmin();
+        const { data: existingSession } = await db
+          .from('visitor_sessions')
+          .select('data')
+          .eq('id', sessionId)
+          .maybeSingle();
 
-      // Mark session converted in visitor analytics if sessionId provided
-      if (sessionId) {
-        try {
-          const sessionsFile = path.join(process.cwd(), 'data', 'visitor_sessions.json');
-          if (fs.existsSync(sessionsFile)) {
-            const raw = fs.readFileSync(sessionsFile, 'utf-8');
-            const allSessions = JSON.parse(raw || '[]');
-            const idx = allSessions.findIndex((s: any) => s.id === sessionId);
-            if (idx >= 0) {
-              allSessions[idx].formSubmitted = true;
-              allSessions[idx].status = 'converted';
-              allSessions[idx].inquiryNumber = stored.id;
-              fs.writeFileSync(sessionsFile, JSON.stringify(allSessions, null, 2), 'utf-8');
-            }
-          }
-        } catch {}
+        if (existingSession?.data) {
+          const updatedSession = {
+            ...existingSession.data,
+            formSubmitted: true,
+            status: 'converted',
+            inquiryNumber: stored.id,
+          };
+          await db
+            .from('visitor_sessions')
+            .update({
+              data: updatedSession,
+              updated_at: new Date().toISOString(),
+            })
+            .eq('id', sessionId);
+        }
+      } catch (sessionErr) {
+        console.warn('Non-fatal visitor session conversion update warning:', sessionErr);
       }
-    } catch (saveErr) {
-      console.warn('Inquiry store warning:', saveErr);
     }
 
     // 2. Dispatch automated Email notifications (Factory Admin & Buyer confirmation)
     let emailResult: { adminSent: boolean; buyerSent: boolean; provider: 'resend' | 'smtp' | 'simulated'; error?: string } = {
       adminSent: true,
       buyerSent: true,
-      provider: 'simulated'
+      provider: 'simulated',
     };
     try {
       emailResult = await sendInquiryNotificationEmails({
         name,
         email,
-        phone,
+        phone: resolvedPhone,
         company,
         country,
-        subject: subject.trim() || 'Custom Manufacturing Inquiry',
+        subject: resolvedCategory,
         details,
-        inquiryId: insertedId
+        inquiryId: stored.id,
       });
     } catch (mailErr) {
       console.error('Email dispatch error (non-fatal):', mailErr);
@@ -165,12 +181,12 @@ export async function POST(request: Request) {
     const waPayload = {
       name,
       email,
-      phone,
+      phone: resolvedPhone,
       company,
       country,
-      subject: subject.trim() || 'Custom Manufacturing Inquiry',
+      subject: resolvedCategory,
       details,
-      inquiryId: insertedId
+      inquiryId: stored.id,
     };
 
     let waResult = { dispatched: true, provider: 'simulated' };
@@ -189,17 +205,17 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       message: 'Thank you! Your inquiry has been received. Our production team will contact you shortly.',
-      id: insertedId,
+      id: stored.id,
       emailDispatched: emailResult.adminSent && emailResult.buyerSent,
       emailProvider: emailResult.provider,
       whatsAppDispatched: waResult.dispatched,
       whatsAppProvider: waResult.provider,
-      whatsAppDirectUrl
+      whatsAppDirectUrl,
     });
   } catch (err: any) {
     console.error('API /api/contact error:', err);
     return NextResponse.json(
-      { error: err.message || 'Internal Server Error' },
+      { error: err.message || 'Failed to persist inquiry to database' },
       { status: 500 }
     );
   }

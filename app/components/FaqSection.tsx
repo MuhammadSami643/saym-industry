@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { FaqItem, GLOBAL_FAQS } from '../lib/faqs';
+import type { FaqItem } from '../lib/faqs';
 
 interface FaqSectionProps {
   title?: string;
@@ -15,10 +15,14 @@ export default function FaqSection({
   title = "Private Label Activewear Manufacturing FAQs",
   subtitle = "Common questions asked by international apparel buyers, startups and established brands.",
   categoryBadge,
-  items = GLOBAL_FAQS,
+  items = [],
   backgroundColor = "#ffffff"
 }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  if (!items || items.length === 0) {
+    return null;
+  }
 
   const toggle = (idx: number) => {
     setOpenIndex(prev => prev === idx ? null : idx);

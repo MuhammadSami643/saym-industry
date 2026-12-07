@@ -3,8 +3,9 @@ import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import FaqSection from '../components/FaqSection';
 import { ArrowRightIcon } from '../components/AdminIcons';
 import { getSiteMedia } from '../lib/siteMediaStore';
+import { getFaqsByPage } from '../lib/faqsStore';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: "Ethical OEM Apparel Factory in Sialkot",
@@ -20,31 +21,11 @@ export const metadata = {
   },
 };
 
-const ABOUT_FAQS = [
-  {
-    question: "What kind of manufacturer is Bin Rasool Enterprises?",
-    answer: "Bin Rasool Enterprises is a Sialkot-based apparel manufacturer focused on sportswear, fitness wear, boxing wear, activewear and private label production for international buyers."
-  },
-  {
-    question: "Who does Bin Rasool Enterprises work with?",
-    answer: "We work with startup brands, growing labels, wholesalers, online sellers, gyms, clubs and import buyers looking for category-focused apparel manufacturing."
-  },
-  {
-    question: "What makes Bin Rasool Enterprises different for buyers?",
-    answer: "Our positioning emphasizes focused apparel categories, clearer communication, practical sampling, private label support and export-ready production handling."
-  },
-  {
-    question: "Can Bin Rasool Enterprises help with branding and packaging?",
-    answer: "Yes. We support private label details such as custom labels, hang tags, packaging, logo application and product presentation for buyer-ready collections."
-  },
-  {
-    question: "Is Bin Rasool Enterprises suitable for repeat production orders?",
-    answer: "Yes. The manufacturing approach is designed for buyers who want a dependable partner for sampling, bulk production, quality checks and long-term order continuity."
-  }
-];
-
 export default async function AboutPage() {
-  const siteMedia = await getSiteMedia();
+  const [siteMedia, aboutFaqs] = await Promise.all([
+    getSiteMedia(),
+    getFaqsByPage('about-us'),
+  ]);
   return (
     <div className="about-page">
       <main style={{ minHeight: '60vh' }}>
@@ -454,7 +435,7 @@ export default async function AboutPage() {
                                 {/* 8. Interactive FAQ Accordion */}
                                 <FaqSection
                                   title="About Bin Rasool Enterprises FAQs"
-                                  items={ABOUT_FAQS}
+                                  items={aboutFaqs}
                                 />
                               </main>
                             </div>

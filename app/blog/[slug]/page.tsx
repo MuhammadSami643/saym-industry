@@ -3,28 +3,20 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd';
 import FaqSection from '../../components/FaqSection';
-import { BLOG_POSTS, getBlogPost } from '../../lib/blogs';
 import { getBlogBySlug, getPublishedBlogs } from '../../lib/blogsStore';
+import { getFaqsByPage } from '../../lib/faqsStore';
 import { ArrowRightIcon } from '../../components/AdminIcons';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  const published = await getPublishedBlogs();
-  const base = published.length > 0 ? published : BLOG_POSTS;
-  return base.map((post) => ({
-    slug: post.slug,
-  }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = (await getBlogBySlug(slug)) || getBlogPost(slug);
+  const post = await getBlogBySlug(slug);
 
   if (!post) {
     return {
@@ -45,14 +37,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = (await getBlogBySlug(slug)) || getBlogPost(slug);
+  const post = await getBlogBySlug(slug);
 
   if (!post) {
     notFound();
   }
 
-  const allPublished = await getPublishedBlogs();
-  const relatedPosts = (allPublished.length > 0 ? allPublished : BLOG_POSTS).filter((p) => p.slug !== post.slug).slice(0, 2);
+  const [allPublished, homeFaqs] = await Promise.all([
+    getPublishedBlogs(),
+    getFaqsByPage('home'),
+  ]);
+
+  const otherPublished = allPublished.filter((p) => p.slug !== post.slug);
+  const preferredRelated = Array.isArray(post.relatedSlugs) && post.relatedSlugs.length > 0
+    ? otherPublished.filter((p) => post.relatedSlugs!.includes(p.slug))
+    : [];
+  const remainingRelated = otherPublished.filter((p) => !preferredRelated.some((r) => r.slug === p.slug));
+  const relatedPosts = [...preferredRelated, ...remainingRelated].slice(0, 2);
 
   return (
     <article className="blog-post-page">
@@ -291,20 +292,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div style={{ marginTop: '48px' }}>
             <FaqSection
               title={`${post.title} FAQs`}
-              items={[
-                {
-                  question: 'What is your minimum order quantity (MOQ) for custom apparel?',
-                  answer: 'Our standard MOQ starts from 50 pieces per style on stock fabrics, split across standard sizes (XS–3XL). Custom-dyed or special-GSM mill runs are confirmed per order.',
-                },
-                {
-                  question: 'How long do proto samples and bulk production take?',
-                  answer: 'Proto samples typically take 7–10 business days after tech-pack confirmation, and bulk production takes 3–4 weeks after sample approval.',
-                },
-                {
-                  question: 'Do you ship worldwide with DDP and FOB options?',
-                  answer: 'Yes. We ship globally via DHL/FedEx Air Express (4–6 business days) and Sea Freight (25–35 days) under EXW, FOB Karachi, or DDP terms.',
-                },
-              ]}
+              items={homeFaqs}
             />
           </div>
 

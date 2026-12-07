@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import FaqSection from '../components/FaqSection';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Custom Apparel Sampling Process (7-10 Days)',
@@ -63,26 +66,8 @@ const SAMPLE_TYPES = [
   },
 ];
 
-const SAMPLING_FAQS = [
-  {
-    question: 'How long does it take to make a custom apparel sample?',
-    answer: 'Standard proto samples take 7 to 10 business days to manufacture in our Sialkot workshop, plus 4 to 6 business days for DHL Express door-to-door delivery.',
-  },
-  {
-    question: 'Do I need a complete tech pack to order a sample?',
-    answer: 'No. While a tech pack speeds things up, you can also send clear reference photos, target fabric GSM and basic measurements—our CAD pattern team will draft the pattern block for you.',
-  },
-  {
-    question: 'Can my sample include my own logo, woven labels and hang tags?',
-    answer: 'Yes. We can apply your custom logo via screen print, 3D puff, silicone heat transfer, embroidery or sublimation along with your woven neck labels.',
-  },
-  {
-    question: 'What happens if I want to adjust the fit after receiving the sample?',
-    answer: 'You can share measurement or fit feedback with photos, and we will update your CAD pattern block before starting bulk production or making a revised counter-sample.',
-  },
-];
-
-export default function SamplingProcessPage() {
+export default async function SamplingProcessPage() {
+  const faqs = await getFaqsByPage('sampling-process');
   return (
     <div className="sampling-process-page">
       {/* Hero */}
@@ -174,7 +159,7 @@ export default function SamplingProcessPage() {
       <FaqSection
         title="Sampling Process FAQs"
         subtitle="Answers on sample lead times, tech packs, custom branding and fit revisions."
-        items={SAMPLING_FAQS}
+        items={faqs}
         categoryBadge="Sampling & Prototyping"
       />
     </div>

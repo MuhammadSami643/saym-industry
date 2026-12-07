@@ -32,17 +32,25 @@ export default function DownloadCatalogModal({ isOpen, onClose }: DownloadCatalo
 
     try {
       // 1. Log B2B Buyer Lead into DB & Admin Inquiries
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
           company: company.trim() || 'Private Label Buyer',
+          category,
           subject: `Line Sheet Download Request - ${company || name}`,
           details: `Buyer unlocked the 2026 Official B2B Export Line Sheet & Wholesale Catalog.\nTarget Product Interest: ${category}\nBrand / Label: ${company || 'N/A'}`
         })
       });
+
+      const resData = await res.json().catch(() => ({}));
+      if (!res.ok || resData.error) {
+        setIsSubmitting(false);
+        setError(resData.error || 'Could not register your download request. Please try again.');
+        return;
+      }
 
       // 2. Route directly to printable & downloadable Line Sheet
       setIsSubmitting(false);
@@ -50,9 +58,7 @@ export default function DownloadCatalogModal({ isOpen, onClose }: DownloadCatalo
       router.push(`/linesheet?brand=${encodeURIComponent(company || name)}&name=${encodeURIComponent(name)}`);
     } catch (err: any) {
       setIsSubmitting(false);
-      // Still allow viewing even if network glitches
-      onClose();
-      router.push(`/linesheet?brand=${encodeURIComponent(company || name)}&name=${encodeURIComponent(name)}`);
+      setError(err?.message || 'Network error while submitting request. Please try again.');
     }
   };
 

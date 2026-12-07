@@ -1,92 +1,96 @@
-import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
-import { supabase } from '@/app/lib/supabase';
+import { requireAdminAuth } from '@/app/lib/adminAuth';
+import { getProductById, updateProductById, deleteProductById } from '@/app/lib/productsStore';
 
 // GET /api/products/[id]
 export async function GET(
-  request: Request,
+  _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
+    const product = await getProductById(id);
 
-    const { data, error } = await supabase
-      .from('products')
-      .select('*')
-      .eq('id', id)
-      .single();
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 404 });
+    if (!product) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
 
-    return NextResponse.json({ success: true, data });
+    return NextResponse.json({ success: true, data: product });
   } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    console.error('API /api/products/[id] GET error:', err);
+    return NextResponse.json({ error: err.message || 'Internal Server Error' }, { status: 500 });
   }
 }
 
-// PUT /api/products/[id] -> Update product details
+// PUT /api/products/[id] -> Update product details (Admin required)
 export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const authErr = await requireAdminAuth();
+    if (authErr) return authErr;
+
     const { id } = await params;
     const body = await request.json();
     const { name, category, description, image_url } = body;
 
-    const updateData: Record<string, any> = {};
-    if (name) updateData.name = name.trim();
-    if (category) updateData.category = category.trim();
-    if (description !== undefined) updateData.description = description;
-    if (image_url) updateData.image_url = image_url;
+    if (
+      name === undefined &&
+      category === undefined &&
+      description === undefined &&
+      image_url === undefined
+    ) {
+      return NextResponse.json(
+        { error: 'At least one field to update is required.' },
+        { status: 400 }
+      );
+    }
 
-    const { data, error } = await supabase
-      .from('products')
-      .update(updateData)
-      .eq('id', id)
-      .select();
+    const updated = await updateProductById(id, {
+      name,
+      category,
+      description,
+      image_url,
+    });
 
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+    if (!updated) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
 
     return NextResponse.json({
       success: true,
       message: 'Product updated successfully',
-      data: data?.[0]
+      data: updated,
     });
   } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    console.error('API /api/products/[id] PUT error:', err);
+    return NextResponse.json({ error: err.message || 'Internal Server Error' }, { status: 500 });
   }
 }
 
-// DELETE /api/products/[id] -> Delete a product
+// DELETE /api/products/[id] -> Delete a product (Admin required)
 export async function DELETE(
-  request: Request,
+  _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-  const authErr = await requireAdminAuth();
-  if (authErr) return authErr;
+    const authErr = await requireAdminAuth();
+    if (authErr) return authErr;
+
     const { id } = await params;
+    const deleted = await deleteProductById(id);
 
-    const { error } = await supabase
-      .from('products')
-      .delete()
-      .eq('id', id);
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+    if (!deleted) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
 
     return NextResponse.json({
       success: true,
-      message: 'Product deleted successfully'
+      message: 'Product deleted successfully',
     });
   } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    console.error('API /api/products/[id] DELETE error:', err);
+    return NextResponse.json({ error: err.message || 'Internal Server Error' }, { status: 500 });
   }
 }
-

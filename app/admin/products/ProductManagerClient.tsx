@@ -5,7 +5,7 @@ import { Product } from '../../actions';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import AnimatedCounter from '../../components/AnimatedCounter';
-import { PlusIcon, TrashIcon, SearchIcon } from '../../components/AdminIcons';
+import { PlusIcon, TrashIcon, SearchIcon, EditIcon } from '../../components/AdminIcons';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -30,6 +30,17 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
   const [errorMsg, setErrorMsg] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [toast, setToast] = useState<{ msg: string; type: 'success' | 'error' } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [editSaving, setEditSaving] = useState(false);
+
+  const showToast = (msg: string, type: 'success' | 'error' = 'success') => {
+    setToast({ msg, type });
+    setTimeout(() => {
+      setToast(prev => (prev?.msg === msg ? null : prev));
+    }, 4500);
+  };
 
   async function handleAdd(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -51,6 +62,11 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
         })
       });
 
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
+
       const data = await res.json();
       setLoading(false);
 
@@ -62,6 +78,7 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
         }
         setIsAdding(false);
         form.reset();
+        showToast('Product saved to Supabase catalog!');
         router.refresh();
       }
     } catch (err: any) {
@@ -70,25 +87,70 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
     }
   }
 
-  async function handleDelete(id: string) {
-    if (!confirm("Are you sure you want to delete this product from the catalog?")) {
-      return;
-    }
+  async function handleSaveEdit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!editingProduct?.id) return;
+    setEditSaving(true);
 
     try {
-      const res = await fetch(`/api/products/${id}`, {
+      const res = await fetch(`/api/products/${editingProduct.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: editingProduct.name,
+          category: editingProduct.category,
+          description: editingProduct.description,
+          image_url: editingProduct.image_url,
+        }),
+      });
+
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
+
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        showToast(data.error || 'Failed to update product', 'error');
+      } else {
+        const updated = data.data || editingProduct;
+        setProducts(prev => prev.map(p => (p.id === editingProduct.id ? updated : p)));
+        setEditingProduct(null);
+        showToast('Product updated in Supabase!');
+        router.refresh();
+      }
+    } catch (err: any) {
+      showToast(err.message || 'Error updating product', 'error');
+    } finally {
+      setEditSaving(false);
+    }
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget?.id) return;
+    const target = deleteTarget;
+    setDeleteTarget(null);
+
+    try {
+      const res = await fetch(`/api/products/${target.id}`, {
         method: 'DELETE'
       });
 
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
+
       if (res.ok) {
-        setProducts(prev => prev.filter(p => p.id !== id));
+        setProducts(prev => prev.filter(p => p.id !== target.id));
+        showToast(`"${target.name}" removed from Supabase catalog.`);
         router.refresh();
       } else {
-        const data = await res.json();
-        alert(data.error || 'Failed to delete product');
+        const data = await res.json().catch(() => ({}));
+        showToast(data.error || 'Failed to delete product', 'error');
       }
     } catch (err: any) {
-      alert(err.message || 'Error deleting product');
+      showToast(err.message || 'Error deleting product', 'error');
     }
   }
 
@@ -297,9 +359,17 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
                   }}
                 >
                   <option value="Fitness Wear">Fitness Wear</option>
+                  <option value="Heavyweight Hoodies & Fleece">Heavyweight Hoodies &amp; Fleece</option>
+                  <option value="Sportswear & Teamwear">Sportswear &amp; Teamwear</option>
                   <option value="Sports Wear">Sports Wear</option>
+                  <option value="Boxing & Combat Gear">Boxing &amp; Combat Gear</option>
                   <option value="Boxing Wear">Boxing Wear</option>
+                  <option value="Streetwear & Outerwear">Streetwear &amp; Outerwear</option>
                   <option value="Streetwear">Streetwear</option>
+                  <option value="Tracksuits & Warmups">Tracksuits &amp; Warmups</option>
+                  <option value="Compression Wear">Compression Wear</option>
+                  <option value="Custom Denim & Jeans">Custom Denim &amp; Jeans</option>
+                  <option value="Private Label Trims & Packaging">Private Label Trims &amp; Packaging</option>
                 </select>
               </div>
             </div>
@@ -504,9 +574,31 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
                       <td style={{ padding: '12px 18px', color: '#94a3b8', maxWidth: '340px', fontSize: '12.5px', lineHeight: '1.4' }}>
                         {p.description || 'Custom fabric spec available upon tech pack review.'}
                       </td>
-                      <td style={{ padding: '12px 18px', textAlign: 'right' }}>
+                      <td style={{ padding: '12px 18px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                         <button
-                          onClick={() => handleDelete(p.id!)}
+                          type="button"
+                          onClick={() => setEditingProduct({ ...p })}
+                          title="Edit Product"
+                          aria-label="Edit Product"
+                          style={{
+                            background: 'transparent',
+                            color: '#38bdf8',
+                            border: 'none',
+                            padding: '4px 6px',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            cursor: 'pointer',
+                            transition: 'all 0.15s ease',
+                            opacity: 0.85,
+                            marginRight: '4px',
+                          }}
+                        >
+                          <EditIcon size={14} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteTarget(p)}
                           title="Delete Product"
                           aria-label="Delete Product"
                           style={{
@@ -543,6 +635,166 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
           </table>
         </div>
       </motion.div>
+
+      {/* Edit Product Modal */}
+      {editingProduct && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.78)',
+            backdropFilter: 'blur(6px)',
+            display: 'grid',
+            placeItems: 'center',
+            zIndex: 99999,
+            padding: '20px',
+          }}
+        >
+          <div
+            style={{
+              background: '#11171a',
+              borderRadius: '16px',
+              border: '1px solid rgba(56, 189, 248, 0.3)',
+              maxWidth: '520px',
+              width: '100%',
+              padding: '26px',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.85)',
+            }}
+          >
+            <h3 style={{ margin: '0 0 16px', fontSize: '18px', fontWeight: 800, color: '#ffffff' }}>
+              Edit Style Specification
+            </h3>
+            <form onSubmit={handleSaveEdit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: '#cbd5e1' }}>Product Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={editingProduct.name}
+                  onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
+                  style={{ width: '100%', background: '#090d0f', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', padding: '9px 12px', color: '#ffffff', fontSize: '13px' }}
+                />
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: '#cbd5e1' }}>Category *</label>
+                <input
+                  type="text"
+                  required
+                  value={editingProduct.category}
+                  onChange={(e) => setEditingProduct({ ...editingProduct, category: e.target.value })}
+                  style={{ width: '100%', background: '#090d0f', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', padding: '9px 12px', color: '#ffffff', fontSize: '13px' }}
+                />
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: '#cbd5e1' }}>Image URL or Path</label>
+                <input
+                  type="text"
+                  value={editingProduct.image_url || ''}
+                  onChange={(e) => setEditingProduct({ ...editingProduct, image_url: e.target.value })}
+                  style={{ width: '100%', background: '#090d0f', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', padding: '9px 12px', color: '#ffffff', fontSize: '13px' }}
+                />
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: '#cbd5e1' }}>Description &amp; Fabric Specs</label>
+                <textarea
+                  rows={3}
+                  value={editingProduct.description || ''}
+                  onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
+                  style={{ width: '100%', background: '#090d0f', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', padding: '9px 12px', color: '#ffffff', fontSize: '13px' }}
+                />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '8px' }}>
+                <button
+                  type="button"
+                  onClick={() => setEditingProduct(null)}
+                  style={{ padding: '8px 16px', borderRadius: '8px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)', color: '#cbd5e1', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={editSaving}
+                  style={{ padding: '8px 20px', borderRadius: '8px', background: '#00e599', border: 'none', color: '#070b0d', fontSize: '13px', fontWeight: 800, cursor: editSaving ? 'wait' : 'pointer' }}
+                >
+                  {editSaving ? 'Saving...' : 'Save Changes'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Custom Delete Confirmation Modal */}
+      {deleteTarget && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.78)',
+            backdropFilter: 'blur(6px)',
+            display: 'grid',
+            placeItems: 'center',
+            zIndex: 99999,
+            padding: '20px',
+          }}
+        >
+          <div
+            style={{
+              background: '#11171a',
+              borderRadius: '16px',
+              border: '1px solid rgba(248, 113, 113, 0.35)',
+              maxWidth: '440px',
+              width: '100%',
+              padding: '24px',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.85)',
+            }}
+          >
+            <h3 style={{ margin: '0 0 8px', fontSize: '17px', fontWeight: 800, color: '#ffffff' }}>
+              Delete Product from Catalog?
+            </h3>
+            <p style={{ margin: '0 0 18px', fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
+              &ldquo;{deleteTarget.name}&rdquo; will be removed permanently from Supabase.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                style={{ padding: '8px 16px', borderRadius: '8px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)', color: '#cbd5e1', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDelete}
+                style={{ padding: '8px 18px', borderRadius: '8px', background: '#ef4444', border: 'none', color: '#ffffff', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}
+              >
+                Delete Product
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Floating Toast */}
+      {toast && (
+        <div
+          style={{
+            position: 'fixed',
+            bottom: '24px',
+            right: '24px',
+            zIndex: 99999,
+            background: toast.type === 'error' ? 'rgba(239, 68, 68, 0.95)' : 'rgba(16, 185, 129, 0.95)',
+            color: '#ffffff',
+            padding: '12px 18px',
+            borderRadius: '10px',
+            fontSize: '13px',
+            fontWeight: 700,
+            boxShadow: '0 10px 30px rgba(0,0,0,0.45)',
+          }}
+        >
+          {toast.msg}
+        </div>
+      )}
     </motion.div>
   );
 }

@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import FaqSection from '../components/FaqSection';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Apparel Quality Control & AQL 2.5 Inspection',
@@ -63,26 +66,8 @@ const QC_CHECKS = [
   },
 ];
 
-const QC_FAQS = [
-  {
-    question: 'What quality control standard do you follow before shipping bulk orders?',
-    answer: 'We follow an in-house 4-stage inspection workflow aligned with AQL 2.5 pre-shipment sampling—checking fabric GSM, inline stitching, measurement tolerances (±0.5 cm) and final packaging.',
-  },
-  {
-    question: 'How do I know bulk production will match my approved sample?',
-    answer: 'Your approved Golden Sample is kept on the QC table as the physical benchmark. Every production batch is compared directly against it for fabric weight, color, trim placement and fit.',
-  },
-  {
-    question: 'Do you check leggings and activewear for squat-proof opacity?',
-    answer: 'Yes. Circular knit activewear fabrics are stretch-tested before cutting to verify opacity under tension so finished leggings maintain coverage during workouts.',
-  },
-  {
-    question: 'Can I see photos or videos of my finished order before dispatch?',
-    answer: 'Yes. Once your order passes final QC and carton packing, our team sends inspection photos and tracking details before dispatch.',
-  },
-];
-
-export default function QualityControlPage() {
+export default async function QualityControlPage() {
+  const faqs = await getFaqsByPage('quality-control');
   return (
     <div className="quality-control-page">
       {/* Hero */}
@@ -174,7 +159,7 @@ export default function QualityControlPage() {
       <FaqSection
         title="Quality Control FAQs"
         subtitle="Common questions from international apparel brands on sampling, tolerances and pre-shipment checks."
-        items={QC_FAQS}
+        items={faqs}
         categoryBadge="Quality Assurance"
       />
     </div>

@@ -18,19 +18,34 @@ export default function AnalyticsPage() {
 
   useEffect(() => {
     Promise.all([
-      fetch('/api/inquiries').then(r => r.json()).catch(() => ({ data: [] })),
-      fetch('/api/orders').then(r => r.json()).catch(() => ({ orders: {} })),
+      fetch('/api/inquiries').then(r => {
+        if (r.status === 401) {
+          window.location.href = '/admin/login';
+          return null;
+        }
+        return r.json();
+      }).catch(() => ({ data: [] })),
+      fetch('/api/orders').then(r => {
+        if (r.status === 401) {
+          window.location.href = '/admin/login';
+          return null;
+        }
+        return r.json();
+      }).catch(() => ({ orders: {} })),
     ]).then(([inqRes, ordRes]) => {
       if (inqRes && inqRes.data) setInquiries(inqRes.data);
       if (ordRes && ordRes.orders) setOrders(Object.values(ordRes.orders));
     });
   }, []);
 
+  const parseOrderQty = (raw: any) =>
+    typeof raw === 'number' ? raw : parseInt(String(raw || '').replace(/[^0-9]/g, ''), 10) || 100;
+
   const totalInquiries = inquiries.length;
   const totalOrders = orders.length;
   const conversionRate = totalInquiries > 0 ? ((totalOrders / totalInquiries) * 100).toFixed(1) : '0';
-  const avgOrderQty = totalOrders > 0 ? Math.round(orders.reduce((sum, o) => sum + (o.quantity || 0), 0) / totalOrders) : 0;
-  const totalExportValue = orders.reduce((sum, o) => sum + (o.totalValue || (o.quantity ? o.quantity * 25 : 0)), 0);
+  const avgOrderQty = totalOrders > 0 ? Math.round(orders.reduce((sum, o) => sum + parseOrderQty(o.quantity), 0) / totalOrders) : 0;
+  const totalExportValue = orders.reduce((sum, o) => sum + (o.totalValue || parseOrderQty(o.quantity) * 25), 0);
 
   // Group real inquiries & orders by country
   const targetMarkets = [
@@ -44,7 +59,7 @@ export default function AnalyticsPage() {
   const topCountries = targetMarkets.map((m) => {
     const matchInquiries = inquiries.filter(i => (i.country || '').toLowerCase().includes(m.country.toLowerCase().split(' ')[0]));
     const matchOrders = orders.filter(o => (o.country || '').toLowerCase().includes(m.country.toLowerCase().split(' ')[0]));
-    const countryAmt = matchOrders.reduce((sum, o) => sum + (o.totalValue || (o.quantity ? o.quantity * 25 : 0)), 0);
+    const countryAmt = matchOrders.reduce((sum, o) => sum + (o.totalValue || parseOrderQty(o.quantity) * 25), 0);
     const inqCount = matchInquiries.length;
     const share = totalInquiries > 0 ? Math.round((inqCount / totalInquiries) * 100) : 0;
 

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import FaqSection from '../components/FaqSection';
-import { getFaqsForPage } from '../lib/faqs';
+import { getFaqsByPage } from '../lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
 import type { Metadata } from 'next';
 
@@ -131,8 +133,8 @@ const RELATED_SERVICES = [
   { name: "Full Product Catalog", href: "/product-catalog" },
 ];
 
-export default function CompressionWearPage() {
-  const faqs = getFaqsForPage('compression-wear');
+export default async function CompressionWearPage() {
+  const faqs = await getFaqsByPage('compression-wear');
 
   return (
     <div className="compression-page">

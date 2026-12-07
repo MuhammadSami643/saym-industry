@@ -1,12 +1,14 @@
-import { requireAdminAuth } from '@/app/lib/adminAuth';
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
+import { requireAdminAuth } from '@/app/lib/adminAuth';
 import {
   getAllPagesFaqs,
   getFaqsByPage,
   saveFaqsForPage,
   PAGE_CONFIGS,
-  FaqItem,
 } from '@/app/lib/faqsStore';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
   try {
@@ -14,7 +16,7 @@ export async function GET(request: Request) {
     const page = searchParams.get('page');
 
     if (page) {
-      const items = getFaqsByPage(page);
+      const items = await getFaqsByPage(page);
       const pageConfig = PAGE_CONFIGS.find((p) => p.key === page);
       return NextResponse.json({
         success: true,
@@ -25,7 +27,7 @@ export async function GET(request: Request) {
       });
     }
 
-    const allFaqs = getAllPagesFaqs();
+    const allFaqs = await getAllPagesFaqs();
     return NextResponse.json({
       success: true,
       pages: PAGE_CONFIGS,
@@ -42,8 +44,9 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-  const authErr = await requireAdminAuth();
-  if (authErr) return authErr;
+    const authErr = await requireAdminAuth();
+    if (authErr) return authErr;
+
     const body = await request.json();
     const { pageKey, items } = body;
 
@@ -61,7 +64,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const saved = saveFaqsForPage(pageKey, items);
+    const saved = await saveFaqsForPage(pageKey, items);
+    const pageCfg = PAGE_CONFIGS.find((p) => p.key === pageKey);
+    if (pageCfg?.route) {
+      revalidatePath(pageCfg.route);
+    }
+    revalidatePath('/faqs');
 
     return NextResponse.json({
       success: true,
@@ -81,6 +89,9 @@ export async function POST(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
+    const authErr = await requireAdminAuth();
+    if (authErr) return authErr;
+
     const { searchParams } = new URL(request.url);
     const pageKey = searchParams.get('page');
     const id = searchParams.get('id');
@@ -92,9 +103,14 @@ export async function DELETE(request: Request) {
       );
     }
 
-    const currentItems = getFaqsByPage(pageKey);
+    const currentItems = await getFaqsByPage(pageKey);
     const updated = currentItems.filter((item) => item.id !== id);
-    const saved = saveFaqsForPage(pageKey, updated);
+    const saved = await saveFaqsForPage(pageKey, updated);
+
+    const pageCfg = PAGE_CONFIGS.find((p) => p.key === pageKey);
+    if (pageCfg?.route) {
+      revalidatePath(pageCfg.route);
+    }
 
     return NextResponse.json({
       success: true,

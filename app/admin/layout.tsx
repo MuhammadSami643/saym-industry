@@ -49,7 +49,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
     // 2. Fetch live production orders & floor stats
     fetch('/api/orders')
-      .then(res => res.json())
+      .then(res => (res.ok ? res.json() : null))
       .then(data => {
         if (data && data.orders) {
           const orders = Object.values(data.orders) as any[];
@@ -59,7 +59,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           let clearance = 0;
           let active = 0;
           orders.forEach(o => {
-            const stage = (o.currentStage || o.stage || '').toLowerCase();
+            const stage = (o.overallStatus || o.currentStage || o.stage || '').toLowerCase();
             const type = (o.type || '').toLowerCase();
             if (!stage.includes('dispatched') && !stage.includes('delivered')) {
               active++;
