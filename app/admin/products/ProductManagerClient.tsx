@@ -172,6 +172,7 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
   };
 
   return (
+    <>
     <motion.div
       variants={containerVariants}
       initial="hidden"
@@ -635,6 +636,7 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
           </table>
         </div>
       </motion.div>
+    </motion.div>
 
       {/* Edit Product Modal */}
       {editingProduct && (
@@ -795,6 +797,6 @@ export default function ProductManagerClient({ initialProducts }: { initialProdu
           {toast.msg}
         </div>
       )}
-    </motion.div>
+    </>
   );
 }
