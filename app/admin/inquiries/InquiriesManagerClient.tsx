@@ -1527,7 +1527,7 @@ WhatsApp: +92 313 3599241`
         <div
           style={{
             position: 'fixed',
-            bottom: '24px',
+            top: '24px',
             right: '24px',
             background: '#0f172a',
             border: '1px solid rgba(0, 229, 153, 0.45)',

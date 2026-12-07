@@ -772,7 +772,7 @@ export default function BuyerCrmPage() {
         <div
           style={{
             position: 'fixed',
-            bottom: '24px',
+            top: '24px',
             right: '24px',
             zIndex: 99999,
             background: toast.type === 'error' ? 'rgba(239, 68, 68, 0.95)' : 'rgba(16, 185, 129, 0.95)',
