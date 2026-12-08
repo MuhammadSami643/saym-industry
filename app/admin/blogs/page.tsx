@@ -518,35 +518,7 @@ export default function AdminBlogsPage() {
         />
       )}
 
-      {notification && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            style={{
-              background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
-              color: '#ffffff',
-              padding: '12px 20px',
-              borderRadius: '10px',
-              marginBottom: '20px',
-              fontWeight: 700,
-              fontSize: '13.5px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              boxShadow: '0 8px 24px rgba(16, 185, 129, 0.35)',
-            }}
-          >
-            <span>✨ {notification}</span>
-            <button
-              type="button"
-              onClick={() => setNotification(null)}
-              style={{ background: 'none', border: 'none', color: '#fff', fontSize: '16px', cursor: 'pointer' }}
-            >
-              &times;
-            </button>
-          </motion.div>
-        )}
+
       </AnimatePresence>
 
       {/* KPI Cards */}
@@ -2386,6 +2358,7 @@ export default function AdminBlogsPage() {
         const accent = isErr ? '#f87171' : '#00e599';
         return (
           <div
+            key={notification}
             style={{
               position: 'fixed',
               top: '24px',
@@ -2395,7 +2368,7 @@ export default function AdminBlogsPage() {
               maxWidth: '380px',
               background: 'rgba(17, 23, 26, 0.96)',
               backdropFilter: 'blur(12px)',
-              border: `1px solid ${isErr ? 'rgba(248, 113, 113, 0.4)' : 'rgba(0, 229, 153, 0.35)'}`,
+              border: 'none',
               color: '#ffffff',
               borderRadius: '12px',
               overflow: 'hidden',
