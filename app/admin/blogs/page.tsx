@@ -332,11 +332,13 @@ export default function AdminBlogsPage() {
       const created = json.data || json.blog || postPayload;
 
       if (publishImmediately) {
-        setBlogs((prev) => [created, ...prev]);
+        setDrafts((prev) => prev.filter((d) => d.slug !== editingSlug && d.slug !== created.slug));
+        setBlogs((prev) => [created, ...prev.filter((b) => b.slug !== editingSlug && b.slug !== created.slug)]);
         setActiveTab('published');
         setNotification(`"${created.title}" published live in database!`);
       } else {
-        setDrafts((prev) => [created, ...prev]);
+        setBlogs((prev) => prev.filter((b) => b.slug !== editingSlug && b.slug !== created.slug));
+        setDrafts((prev) => [created, ...prev.filter((d) => d.slug !== editingSlug && d.slug !== created.slug)]);
         setActiveTab('drafts');
         setNotification(`"${created.title}" saved to Drafts in database!`);
       }
