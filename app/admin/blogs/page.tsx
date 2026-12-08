@@ -177,7 +177,7 @@ export default function AdminBlogsPage() {
         setDrafts((prev) => prev.filter((d) => d.slug !== draft.slug));
         setBlogs((prev) => [updated, ...prev]);
         setPreviewDraft(null);
-        setNotification(`"${draft.title}" published to live site!`);
+        setNotification('Blog published successfully!');
         setTimeout(() => setNotification(null), 4000);
       } else {
         setNotification(json.error || 'Failed to publish draft to database.');
@@ -209,7 +209,7 @@ export default function AdminBlogsPage() {
         const updated = json.blog || { ...post, status: 'draft' };
         setBlogs((prev) => prev.filter((b) => b.slug !== post.slug));
         setDrafts((prev) => [updated, ...prev]);
-        setNotification(`"${post.title}" moved to Drafts.`);
+        setNotification('Blog moved to drafts!');
         setTimeout(() => setNotification(null), 4000);
       } else {
         setNotification(json.error || 'Failed to move article to drafts.');
@@ -335,12 +335,12 @@ export default function AdminBlogsPage() {
         setDrafts((prev) => prev.filter((d) => d.slug !== editingSlug && d.slug !== created.slug));
         setBlogs((prev) => [created, ...prev.filter((b) => b.slug !== editingSlug && b.slug !== created.slug)]);
         setActiveTab('published');
-        setNotification(`"${created.title}" published live in database!`);
+        setNotification('Blog published successfully!');
       } else {
         setBlogs((prev) => prev.filter((b) => b.slug !== editingSlug && b.slug !== created.slug));
         setDrafts((prev) => [created, ...prev.filter((d) => d.slug !== editingSlug && d.slug !== created.slug)]);
         setActiveTab('drafts');
-        setNotification(`"${created.title}" saved to Drafts in database!`);
+        setNotification('Blog saved to drafts successfully!');
       }
 
       setShowAddModal(false);
@@ -1927,105 +1927,38 @@ export default function AdminBlogsPage() {
                       }}
                     />
                   ) : modalTab === 'seo' ? (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                      <BlogSeoPanel
-                        title={newBlog.title}
-                        slug={editingSlug || newBlog.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}
-                        excerpt={newBlog.excerpt}
-                        contentHtml={newBlog.contentHtml}
-                        featuredImage={newBlog.image}
-                        featuredImageAlt={newBlog.featuredImageAlt}
-                        status={editingSlug && blogs.some((b) => b.slug === editingSlug) ? 'published' : 'draft'}
-                        existingSlugs={[...blogs, ...drafts].map((b) => b.slug)}
-                        seo={{
-                          seoTitle: newBlog.seoTitle,
-                          metaDescription: newBlog.metaDescription,
-                          focusKeyword: newBlog.focusKeyword,
-                          secondaryKeywordsRaw: newBlog.secondaryKeywordsRaw,
-                          searchIntent: newBlog.searchIntent,
-                          canonicalUrl: newBlog.canonicalUrl,
-                          ogTitle: newBlog.ogTitle,
-                          ogDescription: newBlog.ogDescription,
-                          ogImage: newBlog.ogImage,
-                          twitterImage: newBlog.twitterImage,
-                          robotsIndex: newBlog.robotsIndex,
-                          robotsFollow: newBlog.robotsFollow,
-                        }}
-                        onChange={(updated: Partial<BlogSeoFields>) => {
-                          setNewBlog((prev) => ({ ...prev, ...updated }));
-                          setHasUnsavedChanges(true);
-                        }}
-                        onNotify={(msg) => {
-                          setNotification(msg);
-                          setTimeout(() => setNotification(null), 4000);
-                        }}
-                      />
-
-                      {/* Per-Article FAQs Editor */}
-                      <div style={{ background: '#0d1316', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '16px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                          <span style={{ fontSize: '12.5px', fontWeight: 800, color: '#ffffff' }}>
-                            Article FAQs ({newBlog.faqs.length})
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setNewBlog((prev) => ({ ...prev, faqs: [...prev.faqs, { question: '', answer: '' }] }));
-                              setHasUnsavedChanges(true);
-                            }}
-                            style={{ padding: '5px 12px', borderRadius: '6px', background: 'rgba(0, 229, 153, 0.16)', border: '1px solid rgba(0, 229, 153, 0.4)', color: '#00e599', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer' }}
-                          >
-                            + Add FAQ
-                          </button>
-                        </div>
-                        {newBlog.faqs.length === 0 ? (
-                          <div style={{ fontSize: '12px', color: '#64748b' }}>No custom FAQs added yet.</div>
-                        ) : (
-                          <div style={{ display: 'grid', gap: '10px' }}>
-                            {newBlog.faqs.map((faq, idx) => (
-                              <div key={idx} style={{ background: '#090d0f', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '10px', display: 'grid', gap: '8px' }}>
-                                <div style={{ display: 'flex', gap: '8px' }}>
-                                  <input
-                                    type="text"
-                                    value={faq.question}
-                                    onChange={(e) => {
-                                      const next = [...newBlog.faqs];
-                                      next[idx] = { ...next[idx], question: e.target.value };
-                                      setNewBlog({ ...newBlog, faqs: next });
-                                      setHasUnsavedChanges(true);
-                                    }}
-                                    placeholder="FAQ Question..."
-                                    style={{ flex: 1, padding: '7px 10px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: '#11171a', color: '#fff', fontSize: '12.5px' }}
-                                  />
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setNewBlog({ ...newBlog, faqs: newBlog.faqs.filter((_, i) => i !== idx) });
-                                      setHasUnsavedChanges(true);
-                                    }}
-                                    style={{ padding: '0 10px', borderRadius: '6px', background: 'rgba(248,113,113,0.12)', border: 'none', color: '#f87171', fontSize: '12px', cursor: 'pointer' }}
-                                  >
-                                    Remove
-                                  </button>
-                                </div>
-                                <textarea
-                                  rows={2}
-                                  value={faq.answer}
-                                  onChange={(e) => {
-                                    const next = [...newBlog.faqs];
-                                    next[idx] = { ...next[idx], answer: e.target.value };
-                                    setNewBlog({ ...newBlog, faqs: next });
-                                    setHasUnsavedChanges(true);
-                                  }}
-                                  placeholder="FAQ Answer..."
-                                  style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: '#11171a', color: '#fff', fontSize: '12.5px' }}
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
+                    <BlogSeoPanel
+                      title={newBlog.title}
+                      slug={editingSlug || newBlog.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}
+                      excerpt={newBlog.excerpt}
+                      contentHtml={newBlog.contentHtml}
+                      featuredImage={newBlog.image}
+                      featuredImageAlt={newBlog.featuredImageAlt}
+                      status={editingSlug && blogs.some((b) => b.slug === editingSlug) ? 'published' : 'draft'}
+                      existingSlugs={[...blogs, ...drafts].map((b) => b.slug)}
+                      seo={{
+                        seoTitle: newBlog.seoTitle,
+                        metaDescription: newBlog.metaDescription,
+                        focusKeyword: newBlog.focusKeyword,
+                        secondaryKeywordsRaw: newBlog.secondaryKeywordsRaw,
+                        searchIntent: newBlog.searchIntent,
+                        canonicalUrl: newBlog.canonicalUrl,
+                        ogTitle: newBlog.ogTitle,
+                        ogDescription: newBlog.ogDescription,
+                        ogImage: newBlog.ogImage,
+                        twitterImage: newBlog.twitterImage,
+                        robotsIndex: newBlog.robotsIndex,
+                        robotsFollow: newBlog.robotsFollow,
+                      }}
+                      onChange={(updated: Partial<BlogSeoFields>) => {
+                        setNewBlog((prev) => ({ ...prev, ...updated }));
+                        setHasUnsavedChanges(true);
+                      }}
+                      onNotify={(msg) => {
+                        setNotification(msg);
+                        setTimeout(() => setNotification(null), 4000);
+                      }}
+                    />
                   ) : (
                     <div
                       style={{
@@ -2088,6 +2021,103 @@ export default function AdminBlogsPage() {
                     placeholder="Hoodies, GSM, Streetwear, Sialkot"
                     style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '13px' }}
                   />
+                </div>
+
+                {/* Focus & Secondary Keywords */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '6px' }}>
+                      Focus Keyword
+                    </label>
+                    <input
+                      type="text"
+                      value={newBlog.focusKeyword}
+                      onChange={(e) => setNewBlog({ ...newBlog, focusKeyword: e.target.value })}
+                      placeholder="e.g. sportswear manufacturer pakistan"
+                      style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '13px' }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '6px' }}>
+                      Secondary Keywords (Comma separated)
+                    </label>
+                    <input
+                      type="text"
+                      value={newBlog.secondaryKeywordsRaw}
+                      onChange={(e) => setNewBlog({ ...newBlog, secondaryKeywordsRaw: e.target.value })}
+                      placeholder="e.g. custom sportswear, oem apparel"
+                      style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '13px' }}
+                    />
+                  </div>
+                </div>
+
+                {/* Article FAQs */}
+                <div style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '14px 16px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: newBlog.faqs.length > 0 ? '12px' : '0' }}>
+                    <div>
+                      <div style={{ fontSize: '13px', fontWeight: 700, color: '#cbd5e1' }}>
+                        Article FAQs ({newBlog.faqs.length})
+                      </div>
+                      <div style={{ fontSize: '11px', color: '#64748b', marginTop: '2px' }}>
+                        Rendered as an interactive accordion at the bottom of the blog post + FAQPage schema.
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setNewBlog({ ...newBlog, faqs: [...newBlog.faqs, { question: '', answer: '' }] })}
+                      style={{
+                        background: 'rgba(0,229,153,0.12)',
+                        color: '#00e599',
+                        border: '1px solid rgba(0,229,153,0.3)',
+                        borderRadius: '8px',
+                        padding: '6px 12px',
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      + Add FAQ
+                    </button>
+                  </div>
+                  {newBlog.faqs.length > 0 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                      {newBlog.faqs.map((faq, idx) => (
+                        <div key={idx} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '10px', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                            <input
+                              type="text"
+                              value={faq.question}
+                              onChange={(e) => {
+                                const updated = [...newBlog.faqs];
+                                updated[idx] = { ...updated[idx], question: e.target.value };
+                                setNewBlog({ ...newBlog, faqs: updated });
+                              }}
+                              placeholder={`Question ${idx + 1}...`}
+                              style={{ flex: 1, padding: '8px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '12.5px' }}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setNewBlog({ ...newBlog, faqs: newBlog.faqs.filter((_, i) => i !== idx) })}
+                              style={{ background: 'rgba(239,68,68,0.12)', color: '#f87171', border: '1px solid rgba(239,68,68,0.25)', borderRadius: '8px', padding: '7px 10px', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}
+                            >
+                              Remove
+                            </button>
+                          </div>
+                          <textarea
+                            rows={2}
+                            value={faq.answer}
+                            onChange={(e) => {
+                              const updated = [...newBlog.faqs];
+                              updated[idx] = { ...updated[idx], answer: e.target.value };
+                              setNewBlog({ ...newBlog, faqs: updated });
+                            }}
+                            placeholder="Answer..."
+                            style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '12.5px', resize: 'vertical' }}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 <div style={{ position: 'relative' }}>
@@ -2351,27 +2381,49 @@ export default function AdminBlogsPage() {
         />
       )}
 
-      {notification && (
-        <div
-          style={{
-            position: 'fixed',
-            top: '24px',
-            right: '24px',
-            zIndex: 99999,
-            background: notification.toLowerCase().includes('fail') || notification.toLowerCase().includes('error')
-              ? 'rgba(239, 68, 68, 0.95)'
-              : 'rgba(16, 185, 129, 0.95)',
-            color: '#ffffff',
-            padding: '12px 18px',
-            borderRadius: '10px',
-            fontSize: '13px',
-            fontWeight: 700,
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.45)',
-          }}
-        >
-          {notification}
-        </div>
-      )}
+      {notification && (() => {
+        const isErr = notification.toLowerCase().includes('fail') || notification.toLowerCase().includes('error');
+        const accent = isErr ? '#f87171' : '#00e599';
+        return (
+          <div
+            style={{
+              position: 'fixed',
+              top: '24px',
+              right: '24px',
+              zIndex: 99999,
+              minWidth: '280px',
+              maxWidth: '380px',
+              background: 'rgba(17, 23, 26, 0.96)',
+              backdropFilter: 'blur(12px)',
+              border: `1px solid ${isErr ? 'rgba(248, 113, 113, 0.4)' : 'rgba(0, 229, 153, 0.35)'}`,
+              color: '#ffffff',
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 14px 36px rgba(0, 0, 0, 0.55)',
+            }}
+          >
+            <div style={{ padding: '13px 16px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: 700 }}>
+              <span style={{ color: accent, fontSize: '15px' }}>{isErr ? '✕' : '✓'}</span>
+              <span>{notification}</span>
+            </div>
+            <div style={{ height: '3px', width: '100%', background: 'rgba(255, 255, 255, 0.06)' }}>
+              <div
+                style={{
+                  height: '100%',
+                  background: accent,
+                  animation: 'toastProgressShrink 4s linear forwards',
+                }}
+              />
+            </div>
+            <style>{`
+              @keyframes toastProgressShrink {
+                from { width: 100%; }
+                to { width: 0%; }
+              }
+            `}</style>
+          </div>
+        );
+      })()}
     </div>
   );
 }

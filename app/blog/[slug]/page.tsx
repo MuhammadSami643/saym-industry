@@ -227,7 +227,7 @@ export default async function BlogPostPage({ params }: Props) {
                 {tocItems.map((item) => (
                   <li key={item.id}>
                     <a href={`#${item.id}`} style={{ color: 'var(--text-main)', fontWeight: 600, textDecoration: 'none' }}>
-                      {item.text}
+                      {item.text.replace(/^\d+\.\s*/, '')}
                     </a>
                   </li>
                 ))}
@@ -239,8 +239,10 @@ export default async function BlogPostPage({ params }: Props) {
           <style>{`
             .blog-rich-content h1, .blog-rich-content h2 { font-size: 1.65rem; font-weight: 800; color: var(--text-main); margin: 38px 0 14px; line-height: 1.3; }
             .blog-rich-content h3 { font-size: 1.28rem; font-weight: 700; color: var(--text-main); margin: 28px 0 10px; line-height: 1.35; }
-            .blog-rich-content p { margin: 0 0 20px; }
-            .blog-rich-content ul, .blog-rich-content ol { padding-left: 24px; margin: 0 0 22px; display: grid; gap: 8px; }
+            .blog-rich-content p { margin: 0 0 18px; }
+            .blog-rich-content ul, .blog-rich-content ol { padding-left: 22px; margin: 0 0 18px; display: grid; gap: 4px; }
+            .blog-rich-content li { margin: 0; line-height: 1.65; }
+            .blog-rich-content li p { margin: 0; }
             .blog-rich-content blockquote { border-left: 4px solid var(--brand-orange); padding: 12px 18px; margin: 24px 0; background: var(--bg-light); color: var(--text-main); font-style: italic; border-radius: 0 8px 8px 0; }
             .blog-rich-content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
             .blog-rich-content a { color: var(--brand-orange-dark, #b45309); font-weight: 600; text-decoration: underline; }
