@@ -67,6 +67,7 @@ export default function AdminBlogsPage() {
   // New blog form state
   const [newBlog, setNewBlog] = useState({
     title: '',
+    slug: '',
     category: 'Activewear Manufacturing',
     readTime: '6 min read',
     author: 'Bin Rasool Technical Team',
@@ -307,6 +308,7 @@ export default function AdminBlogsPage() {
       robotsIndex: newBlog.robotsIndex,
       robotsFollow: newBlog.robotsFollow,
       faqs: newBlog.faqs.filter((f) => f.question.trim() && f.answer.trim()),
+      ...(newBlog.slug.trim() ? { slug: newBlog.slug.trim() } : {}),
       status: publishImmediately ? 'published' : 'draft',
     };
 
@@ -350,6 +352,7 @@ export default function AdminBlogsPage() {
       // Reset form
       setNewBlog({
         title: '',
+        slug: '',
         category: 'Activewear Manufacturing',
         readTime: '6 min read',
         author: 'Bin Rasool Technical Team',
@@ -1187,6 +1190,7 @@ export default function AdminBlogsPage() {
                         setEditingSlug(b.slug);
                         setNewBlog({
                           title: b.title,
+                          slug: b.slug || '',
                           category: b.category,
                           readTime: b.readTime || '4 min read',
                           author: b.author || 'Bin Rasool Technical Team',
@@ -1268,6 +1272,7 @@ export default function AdminBlogsPage() {
                         setEditingSlug(b.slug);
                         setNewBlog({
                           title: b.title,
+                          slug: b.slug || '',
                           category: b.category,
                           readTime: b.readTime || '4 min read',
                           author: b.author || 'Bin Rasool Technical Team',
@@ -1901,7 +1906,7 @@ export default function AdminBlogsPage() {
                   ) : modalTab === 'seo' ? (
                     <BlogSeoPanel
                       title={newBlog.title}
-                      slug={editingSlug || newBlog.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}
+                      slug={editingSlug || newBlog.title.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}
                       excerpt={newBlog.excerpt}
                       contentHtml={newBlog.contentHtml}
                       featuredImage={newBlog.image}
@@ -1980,6 +1985,19 @@ export default function AdminBlogsPage() {
                       )}
                     </div>
                   )}
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '6px' }}>
+                    URL Slug (Optional — auto-generated from title if empty)
+                  </label>
+                  <input
+                    type="text"
+                    value={newBlog.slug}
+                    onChange={(e) => setNewBlog({ ...newBlog, slug: e.target.value.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9-]+/g, '-').replace(/^-+/, '') })}
+                    placeholder={editingSlug || newBlog.title.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'custom-url-slug'}
+                    style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: '13px', fontFamily: 'monospace' }}
+                  />
                 </div>
 
                 <div>
