@@ -1290,6 +1290,55 @@ export default function AdminBlogsPage() {
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <button
                       type="button"
+                      onClick={() => {
+                        setEditingSlug(b.slug);
+                        setNewBlog({
+                          title: b.title,
+                          category: b.category,
+                          readTime: b.readTime || '4 min read',
+                          author: b.author || 'Bin Rasool Technical Team',
+                          image: b.image || '/images/blog/heavyweight-hoodie-gsm-guide.jpg',
+                          featuredImageAlt: b.featuredImageAlt || '',
+                          featuredImageCaption: b.featuredImageCaption || '',
+                          excerpt: b.excerpt || '',
+                          contentRaw: Array.isArray(b.content) ? b.content.join('\n\n') : (b.content || ''),
+                          contentHtml: b.contentHtml || legacyContentToHtml(b.content),
+                          tagsRaw: Array.isArray(b.tags) ? b.tags.join(', ') : '',
+                          relatedSlugs: Array.isArray((b as any).relatedSlugs) ? (b as any).relatedSlugs : [],
+                          seoTitle: b.seoTitle || '',
+                          metaDescription: b.metaDescription || '',
+                          focusKeyword: b.focusKeyword || '',
+                          secondaryKeywordsRaw: Array.isArray(b.secondaryKeywords) ? b.secondaryKeywords.join(', ') : '',
+                          searchIntent: b.searchIntent || 'Commercial / B2B',
+                          canonicalUrl: b.canonicalUrl || '',
+                          ogTitle: b.ogTitle || '',
+                          ogDescription: b.ogDescription || '',
+                          ogImage: b.ogImage || '',
+                          twitterImage: b.twitterImage || '',
+                          robotsIndex: typeof b.robotsIndex === 'boolean' ? b.robotsIndex : true,
+                          robotsFollow: typeof b.robotsFollow === 'boolean' ? b.robotsFollow : true,
+                          faqs: Array.isArray(b.faqs) ? b.faqs : [],
+                        });
+                        setHasUnsavedChanges(false);
+                        setShowAddModal(true);
+                      }}
+                      style={{
+                        padding: '5px 10px',
+                        borderRadius: '6px',
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        background: 'rgba(56, 189, 248, 0.14)',
+                        border: '1px solid rgba(56, 189, 248, 0.35)',
+                        color: '#38bdf8',
+                        cursor: 'pointer',
+                      }}
+                      title="Edit article"
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      type="button"
                       onClick={() => handleUnpublishToDraft(b)}
                       style={{
                         padding: '5px 10px',
