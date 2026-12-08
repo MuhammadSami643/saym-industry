@@ -92,7 +92,7 @@ export default function FaqSection({
             return (
               <details
                 key={idx}
-                open={idx === 0}
+                open={isOpen}
                 className={`faq-item ${isOpen ? 'is-open' : ''}`}
                 style={{
                   width: '100%',
