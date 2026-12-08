@@ -177,14 +177,14 @@ export default async function BlogPostPage({ params }: Props) {
       </section>
 
       {/* Main Content Body */}
-      <section className="section" style={{ background: '#ffffff', padding: '48px 0' }}>
-        <div className="container" style={{ maxWidth: '1420px' }}>
+      <section className="section" style={{ background: '#ffffff', padding: '48px 0 0' }}>
+        <div className="container">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'flex-start' }}>
             {/* Left Sidebar: Compact Table of Contents */}
             {tocItems.length >= 2 && (
               <aside
                 style={{
-                  flex: '0 0 260px',
+                  flex: '0 0 225px',
                   position: 'sticky',
                   top: '96px',
                   maxHeight: 'calc(100vh - 120px)',
@@ -200,17 +200,22 @@ export default async function BlogPostPage({ params }: Props) {
                     border: '1px solid var(--border)',
                   }}
                 >
-                  <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '8px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '8px' }}>
                     Table of Contents
                   </div>
-                  <ol style={{ margin: 0, paddingLeft: '16px', display: 'grid', gap: '4px', fontSize: '12.5px', lineHeight: 1.4 }}>
-                    {tocItems.map((item) => (
-                      <li key={item.id}>
-                        <a href={`#${item.id}`} style={{ color: 'var(--text-main)', fontWeight: 600, textDecoration: 'none' }}>
-                          {item.text.replace(/^\d+\.\s*/, '')}
-                        </a>
-                      </li>
-                    ))}
+                  <ol style={{ margin: 0, paddingLeft: '16px', display: 'grid', gap: '5px', fontSize: '13.5px', lineHeight: 1.45 }}>
+                    {tocItems.map((item) => {
+                      const clean = item.text.replace(/^\d+\.\s*/, '');
+                      const words = clean.split(/\s+/);
+                      const shortText = words.length > 3 ? `${words.slice(0, 3).join(' ')}...` : clean;
+                      return (
+                        <li key={item.id}>
+                          <a href={`#${item.id}`} title={clean} style={{ color: 'var(--text-main)', fontWeight: 600, textDecoration: 'none' }}>
+                            {shortText}
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ol>
                 </nav>
               </aside>
@@ -248,8 +253,8 @@ export default async function BlogPostPage({ params }: Props) {
           <style>{`
             .blog-rich-content h1, .blog-rich-content h2 { font-size: 1.65rem; font-weight: 800; color: var(--text-main); margin: 28px 0 10px; line-height: 1.3; }
             .blog-rich-content h3 { font-size: 1.28rem; font-weight: 700; color: var(--text-main); margin: 20px 0 8px; line-height: 1.35; }
-            .blog-rich-content p { margin: 0 0 12px; }
-            .blog-rich-content ul, .blog-rich-content ol { padding-left: 20px; margin: 0 0 12px; display: grid; gap: 2px; }
+            .blog-rich-content p { margin: 0 0 8px; }
+            .blog-rich-content ul, .blog-rich-content ol { padding-left: 20px; margin: 0 0 8px; display: grid; gap: 2px; }
             .blog-rich-content li { margin: 0; line-height: 1.5; }
             .blog-rich-content li p { margin: 0; }
             .blog-rich-content blockquote { border-left: 4px solid var(--brand-orange); padding: 12px 18px; margin: 24px 0; background: var(--bg-light); color: var(--text-main); font-style: italic; border-radius: 0 8px 8px 0; }
@@ -263,7 +268,7 @@ export default async function BlogPostPage({ params }: Props) {
             .blog-rich-content th { background: var(--bg-light); font-weight: 700; color: var(--text-main); }
             .blog-rich-content iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 12px; margin: 24px 0; border: none; }
           `}</style>
-          <div className="blog-rich-content" style={{ fontSize: '16px', lineHeight: 1.65, color: '#334155' }}>
+          <div className="blog-rich-content" style={{ fontSize: '16px', lineHeight: 1.55, color: '#334155' }}>
             {htmlWithTocIds ? (
               <div dangerouslySetInnerHTML={{ __html: htmlWithTocIds }} />
             ) : post.content.some((p) => /<[a-z][\s\S]*>/i.test(p)) ? (
@@ -430,7 +435,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
             </div>
 
-            <aside style={{ flex: '0 0 260px', width: '100%' }}>
+            <aside style={{ flex: '0 0 245px', width: '100%' }}>
               <div
                 style={{
                   background: '#f8fafc',
@@ -445,7 +450,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <p style={{ margin: '0 0 16px', fontSize: '14px', color: '#64748b', lineHeight: 1.6 }}>
                   Explore useful Bin Rasool Enterprises pages for apparel sourcing and manufacturing support.
                 </p>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px', fontSize: '14px', fontWeight: 600 }}>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px', fontSize: '12.5px', fontWeight: 600, lineHeight: 1.4 }}>
                   {[
                     { href: '/hoodies-manufacturer', label: 'Custom Heavyweight Hoodies' },
                     { href: '/fitness-wear-manufacturer', label: 'Gym & Activewear Manufacturing' },
