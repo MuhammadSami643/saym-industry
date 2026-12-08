@@ -178,13 +178,13 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* Main Content Body */}
       <section className="section" style={{ background: '#ffffff', padding: '48px 0' }}>
-        <div className="container" style={{ maxWidth: '1360px' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '28px', alignItems: 'flex-start' }}>
+        <div className="container" style={{ maxWidth: '1420px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'flex-start' }}>
             {/* Left Sidebar: Compact Table of Contents */}
             {tocItems.length >= 2 && (
               <aside
                 style={{
-                  flex: '0 0 230px',
+                  flex: '0 0 260px',
                   position: 'sticky',
                   top: '96px',
                   maxHeight: 'calc(100vh - 120px)',
@@ -430,7 +430,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
             </div>
 
-            <aside style={{ flex: '0 1 320px', width: '100%' }}>
+            <aside style={{ flex: '0 0 260px', width: '100%' }}>
               <div
                 style={{
                   background: '#f8fafc',
@@ -446,12 +446,31 @@ export default async function BlogPostPage({ params }: Props) {
                   Explore useful Bin Rasool Enterprises pages for apparel sourcing and manufacturing support.
                 </p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px', fontSize: '14px', fontWeight: 600 }}>
-                  <li><Link href="/hoodies-manufacturer" style={{ color: '#0284c7', textDecoration: 'none' }}>Custom Heavyweight Hoodies →</Link></li>
-                  <li><Link href="/fitness-wear-manufacturer" style={{ color: '#0284c7', textDecoration: 'none' }}>Gym &amp; Activewear Manufacturing →</Link></li>
-                  <li><Link href="/sportswear-manufacturer" style={{ color: '#0284c7', textDecoration: 'none' }}>Sublimated Sportswear &amp; Teamwear →</Link></li>
-                  <li><Link href="/boxing-gear-manufacturer" style={{ color: '#0284c7', textDecoration: 'none' }}>Boxing &amp; Combat Gear →</Link></li>
-                  <li><Link href="/manufacturing-process" style={{ color: '#0284c7', textDecoration: 'none' }}>Factory Production Process →</Link></li>
-                  <li><Link href="/contact-us" style={{ color: '#0284c7', textDecoration: 'none' }}>Request a Factory Quote →</Link></li>
+                  {[
+                    { href: '/hoodies-manufacturer', label: 'Custom Heavyweight Hoodies' },
+                    { href: '/fitness-wear-manufacturer', label: 'Gym & Activewear Manufacturing' },
+                    { href: '/sportswear-manufacturer', label: 'Sublimated Sportswear & Teamwear' },
+                    { href: '/boxing-gear-manufacturer', label: 'Boxing & Combat Gear' },
+                    { href: '/manufacturing-process', label: 'Factory Production Process' },
+                    { href: '/contact-us', label: 'Request a Factory Quote' },
+                  ].map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        style={{
+                          color: '#0284c7',
+                          textDecoration: 'none',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          gap: '8px',
+                        }}
+                      >
+                        <span>{item.label}</span>
+                        <span aria-hidden="true" style={{ flexShrink: 0 }}>→</span>
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </aside>
