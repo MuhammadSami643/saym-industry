@@ -251,8 +251,8 @@ export default async function BlogPostPage({ params }: Props) {
 
           {/* Article Paragraphs */}
           <style>{`
-            .blog-rich-content h1, .blog-rich-content h2 { font-size: 1.65rem; font-weight: 800; color: var(--text-main); margin: 28px 0 10px; line-height: 1.3; }
-            .blog-rich-content h3 { font-size: 1.28rem; font-weight: 700; color: var(--text-main); margin: 20px 0 8px; line-height: 1.35; }
+            .blog-rich-content h1, .blog-rich-content h2 { font-size: 1.65rem; font-weight: 800; color: var(--text-main); margin: 28px 0 10px; line-height: 1.3; scroll-margin-top: 96px; }
+            .blog-rich-content h3 { font-size: 1.28rem; font-weight: 700; color: var(--text-main); margin: 20px 0 8px; line-height: 1.35; scroll-margin-top: 96px; }
             .blog-rich-content p { margin: 0 0 8px; }
             .blog-rich-content ul, .blog-rich-content ol { padding-left: 20px; margin: 0 0 8px; display: grid; gap: 2px; }
             .blog-rich-content li { margin: 0; line-height: 1.5; }
