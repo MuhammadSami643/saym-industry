@@ -1,8 +1,35 @@
 "use client";
 
 import { useSearchParams } from 'next/navigation';
-import { Suspense, useState } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import Link from 'next/link';
+
+function parseQuantity(raw: string): number {
+  const match = raw.match(/(\d+)[\s\-–]*(\d+)?/);
+  if (!match) return 250;
+  const first = parseInt(match[1], 10);
+  const second = match[2] ? parseInt(match[2], 10) : first;
+  return Math.round((first + second) / 2);
+}
+
+function parseNotes(raw: string): React.ReactNode[] {
+  if (!raw) return [];
+  const lines = raw.split('\n').filter(l => l.trim() !== '');
+  return lines.map((line, idx) => {
+    const colonIdx = line.indexOf(':');
+    if (colonIdx > 0) {
+      const label = line.slice(0, colonIdx + 1);
+      const value = line.slice(colonIdx + 1);
+      return (
+        <div key={idx} style={{ marginTop: '2px', display: 'flex', gap: '4px', alignItems: 'baseline' }}>
+          <span style={{ fontWeight: 800, color: '#64748b' }}>{label}</span>
+          <span style={{ color: '#64748b', fontStyle: 'italic' }}>{value}</span>
+        </div>
+      );
+    }
+    return <div key={idx} style={{ marginTop: '2px', color: '#64748b', fontStyle: 'italic' }}>{line}</div>;
+  });
+}
 
 function InvoiceContent() {
   const searchParams = useSearchParams();
@@ -14,15 +41,22 @@ function InvoiceContent() {
   const phone = searchParams.get('phone') || '+1 555 0192';
   const country = searchParams.get('country') || 'United States';
   const garment = searchParams.get('garment') || 'Heavyweight Custom Hoodie (450 GSM French Terry)';
-  const quantity = parseInt(searchParams.get('quantity') || '250', 10);
+  const rawQuantity = searchParams.get('quantity') || '250';
+  const quantity = parseQuantity(rawQuantity);
   const unitCost = parseFloat(searchParams.get('unitCost') || '16.50');
   const currencyCode = searchParams.get('currency') || 'USD';
   const currencySymbol = searchParams.get('symbol') || '$';
   const techpackUrl = searchParams.get('techpackUrl') || '';
   const notes = searchParams.get('notes') || 'Private label woven labels, 3D puff print, custom polybags.';
 
-  const [invoiceNo] = useState(() => `BRE-PI-${Date.now().toString().slice(-6)}`);
-  const [invoiceDate] = useState(() => new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }));
+  const [invoiceNo, setInvoiceNo] = useState('');
+  const [invoiceDate, setInvoiceDate] = useState('');
+
+  // Generate invoice number and date on client only to avoid hydration mismatch
+  useEffect(() => {
+    setInvoiceNo(`BRE-PI-${Date.now().toString().slice(-6)}`);
+    setInvoiceDate(new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }));
+  }, []);
 
   const subtotal = quantity * unitCost;
   let discountPct = 0;
@@ -54,7 +88,7 @@ function InvoiceContent() {
             textDecoration: 'none'
           }}
         >
-          â† Back to RFQ Estimator
+          ← Back to RFQ Estimator
         </Link>
 
         <div style={{ display: 'flex', gap: '10px' }}>
@@ -76,7 +110,7 @@ function InvoiceContent() {
               boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
             }}
           >
-            <span>ðŸ–¨ï¸</span> Print / Save as PDF
+            <span>🖨️</span> Print / Save as PDF
           </button>
         </div>
       </div>
@@ -111,15 +145,17 @@ function InvoiceContent() {
               </div>
             </div>
 
-            <div style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.5 }}>
+            <div style={{ fontSize: '12px', color: '#64748b', lineHeight: 2 }}>
               Pakki Kotli, Daska Road, Sialkot 51310, Pakistan<br />
-              Sales: sales@binrasoolenterprises.com &bull; General: info@binrasoolenterprises.com &bull; Web: www.binrasoolenterprises.com<br />
+              Sales: sales@binrasoolenterprises.com<br />
+              General: info@binrasoolenterprises.com<br />
+              Web: www.binrasoolenterprises.com<br />
               NTN / Export Reg: PK-SKT-788219-01
             </div>
           </div>
 
           <div style={{ textAlign: 'right' }}>
-            <div style={{ background: '#f8fafc', padding: '12px 18px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+            <div style={{ background: '#f8fafc', padding: '12px 18px', borderRadius: '8px', border: '1px solid #e2e8f0', textAlign: 'left' }}>
               <div style={{ fontSize: '11px', textTransform: 'uppercase', color: '#64748b', fontWeight: 800 }}>Document Type</div>
               <div style={{ fontSize: '16px', fontWeight: 900, color: '#0f172a' }}>PROFORMA INVOICE</div>
               <div style={{ fontSize: '13px', fontWeight: 800, color: '#f3a626', marginTop: '4px' }}>{invoiceNo}</div>
@@ -137,7 +173,7 @@ function InvoiceContent() {
               Buyer / Consignee
             </div>
             <div style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>{company}</div>
-            <div style={{ color: '#334155', marginTop: '2px' }}>Attn: {buyerName}</div>
+            <div style={{ color: '#334155', marginTop: '2px' }}>Name: {buyerName}</div>
             <div style={{ color: '#64748b', marginTop: '2px' }}>Email: {email}</div>
             <div style={{ color: '#64748b' }}>Phone/WhatsApp: {phone}</div>
             <div style={{ color: '#64748b', fontWeight: 600 }}>Country: {country}</div>
@@ -185,8 +221,8 @@ function InvoiceContent() {
                     Custom cut &amp; sew production, grading across S, M, L, XL, 2XL. Includes OEM private label woven neck tags, care labels and individual polybag packaging.
                   </div>
                   {notes && (
-                    <div style={{ fontSize: '11px', color: '#64748b', marginTop: '4px', fontStyle: 'italic' }}>
-                      Buyer Notes: {notes}
+                    <div style={{ fontSize: '11px', color: '#64748b', marginTop: '4px', fontStyle: 'italic', whiteSpace: 'pre-line' }}>
+                      {parseNotes(notes)}
                     </div>
                   )}
                   {techpackUrl && (
@@ -256,7 +292,7 @@ function InvoiceContent() {
             <div style={{ borderTop: '1px solid #334155', width: '180px', paddingTop: '6px', fontWeight: 800, color: '#0f172a', fontSize: '12px' }}>
               Authorized Merchandiser
             </div>
-            <div style={{ fontSize: '11px', color: '#64748b' }}>Bin Rasool Enterprises Exports</div>
+            <div style={{ fontSize: '11px', color: '#64748b' }}>Bin Rasool Enterprises</div>
           </div>
         </div>
 
@@ -295,4 +331,3 @@ export default function InvoicePage() {
     </Suspense>
   );
 }
-

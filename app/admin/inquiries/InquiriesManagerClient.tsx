@@ -55,12 +55,12 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
   const [replyResult, setReplyResult] = useState<{ success: boolean; msg: string } | null>(null);
 
   // Floating Toast State
-  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+  const [toast, setToast] = useState<{ msg: string; type: 'success' | 'error' } | null>(null);
 
-  const showToast = (message: string, type: 'success' | 'error' = 'success') => {
-    setToast({ message, type });
+  const showToast = (msg: string, type: 'success' | 'error' = 'success') => {
+    setToast({ msg, type });
     setTimeout(() => {
-      setToast(prev => (prev?.message === message ? null : prev));
+      setToast(prev => (prev?.msg === msg ? null : prev));
     }, 4500);
   };
 
@@ -484,71 +484,51 @@ WhatsApp: +92 313 3599241`
         }
       `}</style>
 
-      {/* Floating Modern Toast Notification */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: -40, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -30, scale: 0.95 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
+      {/* Floating Toast Notification - Matching Blog Style */}
+      {toast && (() => {
+        const isErr = toast.type === 'error';
+        const accent = isErr ? '#f87171' : '#00e599';
+        return (
+          <div
+            key={toast.msg}
             style={{
               position: 'fixed',
-              top: '28px',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              zIndex: 999999,
-              background: '#0f172a',
-              border: `1.5px solid ${toast.type === 'success' ? '#22c55e' : '#ef4444'}`,
-              boxShadow: toast.type === 'success'
-                ? '0 20px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(34, 197, 94, 0.3)'
-                : '0 20px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(239, 68, 68, 0.3)',
-              borderRadius: '999px',
-              padding: '12px 24px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
+              top: '24px',
+              right: '24px',
+              zIndex: 99999,
+              minWidth: '280px',
+              maxWidth: '380px',
+              background: 'rgba(17, 23, 26, 0.96)',
+              backdropFilter: 'blur(12px)',
+              border: 'none',
               color: '#ffffff',
-              fontSize: '14px',
-              fontWeight: 700,
-              maxWidth: '90vw',
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 14px 36px rgba(0, 0, 0, 0.55)',
             }}
           >
-            <span
-              style={{
-                width: '24px',
-                height: '24px',
-                borderRadius: '50%',
-                background: toast.type === 'success' ? '#22c55e' : '#ef4444',
-                color: toast.type === 'success' ? '#0b0b0d' : '#ffffff',
-                display: 'grid',
-                placeItems: 'center',
-                fontSize: '13px',
-                fontWeight: 900,
-                flexShrink: 0,
-              }}
-            >
-              {toast.type === 'success' ? '✓' : '!'}
-            </span>
-            <span style={{ lineHeight: 1.4 }}>{toast.message}</span>
-            <button
-              type="button"
-              onClick={() => setToast(null)}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: '#94a3b8',
-                cursor: 'pointer',
-                fontSize: '15px',
-                padding: '0 0 0 8px',
-                lineHeight: 1,
-              }}
-            >
-              ✕
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div style={{ padding: '13px 16px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: 700 }}>
+              <span style={{ color: accent, fontSize: '15px' }}>{isErr ? '✕' : '✓'}</span>
+              <span>{toast.msg}</span>
+            </div>
+            <div style={{ height: '3px', width: '100%', background: 'rgba(255, 255, 255, 0.06)' }}>
+              <div
+                style={{
+                  height: '100%',
+                  background: accent,
+                  animation: 'toastProgressShrink 4s linear forwards',
+                }}
+              />
+            </div>
+            <style>{`
+              @keyframes toastProgressShrink {
+                from { width: 100%; }
+                to { width: 0%; }
+              }
+            `}</style>
+          </div>
+        );
+      })()}
 
       {/* Title & Actions */}
       <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
@@ -1020,7 +1000,7 @@ WhatsApp: +92 313 3599241`
                   </button>
 
                   <Link
-                    href={`/invoice?name=${encodeURIComponent(inq.name)}&email=${encodeURIComponent(inq.email)}&phone=${encodeURIComponent(inq.phone || '')}&garment=${encodeURIComponent(inq.subject || 'Custom Apparel Batch')}&notes=${encodeURIComponent(cleanDetails)}`}
+                    href={`/invoice?name=${encodeURIComponent(inq.name)}&company=${encodeURIComponent(inq.company || '')}&email=${encodeURIComponent(inq.email)}&phone=${encodeURIComponent(inq.phone || '')}&country=${encodeURIComponent(inq.country || '')}&garment=${encodeURIComponent(inq.subject || 'Custom Apparel Batch')}&quantity=${encodeURIComponent(inq.quantity || '')}&techpackUrl=${encodeURIComponent(techpackUrl || '')}&notes=${encodeURIComponent(cleanDetails)}`}
                     target="_blank"
                     style={{
                       background: 'rgba(255, 255, 255, 0.04)',

@@ -202,16 +202,14 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
               key={p.id || p.name}
               className="catalog-item-card"
             >
-              {/* Image Container: Clean 4:3 Studio Frame (no cropping) */}
+              {/* Image Container: Clean 1:1 Square */}
               <div
                 style={{
                   position: 'relative',
                   width: '100%',
-                  aspectRatio: '4 / 3',
+                  aspectRatio: '1 / 1',
                   background: '#f8fafc',
                   overflow: 'hidden',
-                  padding: '10px',
-                  borderBottom: '1px solid #f1f5f9',
                 }}
               >
                 <img
@@ -219,23 +217,8 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
                   alt={p.name}
                   loading="lazy"
                   decoding="async"
-                  style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: '10px',
-                    right: '10px',
-                    fontSize: '10.5px',
-                    fontWeight: 800,
-                    background: 'rgba(15, 23, 42, 0.85)',
-                    color: '#ffffff',
-                    padding: '3px 8px',
-                    borderRadius: '999px',
-                  }}
-                >
-                  MOQ {/boxing|combat|mma|bjj|gloves|denim|jeans|leather|jacket/i.test(p.category) ? '30' : '50'}
-                </span>
               </div>
 
               {/* Product Info */}
@@ -276,6 +259,25 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
                 >
                   {p.description}
                 </p>
+
+                {/* MOQ Badge above button */}
+                <div style={{ marginBottom: '8px' }}>
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.06em',
+                      color: '#9a3412',
+                      background: '#fef3e2',
+                      padding: '4px 10px',
+                      borderRadius: '999px',
+                      display: 'inline-block',
+                    }}
+                  >
+                    MOQ {/boxing|combat|mma|bjj|gloves|denim|jeans|leather|jacket/i.test(p.category) ? '30' : '50'} pcs
+                  </span>
+                </div>
 
                 {/* B2B Direct Inquiry Action */}
                 <button

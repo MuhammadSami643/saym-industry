@@ -767,26 +767,51 @@ export default function BuyerCrmPage() {
         </div>
       )}
 
-      {/* Toast Feedback */}
-      {toast && (
-        <div
-          style={{
-            position: 'fixed',
-            top: '24px',
-            right: '24px',
-            zIndex: 99999,
-            background: toast.type === 'error' ? 'rgba(239, 68, 68, 0.95)' : 'rgba(16, 185, 129, 0.95)',
-            color: '#ffffff',
-            padding: '12px 18px',
-            borderRadius: '10px',
-            fontSize: '13px',
-            fontWeight: 700,
-            boxShadow: '0 10px 30px rgba(0,0,0,0.45)',
-          }}
-        >
-          {toast.msg}
-        </div>
-      )}
+      {/* Toast Feedback - Matching Blog Style */}
+      {toast && (() => {
+        const isErr = toast.type === 'error';
+        const accent = isErr ? '#f87171' : '#00e599';
+        return (
+          <div
+            key={toast.msg}
+            style={{
+              position: 'fixed',
+              top: '24px',
+              right: '24px',
+              zIndex: 99999,
+              minWidth: '280px',
+              maxWidth: '380px',
+              background: 'rgba(17, 23, 26, 0.96)',
+              backdropFilter: 'blur(12px)',
+              border: 'none',
+              color: '#ffffff',
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 14px 36px rgba(0, 0, 0, 0.55)',
+            }}
+          >
+            <div style={{ padding: '13px 16px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: 700 }}>
+              <span style={{ color: accent, fontSize: '15px' }}>{isErr ? '✕' : '✓'}</span>
+              <span>{toast.msg}</span>
+            </div>
+            <div style={{ height: '3px', width: '100%', background: 'rgba(255, 255, 255, 0.06)' }}>
+              <div
+                style={{
+                  height: '100%',
+                  background: accent,
+                  animation: 'toastProgressShrink 4s linear forwards',
+                }}
+              />
+            </div>
+            <style>{`
+              @keyframes toastProgressShrink {
+                from { width: 100%; }
+                to { width: 0%; }
+              }
+            `}</style>
+          </div>
+        );
+      })()}
     </div>
   );
 }

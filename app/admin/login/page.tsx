@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRightIcon } from '@/app/components/AdminIcons';
 import BrandLogo from '@/app/components/BrandLogo';
 
@@ -79,52 +78,50 @@ export default function AdminLogin() {
         }
       `}</style>
 
-      {/* Floating Success Toast Notification */}
-      <AnimatePresence>
-        {toastMessage && (
-          <motion.div
-            initial={{ opacity: 0, y: -30, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            transition={{ duration: 0.28, ease: "easeOut" }}
+      {/* Floating Success Toast Notification - Matching Blog Style */}
+      {toastMessage && (() => {
+        const accent = '#00e599';
+        return (
+          <div
+            key={toastMessage}
             style={{
               position: 'fixed',
               top: '24px',
               right: '24px',
-              zIndex: 999999,
-              background: '#11171a',
-              border: '1px solid #00e599',
-              boxShadow: '0 16px 40px rgba(0, 0, 0, 0.8), 0 0 24px rgba(0, 229, 153, 0.25)',
-              borderRadius: '9999px',
-              padding: '12px 24px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
+              zIndex: 99999,
+              minWidth: '280px',
+              maxWidth: '380px',
+              background: 'rgba(17, 23, 26, 0.96)',
+              backdropFilter: 'blur(12px)',
+              border: 'none',
               color: '#ffffff',
-              fontSize: '13.5px',
-              fontWeight: 700,
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 14px 36px rgba(0, 0, 0, 0.55)',
             }}
           >
-            <span
-              style={{
-                width: '22px',
-                height: '22px',
-                borderRadius: '50%',
-                background: '#00e599',
-                color: '#05140d',
-                display: 'grid',
-                placeItems: 'center',
-                fontSize: '12px',
-                fontWeight: 900,
-                boxShadow: '0 0 8px #00e599',
-              }}
-            >
-              ✓
-            </span>
-            <span>{toastMessage}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div style={{ padding: '13px 16px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: 700 }}>
+              <span style={{ color: accent, fontSize: '15px' }}>✓</span>
+              <span>{toastMessage}</span>
+            </div>
+            <div style={{ height: '3px', width: '100%', background: 'rgba(255, 255, 255, 0.06)' }}>
+              <div
+                style={{
+                  height: '100%',
+                  background: accent,
+                  animation: 'toastProgressShrink 4s linear forwards',
+                }}
+              />
+            </div>
+            <style>{`
+              @keyframes toastProgressShrink {
+                from { width: 100%; }
+                to { width: 0%; }
+              }
+            `}</style>
+          </div>
+        );
+      })()}
 
       {/* Ambient background glow */}
       <div

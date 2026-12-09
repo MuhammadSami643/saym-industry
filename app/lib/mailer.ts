@@ -115,7 +115,7 @@ export async function sendInquiryNotificationEmails(payload: InquiryEmailPayload
           .body-text { font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 18px; }
           .steps-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; margin: 20px 0; }
           .step-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: 13px; color: #334155; }
-          .step-num { background: #f3a626; color: #000; width: 22px; height: 22px; border-radius: 50%; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+          .step-num { background: #f3a626; color: #000; width: 24px; height: 24px; border-radius: 50%; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; line-height: 1; flex-shrink: 0; }
           .contact-bar { background: #dcfce7; border: 1px solid #86efac; border-radius: 8px; padding: 16px; margin: 24px 0 0; text-align: center; }
           .contact-link { color: #166534; font-weight: 800; text-decoration: none; font-size: 14px; }
           .footer { background: #f8fafc; padding: 20px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0; }

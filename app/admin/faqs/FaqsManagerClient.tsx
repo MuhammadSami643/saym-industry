@@ -66,13 +66,13 @@ export default function FaqsManagerClient({
   const [formError, setFormError] = useState('');
 
   // Toast state
-  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+  const [toast, setToast] = useState<{ msg: string; type: 'success' | 'error' } | null>(null);
 
-  const showToast = (message: string, type: 'success' | 'error' = 'success') => {
-    setToast({ message, type });
+  const showToast = (msg: string, type: 'success' | 'error' = 'success') => {
+    setToast({ msg, type });
     setTimeout(() => {
-      setToast(null);
-    }, 3500);
+      setToast(prev => (prev?.msg === msg ? null : prev));
+    }, 4500);
   };
 
   const currentPage = pages.find((p) => p.key === selectedPageKey) || pages[0];
@@ -246,35 +246,51 @@ export default function FaqsManagerClient({
 
   return (
     <div style={{ padding: '24px 28px', maxWidth: '1400px', margin: '0 auto' }}>
-      {/* Toast Notification */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+      {/* Toast Notification - Matching Blog Style */}
+      {toast && (() => {
+        const isErr = toast.type === 'error';
+        const accent = isErr ? '#f87171' : '#00e599';
+        return (
+          <div
+            key={toast.msg}
             style={{
               position: 'fixed',
               top: '24px',
-              right: '28px',
-              zIndex: 999999,
-              background: toast.type === 'error' ? 'rgba(239, 68, 68, 0.95)' : 'rgba(16, 185, 129, 0.95)',
+              right: '24px',
+              zIndex: 99999,
+              minWidth: '280px',
+              maxWidth: '380px',
+              background: 'rgba(17, 23, 26, 0.96)',
+              backdropFilter: 'blur(12px)',
+              border: 'none',
               color: '#ffffff',
-              padding: '12px 20px',
-              borderRadius: '10px',
-              fontWeight: 600,
-              fontSize: '14px',
-              boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.5)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              backdropFilter: 'blur(8px)',
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 14px 36px rgba(0, 0, 0, 0.55)',
             }}
           >
-            <span>{toast.type === 'error' ? '⚠️' : '✓'}</span>
-            <span>{toast.message}</span>
-          </motion.div>
-        )}
+            <div style={{ padding: '13px 16px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: 700 }}>
+              <span style={{ color: accent, fontSize: '15px' }}>{isErr ? '✕' : '✓'}</span>
+              <span>{toast.msg}</span>
+            </div>
+            <div style={{ height: '3px', width: '100%', background: 'rgba(255, 255, 255, 0.06)' }}>
+              <div
+                style={{
+                  height: '100%',
+                  background: accent,
+                  animation: 'toastProgressShrink 4s linear forwards',
+                }}
+              />
+            </div>
+            <style>{`
+              @keyframes toastProgressShrink {
+                from { width: 100%; }
+                to { width: 0%; }
+              }
+            `}</style>
+          </div>
+        );
+      })()}
       </AnimatePresence>
 
       {/* Top Header & Page Selector Card */}
