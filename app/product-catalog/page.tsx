@@ -27,39 +27,60 @@ export default async function Products() {
   return (
     <div className="products-page">
       <ProductCatalogJsonLd products={products} />
-      {/* Simple Clean Header */}
-      <section style={{ padding: '36px 0 24px', background: '#ffffff', borderBottom: '1px solid #e2e8f0' }}>
+      {/* B2B Factory Showcase Header */}
+      <section
+        style={{
+          padding: '44px 0 36px',
+          background: 'linear-gradient(135deg, #0b1116 0%, #111827 60%, #1e293b 100%)',
+          color: '#ffffff',
+          borderBottom: '3px solid var(--brand-orange)',
+        }}
+      >
         <div className="container">
           <BreadcrumbJsonLd
             items={[
               { label: 'Home', href: '/' },
               { label: 'Product Catalog' },
             ]}
-            style={{ marginBottom: '14px' }}
+            style={{ marginBottom: '16px', color: '#94a3b8' }}
           />
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '24px' }}>
             <div>
-              <span style={{ fontSize: '12px', fontWeight: 800, color: '#7c2d12', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', marginBottom: '6px' }}>
-                DIRECT SIALKOT FACTORY SHOWCASE
+              <span
+                style={{
+                  display: 'inline-block',
+                  fontSize: '11.5px',
+                  fontWeight: 800,
+                  color: '#fbbf24',
+                  background: 'rgba(245, 158, 11, 0.14)',
+                  border: '1px solid rgba(245, 158, 11, 0.3)',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                  marginBottom: '10px',
+                }}
+              >
+                Direct Sialkot OEM Factory Showcase
               </span>
-              <h1 style={{ fontSize: '30px', fontWeight: 900, color: '#0f172a', margin: '0 0 8px', letterSpacing: '-0.02em' }}>
-                Product Catalog
+              <h1 style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.5rem)', fontWeight: 900, color: '#ffffff', margin: '0 0 10px', letterSpacing: '-0.02em' }}>
+                B2B Apparel Product Catalog
               </h1>
-              <p style={{ fontSize: '15px', color: '#334155', margin: 0, maxWidth: '640px', lineHeight: 1.6 }}>
-                Custom activewear, streetwear, combat gear and team uniforms manufactured with private label branding and low 50 pcs MOQ.
+              <p style={{ fontSize: '15px', color: '#cbd5e1', margin: 0, maxWidth: '640px', lineHeight: 1.6 }}>
+                Custom activewear, heavyweight streetwear, combat gear, denim and team uniforms manufactured with full private label branding.
               </p>
             </div>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               <a
-                href="/bin-rasool-enterprises-product-catalog.pdf"
+                href="/api/catalog-pdf"
                 download="Bin-Rasool-Enterprises-Product-Catalog-2026.pdf"
                 className="btn btn-outline"
                 style={{
-                  padding: '9px 18px',
+                  padding: '10px 18px',
                   fontSize: '13.5px',
-                  background: '#0f172a',
+                  background: 'rgba(255,255,255,0.08)',
                   color: '#ffffff',
-                  borderColor: '#0f172a',
+                  borderColor: 'rgba(255,255,255,0.22)',
                   fontWeight: 700,
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -68,15 +89,42 @@ export default async function Products() {
               >
                 <span>📥</span>
                 <span>Download Catalog (PDF)</span>
-                <span style={{ fontSize: '10.5px', opacity: 0.8, background: 'rgba(255,255,255,0.18)', padding: '2px 6px', borderRadius: '4px' }}>0.9 MB</span>
               </a>
-              <Link href="/linesheet" className="btn btn-outline" style={{ padding: '9px 16px', fontSize: '13.5px', background: '#fff', color: '#0f172a', borderColor: '#cbd5e1', fontWeight: 700 }}>
+              <Link
+                href="/linesheet"
+                className="btn btn-outline"
+                style={{ padding: '10px 16px', fontSize: '13.5px', background: 'rgba(255,255,255,0.08)', color: '#ffffff', borderColor: 'rgba(255,255,255,0.22)', fontWeight: 700 }}
+              >
                 📄 Interactive Line Sheet
               </Link>
-              <Link href="/contact-us" className="btn btn-primary" style={{ padding: '9px 18px', fontSize: '13.5px', fontWeight: 700 }}>
+              <Link href="/contact-us" className="btn btn-primary" style={{ padding: '10px 20px', fontSize: '13.5px', fontWeight: 700 }}>
                 Request Custom Quote
               </Link>
             </div>
+          </div>
+
+          {/* 4 B2B Factory Trust Metrics */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+              gap: '12px',
+              marginTop: '28px',
+              paddingTop: '22px',
+              borderTop: '1px solid rgba(255,255,255,0.1)',
+            }}
+          >
+            {[
+              { label: 'Minimum Order (MOQ)', value: '50 Pieces / Style' },
+              { label: 'Sample Turnaround', value: '7–10 Business Days' },
+              { label: 'Branding & Packaging', value: '100% Custom OEM' },
+              { label: 'Global Export', value: 'DHL / Air / Sea Freight' },
+            ].map((stat) => (
+              <div key={stat.label} style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '10px 14px' }}>
+                <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{stat.label}</div>
+                <div style={{ fontSize: '14.5px', color: '#ffffff', fontWeight: 800, marginTop: '3px' }}>{stat.value}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

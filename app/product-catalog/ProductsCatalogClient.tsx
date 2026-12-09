@@ -85,10 +85,11 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
           borderBottom: '1px solid #e2e8f0',
         }}
       >
-        {/* B2B Category Filter Tabs */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+        {/* B2B Category Filter Tabs with Counts */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', flex: '1 1 520px' }}>
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat;
+            const count = categoryCounts[cat] ?? 0;
             return (
               <button
                 key={cat}
@@ -101,12 +102,27 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
                   fontWeight: isSelected ? 800 : 600,
                   fontSize: '13px',
                   padding: '8px 14px',
-                  borderRadius: '6px',
+                  borderRadius: '999px',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
                 }}
               >
-                {cat === 'all' ? 'All Products' : cat}
+                <span>{cat === 'all' ? 'All Products' : cat}</span>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    padding: '1px 7px',
+                    borderRadius: '999px',
+                    background: isSelected ? 'rgba(255,255,255,0.18)' : '#f1f5f9',
+                    color: isSelected ? '#ffffff' : '#475569',
+                  }}
+                >
+                  {count}
+                </span>
               </button>
             );
           })}
@@ -186,14 +202,16 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
               key={p.id || p.name}
               className="catalog-item-card"
             >
-              {/* Image Container: Clean 1:1 Square */}
+              {/* Image Container: Clean 4:3 Studio Frame (no cropping) */}
               <div
                 style={{
                   position: 'relative',
                   width: '100%',
-                  aspectRatio: '1 / 1',
+                  aspectRatio: '4 / 3',
                   background: '#f8fafc',
                   overflow: 'hidden',
+                  padding: '10px',
+                  borderBottom: '1px solid #f1f5f9',
                 }}
               >
                 <img
@@ -201,8 +219,23 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
                   alt={p.name}
                   loading="lazy"
                   decoding="async"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
                 />
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: '10px',
+                    right: '10px',
+                    fontSize: '10.5px',
+                    fontWeight: 800,
+                    background: 'rgba(15, 23, 42, 0.85)',
+                    color: '#ffffff',
+                    padding: '3px 8px',
+                    borderRadius: '999px',
+                  }}
+                >
+                  MOQ {/boxing|combat|mma|bjj|gloves|denim|jeans|leather|jacket/i.test(p.category) ? '30' : '50'}
+                </span>
               </div>
 
               {/* Product Info */}
