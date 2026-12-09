@@ -42,6 +42,7 @@ export default async function Products() {
               { label: 'Home', href: '/' },
               { label: 'Product Catalog' },
             ]}
+            theme="dark"
             style={{ marginBottom: '16px', color: '#94a3b8' }}
           />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '24px' }}>
