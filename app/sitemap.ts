@@ -52,7 +52,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'jeans-manufacturer',
     'fitness-wear-manufacturer',
     'sportswear-manufacturer',
-    'boxing-wear-manufacturer',
     'boxing-gear-manufacturer',
     'mma-gear',
     'compression-wear',
