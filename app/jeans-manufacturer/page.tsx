@@ -4,11 +4,12 @@ import { getFaqsByPage } from '../lib/faqsStore';
 
 export const dynamic = 'force-dynamic';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
+import { getProductDetailHref } from '../lib/productLookup';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Custom Denim Jeans Manufacturer Sialkot",
-  description: "Custom denim jeans manufacturer in Sialkot. 12-14oz raw selvedge, enzyme stone washes, embossed leather patches & 50 pcs MOQ. Request sample prototype.",
+  title: "Custom Denim Jeans Manufacturer in Pakistan",
+  description: "Denim jeans manufacturer in Pakistan crafting raw selvedge, baggy, cargo jeans and washed trucker jackets. 7–10 day sampling and 30 pcs MOQ.",
   keywords: [
     "jeans manufacturer",
     "custom jeans manufacturer",
@@ -145,7 +146,7 @@ export default async function JeansPage() {
           <div className="pl-hero-grid">
             <div>
               <span className="pl-kicker">OEM DENIM APPAREL FACTORY &bull; SIALKOT, PAKISTAN</span>
-              <h1>Custom Jeans &amp; Selvedge Denim Manufacturer</h1>
+              <h1>Denim Jeans Manufacturer in Pakistan</h1>
               <p>
                 OEM private label jeans manufacturer in Sialkot, Pakistan. We specialize in 14.5 oz raw selvedge denim, stretch slim jeans, baggy 90s streetwear cuts, cargo and carpenter utility denim, sherpa trucker jackets, enzyme stone washes, laser whiskering and custom embossed leather patches with low MOQs.
               </p>
@@ -161,7 +162,7 @@ export default async function JeansPage() {
 
             <div className="pl-summary">
               <strong>Raw Selvedge &amp; Industrial Washes</strong>
-              <p>12 oz to 16 oz rigid and stretch denim, baggy skater cuts, cargo denim, custom leather back patches and cast metal shanks with 50 pcs MOQ.</p>
+              <p>12 oz to 16 oz rigid and stretch denim, baggy skater cuts, cargo denim, custom leather back patches and cast metal shanks with 30 pcs MOQ.</p>
             </div>
           </div>
         </div>
@@ -198,7 +199,7 @@ export default async function JeansPage() {
                 style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
               />
               <div style={{ padding: '24px', background: '#fff' }}>
-                <span className="card-tag">Low MOQ from 50 pcs</span>
+                <span className="card-tag">Low MOQ from 30 pcs</span>
                 <h3 style={{ margin: '8px 0 6px', color: '#0f172a' }}>Pre-Shrunk &amp; Seam Reinforced</h3>
                 <p className="muted" style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
                   Every denim production lot undergoes rigorous wash shrinkage testing, seam tensile strength verification and crocking colorfastness validation.
@@ -219,26 +220,35 @@ export default async function JeansPage() {
           </div>
 
           <div className="sw-category-grid">
-            {JEANS_CATEGORIES.map((cat, idx) => (
+            {JEANS_CATEGORIES.map((cat, idx) => {
+              const href = getProductDetailHref(cat.title) || cat.link;
+              return (
               <article key={idx} className="sw-category-card">
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <Link href={href} style={{ display: 'block' }}>
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
                 <div className="sw-category-card-body">
-                  <h3>{cat.title}</h3>
+                  <h3>
+                    <Link href={href} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {cat.title}
+                    </Link>
+                  </h3>
                   <p>{cat.description}</p>
-                  <Link href={cat.link} className="sw-category-link">
-                    <span>Get Factory Quote</span>
+                  <Link href={href} className="sw-category-link">
+                    <span>View Specs &amp; Quote</span>
                     <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
                     </svg>
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* Section 4: Technical Specifications Table */}

@@ -38,10 +38,10 @@ export default function TermsPage() {
             3–4 weeks after sample approval and deposit receipt.
           </p>
 
-          <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginTop: '24px' }}>3. Shipping &amp; Duties</h2>
+          <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginTop: '24px' }}>3. Shipping</h2>
           <p style={{ color: '#475569', lineHeight: 1.7 }}>
-            We ship under EXW, FOB Karachi, Air Express DDP, and Sea Freight terms. DDP quotes reflect applicable duties at quote
-            time and may change if destination tariffs change; FOB is always available.
+            Orders ship worldwide by express courier such as DHL, UPS or FedEx for fast door delivery, with tracking.
+            Consolidated air cargo and ocean freight are also available for larger wholesale volumes.
           </p>
 
           <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginTop: '24px' }}>4. Contact</h2>

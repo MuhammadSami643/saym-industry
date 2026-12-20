@@ -275,7 +275,7 @@ export default async function AboutPage() {
                                           {
                                             step: "02",
                                             title: "Rapid Sampling & Fit Approval",
-                                            desc: "Physical prototypes produced within 7–10 business days. We confirm grading tolerance (Â±0.5 cm), fabric drape, stitch density and custom labeling."
+                                            desc: "Physical prototypes produced within 7–10 business days. We confirm grading tolerance (±0.5 cm), fabric drape, stitch density and custom labeling."
                                           },
                                           {
                                             step: "03",
@@ -370,7 +370,7 @@ export default async function AboutPage() {
                                             desc: "Daily photo/video production updates, clear tech pack reviews and responsive sourcing directors."
                                           },
                                           {
-                                            title: "FOB Karachi & Express Freight",
+                                            title: "Express Courier & Air Freight",
                                             desc: "4–6 business day express delivery via DHL/FedEx plus consolidated air and ocean cargo support."
                                           }
                                         ].map((item, idx) => (

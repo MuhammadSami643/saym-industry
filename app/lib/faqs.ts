@@ -1,3 +1,5 @@
+import { ALL_PRODUCT_DETAILS } from './productData';
+
 export interface FaqItem {
   id?: string;
   question: string;
@@ -156,6 +158,20 @@ export const PAGE_CONFIGS: PageFaqConfig[] = [
     route: '/shipping-export',
     badge: 'Worldwide Logistics',
     defaultTitle: 'International Freight & Customs FAQs',
-    defaultSubtitle: 'Guidance on DHL Express air courier, sea freight, FOB, CIF and DDP customs clearance.',
+    defaultSubtitle: 'Guidance on express courier (DHL, UPS or FedEx), air cargo, ocean freight and export documents.',
   },
+];
+
+export const PRODUCT_FAQ_CONFIGS: PageFaqConfig[] = ALL_PRODUCT_DETAILS.map((product) => ({
+  key: `product:${product.slug}`,
+  label: `Product: ${product.name}`,
+  route: `/${product.categorySlug}/${product.slug}`,
+  badge: product.categoryLabel,
+  defaultTitle: `Frequently Asked Questions: ${product.name}`,
+  defaultSubtitle: `Technical details covering fabric specs, private label branding, and MOQ for ${product.name}.`,
+}));
+
+export const ALL_FAQ_PAGE_CONFIGS: PageFaqConfig[] = [
+  ...PAGE_CONFIGS,
+  ...PRODUCT_FAQ_CONFIGS,
 ];

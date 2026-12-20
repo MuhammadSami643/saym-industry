@@ -4382,3 +4382,91 @@ a.trust-card:first-child .muted {
     padding: 40px 22px;
   }
 }
+
+/* ==========================================================================
+   PRODUCT DETAIL PAGE (HOVER & CONTRAST SAFETY)
+   ========================================================================== */
+.btn-outline-dark {
+  background: #ffffff;
+  color: #0f172a !important;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 999px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-outline-dark:hover,
+.btn-outline-dark:focus {
+  background: #f1f5f9;
+  color: #0f172a !important;
+  border-color: #64748b;
+}
+
+.pdp-wa-btn {
+  background: #15803d;
+  color: #ffffff !important;
+  border-radius: 999px;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pdp-wa-btn:hover,
+.pdp-wa-btn:focus {
+  background: #166534;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(21, 128, 61, 0.35);
+}
+
+.pdp-category-badge {
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pdp-category-badge:hover {
+  background: #fde68a !important;
+  border-color: #f59e0b !important;
+  color: #7c2d12 !important;
+}
+
+.pdp-service-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pdp-service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-orange, #f3a626) !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+.pdp-service-card:hover .pdp-service-arrow svg {
+  transform: translateX(4px);
+}
+
+.pdp-service-arrow svg {
+  transition: transform 0.2s ease;
+}
+
+.pdp-view-all-link:hover {
+  color: #b45309 !important;
+}
+
+.pdp-catalog-btn {
+  transition: background 0.15s ease;
+}
+
+.pdp-catalog-btn:hover {
+  background: #1e293b !important;
+  color: #ffffff !important;
+}
+
+.pdp-sample-btn {
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.pdp-sample-btn:hover {
+  background: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+
+.sw-category-card-body h3 a:hover,
+.catalog-item-card h3 a:hover {
+  color: #b45309 !important;
+}

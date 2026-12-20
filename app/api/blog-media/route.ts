@@ -52,13 +52,15 @@ export async function POST(request: Request) {
     const category = (formData.get('category') as string) || 'Factory';
     const altText = (formData.get('alt_text') as string) || '';
     const caption = (formData.get('caption') as string) || '';
+    const watermarkParam = String(formData.get('watermark') ?? 'true').toLowerCase();
+    const watermark = watermarkParam !== 'false' && watermarkParam !== '0';
 
     const uploaded = [];
     const errors: Array<{ fileName: string; error: string }> = [];
 
     for (const file of files) {
       try {
-        const item = await uploadBlogMediaFile(file, { category, altText, caption });
+        const item = await uploadBlogMediaFile(file, { category, altText, caption, watermark });
         uploaded.push(item);
       } catch (err: any) {
         errors.push({

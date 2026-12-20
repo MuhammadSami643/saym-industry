@@ -136,7 +136,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
     {
       id: "cat-mma",
       title: "MMA, BJJ Gis & Rashguards",
-      description: "IBJJF-compliant pearl weave kimonos, ripstop pants, 4-way stretch grappling rashguards and fight spats.",
+      description: "Pearl weave kimonos cut to IBJJF uniform guidelines, ripstop pants, 4-way stretch grappling rashguards and fight spats.",
       image_url: "/images/categories/custom-mma-gear-craftsmanship.jpg",
       link: "/mma-gear",
       alt: "Custom MMA gear, BJJ gis and rashguards manufacturer in Sialkot Pakistan",

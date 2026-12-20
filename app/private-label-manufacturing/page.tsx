@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
+import { getProductDetailHref } from '../lib/productLookup';
 import FaqSection from '../components/FaqSection';
 import { getFaqsByPage } from '../lib/faqsStore';
 
@@ -8,8 +9,8 @@ export const dynamic = 'force-dynamic';
 import { ArrowRightIcon } from '../components/AdminIcons';
 
 export const metadata: Metadata = {
-  title: "Private Label Clothing Trims & Packaging",
-  description: "Turnkey private label clothing manufacturer in Sialkot. Custom woven labels, hang tags, frosted EVA bags & 50 pcs MOQ. Launch your apparel brand with ease.",
+  title: "Private Label Clothing Manufacturer in Pakistan",
+  description: "Private label clothing manufacturer in Pakistan offering woven labels, hang tags, EVA bags and custom hardware. 7–10 day sampling and 50 pcs MOQ.",
   keywords: [
     "private label clothing manufacturer Pakistan",
     "custom clothing manufacturer",
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Complete Private Label Clothing, Trims & Packaging Factory | Bin Rasool Enterprises",
-    description: "Turnkey apparel manufacturing: high density 50D damask woven labels, 600 gsm foil hangtags, frosted EVA zip polybags, engraved metal aglets, debossed leather patches and Amazon FBA packaging.",
+    description: "Turnkey apparel manufacturing: high density 50D damask woven labels, 600 gsm foil hangtags, frosted EVA zip polybags, engraved metal aglets and debossed leather patches.",
     url: "/private-label-manufacturing",
     images: [{ url: "/images/categories/custom-private-label-trims-craftsmanship.jpg", width: 1200, height: 630 }],
   },
@@ -127,7 +128,7 @@ const MANUFACTURING_CATEGORIES = [
 const REGIONAL_EXPORT_MARKETS = [
   {
     title: "USA Brands",
-    description: "Private label activewear for US fitness brands, DTC labels and Amazon FBA sellers with DDP delivery.",
+    description: "Private label activewear for US fitness brands and DTC labels, shipped worldwide by express courier with tracking.",
     link: "/private-label-activewear-manufacturer-usa",
     cta: "View USA Page",
   },
@@ -145,7 +146,7 @@ const REGIONAL_EXPORT_MARKETS = [
   },
   {
     title: "German Brands",
-    description: "Precision-engineered sportswear and technical gym apparel complying with strict German DIN/OEKO-TEX standards.",
+    description: "Precision-engineered sportswear and technical gym apparel graded to buyer measurements with full private label trims.",
     link: "/private-label-activewear-manufacturer-germany",
     cta: "View Germany Page",
   },
@@ -157,7 +158,7 @@ const REGIONAL_EXPORT_MARKETS = [
   },
   {
     title: "Netherlands Importers",
-    description: "Extended tall inseam activewear and cycling apparel for Dutch importers and Amsterdam fitness brands.",
+    description: "Custom size charts made to each buyer's own measurements for Dutch importers and Amsterdam fitness brands.",
     link: "/private-label-activewear-manufacturer-netherlands",
     cta: "View Netherlands Page",
   },
@@ -224,7 +225,7 @@ export default async function PrivateLabelPage() {
           <div className="pl-hero-grid">
             <div>
               <span className="pl-kicker">FULL-PACKAGE OEM / ODM &bull; SIALKOT, PAKISTAN</span>
-              <h1>Private Label Apparel, Trims &amp; Custom Packaging</h1>
+              <h1>Private Label Clothing Manufacturer in Pakistan</h1>
               <p>
                 Bin Rasool Enterprises helps international brands, gyms, wholesalers, fightwear labels and e-commerce sellers create retail-ready apparel under their own private label. From high-density damask woven neck labels and luxury foil hang tags to custom frosted EVA zipper bags and laser-engraved metal hardware, we deliver turnkey unboxing excellence.
               </p>
@@ -262,7 +263,7 @@ export default async function PrivateLabelPage() {
                 <li><strong>600 GSM Foil-Stamped Hang Tags</strong> – Velvet soft-touch lamination with embossed bullet seal cords.</li>
                 <li><strong>Custom Frosted EVA Zipper Polybags</strong> – Translucent matte soft-touch bags with printed logos and air vents.</li>
                 <li><strong>Custom Metal Hardware &amp; Aglets</strong> – Laser-engraved cord tips, cast shank buttons and molded rubber pullers.</li>
-                <li><strong>Amazon FBA &amp; Barcode Compliance</strong> – GS1 barcodes, SKU size stickers and multi-language suffocation warnings.</li>
+                <li><strong>Care &amp; Size Labels</strong> – Printed from the text the buyer supplies, in any language, with woven neck labels and hang tags.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Custom Trims
@@ -297,26 +298,35 @@ export default async function PrivateLabelPage() {
           </div>
 
           <div className="pl-trims-grid">
-            {TRIMS_PACKAGING_COLLECTION.map((item, idx) => (
+            {TRIMS_PACKAGING_COLLECTION.map((item, idx) => {
+              const href = getProductDetailHref(item.title) || item.link;
+              return (
               <article key={idx} className="sw-category-card">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <Link href={href} style={{ display: 'block' }}>
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
                 <div className="sw-category-card-body">
-                  <h3>{item.title}</h3>
+                  <h3>
+                    <Link href={href} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {item.title}
+                    </Link>
+                  </h3>
                   <p>{item.description}</p>
-                  <Link href={item.link} className="sw-category-link">
-                    <span>Get Trims Quote</span>
+                  <Link href={href} className="sw-category-link">
+                    <span>View Specs &amp; Quote</span>
                     <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
                     </svg>
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* Section 4: Technical Specifications Table */}
@@ -378,7 +388,7 @@ export default async function PrivateLabelPage() {
                   <tr>
                     <td style={{ padding: '14px 16px', fontWeight: 600, color: '#0f172a' }}>Master Shipping Cartons</td>
                     <td style={{ padding: '14px 16px' }}>Heavy-duty 5-ply / 7-ply double-wall corrugated export master cartons</td>
-                    <td style={{ padding: '14px 16px' }}>Custom printed shipping marks, side handles, moisture-barrier inner lining, Amazon FBA carton labels</td>
+                    <td style={{ padding: '14px 16px' }}>Custom printed shipping marks, side handles, moisture-barrier inner lining, export carton packing</td>
                   </tr>
                 </tbody>
               </table>

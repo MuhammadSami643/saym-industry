@@ -176,8 +176,8 @@ export default async function ManufacturingPage() {
                                         <div className="mfg-metric-lbl">Proto Sample Lead Time</div>
                                     </div>
                                     <div className="mfg-metric-pill">
-                                        <div className="mfg-metric-val">DDP / FOB</div>
-                                        <div className="mfg-metric-lbl">Express Air &amp; Sea Cargo</div>
+                                        <div className="mfg-metric-val">Express Air</div>
+                                        <div className="mfg-metric-lbl">DHL, UPS or FedEx Tracking</div>
                                     </div>
                                 </div>
                             </div>
@@ -277,7 +277,7 @@ export default async function ManufacturingPage() {
                                         </div>
                                     </div>
                                     <h3>Inline Checking &amp; Quality Review</h3>
-                                    <p className="muted">Every batch is audited under AQL 2.5 standards for seam burst strength, grading tolerance adherence (Â±0.5 cm), thread trimming, print fastness and 100% metal detector safety scanning.</p>
+                                    <p className="muted">Every batch is audited under AQL 2.5 standards for seam burst strength, grading tolerance adherence (±0.5 cm), thread trimming, print fastness and 100% metal detector safety scanning.</p>
                                 </div>
                             </article>
 
@@ -294,7 +294,7 @@ export default async function ManufacturingPage() {
                                         </span>
                                     </div>
                                     <h3>Finishing, Packing &amp; Export Readiness</h3>
-                                    <p className="muted">Garments are steam ironed, tagged with woven labels and barcode hangtags, packed in branded frosted polybags and palletized in double-wall master cartons for worldwide dispatch.</p>
+                                    <p className="muted">Garments are steam ironed, tagged with woven labels and hangtags, packed in branded frosted polybags and boxed in double-wall master cartons for worldwide dispatch.</p>
                                 </div>
                             </article>
                         </div>
@@ -318,7 +318,7 @@ export default async function ManufacturingPage() {
                                     </svg>
                                 </div>
                                 <h3>Private Label Packaging</h3>
-                                <p>Custom woven damask neck labels, soft satin care labels, debossed hangtags, branded frosted zipper polybags and retail-ready barcode stickers.</p>
+                                <p>Custom woven damask neck labels, soft satin care labels, debossed hangtags and branded frosted zipper polybags.</p>
                             </article>
                             <article className="capability-card">
                                 <div className="capability-card-icon" aria-hidden="true">
@@ -455,12 +455,12 @@ export default async function ManufacturingPage() {
                             <div className="qa-bento-card">
                                 <span className="qa-bento-badge">Master Cartons</span>
                                 <h3>Export-Grade Corrugated Packing</h3>
-                                <p>Reinforced 7-ply double-wall export master cartons with moisture-proof poly-lining, individual silica gel packets and clear SKU barcodes.</p>
+                                <p>Reinforced 7-ply double-wall export master cartons with moisture-proof poly-lining and individual silica gel packets.</p>
                             </div>
                             <div className="qa-bento-card">
                                 <span className="qa-bento-badge">Logistics</span>
-                                <h3>DDP, FOB &amp; CIF Shipping</h3>
-                                <p>Express courier air freight via DHL/FedEx (4–6 Days door-to-door delivery) and ocean container shipping via Karachi port with full customs paperwork.</p>
+                                <h3>Worldwide Express Courier Shipping</h3>
+                                <p>Orders ship worldwide by express courier such as DHL, UPS or FedEx for fast door delivery, with tracking (4–6 business days). Consolidated air cargo and ocean freight are available for larger orders.</p>
                             </div>
                         </div>
                     </div>

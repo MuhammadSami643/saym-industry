@@ -117,7 +117,15 @@ export default async function BlogPostPage({ params }: Props) {
     },
   };
 
-  const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
+  const rawSanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
+  // Ensure only one H1 exists per blog post (the template hero renders the page H1)
+  const sanitizedHtml = rawSanitizedHtml
+    .replace(/<h1([^>]*)>([\s\S]*?)<\/h1>/gi, (_m, attrs, inner) => {
+      const headingText = String(inner).replace(/<[^>]+>/g, '').trim().toLowerCase();
+      const postTitle = String(post.title || '').trim().toLowerCase();
+      if (headingText && headingText === postTitle) return '';
+      return `<h2${attrs}>${inner}</h2>`;
+    });
   const tocItems: Array<{ id: string; text: string }> = [];
   const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
     const text = String(inner).replace(/<[^>]+>/g, '').trim();
@@ -247,117 +255,69 @@ export default async function BlogPostPage({ params }: Props) {
             {htmlWithTocIds ? (
               <div dangerouslySetInnerHTML={{ __html: htmlWithTocIds }} />
             ) : post.content.some((p) => /<[a-z][\s\S]*>/i.test(p)) ? (
-              <div dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(post.content.join('\n\n')) }} />
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeBlogHtml(post.content.join('\n\n')).replace(
+                    /<h1([^>]*)>([\s\S]*?)<\/h1>/gi,
+                    (_m, attrs, inner) => {
+                      const headingText = String(inner).replace(/<[^>]+>/g, '').trim().toLowerCase();
+                      const postTitle = String(post.title || '').trim().toLowerCase();
+                      if (headingText && headingText === postTitle) return '';
+                      return `<h2${attrs}>${inner}</h2>`;
+                    }
+                  ),
+                }}
+              />
             ) : (
               post.content.map((paragraph, idx) => {
-              if (paragraph.startsWith('## ')) {
-                const [heading, ...rest] = paragraph.replace('## ', '').split('\n');
-                const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
-  const tocItems: Array<{ id: string; text: string }> = [];
-  const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
-    const text = String(inner).replace(/<[^>]+>/g, '').trim();
-    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${tocItems.length + 1}`;
-    if (text) tocItems.push({ id, text });
-    if (/id=["']/i.test(attrs)) return `<h2${attrs}>${inner}</h2>`;
-    return `<h2${attrs} id="${id}">${inner}</h2>`;
-  });
+                if (paragraph.startsWith('## ')) {
+                  const [heading, ...rest] = paragraph.replace('## ', '').split('\n');
+                  return (
+                    <div key={idx} style={{ marginTop: '42px', marginBottom: '18px' }}>
+                      <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 12px', lineHeight: 1.3 }}>
+                        {heading}
+                      </h2>
+                      {rest.length > 0 && <p style={{ margin: 0, color: '#334155' }}>{rest.join('\n')}</p>}
+                    </div>
+                  );
+                }
 
-  const articleFaqs = Array.isArray(post.faqs) && post.faqs.length > 0 ? post.faqs : homeFaqs;
+                if (paragraph.startsWith('### ')) {
+                  const [heading, ...rest] = paragraph.replace('### ', '').split('\n');
+                  return (
+                    <div key={idx} style={{ marginTop: '30px', marginBottom: '14px' }}>
+                      <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 10px', lineHeight: 1.35 }}>
+                        {heading}
+                      </h3>
+                      {rest.length > 0 && <p style={{ margin: 0, color: '#334155' }}>{rest.join('\n')}</p>}
+                    </div>
+                  );
+                }
 
-  return (
-                  <div key={idx} style={{ marginTop: '42px', marginBottom: '18px' }}>
-                    <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 12px', lineHeight: 1.3 }}>
-                      {heading}
-                    </h2>
-                    {rest.length > 0 && <p style={{ margin: 0, color: '#334155' }}>{rest.join('\n')}</p>}
-                  </div>
+                if (paragraph.includes('* **') || paragraph.startsWith('* ')) {
+                  const lines = paragraph.split('\n').filter(Boolean);
+                  return (
+                    <div key={idx} style={{ margin: '24px 0' }}>
+                      <ul style={{ paddingLeft: '22px', display: 'grid', gap: '10px' }}>
+                        {lines.map((line, lIdx) => {
+                          const clean = line.replace(/^\*\s*/, '');
+                          return (
+                            <li key={lIdx} style={{ color: '#1e293b' }}>
+                              <span dangerouslySetInnerHTML={{ __html: clean.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  );
+                }
+
+                return (
+                  <p key={idx} style={{ marginBottom: '22px' }}>
+                    {paragraph}
+                  </p>
                 );
-              }
-
-              if (paragraph.startsWith('### ')) {
-                const [heading, ...rest] = paragraph.replace('### ', '').split('\n');
-                const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
-  const tocItems: Array<{ id: string; text: string }> = [];
-  const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
-    const text = String(inner).replace(/<[^>]+>/g, '').trim();
-    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${tocItems.length + 1}`;
-    if (text) tocItems.push({ id, text });
-    if (/id=["']/i.test(attrs)) return `<h2${attrs}>${inner}</h2>`;
-    return `<h2${attrs} id="${id}">${inner}</h2>`;
-  });
-
-  const articleFaqs = Array.isArray(post.faqs) && post.faqs.length > 0 ? post.faqs : homeFaqs;
-
-  return (
-                  <div key={idx} style={{ marginTop: '30px', marginBottom: '14px' }}>
-                    <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 10px', lineHeight: 1.35 }}>
-                      {heading}
-                    </h3>
-                    {rest.length > 0 && <p style={{ margin: 0, color: '#334155' }}>{rest.join('\n')}</p>}
-                  </div>
-                );
-              }
-
-              if (paragraph.includes('* **') || paragraph.startsWith('* ')) {
-                const lines = paragraph.split('\n').filter(Boolean);
-                const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
-  const tocItems: Array<{ id: string; text: string }> = [];
-  const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
-    const text = String(inner).replace(/<[^>]+>/g, '').trim();
-    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${tocItems.length + 1}`;
-    if (text) tocItems.push({ id, text });
-    if (/id=["']/i.test(attrs)) return `<h2${attrs}>${inner}</h2>`;
-    return `<h2${attrs} id="${id}">${inner}</h2>`;
-  });
-
-  const articleFaqs = Array.isArray(post.faqs) && post.faqs.length > 0 ? post.faqs : homeFaqs;
-
-  return (
-                  <div key={idx} style={{ margin: '24px 0' }}>
-                    <ul style={{ paddingLeft: '22px', display: 'grid', gap: '10px' }}>
-                      {lines.map((line, lIdx) => {
-                        const clean = line.replace(/^\*\s*/, '');
-                        const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
-  const tocItems: Array<{ id: string; text: string }> = [];
-  const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
-    const text = String(inner).replace(/<[^>]+>/g, '').trim();
-    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${tocItems.length + 1}`;
-    if (text) tocItems.push({ id, text });
-    if (/id=["']/i.test(attrs)) return `<h2${attrs}>${inner}</h2>`;
-    return `<h2${attrs} id="${id}">${inner}</h2>`;
-  });
-
-  const articleFaqs = Array.isArray(post.faqs) && post.faqs.length > 0 ? post.faqs : homeFaqs;
-
-  return (
-                          <li key={lIdx} style={{ color: '#1e293b' }}>
-                            <span dangerouslySetInnerHTML={{ __html: clean.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                );
-              }
-
-              const sanitizedHtml = post.contentHtml ? sanitizeBlogHtml(post.contentHtml) : '';
-  const tocItems: Array<{ id: string; text: string }> = [];
-  const htmlWithTocIds = sanitizedHtml.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (_m, attrs, inner) => {
-    const text = String(inner).replace(/<[^>]+>/g, '').trim();
-    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `section-${tocItems.length + 1}`;
-    if (text) tocItems.push({ id, text });
-    if (/id=["']/i.test(attrs)) return `<h2${attrs}>${inner}</h2>`;
-    return `<h2${attrs} id="${id}">${inner}</h2>`;
-  });
-
-  const articleFaqs = Array.isArray(post.faqs) && post.faqs.length > 0 ? post.faqs : homeFaqs;
-
-  return (
-                <p key={idx} style={{ marginBottom: '22px' }}>
-                  {paragraph}
-                </p>
-              );
-            })
+              })
             )}
           </div>
 

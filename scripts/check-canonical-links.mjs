@@ -14,7 +14,7 @@ const OLD_SLUGS = [
 ];
 
 const SLUG_PATTERN = new RegExp(
-  `(?<!/images/catalog|/api|/admin)(${OLD_SLUGS.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-z0-9_-])`,
+  `(?<!\\.|/productData|/images/catalog|/api|/admin)(${OLD_SLUGS.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-z0-9_-])`,
   'g'
 );
 

@@ -19,15 +19,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {};
   }
 
+  const metaTitle = config.metaTitle || config.title;
   return {
-    title: config.title,
+    title: metaTitle,
     description: config.description,
     keywords: config.keywords,
     alternates: {
       canonical: `/${config.slug}`,
     },
     openGraph: {
-      title: `${config.title} | Bin Rasool`,
+      title: `${metaTitle} | Bin Rasool`,
       description: config.description,
       url: `/${config.slug}`,
       images: [{ url: '/images/site/hero-slide-factory-craft-wide.webp', width: 1200, height: 630 }],

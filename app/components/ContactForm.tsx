@@ -4,9 +4,28 @@ import { useEffect, useState } from 'react';
 import TechPackUploader from './TechPackUploader';
 import { ArrowRightIcon, WhatsAppIcon } from './AdminIcons';
 
-export default function ContactForm() {
-  const [defaultCategory, setDefaultCategory] = useState("Heavyweight Hoodies & Fleece");
-  const [defaultDetails, setDefaultDetails] = useState("");
+interface ContactFormProps {
+  initialCategory?: string;
+  initialProduct?: string;
+  initialDetails?: string;
+  heading?: string;
+  subheading?: string;
+}
+
+export default function ContactForm({
+  initialCategory,
+  initialProduct,
+  initialDetails,
+  heading = "Send an Inquiry",
+  subheading = "Provide your specifications below and our factory team will review and reply within 24 business hours.",
+}: ContactFormProps = {}) {
+  const [defaultCategory, setDefaultCategory] = useState(initialCategory || "Heavyweight Hoodies & Fleece");
+  const [defaultDetails, setDefaultDetails] = useState(
+    initialDetails ||
+      (initialProduct
+        ? `Inquiry for custom OEM production of: ${initialProduct}.\n\nPlease share MOQ tiers, available fabric swatches, sample development lead time and bulk wholesale pricing.`
+        : "")
+  );
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -132,10 +151,10 @@ ${notes}
     >
       <div style={{ marginBottom: '16px' }}>
         <h2 style={{ marginTop: 0, fontSize: '20px', fontWeight: 800, color: '#0f172a', marginBottom: '4px' }}>
-          Send an Inquiry
+          {heading}
         </h2>
         <p style={{ color: '#64748b', fontSize: '13px', margin: 0, lineHeight: 1.4 }}>
-          Provide your specifications below and our factory team will review and reply within 24 business hours.
+          {subheading}
         </p>
       </div>
 

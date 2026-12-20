@@ -5,11 +5,12 @@ export const dynamic = 'force-dynamic';
 import Link from 'next/link';
 import { ArrowRightIcon } from '../components/AdminIcons';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
+import { getProductDetailHref } from '../lib/productLookup';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Custom Boxing Gloves & Fight Gear Factory",
-  description: "Pro boxing gloves & fight gear manufacturer in Sialkot. Cowhide leather sparring gloves, satin trunks, BJJ gear & 50 pcs MOQ. Door-to-door DHL air cargo.",
+  title: "Boxing Gloves Manufacturer in Pakistan",
+  description: "Boxing gloves manufacturer in Pakistan making leather sparring and fight gloves, trunks, mitts and robes. 7–10 day sampling and 30 pairs MOQ.",
   keywords: [
     "boxing gloves manufacturer",
     "boxing equipment manufacturer",
@@ -162,7 +163,7 @@ export default async function BoxingGearPage() {
           <div className="pl-hero-grid">
             <div>
               <span className="pl-kicker">FACTORY DIRECT COMBAT GEAR &bull; SIALKOT, PAKISTAN</span>
-              <h1>Boxing Gloves Manufacturer &amp; Custom Fight Gear Factory</h1>
+              <h1>Boxing Gloves Manufacturer in Pakistan</h1>
               <p>
                 Precision-engineered combat sports equipment for international fight promotions, combat brands and commercial gyms. Handcrafted genuine A-grade cowhide leather gloves, IMF shock-absorbing foam and wholesale training gear with custom private labeling.
               </p>
@@ -177,7 +178,7 @@ export default async function BoxingGearPage() {
             </div>
             <div className="pl-summary">
               <strong>Pro Sparring &amp; Title Fight Gear</strong>
-              <p>A-grade genuine cowhide leather gloves, multi-layer IMF padding, hook-and-loop &amp; lace-up closures with 50 pairs low MOQ and fast DHL export.</p>
+              <p>A-grade genuine cowhide leather gloves, multi-layer IMF padding, hook-and-loop &amp; lace-up closures with 30 pairs/pcs low MOQ and fast DHL export.</p>
             </div>
           </div>
         </div>
@@ -196,11 +197,11 @@ export default async function BoxingGearPage() {
                 As a leading Sialkot boxing gloves manufacturer and custom fightwear manufacturer, Bin Rasool Enterprises supplies combat sports promotions, gyms and fight gear brands worldwide. We engineer boxing gloves with multi-layer foam padding (EVA, latex, horsehair blends), premium cowhide or microfibre leather, reinforced wrist enclosures and triple-stitched seams.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
-                <li><strong>Pro Sparring Gloves 14 oz / 16 oz &amp; 10 oz Fight Gloves</strong> Ã¢â‚¬" Multi-layer foam padding, hook-and-loop or lace-up.</li>
-                <li><strong>Satin Boxing Trunks &amp; Custom Boxing Shorts</strong> Ã¢â‚¬" Deep waistband, side split seams, custom embroidery.</li>
-                <li><strong>Ring Walk Robes &amp; Corner Jackets</strong> Ã¢â‚¬" Heavyweight satin or velour with tackle twill embroidery.</li>
-                <li><strong>Custom Hand Wraps &amp; Shin Guards</strong> Ã¢â‚¬" Elastic cotton-spandex wraps with rubber logo patches.</li>
-                <li><strong>Combat Gym Equipment &amp; MMA Promotion Gear</strong> Ã¢â‚¬" Focus mitts, kick shields, heavy bags &amp; gym apparel.</li>
+                <li><strong>Pro Sparring Gloves 14 oz / 16 oz &amp; 10 oz Fight Gloves</strong> – Multi-layer foam padding, hook-and-loop or lace-up.</li>
+                <li><strong>Satin Boxing Trunks &amp; Custom Boxing Shorts</strong> – Deep waistband, side split seams, custom embroidery.</li>
+                <li><strong>Ring Walk Robes &amp; Corner Jackets</strong> – Heavyweight satin or velour with tackle twill embroidery.</li>
+                <li><strong>Custom Hand Wraps &amp; Shin Guards</strong> – Elastic cotton-spandex wraps with rubber logo patches.</li>
+                <li><strong>Combat Gym Equipment &amp; MMA Promotion Gear</strong> – Focus mitts, kick shields, heavy bags &amp; gym apparel.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Boxing Gear Production
@@ -214,7 +215,7 @@ export default async function BoxingGearPage() {
                 style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
               />
               <div style={{ padding: '24px', background: '#fff' }}>
-                <span className="card-tag">Low MOQ from 50 pcs</span>
+                <span className="card-tag">Low MOQ from 30 pcs/pairs</span>
                 <h3 style={{ margin: '8px 0 6px', color: '#0f172a' }}>Factory Direct Sialkot</h3>
                 <p className="muted" style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
                   Complete private labeling: custom debossed logos, woven wrist labels, silicone patches and custom gear boxing.
@@ -235,24 +236,33 @@ export default async function BoxingGearPage() {
           </div>
 
           <div className="sw-category-grid">
-            {BOXING_CATEGORIES.map((cat, idx) => (
+            {BOXING_CATEGORIES.map((cat, idx) => {
+              const href = getProductDetailHref(cat.title) || cat.link;
+              return (
               <article key={idx} className="sw-category-card">
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <Link href={href} style={{ display: 'block' }}>
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
                 <div className="sw-category-card-body">
-                  <h3>{cat.title}</h3>
+                  <h3>
+                    <Link href={href} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {cat.title}
+                    </Link>
+                  </h3>
                   <p>{cat.description}</p>
-                  <Link href={cat.link} className="sw-category-link">
-                    <span>Get Factory Quote</span>
+                  <Link href={href} className="sw-category-link">
+                    <span>View Specs &amp; Quote</span>
                     <ArrowRightIcon size={15} />
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* Related Collections Section */}

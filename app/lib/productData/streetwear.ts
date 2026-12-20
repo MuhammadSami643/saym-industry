@@ -1,0 +1,928 @@
+import type { ProductDetailPage } from '../productDetailTypes';
+
+export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
+  {
+    name: '280 GSM Heavyweight Boxy T-Shirt',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: '280-gsm-heavyweight-boxy-t-shirt',
+    primaryKeyword: 'heavyweight t-shirt manufacturer',
+    secondaryKeywords: ['custom boxy tee 280 GSM', 'oversized t-shirt private label'],
+    metaTitle: 'Heavyweight T-Shirt Manufacturer | 280 GSM | Bin Rasool',
+    metaDescription: 'Heavyweight t-shirt manufacturer sewing 280 GSM combed cotton boxy drop-shoulder tees with 1-inch neck ribs and twin-needle hems. MOQ 50 pcs.',
+    h1: 'Heavyweight T-Shirt Manufacturer (280 GSM Boxy)',
+    intro: [
+      'A luxury blank tee earns repeat customers through collar structure and shoulder drape that never shrinks crooked. Bin Rasool Enterprises acts as a heavyweight t-shirt manufacturer cutting 280 GSM 100% combed ringspun cotton into structured boxy drop-shoulder tees finished with thick 1-inch neck ribbing.',
+      'Each custom boxy tee 280 GSM resists twisting side seams and feels substantial enough to stand away from the chest instead of clinging flat. Brands scaling an oversized t-shirt private label staple can choose washed vintage black, garment-dyed earth palettes, and crisp screen/puff chest hits.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/280gsm-heavyweight-boxy-tee-flatlay.jpg',
+        alt: 'heavyweight t-shirt manufacturer 280 GSM washed black boxy tee flatlay',
+        caption: '280 GSM combed ringspun cotton boxy tee with 1" thick neck rib',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '14–20 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric', value: '280 GSM (8.3 oz/yd²) 100% combed ringspun single jersey' },
+      { label: 'Collar', value: '2.5 cm (1-inch) dense 1x1 cotton-elastane bound neck rib' },
+      { label: 'Cut', value: 'Architectural boxy torso, dropped shoulder, half-length sleeve' },
+      { label: 'Stitching', value: 'Wide 2.5 cm twin-needle coverstitch hems + shoulder tape' },
+      { label: 'Pre-Shrink', value: 'Enzyme washed & compacted (+/- 3% shrink tolerance)' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Jersey Weights for a Custom Boxy Tee 280 GSM',
+    fabricOptions: [
+      { name: '280 GSM Compact Dry-Hand Cotton', detail: 'Crisp matte luxury finish favored by European and US high-street labels.' },
+      { name: '260 GSM Soft-Washed Vintage Black', detail: 'Lightly aged charcoal tone ready for bold cracked screen graphics.' },
+      { name: '300 GSM Ultra-Heavy Armor Jersey', detail: 'Structured almost-sweatshirt thickness built for minimalist high-ticket blank drops.' },
+    ],
+    customizationHeading: 'Oversized T-Shirt Private Label Branding',
+    customizationOptions: [
+      { name: 'Slightly Cropped Boxy vs. Longline', detail: 'Fine-tune torso length downward to 68–76 cm depending on current collection silhouette.' },
+      { name: 'Custom Dyed-to-Match Neck Tape', detail: 'Cover rear inner collar join with crisp herringbone twill tape hiding raw seams.' },
+      { name: 'High-Density Puff & Embroidery Hits', detail: 'Dense 280 GSM backing supports bold chest/back prints with zero ripple sagging.' },
+    ],
+    sizing: {
+      heading: '280 GSM Boxy Tee Fit Spec',
+      fitNotes: 'Generous wide chest and sleeve drop engineered to sit boxy off shoulders without tenting past the hip.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 56–58 cm | Length 67–69 cm | 1" high-recovery rib collar' },
+        { size: 'M / L', details: 'Chest 60–63 cm | Length 71–73 cm | Elbow-grazing sleeve drop' },
+        { size: 'XL / 2XL', details: 'Chest 66–69 cm | Length 75–77 cm | Twin-needle wide hems' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why does a 1-inch thick neck rib make a 280 GSM tee look drastically more expensive?',
+        answer: 'Wider 2.5 cm compact ribbing blended with a touch of elastane hugs cleanly around the collarbone without flipping flat or stretching wavy after ten washes.',
+      },
+      {
+        question: 'Does heavy 280 GSM cotton feel overly hot during warm summer months?',
+        answer: 'Tightly combed single jersey breathes cleanly while standing slightly off the torso (better airflow than clinging thin tees)—making it a strong year-round luxury blank.',
+      },
+      {
+        question: 'Can we run garment-dyed pigment colors like washed espresso, bone, and olive at 50 pcs?',
+        answer: 'Yes. Stocked core tones and popular garment washes start cleanly at 50 pcs per shade with full XS–2XL mixed sizing.',
+      },
+      {
+        question: 'Can we add a tiny satin-stitch tonal logo directly on the bottom sleeve hem?',
+        answer: 'Yes. Discreet micro branding at the sleeve edge or collar back keeps minimalist luxury blank tees refined.',
+      },
+      {
+        question: 'Does shoulder-to-shoulder twill neck tape match custom-dyed jersey shades?',
+        answer: 'Yes. We source or piece-dye herringbone collar tape closely to body jersey for cohesive interior craftsmanship.',
+      },
+    ],
+  },
+  {
+    name: 'Vintage Acid Wash Oversized Tee',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: 'vintage-acid-wash-oversized-tee',
+    primaryKeyword: 'acid wash t-shirt manufacturer',
+    secondaryKeywords: ['custom vintage wash tee', 'washed oversized t-shirt supplier'],
+    metaTitle: 'Acid Wash T-Shirt Manufacturer | Vintage | Bin Rasool',
+    metaDescription: 'Acid wash t-shirt manufacturer crafting 260 GSM enzyme mineral-washed oversized tees with micro-frayed collars and soft vintage drape. MOQ 50 pcs.',
+    h1: 'Acid Wash T-Shirt Manufacturer (260 GSM Vintage)',
+    intro: [
+      'True 1990s concert-tee character comes from uneven mineral fading along collar ridges and shoulder seams. Bin Rasool Enterprises acts as an acid wash t-shirt manufacturer running controlled enzyme-mineral baths on 260 GSM combed cotton oversized tees finished with subtle micro-frayed collar distressing.',
+      'Each custom vintage wash tee emerges pre-shrunk and butter-soft right out of the shipping carton. Working with a washed oversized t-shirt supplier lets merch designers and streetwear founders print distressed crackle graphics that sink organically straight into cotton yarn.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/vintage-acid-wash-oversized-tee-flatlay.jpg',
+        alt: 'acid wash t-shirt manufacturer 260 GSM mineral-faded oversized tee flatlay',
+        caption: '260 GSM mineral acid-washed oversized tee with distressed collar',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–24 business days bulk (8–12 days sample)',
+    specs: [
+      { label: 'Fabric', value: '260 GSM 100% combed cotton single jersey' },
+      { label: 'Wash Finish', value: 'Artisanal enzyme mineral acid-wash mottled charcoal fade' },
+      { label: 'Distressing', value: 'Optional micro-frayed collar lip, sleeve & hem grinding' },
+      { label: 'Shrinkage', value: 'Fully stabilized post-drum wash (minimal future shrink)' },
+      { label: 'Graphic Pairing', value: 'Water-based discharge, cracked plastisol or DTG print' },
+      { label: 'MOQ', value: '50 pcs per wash colorway' },
+    ],
+    fabricHeading: 'Jersey Bases for a Custom Vintage Wash Tee',
+    fabricOptions: [
+      { name: '260 GSM Pigment-Dyed Cotton', detail: 'Releases dramatic high-low chalky charcoal seam highs during mineral tumbling.' },
+      { name: '240 GSM Lighter Band-Tee Jersey', detail: 'Fluid vintage tour-merch drape ideal for summer festival drops.' },
+      { name: '280 GSM Heavy Boxy Acid Base', detail: 'Combines crisp boxy structure with mottled rock-archive washing.' },
+    ],
+    customizationHeading: 'Washed Oversized T-Shirt Supplier Upgrades',
+    customizationOptions: [
+      { name: 'Print-Before vs. Print-After Wash', detail: 'Print prior to mineral bath for cracked aged archive ink, or post-wash for crisp vivid graphics.' },
+      { name: 'Subtle Rotary Hand-Grinding', detail: 'Add tiny realistic collar/hem pin-nick abrasions without punching risky body holes.' },
+      { name: 'Sun-Fade Shoulder Spray Option', detail: 'Gradient burnt-brown or dusty-grey shoulder bleaching evokes authentic thrift-store patina.' },
+    ],
+    sizing: {
+      heading: 'Vintage Acid-Wash Tee Fit Chart',
+      fitNotes: 'Drafted oversized pre-wash so finished drum-washed dimensions hit relaxed drop-shoulder proportions accurately.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 56–58 cm | Length 69–71 cm | Soft mineral drape' },
+        { size: 'M / L', details: 'Chest 60–63 cm | Length 73–75 cm | Dropped vintage sleeve' },
+        { size: 'XL / 2XL', details: 'Chest 66–69 cm | Length 77–79 cm | Wide relaxed hem' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Should oversized graphic tees be screen printed before or after the acid wash?',
+        answer: 'Printing before washing softens ink edges and naturally distresses artwork into the fabric for an authentic 90s tour-tee look. Post-wash printing keeps modern crisp white/neon inks bold.',
+      },
+      {
+        question: 'Will subtle micro-frayed collars split open further in customers’ washing machines?',
+        answer: 'No—rotary grinding stays strictly cosmetic on the outer folded millimeter of the thick 1x1 collar lip, keeping internal lockstitch joins totally untouched.',
+      },
+      {
+        question: 'Can we run charcoal, washed olive, and dusty brown acid washes in one capsule?',
+        answer: 'Yes. Keeping each shade at 50 pcs lets labels showcase a complete tonal vintage capsule without over-investing in single colorways.',
+      },
+      {
+        question: 'Can we pair oversized vintage tees with blind single-stitch 90s sleeve hems?',
+        answer: 'Yes. Authentic vintage single-stitch hem finishing is available upon request to replicate prized archival concert tees.',
+      },
+      {
+        question: 'Will enzyme acid washing leave any harsh chemical smell inside packed polybags?',
+        answer: 'No. Every wash batch undergoes thorough rinsing, softening, and tumble drying so garments arrive fresh and boutique-ready.',
+      },
+    ],
+  },
+  {
+    name: 'Heavyweight Boxy Mockneck Long-Sleeve',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: 'heavyweight-boxy-mockneck-long-sleeve',
+    primaryKeyword: 'mock neck long sleeve manufacturer',
+    secondaryKeywords: ['custom heavyweight long sleeve tee', 'boxy mockneck shirt'],
+    metaTitle: 'Mock Neck Long Sleeve Manufacturer | 290 GSM | Bin Rasool',
+    metaDescription: 'Mock neck long sleeve manufacturer crafting 290 GSM compact cotton boxy tees with 1.5-inch ribbed mock collars and snug cuffs. MOQ 50 pcs.',
+    h1: 'Mock Neck Long Sleeve Manufacturer (290 GSM Boxy)',
+    intro: [
+      'A tall structured mock neck instantly upgrades basic long-sleeve layering under varsity jackets and vests. Bin Rasool Enterprises acts as a mock neck long sleeve manufacturer cutting 290 GSM compact combed cotton jersey topped by crisp 1.5-inch ribbed mock-neck collars and snug wrist cuffs.',
+      'Each custom heavyweight long sleeve tee hangs cleanly boxy off broad dropped shoulders with minimal logos and luxury minimal proportions. Buyers developing a boxy mockneck shirt capsule can specify custom Pantone earth dyes, thumbhole cuffs, or discreet center-collar embroidery.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/heavyweight-boxy-mockneck-longsleeve-flatlay.jpg',
+        alt: 'mock neck long sleeve manufacturer 290 GSM boxy cotton flatlay',
+        caption: '290 GSM compact cotton boxy mock-neck long-sleeve with 1.5" rib collar',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '16–22 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric', value: '290 GSM compact combed cotton heavy jersey (100% cotton)' },
+      { label: 'Collar', value: '3.8 cm (1.5-inch) tall high-recovery 2x2/1x1 ribbed mock neck' },
+      { label: 'Cuffs', value: 'Snug ribbed sleeve cuffs prevent sloppy forearm sliding' },
+      { label: 'Fit', value: 'Structured wide boxy torso, dropped shoulder seam' },
+      { label: 'Hem', value: 'Twin-needle wide bottom coverstitch (split-vent option)' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Heavy Jerseys for a Custom Heavyweight Long Sleeve Tee',
+    fabricOptions: [
+      { name: '290 GSM Compact Combed Cotton', detail: 'Smooth architectural face bridging the gap cleanly between thick tee and light crewneck.' },
+      { name: '310 GSM Double-Knit Interlock', detail: 'Zero-sheer sleek dressy finish suited to quiet-luxury minimalist menswear labels.' },
+      { name: '270 GSM Garment-Dyed Washed Cotton', detail: 'Softer lived-in collar highs built for tonal autumn streetwear layering.' },
+    ],
+    customizationHeading: 'Boxy Mockneck Shirt Details',
+    customizationOptions: [
+      { name: 'Tiny Front Collar Embroidery', detail: 'Place crisp micro script or monogram logos directly centered on the tall 1.5" neck rib.' },
+      { name: 'Drop-Back Side Split Hems', detail: 'Optional 4 cm hem slits frame trousers cleanly when worn untucked.' },
+      { name: 'Thumbhole Extended Rib Option', detail: 'Add subtle athletic thumb slots for cooler layering under leather jackets.' },
+    ],
+    sizing: {
+      heading: 'Boxy Mockneck Long-Sleeve Sizing',
+      fitNotes: 'Cut wide and slightly cropped so tall collars frame jaws crisply without squeezing the throat.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 56–58 cm | Length 66–68 cm | 3.8 cm tall mock rib' },
+        { size: 'M / L', details: 'Chest 60–63 cm | Length 70–72 cm | Structured cuff taper' },
+        { size: 'XL / 2XL', details: 'Chest 66–69 cm | Length 74–76 cm | Wide boxy shoulder' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'How tight is a 1.5-inch ribbed mock-neck collar when pulled over the head?',
+        answer: 'We knit collar ribbing with 5% elastane calibrated generously enough to pass smoothly over ears/hair while snapping neatly back straight against the neck afterward.',
+      },
+      {
+        question: 'Why does a 290 GSM mock-neck look sharper under an open coach or varsity jacket than a basic crew?',
+        answer: 'The elevated collar height fills the jacket neckline cleanly with solid structured cotton, framing faces crisply without bunching loose like thinner t-shirts.',
+      },
+      {
+        question: 'Can we stitch subtle miniature wordmarks directly onto the front ribbed collar?',
+        answer: 'Yes. Using lightweight cutaway backing tape behind compact satin stitching lets tiny 8–10 mm logos sit dead-flat along the mock neck curve.',
+      },
+      {
+        question: 'Can we convert the mock-neck long sleeve into a short-sleeve boxy mockneck tee?',
+        answer: 'Yes. Dropping sleeve length to mid-bicep keeps the exact crisp 1.5" tall collar frame for transitional spring/summer drops.',
+      },
+      {
+        question: 'Do compact 290 GSM cuffs hold snug without stretching sloppy at the wrists?',
+        answer: 'Yes. Dense elastane-blended 2x2 rib wrist cuffs recover tightly wash after wash even when pushed up over forearms.',
+      },
+    ],
+  },
+  {
+    name: 'Heavyweight Multi-Pocket Cargo Sweatpants',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: 'heavyweight-multi-pocket-cargo-sweatpants',
+    primaryKeyword: 'cargo sweatpants manufacturer',
+    secondaryKeywords: ['custom fleece cargo pants', 'heavyweight cargo joggers'],
+    metaTitle: 'Cargo Sweatpants Manufacturer | 450 GSM | Bin Rasool',
+    metaDescription: 'Cargo sweatpants manufacturer crafting 450 GSM French Terry sweatpants with 3D bellowed cargo pockets, hidden snaps and drawcords. MOQ 50 pcs.',
+    h1: 'Cargo Sweatpants Manufacturer (450 GSM Terry)',
+    intro: [
+      'Stitching heavy 3D cargo pockets onto flimsy fleece drags pants awkwardly toward the floor. Bin Rasool Enterprises acts as a cargo sweatpants manufacturer cutting dense 450 GSM loopback French Terry trousers engineered to support dual bellowed side pockets, hidden snap flaps, and extended ecru cords.',
+      'Each pair of custom fleece cargo pants balances utility volume against crisp draped silhouettes. Brands launching heavyweight cargo joggers can select bungee-toggle open hems or snug ribbed cuffs paired with custom metal aglets.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/heavyweight-multipocket-cargo-sweatpants-flatlay.jpg',
+        alt: 'cargo sweatpants manufacturer 450 GSM French Terry cargo pants flatlay',
+        caption: '450 GSM French Terry multi-pocket cargo sweatpants with snap flaps',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '20–26 business days bulk (8–12 days sample)',
+    specs: [
+      { label: 'Fabric', value: '450 GSM 100% combed cotton loopback French Terry' },
+      { label: 'Cargo Pockets', value: 'Dual 3D bellowed thigh pockets + concealed metal snap flaps' },
+      { label: 'Waistband', value: '3-channel flat elastic + extended ecru cords & metal aglets' },
+      { label: 'Lower Hem', value: 'Open-hem toggle cinch OR heavy 2x2 ribbed jogger cuff' },
+      { label: 'Reinforcement', value: 'Bar-tacked pocket corners + firm twill interior flap lining' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Fleece Options for Custom Fleece Cargo Pants',
+    fabricOptions: [
+      { name: '450 GSM Dense Loopback French Terry', detail: 'High vertical stability stops side pockets sagging awkwardly while walking.' },
+      { name: '460 GSM Brushed Winter Fleece', detail: 'Warm loftier interior suited to cold-city utilitarian streetwear lines.' },
+      { name: '420 GSM Vintage Washed Terry', detail: 'Soft enzyme fade draws crisp high-low contrast along pocket bellows edges.' },
+    ],
+    customizationHeading: 'Heavyweight Cargo Joggers Hardware Upgrades',
+    customizationOptions: [
+      { name: 'Contrast Ripstop Flap Inserts', detail: 'Hybridize fleece legs with water-repellent crinkle nylon cargo pocket flaps.' },
+      { name: 'Extra Calf Utility Pocket', detail: 'Expand standard 6-pocket layouts into 8-pocket tactical street silhouettes.' },
+      { name: 'Concealed Toggle Ankle Lock', detail: 'Switch effortlessly between straight baggy sneaker break and cinched cuff.' },
+    ],
+    sizing: {
+      heading: 'Multi-Pocket Cargo Sweatpant Sizing',
+      fitNotes: 'Cut relaxed through upper thigh so 3D bellows pockets sit sleekly balanced down outer legs.',
+      rows: [
+        { size: 'XS / S', details: 'Waist 35–37 cm (flat) | Inseam 74–76 cm | Bar-tacked thigh flaps' },
+        { size: 'M / L', details: 'Waist 39–42 cm (flat) | Inseam 77–79 cm | Reinforced ecru cord' },
+        { size: 'XL / 2XL', details: 'Waist 44–47 cm (flat) | Inseam 80–82 cm | Wide knee comfort' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'How do you keep 3D cargo pockets from drooping out of shape on knit cotton sweatpants?',
+        answer: 'Dense 450 GSM loopback terry resists vertical sag far better than light fleece, and we line underside pocket flaps with woven cotton twill anchoring snaps tightly inside.',
+      },
+      {
+        question: 'Are hidden metal snap flaps comfortable when leaning sideways or sitting down?',
+        answer: 'Yes. Concealed flat matte snaps sit recessed behind folded self-fabric plackets so metal caps never snag car seats or scratch laptop edges.',
+      },
+      {
+        question: 'Can we match these cargo sweatpants directly to our 450 GSM hoodies in one identical dye lot?',
+        answer: 'Yes—cutting hoodies and cargo bottoms off matching reactive-dyed rolls eliminates slight charcoal vs. olive mismatch completely.',
+      },
+      {
+        question: 'Can we add discreet zippered security pockets tucked behind side cargo flaps?',
+        answer: 'Yes. Hidden dual-entry cargo access stores phones safely inside zip compartments while outer snap flaps keep fast essentials handy.',
+      },
+      {
+        question: 'Do metal drawcord aglets survive tumbling without damaging heavy cotton cuffs?',
+        answer: 'Keeping aglet weight balanced (18–22 mm zinc-alloy tips) preserves luxury drape while remaining gentle inside normal home washers.',
+      },
+    ],
+  },
+  {
+    name: 'Luxury Matte Nylon Puffer Down Jacket',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: 'luxury-matte-nylon-puffer-down-jacket',
+    primaryKeyword: 'puffer jacket manufacturer',
+    secondaryKeywords: ['custom down jacket', 'nylon puffer private label'],
+    metaTitle: 'Puffer Jacket Manufacturer | Matte Nylon | Bin Rasool',
+    metaDescription: 'Puffer jacket manufacturer crafting matte water-resistant micro-ripstop baffled down/synthetic winter jackets with storm collars. MOQ 30 pcs.',
+    h1: 'Puffer Jacket Manufacturer (Matte Nylon Baffle)',
+    intro: [
+      'A high-end cropped winter puffer sells strictly on loft fullness, crisp matte shell texture, and leak-proof baffle quilting. Bin Rasool Enterprises acts as a puffer jacket manufacturer building matte black water-resistant micro-ripstop jackets insulated with lofty down-alternative or genuine duck-down fills.',
+      'Each custom down jacket tops out with an insulated high storm collar, concealed snap storm flap, and hidden hem cinch bungees for that signature puffy cropped drape. Brands launching a nylon puffer private label line can tailor baffle widths, two-way YKK zippers, and interior fleece-lined handwarmers.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/matte-nylon-puffer-down-jacket-flatlay.jpg',
+        alt: 'puffer jacket manufacturer matte black nylon baffle down jacket flatlay',
+        caption: 'Matte black water-resistant micro-ripstop baffled puffer jacket',
+      },
+    ],
+    moq: '30 pcs',
+    leadTime: '26–35 business days bulk (12–16 days sample)',
+    specs: [
+      { label: 'Outer Shell', value: 'Matte high-density micro-ripstop nylon (DWR water-resistant)' },
+      { label: 'Insulation', value: 'High-loft cruelty-free down alternative OR RDS down blend' },
+      { label: 'Baffles', value: 'Wide 14–18 cm horizontal leak-proof quilted chambers' },
+      { label: 'Collar & Closure', value: 'High insulated storm collar + concealed snap/zip placket' },
+      { label: 'Hem & Cuffs', value: 'Interior shock-cord cinch toggles + recessed storm rib cuffs' },
+      { label: 'MOQ', value: '30 pcs per colorway' },
+    ],
+    fabricHeading: 'Shells & Fills for a Custom Down Jacket',
+    fabricOptions: [
+      { name: 'Matte Micro-Ripstop Nylon + DWR', detail: 'Zero-glare architectural finish preferred by modern Scandinavian and UK streetwear labels.' },
+      { name: 'High-Loft Vegan Hollow-Fiber Fill', detail: 'Retains puffy cloud volume even in damp freezing mist with clean washability.' },
+      { name: 'Glossy Lacquered Nylon Option', detail: 'Swap matte finishes for classic alpine high-shine winter outerwear.' },
+    ],
+    customizationHeading: 'Nylon Puffer Private Label Finishes',
+    customizationOptions: [
+      { name: 'Internal Concealed Zip Valuables Pocket', detail: 'Keep phones, passports, and wallets warm and secure inside the smooth taffeta chest lining.' },
+      { name: 'Brushed Tricot Handwarmer Bags', detail: 'Line outer zip pockets inside with cozy micro-fleece for freezing commutes.' },
+      { name: 'Detachable Zip-Off Hood Variant', detail: 'Add optional baffled storm hood snapping cleanly behind the high funnel collar.' },
+    ],
+    sizing: {
+      heading: 'Boxy Cropped Puffer Sizing',
+      fitNotes: 'Outer shell drafted voluminous to accommodate lofty fill chambers cleanly over heavyweight hoodies.',
+      rows: [
+        { size: 'XS / S', details: 'Outer chest 58–60 cm | Cropped boxy length 63–65 cm' },
+        { size: 'M / L', details: 'Outer chest 62–66 cm | Wide 15–17 cm horizontal baffles' },
+        { size: 'XL / 2XL', details: 'Outer chest 69–73 cm | Deep internal shock-cord hem cinch' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'How do you keep feathers or synthetic fiber fills from poking out between stitch holes?',
+        answer: 'We construct tight down-proof calendered lining bags inside each baffled outer chamber before quilting, locking loft firmly inside without wispy fiber leaks.',
+      },
+      {
+        question: 'Can buyers pack winter puffers vacuum-compressed for DHL air shipment?',
+        answer: 'Yes. Compressing lofty jackets gently inside thick export master cartons trims air volumetric weight sharply—garments bounce right back to full loft after unpacking.',
+      },
+      {
+        question: 'Do matte micro-ripstop shells resist light snow and freezing rain?',
+        answer: 'Yes. A water-repellent DWR coating beads light snow and drizzle cleanly off horizontal baffles while inner hollow-fiber fill continues insulating reliably.',
+      },
+      {
+        question: 'Can we customize the spacing width between horizontal quilted baffle chambers?',
+        answer: 'Yes. Select chunky 16–18 cm luxury streetwear baffles or sleeker narrow 8–10 cm alpine mid-layer quilting.',
+      },
+      {
+        question: 'Are recessed inner rib storm cuffs sewn inside the wide sleeve openings?',
+        answer: 'Yes. Hidden snug elastane cuffs trap wrist warmth cleanly inside boxy outer nylon sleeves during biting wind.',
+      },
+    ],
+  },
+  {
+    name: 'Relaxed Ripstop Parachute Cargo Pants',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: 'relaxed-ripstop-parachute-cargo-pants',
+    primaryKeyword: 'parachute pants manufacturer',
+    secondaryKeywords: ['custom ripstop cargo pants', 'baggy parachute cargos'],
+    metaTitle: 'Parachute Pants Manufacturer | Ripstop Cargo | Bin Rasool',
+    metaDescription: 'Parachute pants manufacturer sewing diamond micro-ripstop wide cargo pants with pleated knees and bungee toggle cuffs. Low MOQ from 50 pcs.',
+    h1: 'Parachute Pants Manufacturer (Ripstop Cargo)',
+    intro: [
+      'Balloon volume around the knee sets authentic parachute cargos apart from ordinary straight work pants. Bin Rasool Enterprises acts as a parachute pants manufacturer crafting military olive-drab diamond ripstop trousers engineered with articulated pleated knees, deep utility cargo pockets, and adjustable toggle ankles.',
+      'Each pair of custom ripstop cargo pants stays crisp and featherlight for spring/summer travel while holding dramatic sculptural silhouette. Buyers ordering baggy parachute cargos can tune waist toggles, pocket straps, and water-repellent nylon-cotton blends.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/ripstop-parachute-cargo-pants-flatlay.jpg',
+        alt: 'parachute pants manufacturer olive ripstop wide cargo pants flatlay',
+        caption: 'Olive drab diamond ripstop relaxed parachute cargo pants with toggle cuffs',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–24 business days bulk (8–12 days sample)',
+    specs: [
+      { label: 'Fabric', value: '140–170 GSM diamond ripstop nylon-cotton blend (crinkle option)' },
+      { label: 'Knee Shape', value: '4-pleat articulated curved knee builds signature balloon profile' },
+      { label: 'Pockets', value: 'Deep gusseted cargo pockets + hidden snap flaps' },
+      { label: 'Waist & Ankles', value: 'Elastic drawstring/toggle waist + bungee cinch ankle locks' },
+      { label: 'Seaming', value: 'Bar-tacked stress corners + twin-needle durable outseams' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Ripstop Options for Custom Ripstop Cargo Pants',
+    fabricOptions: [
+      { name: '155 GSM Matte Nylon-Cotton Ripstop', detail: 'Best balance of dry crisp parachute rustle, breathability, and grid tear strength.' },
+      { name: '125 GSM Ultralight Crinkle Nylon', detail: 'Featherweight packable gorpcore edition suited to humid summers and festivals.' },
+      { name: 'DWR Light Water-Repellent Coating', detail: 'Sheds brief street showers cleanly without sticky plastic feel inside.' },
+    ],
+    customizationHeading: 'Baggy Parachute Cargos Upgrades',
+    customizationOptions: [
+      { name: 'Knee-Zip Convertible Shorts Option', detail: 'Add concealed horizontal knee zips converting cargos rapidly into wide utility shorts.' },
+      { name: 'Contrast Webbing Belt & D-Ring', detail: 'Integrate sewn tactical nylon click-belt loops right around the gathered elastic waist.' },
+      { name: 'Custom Dyed Color Palette', detail: 'Military olive, stone grey, jet black, washed sand, and muted rust.' },
+    ],
+    sizing: {
+      heading: 'Parachute Cargo Fit Chart',
+      fitNotes: 'Dramatic wide thigh and pleated knee curve cinching clean above sneakers via toggle cords.',
+      rows: [
+        { size: 'XS / S', details: 'Waist 34–37 cm (relaxed) | Hem wide 28–30 cm pre-cinch' },
+        { size: 'M / L', details: 'Waist 39–42 cm (relaxed) | 4-pleat ergonomic knee volume' },
+        { size: 'XL / 2XL', details: 'Waist 44–48 cm (relaxed) | Deep utility bar-tacked pockets' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why are 4 knee pleats essential for parachute pants to balloon nicely?',
+        answer: 'Sewing two opposing horizontal darts on each outer and inner knee seam creates natural 3D fabric volume so the trouser curves outward cleanly even when standing still.',
+      },
+      {
+        question: 'Does nylon-cotton ripstop feel sweaty against bare legs compared to 100% synthetic nylon?',
+        answer: 'Adding 30–40% cotton into the ripstop grid cuts static cling and boosts airflow noticeably while preserving crisp matte grid strength.',
+      },
+      {
+        question: 'Will ankle toggle cords drag under heels when worn un-cinched?',
+        answer: 'We thread shock-cord excess cleanly into hidden interior tuck loops inside the lower hem so loose loops stay tucked off wet sidewalks.',
+      },
+      {
+        question: 'Can we add contrast double-stitch topstitching outlining the knee pleats?',
+        answer: 'Yes. Subtle tonal or cream contrast threads highlight articulated balloon-knee tailoring sharply on flatlays and on-body.',
+      },
+      {
+        question: 'Do rear cargo flap pockets lie flat against seats when sitting down?',
+        answer: 'Yes. We align sleek low-profile welt flaps with concealed snaps so back pockets stay tidy without awkward seat lumps.',
+      },
+    ],
+  },
+  {
+    name: 'Melton Wool & Leather Varsity Jacket',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: 'melton-wool-and-leather-varsity-jacket',
+    primaryKeyword: 'varsity jacket manufacturer',
+    secondaryKeywords: ['custom letterman jacket', 'wool leather varsity private label'],
+    metaTitle: 'Varsity Jacket Manufacturer | Wool & Leather | Bin Rasool',
+    metaDescription: 'Varsity jacket manufacturer crafting 26 oz Melton wool bodies with genuine cowhide leather sleeves, striped ribs and quilted linings. MOQ 30 pcs.',
+    h1: 'Varsity Jacket Manufacturer (Wool & Leather)',
+    intro: [
+      'A true heirloom letterman jacket weighs heavy on the shoulders and smells unmistakably of wool and full-grain leather. Bin Rasool Enterprises acts as a varsity jacket manufacturer sewing 26 oz deep navy Melton wool bodies paired with genuine cream cowhide leather sleeves, striped 2x2 knit ribbing, and diamond-quilted satin interiors.',
+      'Each custom letterman jacket welcomes towering chenille patches, direct chain-stitch scripts, and custom enamel snap caps. Brands building a wool leather varsity private label drop can mix color palettes, vegan microfiber sleeves, or custom interior woven collector tags.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/wool-leather-varsity-jacket-flatlay.jpg',
+        alt: 'varsity jacket manufacturer navy melton wool cream leather sleeves flatlay',
+        caption: '26 oz navy Melton wool & genuine cream cowhide leather varsity jacket',
+      },
+    ],
+    moq: '30 pcs',
+    leadTime: '26–34 business days bulk (12–16 days sample)',
+    specs: [
+      { label: 'Body Fabric', value: '24–26 oz heavy Melton wool-blend (deep navy, black, forest)' },
+      { label: 'Sleeves', value: '1.1–1.2 mm genuine full-grain cowhide leather (vegan option)' },
+      { label: 'Lining', value: 'Diamond-quilted smooth satin lining + light polyfill' },
+      { label: 'Trims', value: 'Heavy yarn-dyed striped acrylic/wool-blend knit collar/cuffs' },
+      { label: 'Pockets', value: 'Leather-welted front slash pockets + inner chest welt pocket' },
+      { label: 'MOQ', value: '30 pcs per colorway' },
+    ],
+    fabricHeading: 'Wool & Sleeve Pairings for a Custom Letterman Jacket',
+    fabricOptions: [
+      { name: '26 oz Melton Wool + Full-Grain Cowhide', detail: 'Authentic collegiate flagship construction built for $250–$600 retail capsules.' },
+      { name: '24 oz Wool + Matte Microfiber Leather', detail: 'Cruelty-free lighter sleeve option keeping identical luxury drape and lower unit cost.' },
+      { name: 'All-Wool Tonal Minimalist Build', detail: 'Swap contrast leather sleeves for matching Melton wool for quiet tailored heritage styling.' },
+    ],
+    customizationHeading: 'Wool Leather Varsity Private Label Embellishments',
+    customizationOptions: [
+      { name: 'Thick Multi-Layer Chenille Patches', detail: 'Plush tufted yarn letters mounted onto double-felt backings sewn sharply across chest & back.' },
+      { name: 'Antique Engraved Enamel Snap Buttons', detail: 'Customize cap color and embossed wordmarks along the full front snap placket.' },
+      { name: 'Subtle Double-Stripe Leather Welts', detail: 'Trim diagonal hand-warmer pockets cleanly in matching cream cowhide leather strips.' },
+    ],
+    sizing: {
+      heading: 'Varsity Letterman Jacket Sizing',
+      fitNotes: 'Authentic slightly boxy cropped silhouette sitting right at the belt line with roomy shoulder armhole drop.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 56–58 cm | Length 64–66 cm | Heavy ribbed waist' },
+        { size: 'M / L', details: 'Chest 60–64 cm | Length 67–69 cm | Broad raglan/set-in arm' },
+        { size: 'XL / 2XL', details: 'Chest 67–71 cm | Length 71–73 cm | Quilted interior warmth' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Can you prevent dark navy Melton wool dyes from bleeding onto cream cowhide leather sleeves?',
+        answer: 'Yes. We source colorfast treated Melton wool and insert protective dry-cleaning paper separators between sleeves and bodies inside export cartons.',
+      },
+      {
+        question: 'How heavy is a finished 26 oz wool and genuine leather varsity jacket?',
+        answer: 'A typical size-L garment weighs roughly 1.65–1.95 kg—delivering undeniable luxury heirloom weight as soon as customers pick it off the rack.',
+      },
+      {
+        question: 'Can we supply complex embroidered back-panel artwork plus chenille chest initials together?',
+        answer: 'Yes. Combining high-density multi-layer chenille crests on front chests with crisp chain-stitch or satin-appliqué back artwork is standard on our varsity line.',
+      },
+      {
+        question: 'Can we add a hidden interior leather-trimmed phone pocket inside the quilting?',
+        answer: 'Yes. Matching cowhide trim edging the inner chest welt pocket elevates luxury finishing right inside the satin lining.',
+      },
+      {
+        question: 'Are knit ribbed varsity collars double-folded to resist flopping backward?',
+        answer: 'Yes. Heavy double-ply striped yarn-dyed ribbing stands crisp around necks and hugs wrists tightly against cold gusts.',
+      },
+    ],
+  },
+  {
+    name: 'Heavy French Terry Street Cargo Shorts',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: 'heavy-french-terry-street-cargo-shorts',
+    primaryKeyword: 'cargo shorts manufacturer',
+    secondaryKeywords: ['custom french terry cargo shorts', 'streetwear shorts supplier'],
+    metaTitle: 'Cargo Shorts Manufacturer | 420 GSM Terry | Bin Rasool',
+    metaDescription: 'Cargo shorts manufacturer crafting 420 GSM enzyme-washed French Terry pleated cargo shorts with flat drawcords and 7-inch drop. MOQ 50 pcs.',
+    h1: 'Cargo Shorts Manufacturer (420 GSM Street Terry)',
+    intro: [
+      'Blending plush sweat-short comfort with rugged pleated utility pockets turns one basic SKU into a warm-weather flagship. Bin Rasool Enterprises acts as a cargo shorts manufacturer cutting 420 GSM washed faded black cotton French Terry finished with flat chunky ecru cords and a 7-inch streetwear knee drop.',
+      'Each pair of custom french terry cargo shorts resists pocket sag through bar-tacked outer seams and firm twill flap backings. As a direct streetwear shorts supplier, we match faded charcoal tops, boxy tees, and raw-edge sleeveless hoodies off matching dye baths.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/french-terry-street-cargo-shorts-flatlay.jpg',
+        alt: 'cargo shorts manufacturer 420 GSM faded black terry cargo shorts flatlay',
+        caption: '420 GSM washed black French Terry pleated street cargo shorts',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–24 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric', value: '420 GSM washed faded black 100% cotton loopback Terry' },
+      { label: 'Inseam', value: '7-inch relaxed streetwear drop (6" & 9" options)' },
+      { label: 'Pockets', value: 'Pleated 3D side cargo pockets + rear flap/patch pocket' },
+      { label: 'Waist', value: 'Multi-stitched wide elastic + chunky flat ecru drawcord' },
+      { label: 'Reinforcement', value: 'Double bar-tacked flap corners + twill inner flap lining' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Heavy Fabrics for Custom French Terry Cargo Shorts',
+    fabricOptions: [
+      { name: '420 GSM Washed Faded Black Terry', detail: 'Enzyme softening brings subtle charcoal highs straight along cargo pocket folds.' },
+      { name: '450 GSM Unwashed Dense Terry', detail: 'Even stiffer architectural pocket support suited to oversized luxury capsules.' },
+      { name: 'Heavy Cotton Twill Cargo Option', detail: 'Swap loopback fleece for woven brushed twill when building classic utility cargo shorts.' },
+    ],
+    customizationHeading: 'Streetwear Shorts Supplier Upgrades',
+    customizationOptions: [
+      { name: 'Hidden Snap vs. Magnetic Flap Closure', detail: 'Streamline clean outer silhouettes with recessed matte metal snaps.' },
+      { name: 'Lower Cargo Flap Micro Embroidery', detail: 'Stitch clean tiny emblems or tonal typography straight along the left flap rim.' },
+      { name: 'Raw-Edge Distressed Leg Hem', detail: 'Add subtle curl-stopped raw bottom cuts matching distressed vintage hoodies.' },
+    ],
+    sizing: {
+      heading: '7-Inch Terry Cargo Short Sizing',
+      fitNotes: 'Wide boxy leg column calibrated to hang crisp above/at the kneecap with balanced pocket volume.',
+      rows: [
+        { size: 'XS / S', details: 'Waist 35–37 cm (flat) | Inseam 17.5 cm (7") | Boxy leg' },
+        { size: 'M / L', details: 'Waist 39–42 cm (flat) | Inseam 18 cm (7") | Flat chunky ecru cord' },
+        { size: 'XL / 2XL', details: 'Waist 44–47 cm (flat) | Inseam 18.5 cm (7.3") | Deep cargo folds' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Do chunky flat ecru cotton cords stay tied cleanly without slipping loose?',
+        answer: 'Yes. Flat braided 100% cotton ribbons grip far tighter than slick round polyester cords, holding clean bow knots comfortably all day.',
+      },
+      {
+        question: 'Can buyers switch the 7-inch inseam longer to hit below the knee like 90s skate cargos?',
+        answer: 'Yes. Extending the hem drop from 7" to 9–10" keeps identical pleated cargo pocket placement while delivering that trending longer skater short drape.',
+      },
+      {
+        question: 'How do you keep side cargo pockets crisp and rectangular after enzyme tumbling?',
+        answer: 'Pressing inner flap seams with firm woven cotton interlining and tacking vertical bellows folds cleanly prevents wrinkled collapsing after washing.',
+      },
+      {
+        question: 'Can we add matching gusseted side zip vents along the lower cargo short hem?',
+        answer: 'Yes. Subtle ankle/knee zipper detailing expands silhouette styling while showcasing contrasting interior tape.',
+      },
+      {
+        question: 'Do washed faded black cargo shorts retain softness after air drying?',
+        answer: 'Yes. Enzyme silicone bath finishing prevents thick 420 GSM loopback cotton from feeling stiff or cardboard-like after line drying.',
+      },
+    ],
+  },
+  {
+    name: 'Technical Micro-Ripstop Windbreaker Anorak',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: 'technical-micro-ripstop-windbreaker-anorak',
+    primaryKeyword: 'anorak jacket manufacturer',
+    secondaryKeywords: ['custom windbreaker pullover', 'ripstop anorak supplier'],
+    metaTitle: 'Anorak Jacket Manufacturer | Micro-Ripstop | Bin Rasool',
+    metaDescription: 'Anorak jacket manufacturer crafting two-tone water-repellent ripstop pullover windbreakers with waterproof quarter-zips and kangaroo flaps. MOQ 50 pcs.',
+    h1: 'Anorak Jacket Manufacturer (Micro-Ripstop Pullover)',
+    intro: [
+      'A sleek half-zip anorak anchors modern gorpcore and transitional streetwear lines instantly. Bin Rasool Enterprises acts as an anorak jacket manufacturer cutting two-tone charcoal and jet-black water-repellent micro-ripstop shells fitted with waterproof quarter-zips, oversized kangaroo flap pockets, and bungee cinch hoods.',
+      'Each custom windbreaker pullover packs breathable mesh back venting so commuters stay dry outside without steaming up inside. As a dedicated ripstop anorak supplier, we engineer side-hem entry zips, welded chest branding, and storm-sealed pocket flaps.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/technical-ripstop-windbreaker-anorak-flatlay.jpg',
+        alt: 'anorak jacket manufacturer two-tone micro-ripstop windbreaker flatlay',
+        caption: 'Two-tone charcoal & black micro-ripstop water-repellent windbreaker anorak',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '22–28 business days bulk (10–14 days sample)',
+    specs: [
+      { label: 'Outer Shell', value: '125–145 GSM water-repellent diamond micro-ripstop nylon/poly' },
+      { label: 'Zipper', value: 'Waterproof PU-taped quarter-zip + concealed side entry zip' },
+      { label: 'Front Storage', value: 'Oversized storm-flap kangaroo pouch + zippered side tunnel' },
+      { label: 'Hood & Hem', value: '3-panel storm hood & hem with elastic bungee cord-locks' },
+      { label: 'Lining', value: 'Breathable soft poly micro-mesh torso + smooth taffeta arms' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Technical Shells for a Custom Windbreaker Pullover',
+    fabricOptions: [
+      { name: '130 GSM DWR Micro-Ripstop', detail: 'Grid-weave tear resistance shedding wind and drizzle with quiet matte sophistication.' },
+      { name: 'Two-Tone Color-Block Paneling', detail: 'Combine charcoal/black, stone/olive, or cream/navy seamlessly across chest yokes.' },
+      { name: 'Packable Self-Pouch Pocket Build', detail: 'Engineer the front kangaroo pouch to flip inside-out converting into a tiny travel sling.' },
+    ],
+    customizationHeading: 'Ripstop Anorak Supplier Details',
+    customizationOptions: [
+      { name: 'Side-Seam Easy Pull-On Zipper', detail: 'Install a 25 cm hip zipper so pullovers slip off effortlessly over heavy fleece hoodies.' },
+      { name: 'Reflective Flap Typography', detail: 'Print sharp 3M silver logos across the center kangaroo storm flap for dusk visibility.' },
+      { name: 'Rear Cape Mesh Vent', detail: 'Hide breathable airflow slots directly beneath an overlapping back yoke seam.' },
+    ],
+    sizing: {
+      heading: 'Pullover Anorak Fit Chart',
+      fitNotes: 'Cut generously roomy across chest and forearms specifically for smooth layering over thick hoodies.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 58–60 cm | Length 68–70 cm | Side-entry zip option' },
+        { size: 'M / L', details: 'Chest 62–65 cm | Length 72–74 cm | Adjustable bungee hood' },
+        { size: 'XL / 2XL', details: 'Chest 68–72 cm | Length 76–78 cm | Storm kangaroo pouch' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why does adding a short concealed side-seam zipper improve anorak pullover usability?',
+        answer: 'Structured ripstop shell fabrics carry zero stretch; adding a 22–28 cm hidden side-hem zipper lets wearers slip the jacket on and off effortlessly over hoodies without ruffling hair or glasses.',
+      },
+      {
+        question: 'Can you apply heat-sealed waterproof logos instead of needle embroidery on the flap?',
+        answer: 'Yes. High-density matte silicone or TPU heat-transfers look razor sharp across technical ripstop while leaving zero needle punctures for rain to seep through.',
+      },
+      {
+        question: 'Does the micro-ripstop shell pack tightly down for outdoor hiking or festival kits?',
+        answer: 'Yes—130 GSM ripstop weighs under 360 grams finished unlined or mesh-lined, packing smoothly flat inside everyday backpacks.',
+      },
+      {
+        question: 'Can we customize the oversized kangaroo flap pocket shape (angled vs. straight)?',
+        answer: 'Yes. Angled tactical storm flaps, dual vertical zip handwarmer tunnels, and hidden key clips all modify easily on the CAD block.',
+      },
+      {
+        question: 'Does the 3-panel bungee cinch hood keep peripheral vision clear in rain?',
+        answer: 'Yes. Adding a subtle semi-rigid mini brim visor and twin side toggles keeps rain dripping forward off brows instead of blocking sight.',
+      },
+    ],
+  },
+  {
+    name: 'Heavy Twill Streetwear Coach Snap Jacket',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: 'heavy-twill-streetwear-coach-snap-jacket',
+    primaryKeyword: 'coach jacket manufacturer',
+    secondaryKeywords: ['custom coaches jacket', 'twill snap jacket'],
+    metaTitle: 'Coach Jacket Manufacturer | Heavy Twill | Bin Rasool',
+    metaDescription: 'Coach jacket manufacturer sewing 100% cotton heavy canvas twill snap jackets with matte tonal snaps and adjustable hem drawcords. MOQ 30 pcs.',
+    h1: 'Coach Jacket Manufacturer (Heavy Twill Snap)',
+    intro: [
+      'Swapping shiny cheap nylon for matte cotton twill elevates classic sideline coach jackets straight into timeless workwear outerwear. Bin Rasool Enterprises acts as a coach jacket manufacturer cutting heavyweight 100% cotton canvas twill in deep forest green accented with matte tonal snap buttons and adjustable bottom drawcords.',
+      'Each custom coaches jacket frames necks cleanly with a fold-down pointed collar and secures daily carry inside deep welt pockets. Buyers sourcing a twill snap jacket can choose crisp flannel lining, quilted satin warmth, or unlined spring shells.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/heavy-twill-coach-snap-jacket-flatlay.jpg',
+        alt: 'coach jacket manufacturer deep forest green heavy twill snap jacket flatlay',
+        caption: 'Deep forest green heavy cotton twill streetwear coach snap jacket',
+      },
+    ],
+    moq: '30 pcs',
+    leadTime: '20–26 business days bulk (8–12 days sample)',
+    specs: [
+      { label: 'Outer Fabric', value: '280–340 GSM heavy 100% cotton twill / canvas' },
+      { label: 'Closure', value: 'Tonal matte enamel heavy metal snap buttons' },
+      { label: 'Collar', value: 'Structured fold-down pointed classic shirt collar' },
+      { label: 'Hem', value: 'Adjustable flat drawcord tunnel + elastic snap cuffs' },
+      { label: 'Lining', value: 'Unlined bound seams OR brushed flannel/quilted satin option' },
+      { label: 'MOQ', value: '30 pcs per colorway' },
+    ],
+    fabricHeading: 'Heavy Shells for a Custom Coaches Jacket',
+    fabricOptions: [
+      { name: '310 GSM Brushed Cotton Canvas Twill', detail: 'Matte rugged drape that develops attractive seam patina after seasons of wear.' },
+      { name: 'Water-Repellent Waxed Twill Upgrade', detail: 'Weather-shedding heritage finish built for Pacific Northwest and UK street brands.' },
+      { name: 'Plaid Flannel Interior Lining', detail: 'Soft brushed check lining adds cozy mid-winter texture inside cuff turns.' },
+    ],
+    customizationHeading: 'Twill Snap Jacket Branding Options',
+    customizationOptions: [
+      { name: 'Chain-Stitch Arch Back Graphics', detail: 'Iconic vintage mechanic/workwear back lettering framed cleanly over wide cotton canvas.' },
+      { name: 'Engraved Tonal Snap Fasteners', detail: 'Color-match matte forest, obsidian, or brass snaps directly to body fabric.' },
+      { name: 'Contrast Corduroy Top Collar', detail: 'Swap outer collar top facing for soft espresso or tan wide-wale corduroy.' },
+    ],
+    sizing: {
+      heading: 'Heavy Twill Coach Jacket Fit',
+      fitNotes: 'Relaxed boxy utility silhouette sitting comfortably around upper thigh over tees or hoodies.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 56–58 cm | Length 68–70 cm | Pointed fold-down collar' },
+        { size: 'M / L', details: 'Chest 60–64 cm | Length 71–73 cm | Hem cinch drawcord' },
+        { size: 'XL / 2XL', details: 'Chest 67–71 cm | Length 75–77 cm | Bar-tacked welt pockets' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Can thick cotton twill coach jackets handle oversized screen-printed back artwork cleanly?',
+        answer: 'Yes. Tightly woven flat cotton canvas holds sharp multi-color water-based and plastisol back graphics effortlessly—unlike slick waterproof nylon that resists ink bonding.',
+      },
+      {
+        question: 'Should we choose elastic cuffs or adjustable snap wrist tabs on a twill coach jacket?',
+        answer: 'Classic nylon coach jackets use elastic; heavyweight canvas twill looks noticeably cleaner with tailored shirt-style adjustable snap cuffs.',
+      },
+      {
+        question: 'How do unlined seams look inside if we skip full body lining for summer?',
+        answer: 'We finish every interior seam neatly with contrast cotton bias binding (Hong Kong finish) so the jacket looks boutique-ready even when worn open.',
+      },
+      {
+        question: 'Can we add twin internal chest pockets behind the heavy twill facing?',
+        answer: 'Yes. Matching twill-lined interior pockets hold wallets and phones neatly without weighing down minimal outer fronts.',
+      },
+      {
+        question: 'Does heavy 310 GSM cotton canvas resist wind chill better than light nylon?',
+        answer: 'Yes. Tightly woven matte cotton twill blocks breezes solidly and softens smoothly into lived-in archive patina with every season.',
+      },
+    ],
+  },
+  {
+    name: 'Textured Deep-Pile Sherpa Fleece Zip Jacket',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: 'textured-deep-pile-sherpa-fleece-zip-jacket',
+    primaryKeyword: 'sherpa fleece jacket manufacturer',
+    secondaryKeywords: ['custom sherpa zip jacket', 'deep pile fleece jacket'],
+    metaTitle: 'Sherpa Fleece Jacket Manufacturer | 360 GSM | Bin Rasool',
+    metaDescription: 'Sherpa fleece jacket manufacturer crafting 360 GSM deep-pile sherpa jackets with contrast taslan chest zip pockets and mesh lining. MOQ 30 pcs.',
+    h1: 'Sherpa Fleece Jacket Manufacturer (360 GSM Pile)',
+    intro: [
+      'Classic alpine-inspired fleece jackets hinge on lush deep-pile texture contrasted by crisp woven utility pockets. Bin Rasool Enterprises acts as a sherpa fleece jacket manufacturer cutting high-loft 360 GSM cream sherpa paired with black taslan nylon chest zip pockets, tall stand collars, and breathable micro-mesh linings.',
+      'Each custom sherpa zip jacket seals wind chill out using Lycra binding tape around cuffs and waist hems. Brands sourcing a deep pile fleece jacket can swap cream bodies for espresso, olive, or all-over jacquard outdoor prints.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/deep-pile-sherpa-fleece-zip-jacket-flatlay.jpg',
+        alt: 'sherpa fleece jacket manufacturer cream deep-pile zip jacket flatlay',
+        caption: '360 GSM cream deep-pile sherpa zip jacket with contrast taslan pocket',
+      },
+    ],
+    moq: '30 pcs',
+    leadTime: '22–28 business days bulk (10–14 days sample)',
+    specs: [
+      { label: 'Body Fabric', value: '360 GSM high-loft textured deep-pile sherpa fleece' },
+      { label: 'Chest Pocket', value: 'Contrast crinkle taslan nylon vertical zippered patch pocket' },
+      { label: 'Lining', value: 'Breathable soft micro-mesh lining (wind-block upgrade option)' },
+      { label: 'Binding', value: '20 mm stretch Lycra edge binding around cuffs, zip & hem' },
+      { label: 'Collar', value: 'High stand wind-blocking collar + chin guard' },
+      { label: 'MOQ', value: '30 pcs per colorway' },
+    ],
+    fabricHeading: 'Pile & Overlay Fabrics for a Custom Sherpa Zip Jacket',
+    fabricOptions: [
+      { name: '360 GSM Cream/Oat Deep-Pile Sherpa', detail: 'High-texture curly lamb-style nap framing contrast black taslan panels sharply.' },
+      { name: 'Wind-Block Bonded Membrane Backing', detail: 'Sandwich a thin windproof layer behind sherpa for crisp outdoor alpine warmth.' },
+      { name: 'All-Over Jacquard Tapestry Fleece', detail: 'Swap solids for custom geometric mountain or paisley woven fleece patterns.' },
+    ],
+    customizationHeading: 'Deep Pile Fleece Jacket Details',
+    customizationOptions: [
+      { name: 'Elbow Overlay Ripstop Patches', detail: 'Extend contrast taslan nylon across elbows and collar trims for rugged outdoor longevity.' },
+      { name: 'Woven Patch on Chest Pocket', detail: 'Apply sharp crisp 50D damask badges flat over smooth nylon—zero sinking into fluffy pile.' },
+      { name: 'Custom Paracord Zipper Pulls', detail: 'Bright accent cord pulls make grabbing zippers effortless with winter gloves.' },
+    ],
+    sizing: {
+      heading: 'Deep-Pile Sherpa Zip Fit Chart',
+      fitNotes: 'Relaxed outdoor mid-layer silhouette shaped to slip effortlessly over tees, flannels, or thin hoodies.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 56–58 cm | Length 65–67 cm | Stand collar 8 cm' },
+        { size: 'M / L', details: 'Chest 60–64 cm | Length 68–70 cm | Contrast zip chest pocket' },
+        { size: 'XL / 2XL', details: 'Chest 67–71 cm | Length 72–74 cm | Bound elastic cuffs' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why sew a woven taslan nylon patch over the chest pocket instead of embroidering directly onto sherpa?',
+        answer: 'Dense embroidery stitches sink inside tall curly fleece pile and look messy. Mounting a crisp woven badge or embroidery on smooth contrast taslan nylon keeps logos razor-sharp.',
+      },
+      {
+        question: 'How do you keep center zippers from chewing up fluffy deep-pile sherpa fleece?',
+        answer: 'We bind the zipper track cleanly between smooth 20 mm Lycra edge tape and a narrow internal wind-flap facing strip so teeth glide effortlessly upward and down.',
+      },
+      {
+        question: 'Does breathable micro-mesh lining cut wind gusts enough for autumn hiking?',
+        answer: 'Standard mesh dumps sweat well for active wear; brands targeting brisk coastal winter walks often request our bonded wind-block interlining backing.',
+      },
+      {
+        question: 'Can we swap black contrast taslan trim for tonal cream or olive overlays?',
+        answer: 'Yes. Pairing cream sherpa with matching oat ripstop pocket flaps delivers clean minimal outdoor aesthetic.',
+      },
+      {
+        question: 'Does Lycra edge binding around the cuffs stay neat over thick hoodie sleeves?',
+        answer: 'Yes. Elasticated 20 mm bound hems hug wrists lightly to trap heat inside while still stretching comfortably over heavy knit cuffs.',
+      },
+    ],
+  },
+  {
+    name: 'Vintage Distressed Waffle Thermal Long-Sleeve',
+    category: 'Streetwear & Outerwear',
+    categorySlug: 'streetwear-manufacturer',
+    categoryLabel: 'Streetwear & Outerwear',
+    contactCategory: 'Streetwear & Outerwear',
+    slug: 'vintage-distressed-waffle-thermal-long-sleeve',
+    primaryKeyword: 'waffle thermal shirt manufacturer',
+    secondaryKeywords: ['custom waffle knit long sleeve', 'distressed thermal tee'],
+    metaTitle: 'Waffle Thermal Shirt Manufacturer | 320 GSM | Bin Rasool',
+    metaDescription: 'Waffle thermal shirt manufacturer crafting 320 GSM stone-washed honeycomb waffle-knit long-sleeves with micro-distressed hems. MOQ 50 pcs.',
+    h1: 'Waffle Thermal Shirt Manufacturer (320 GSM Vintage)',
+    intro: [
+      'Chunky honeycomb waffle knit bridges layering ease and standalone sweater presence better than flat jersey. Bin Rasool Enterprises acts as a waffle thermal shirt manufacturer sewing 320 GSM stone-washed slate grey waffle cotton tees finished with subtle micro-distressed hems, wide dropped shoulders, and crisp ribbed cuffs.',
+      'Each custom waffle knit long sleeve softens straight through enzyme drum washing while holding its raised square pocket texture. Buyers creating a distressed thermal tee can add raw reverse-seam flatlocks, raglan layering sleeves, or vintage pigment fade tones.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/streetwear/distressed-waffle-thermal-longsleeve-flatlay.jpg',
+        alt: 'waffle thermal shirt manufacturer 320 GSM stone-washed slate flatlay',
+        caption: '320 GSM stone-washed slate grey distressed waffle thermal long-sleeve',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–24 business days bulk (8–10 days sample)',
+    specs: [
+      { label: 'Fabric', value: '320 GSM heavyweight honeycomb waffle-knit (100% cotton)' },
+      { label: 'Wash Finish', value: 'Enzyme stone-washed vintage matte slate grey' },
+      { label: 'Edge Detail', value: 'Subtle micro-distressed neck/cuff/hem hand grinding' },
+      { label: 'Fit', value: 'Boxy relaxed dropped shoulder + fitted 2x2 ribbed cuffs' },
+      { label: 'Stitching', value: 'Flatlock exposed reverse-seam detailing option' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Waffle Weights for a Custom Waffle Knit Long Sleeve',
+    fabricOptions: [
+      { name: '320 GSM Heavy Deep-Cell Waffle', detail: 'Thick knit that wears easily solo over trousers without reading like thin underwear thermals.' },
+      { name: '250 GSM Lightweight Layering Thermal', detail: 'Ideal slim waffle layer intended for wearing beneath oversized t-shirts or flannels.' },
+      { name: 'Acid-Washed Vintage Waffle Option', detail: 'Dramatic mottled fade highlighting every raised square honeycomb ridge.' },
+    ],
+    customizationHeading: 'Distressed Thermal Tee Styling Details',
+    customizationOptions: [
+      { name: 'Raw Inside-Out Flatlock Seams', detail: 'Expose tonal or contrast 4-needle flatlock stitch tracks across shoulders and sleeves.' },
+      { name: 'Henley 3-Button Placket Upgrade', detail: 'Convert classic crew necks into vintage utility henleys with engraved corozo or matte snaps.' },
+      { name: 'Tonal Discharge Chest Prints', detail: 'Soft water-based inks dye deep into waffle troughs without stiff flat slab cracking.' },
+    ],
+    sizing: {
+      heading: '320 GSM Waffle Thermal Fit Chart',
+      fitNotes: 'Cut relaxed across chest to account for waffle cotton’s natural gentle stretch; pre-washed to stabilize length.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 56–58 cm | Length 67–69 cm | Deep honeycomb texture' },
+        { size: 'M / L', details: 'Chest 60–63 cm | Length 71–73 cm | High-recovery rib cuffs' },
+        { size: 'XL / 2XL', details: 'Chest 66–69 cm | Length 75–77 cm | Softened drop shoulder' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Does heavyweight 320 GSM waffle cotton stretch baggy at the elbows by the end of the day?',
+        answer: 'Cheap loose waffle sags quickly; knitting compact combed cotton at 320 GSM paired with snug ribbed cuffs keeps sleeves crisp across full-day wear and rebounds back after washing.',
+      },
+      {
+        question: 'Why does standard thick plastisol printing look cracked on chunky waffle knit shirts?',
+        answer: 'Thick ink spans across open honeycomb gaps and cracks immediately when stretched. Water-based vintage inks, direct embroidery, or subtle woven hem tabs yield far cleaner finishes.',
+      },
+      {
+        question: 'Can we order both stone-washed slate grey and washed bone cream in one drop?',
+        answer: 'Yes. Mixing core muted earth colors (50 pcs per shade) creates strong standalone autumn thermal capsules right alongside heavyweight cargo pants.',
+      },
+      {
+        question: 'Can we add a curved drop-back shirt-tail hem to vintage waffle thermals?',
+        answer: 'Yes. Rounded longer hems peek cleanly below cropped hoodies and varsity jackets for effortless layered streetwear proportions.',
+      },
+      {
+        question: 'Does stone-washed waffle cotton hold shape at the crew collar after pulling over heads?',
+        answer: 'Yes. Thick 1x1 elastane-blended neck ribbing snaps neatly flat so washed thermal collars avoid wavy sagging.',
+      },
+    ],
+  },
+];

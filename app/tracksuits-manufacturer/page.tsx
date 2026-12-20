@@ -5,11 +5,12 @@ import { getFaqsByPage } from '../lib/faqsStore';
 
 export const dynamic = 'force-dynamic';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
+import { getProductDetailHref } from '../lib/productLookup';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Custom Tracksuits & Warmups Manufacturer",
-  description: "Custom athletic tracksuits & warmups manufacturer in Sialkot. Poly-tricot warmup suits, retro taslan windbreakers & 50 pcs MOQ. Fast worldwide DHL delivery.",
+  title: "Custom Tracksuit Manufacturer in Pakistan",
+  description: "Tracksuit manufacturer in Pakistan crafting poly-tricot, French terry, windbreaker and fleece warm-up sets. 7–10 day sampling and 50 sets MOQ.",
   keywords: [
     "tracksuits manufacturer",
     "custom tracksuits manufacturer",
@@ -138,7 +139,7 @@ export default async function TracksuitsManufacturerPage() {
           <div className="pl-hero-grid">
             <div>
               <span className="pl-kicker">ATHLETIC WARM-UPS &amp; SWEAT SUITS &bull; SIALKOT, PAKISTAN</span>
-              <h1>Custom Tracksuits &amp; Warm-Ups Manufacturer</h1>
+              <h1>Tracksuit Manufacturer in Pakistan</h1>
               <p>
                 Factory-direct custom tracksuits and presentation warm-up suits manufactured in Sialkot, Pakistan. From professional poly-tricot team suits and 450 GSM luxury French Terry streetwear sets to retro crinkle nylon windbreakers and football drill suits with low 50 sets MOQ.
               </p>
@@ -193,7 +194,7 @@ export default async function TracksuitsManufacturerPage() {
                 <span className="card-tag">Low MOQ from 50 sets</span>
                 <h3 style={{ margin: '8px 0 6px', color: '#0f172a' }}>Direct Factory Production</h3>
                 <p className="muted" style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
-                  Full private label package: branded neck tags, barcoded hangtags, frosted EVA bags and physical DHL pre-production samples.
+                  Full private label package: branded neck tags, hangtags, frosted EVA bags and physical DHL pre-production samples.
                 </p>
               </div>
             </div>
@@ -211,24 +212,33 @@ export default async function TracksuitsManufacturerPage() {
           </div>
 
           <div className="sw-category-grid">
-            {TRACKSUIT_CATEGORIES.map((cat, idx) => (
+            {TRACKSUIT_CATEGORIES.map((cat, idx) => {
+              const href = getProductDetailHref(cat.title) || cat.link;
+              return (
               <article key={idx} className="sw-category-card">
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <Link href={href} style={{ display: 'block' }}>
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
                 <div className="sw-category-card-body">
-                  <h3>{cat.title}</h3>
+                  <h3>
+                    <Link href={href} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {cat.title}
+                    </Link>
+                  </h3>
                   <p>{cat.description}</p>
-                  <Link href={cat.link} className="sw-category-link">
-                    <span>Get Factory Quote</span>
+                  <Link href={href} className="sw-category-link">
+                    <span>View Specs &amp; Quote</span>
                     <ArrowRightIcon size={15} />
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* Related Collections Section */}

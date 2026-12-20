@@ -5,11 +5,12 @@ import { getFaqsByPage } from '../lib/faqsStore';
 
 export const dynamic = 'force-dynamic';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
+import { getProductDetailHref } from '../lib/productLookup';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Custom MMA Gear & BJJ Rashguards Factory",
-  description: "Custom MMA gear & BJJ rashguard manufacturer in Sialkot. Pearl weave Gis, sublimated compression spats & fight shorts with 50 pcs MOQ. Request factory sample.",
+  title: "BJJ Gi and MMA Gear Manufacturer in Pakistan",
+  description: "BJJ gi and MMA gear manufacturer in Pakistan supplying pearl and gold weave gis, rash guards and fight shorts. 7–10 day sampling and 30–50 pcs MOQ.",
   keywords: [
     "MMA gear manufacturer",
     "BJJ gi manufacturer",
@@ -161,7 +162,7 @@ export default async function MmaGearPage() {
           <div className="pl-hero-grid">
             <div>
               <span className="pl-kicker">BJJ &amp; COMBAT APPAREL FACTORY &bull; SIALKOT, PAKISTAN</span>
-              <h1>MMA Gear Manufacturer &amp; Custom BJJ Gi Factory</h1>
+              <h1>BJJ Gi and MMA Gear Manufacturer in Pakistan</h1>
               <p>
                 Custom MMA gear manufacturer and grappling apparel exporter in Sialkot, Pakistan. We specialize in pearl weave and gold weave BJJ Gis, crack-resistant Italian ink sublimated rashguards, flex-crotch MMA shorts with triple lock stitching, grappling spats and custom Muay Thai fight shorts with low MOQs.
               </p>
@@ -175,8 +176,8 @@ export default async function MmaGearPage() {
               </div>
             </div>
             <div className="pl-summary">
-              <strong>IBJJF Regulation &amp; Durability</strong>
-              <p>450 GSM pearl weave kimonos, ripstop pants, anti-microbial sublimated rash guards and reinforced flex-crotch fight shorts with 50 pcs MOQ.</p>
+              <strong>Cut to IBJJF Uniform Guidelines</strong>
+              <p>450 GSM pearl weave kimonos, ripstop pants, anti-microbial sublimated rash guards and reinforced flex-crotch fight shorts with 30–50 pcs/sets MOQ.</p>
             </div>
           </div>
         </div>
@@ -189,17 +190,17 @@ export default async function MmaGearPage() {
             <div>
               <span className="pl-label">Professional Combat Specs</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                Custom MMA Gear, BJJ Gis &amp; Rashguards Manufacturer (50 Pcs MOQ)
+                Custom MMA Gear, BJJ Gis &amp; Rashguards Manufacturer (30–50 Pcs/Sets MOQ)
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
                 Combat athletes put gear through extreme friction and stress. As an OEM MMA gear manufacturer, we utilize heavy-duty 4-way stretch crotch gussets, reinforced waistband closures and indestructible triple-needle lock stitching. For rashguards, our high-density Italian sublimation ink guarantees zero cracking or fading even after hundreds of wash and roll sessions.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
-                <li><strong>Custom BJJ Gis (Pearl &amp; Gold Weave)</strong> Ã¢â‚¬" 350Ã¢â‚¬"550 GSM preshrunk cotton jackets with ripstop pants, EVA foam collar and custom brand patches.</li>
-                <li><strong>Sublimated Compression Rashguards</strong> Ã¢â‚¬" 220Ã¢â‚¬"250 GSM poly-spandex with anti-microbial finish, flatlock stitching and all-over sublimated graphics.</li>
-                <li><strong>MMA Board Shorts &amp; Fight Shorts</strong> Ã¢â‚¬" 4-way stretch microfibre with high side slits, Lycra flex crotch panel and secure double Velcro fly.</li>
-                <li><strong>Grappling Spats &amp; Vale Tudo Shorts</strong> Ã¢â‚¬" Multi-panel construction with reinforced knee zones and non-slip silicone inner waistband.</li>
-                <li><strong>Muay Thai Shorts &amp; MMA Gloves</strong> Ã¢â‚¬" Traditional satin kick shorts, 7 oz sparring gloves and official 4 oz competition fight gloves.</li>
+                <li><strong>Custom BJJ Gis (Pearl &amp; Gold Weave)</strong> – 350–550 GSM preshrunk cotton jackets with ripstop pants, EVA foam collar and custom brand patches.</li>
+                <li><strong>Sublimated Compression Rashguards</strong> – 220–250 GSM poly-spandex with anti-microbial finish, flatlock stitching and all-over sublimated graphics.</li>
+                <li><strong>MMA Board Shorts &amp; Fight Shorts</strong> – 4-way stretch microfibre with high side slits, Lycra flex crotch panel and secure double Velcro fly.</li>
+                <li><strong>Grappling Spats &amp; Vale Tudo Shorts</strong> – Multi-panel construction with reinforced knee zones and non-slip silicone inner waistband.</li>
+                <li><strong>Muay Thai Shorts &amp; MMA Gloves</strong> – Traditional satin kick shorts, 7 oz sparring gloves and official 4 oz competition fight gloves.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Start Private Label Combat Order
@@ -213,7 +214,7 @@ export default async function MmaGearPage() {
                 style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
               />
               <div style={{ padding: '24px', background: '#fff' }}>
-                <span className="card-tag">Low MOQ from 30Ã¢â‚¬"50 pcs</span>
+                <span className="card-tag">Low MOQ from 30–50 pcs</span>
                 <h3 style={{ margin: '8px 0 6px', color: '#0f172a' }}>Private Label BJJ &amp; MMA Uniforms</h3>
                 <p className="muted" style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
                   Custom woven patches, silicone interior waistbands, custom embroidery and individual branded frosted zipper polybag packaging.
@@ -229,29 +230,38 @@ export default async function MmaGearPage() {
               Core MMA Gear, BJJ Gis &amp; Grappling Line
             </h2>
             <p style={{ color: '#475569', fontSize: '15.5px', margin: 0 }}>
-              Customizable with your fight academy crest, IBJJF regulation specs, Italian ink sublimation, reinforced flex crotch and custom private labeling.
+              Customizable with your fight academy crest, cut to IBJJF uniform guidelines, sublimation printing, reinforced flex crotch and custom private labeling.
             </p>
           </div>
 
           <div className="sw-category-grid">
-            {MMA_CATEGORIES.map((cat, idx) => (
+            {MMA_CATEGORIES.map((cat, idx) => {
+              const href = getProductDetailHref(cat.title) || cat.link;
+              return (
               <article key={idx} className="sw-category-card">
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <Link href={href} style={{ display: 'block' }}>
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
                 <div className="sw-category-card-body">
-                  <h3>{cat.title}</h3>
+                  <h3>
+                    <Link href={href} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {cat.title}
+                    </Link>
+                  </h3>
                   <p>{cat.description}</p>
-                  <Link href={cat.link} className="sw-category-link">
-                    <span>Get Factory Quote</span>
+                  <Link href={href} className="sw-category-link">
+                    <span>View Specs &amp; Quote</span>
                     <ArrowRightIcon size={15} />
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* Technical Specifications Table */}
@@ -275,19 +285,19 @@ export default async function MmaGearPage() {
                 <tbody style={{ color: '#334155' }}>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 12px', fontWeight: '700', color: '#0f172a' }}>BJJ Brazilian Jiu Jitsu Gi</td>
-                    <td style={{ padding: '14px 12px' }}>350Ã¢â‚¬"550 GSM Pearl Weave, Gold Weave, Ripstop Pants</td>
+                    <td style={{ padding: '14px 12px' }}>350–550 GSM Pearl Weave, Gold Weave, Ripstop Pants</td>
                     <td style={{ padding: '14px 12px' }}>Triple reinforced armpits, vulcanized rubber lapel, tape cuffs</td>
                     <td style={{ padding: '14px 12px' }}>Direct high-density embroidery, woven lapel patches, inner jacket sublimation</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 12px', fontWeight: '700', color: '#0f172a' }}>Compression Rashguard</td>
-                    <td style={{ padding: '14px 12px' }}>220Ã¢â‚¬"260 GSM Polyester/Spandex or Nylon/Spandex</td>
+                    <td style={{ padding: '14px 12px' }}>220–260 GSM Polyester/Spandex or Nylon/Spandex</td>
                     <td style={{ padding: '14px 12px' }}>4-needle 6-thread flatlock anti-chafing seams</td>
                     <td style={{ padding: '14px 12px' }}>All-over digital sublimation (Italian ink, zero cracking), silicone hem grip</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 12px', fontWeight: '700', color: '#0f172a' }}>MMA Fight Shorts</td>
-                    <td style={{ padding: '14px 12px' }}>150Ã¢â‚¬"180 GSM 4-Way Stretch Micro Poly + Spandex Flex Crotch</td>
+                    <td style={{ padding: '14px 12px' }}>150–180 GSM 4-Way Stretch Micro Poly + Spandex Flex Crotch</td>
                     <td style={{ padding: '14px 12px' }}>Triple lock reinforced side splits and crotch seams</td>
                     <td style={{ padding: '14px 12px' }}>Full sublimation, rubberized Velcro tab, internal branded drawstring</td>
                   </tr>
@@ -323,7 +333,7 @@ export default async function MmaGearPage() {
           <div className="sw-cta-box" style={{ marginTop: '48px' }}>
             <h2>Ready to produce custom MMA gear or BJJ Gis for your brand?</h2>
             <p>
-              Send your tech pack, gym vector logo or sample request. Our combat apparel production line provides physical proto samples in 7Ã¢â‚¬"10 days with worldwide DHL export.
+              Send your tech pack, gym vector logo or sample request. Our combat apparel production line provides physical proto samples in 7–10 days with worldwide DHL export.
             </p>
             <div>
               <Link href="/contact-us" className="sw-btn-primary" style={{ padding: '16px 36px', fontSize: '16px' }}>

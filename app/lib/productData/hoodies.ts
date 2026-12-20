@@ -1,0 +1,928 @@
+import type { ProductDetailPage } from '../productDetailTypes';
+
+export const HOODIES_PRODUCTS: ProductDetailPage[] = [
+  {
+    name: '500 GSM Boxy Pullover Hoodie',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: '500-gsm-boxy-pullover-hoodie',
+    primaryKeyword: '500 GSM hoodie manufacturer',
+    secondaryKeywords: ['custom boxy hoodie', 'heavyweight pullover hoodie low MOQ'],
+    metaTitle: '500 GSM Hoodie Manufacturer | 50 Pcs MOQ | Bin Rasool',
+    metaDescription: '500 GSM hoodie manufacturer in Sialkot crafting 100% combed cotton brushed fleece boxy pullovers with double-layer hoods from 50 pcs low MOQ.',
+    h1: '500 GSM Hoodie Manufacturer for Boxy Pullover Fleece',
+    intro: [
+      'As a dedicated 500 GSM hoodie manufacturer in Sialkot, we knit and sew boxy drop-shoulder pullovers from dense 100% combed ringspun cotton brushed fleece engineered to hold an architectural silhouette through repeated wear and laundering.',
+      'Unlike lighter retail blanks that collapse at the collarbone, our triple-end brushed fleece carries enough vertical weight to keep the double-layered crossover hood upright without internal stiffeners. Brands ordering this heavyweight pullover hoodie low MOQ style get direct control over rib tension, kangaroo pocket geometry, and pre-shrink finishing.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/500gsm-boxy-pullover-hoodie-flatlay.jpg',
+        alt: '500 GSM hoodie manufacturer studio flatlay of boxy pullover fleece',
+        caption: '500 GSM brushed cotton fleece boxy pullover with crossover hood',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–25 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric Weight', value: '500 GSM (14.7 oz/yd²) 3-end brushed fleece' },
+      { label: 'Composition', value: '100% combed ringspun cotton (80/20 CVC option)' },
+      { label: 'Hood Construction', value: 'Self-fabric double-layer crossover hood, cord-free' },
+      { label: 'Pocket & Trims', value: 'Seamless bar-tacked kangaroo pocket, 2x2 ribbed cuffs & hem' },
+      { label: 'Shrinkage Control', value: 'Enzyme pre-shrunk, +/- 3% wash tolerance' },
+      { label: 'MOQ', value: '50 pcs per colorway (mixed XS–2XL)' },
+    ],
+    fabricHeading: 'Fleece Options for Your Custom Boxy Hoodie',
+    fabricOptions: [
+      { name: '500 GSM 100% Cotton Brushed Fleece', detail: 'Lofty carbon-brushed interior with a dry, dense matte outer face suited to pigment dyes and puff graphics.' },
+      { name: '480 GSM Heavy Loopback French Terry', detail: 'Unbrushed diagonal loop back for year-round coastal climates that still demand rigid boxy drape.' },
+      { name: '500 GSM 80/20 Cotton-Poly Fleece', detail: 'Adds tensile stability and lower dryer shrinkage for high-volume athletic and workwear lines.' },
+    ],
+    customizationHeading: 'Decoration & Branding Options',
+    customizationOptions: [
+      { name: 'High-Density 3D Puff & Plastisol Print', detail: 'Cured onto the smooth ringspun face for crisp edges across the chest or back shoulder yoke.' },
+      { name: 'Tonal Satin-Stitch & Chenille Appliqué', detail: 'Backed with cutaway stabilizer so 500 GSM fleece never puckers around dense lettering.' },
+      { name: 'Private Label Neck & Hem Finishing', detail: '50D damask woven neck label, shoulder-to-shoulder herringbone tape, and custom-molded frosted polybag.' },
+    ],
+    sizing: {
+      heading: 'Custom Boxy Hoodie Fit & Grading Spec',
+      fitNotes: 'Cut wide across the chest with a dropped shoulder seam and slightly cropped torso so the 2x2 waistband sits cleanly at the upper hip.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 60–62 cm (half) | Length 65–67 cm | Dropped shoulder 58–60 cm' },
+        { size: 'M / L', details: 'Chest 64–67 cm (half) | Length 69–71 cm | Dropped shoulder 62–65 cm' },
+        { size: 'XL / 2XL', details: 'Chest 70–73 cm (half) | Length 73–75 cm | Dropped shoulder 67–70 cm' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Does a 500 GSM brushed cotton pullover require special heavy-duty sewing needles?',
+        answer: 'Yes. At the shoulder-to-hood and pocket bar-tack intersections, four plies of 500 GSM fleece stack past 2,000 GSM combined thickness, so our line switches to heavy ballpoint gauges with core-spun poly thread to stop skipped stitches.',
+      },
+      {
+        question: 'Can I keep the crossover hood upright without adding plastic interlining or cords?',
+        answer: 'Yes. Cutting the double-layer hood slightly taller and aligning the self-fabric grain vertically lets the 500 GSM fleece support itself naturally around the jaw line with zero metal eyelets or drawcords.',
+      },
+      {
+        question: 'How heavy is a packed carton of 500 GSM boxy pullovers for air freight quotes?',
+        answer: 'A single size-L garment averages 0.95 to 1.08 kg finished, so a 25-piece export carton typically weighs 25 to 28 kg volumetric—we calculate exact freight before you confirm bulk.',
+      },
+      {
+        question: 'Can I customize the kangaroo pocket width on a 500 GSM boxy pullover?',
+        answer: 'Yes. We draft angled pocket heights and straight or curved openings straight onto your CAD block before cutting, then lock pocket corners with dense bar-tacks so heavy cotton seams never tear.',
+      },
+      {
+        question: 'How long does reactive piece-dyeing take for custom Pantone 500 GSM fleece?',
+        answer: 'Stocked mill colors move straight to cutting, while custom Pantone lab dips and dye-house runs add roughly 7–10 business days prior to sewing and final QC.',
+      },
+    ],
+  },
+  {
+    name: '450 GSM French Terry Oversized Hoodie',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: '450-gsm-french-terry-oversized-hoodie',
+    primaryKeyword: 'french terry oversized hoodie manufacturer',
+    secondaryKeywords: ['450 GSM hoodie supplier', 'custom oversized hoodie private label'],
+    metaTitle: 'French Terry Oversized Hoodie Manufacturer | Bin Rasool',
+    metaDescription: 'French terry oversized hoodie manufacturer making 450 GSM loopback cotton hoodies with braided cords and gunmetal aglets. Custom MOQ from 50 pcs.',
+    h1: 'French Terry Oversized Hoodie Manufacturer (450 GSM)',
+    intro: [
+      'Bin Rasool Enterprises operates as a specialized french terry oversized hoodie manufacturer producing 450 GSM unbrushed loopback cotton silhouettes for labels that prioritize breathability alongside substantial hand-feel.',
+      'Working as your 450 GSM hoodie supplier, we pair diagonal-loop interior terry with round braided cotton drawcords, custom gunmetal aglets, and firm 2x2 ribbed cuffs. Every custom oversized hoodie private label order runs through enzyme softening so the garment relaxes gracefully without fuzzing or shedding inside.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/450gsm-french-terry-oversized-hoodie-flatlay.jpg',
+        alt: 'french terry oversized hoodie manufacturer flatlay in 450 GSM cotton',
+        caption: '450 GSM unbrushed loopback French Terry oversized hoodie',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–25 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric Weight', value: '450 GSM (13.3 oz/yd²) unbrushed loopback French Terry' },
+      { label: 'Yarn Specification', value: '100% combed cotton, compact outer face / diagonal loop back' },
+      { label: 'Drawcords & Tips', value: '8 mm round braided cotton cord, laser-engraved gunmetal aglets' },
+      { label: 'Ribbing', value: 'Heavy 520 GSM matching 2x2 tubular rib with 5% spandex recovery' },
+      { label: 'Stitching', value: 'Flatlock shoulder & armhole options, twin-needle coverstitch hem' },
+      { label: 'MOQ', value: '50 pcs per style/colorway' },
+    ],
+    fabricHeading: '450 GSM Hoodie Supplier Fabric Library',
+    fabricOptions: [
+      { name: '450 GSM Organic-Option Loopback Terry', detail: 'Zero interior lint, ideal for spring/fall streetwear collections worn directly over bare skin or tees.' },
+      { name: '430 GSM Enzyme-Washed Terry', detail: 'Pre-softened bath gives a lightly lived-in surface luster ready for tonal embroidery.' },
+      { name: '460 GSM Compact-Spun Diagonal Terry', detail: 'Tighter outer gauge produces razor-sharp detail for water-based discharge and DTG artwork.' },
+    ],
+    customizationHeading: 'Custom Oversized Hoodie Private Label Details',
+    customizationOptions: [
+      { name: 'Bespoke Aglets & Eyelets', detail: 'Custom laser-etched gunmetal, matte black, or antique bronze tips matched to debossed eyelets.' },
+      { name: 'Oversized Embroidery & Appliqué', detail: 'Twill tackle patches, chain-stitch script, and multi-layered puff logos on chest or sleeves.' },
+      { name: 'Custom Pantone Lab Dips', detail: 'Stocked earth tones start at 50 pcs; reactive Pantone piece-dyeing confirmed per mill batch.' },
+    ],
+    sizing: {
+      heading: 'Oversized Loopback Hoodie Fit Guide',
+      fitNotes: 'Generous sleeve volume with tapered rib cuffs and elongated back length for relaxed street layering over long tees.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 62–64 cm | Body Length 68–70 cm | Sleeve from shoulder 56–58 cm' },
+        { size: 'M / L', details: 'Chest 66–69 cm | Body Length 72–74 cm | Sleeve from shoulder 59–61 cm' },
+        { size: 'XL / 2XL', details: 'Chest 72–75 cm | Body Length 76–78 cm | Sleeve from shoulder 62–64 cm' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why pick unbrushed French Terry instead of brushed fleece for an oversized 450 GSM hoodie?',
+        answer: 'Unbrushed loopback terry holds structured drape without trapping excess heat or leaving fleece lint on dark tees underneath, making it much easier to market across mild and transitional seasons.',
+      },
+      {
+        question: 'Will 450 GSM French Terry twist or torque at the side seams after washing?',
+        answer: 'We compact and steam-relax the circular-knitted roll before cutting and test wash panels prior to bulk, keeping seam spirality minimal even after repeated home laundering.',
+      },
+      {
+        question: 'Can we match custom 2x2 ribbed cuffs exactly to a custom-dyed French Terry body?',
+        answer: 'Yes. We knit the 2x2 rib from the same yarn lot and dye it in the same reactive bath alongside the body roll so tone shifts stay within commercial tolerances.',
+      },
+      {
+        question: 'What eyelet diameter works best with 8 mm round braided cotton drawcords?',
+        answer: 'We punch 12–14 mm matte metal eyelets backed inside by self-fabric fusing so chunky braided cords glide cleanly without distorting the outer hood panel.',
+      },
+      {
+        question: 'Can you add a woven herringbone back-neck tape hiding the inside collar seam?',
+        answer: 'Yes. Matching or contrast shoulder-to-shoulder twill tape strengthens the neckline against hanger stretch and gives a clean retail interior finish.',
+      },
+    ],
+  },
+  {
+    name: 'Heavyweight Two-Way Full-Zip Hoodie',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: 'heavyweight-two-way-full-zip-hoodie',
+    primaryKeyword: 'two-way zip hoodie manufacturer',
+    secondaryKeywords: ['custom heavyweight full zip hoodie', 'double zipper hoodie wholesale'],
+    metaTitle: 'Two-Way Zip Hoodie Manufacturer | 460 GSM | Bin Rasool',
+    metaDescription: 'Two-way zip hoodie manufacturer building 460 GSM brushed fleece full-zips with YKK metal double zippers and split pockets from 50 pcs low MOQ.',
+    h1: 'Two-Way Zip Hoodie Manufacturer with Metal YKK Hardware',
+    intro: [
+      'Engineered for layering versatility, our factory serves as a two-way zip hoodie manufacturer producing 460 GSM brushed fleece jackets anchored by heavy-gauge silver dual-slider YKK metal zippers.',
+      'Each custom heavyweight full zip hoodie is stabilized along the center-front tape so the zipper lies completely flat with zero waviness after drying. Buyers ordering double zipper hoodie wholesale programs can choose #5 or chunky #8 teeth in antique silver, brushed nickel, or matte black.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/heavyweight-twoway-fullzip-hoodie-flatlay.jpg',
+        alt: 'two-way zip hoodie manufacturer 460 GSM brushed fleece flatlay',
+        caption: '460 GSM full-zip hoodie with dual-slider metal YKK zipper',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '20–26 business days bulk (8–12 days sample)',
+    specs: [
+      { label: 'Body Fabric', value: '460 GSM brushed-back combed cotton fleece' },
+      { label: 'Zipper Hardware', value: 'Two-way open-end metal YKK zipper (#5 or #8 gauge)' },
+      { label: 'Pockets', value: 'Split kangaroo pockets with bar-tacked entry corners' },
+      { label: 'Placket Finish', value: 'Internal twill binding tape + top chin guard tab' },
+      { label: 'Hem & Cuffs', value: 'Heavy 2x2 cotton-spandex rib, double-needle topstitched' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Custom Heavyweight Full Zip Hoodie Fabrics',
+    fabricOptions: [
+      { name: '460 GSM Brushed Fleece', detail: 'Warm, plush interior face that frames a stiff center-front metal zip track cleanly.' },
+      { name: '440 GSM Heavy French Terry', detail: 'Crisper, flatter inner face suited to open-front wearing over graphic tees.' },
+      { name: '480 GSM Garment-Dyed Fleece', detail: 'Vintage seam highs and lows; zippers are dyed-to-match or paired with raw antique nickel.' },
+    ],
+    customizationHeading: 'Double Zipper Hoodie Wholesale Hardware & Branding',
+    customizationOptions: [
+      { name: 'Custom-Cast Zip Pullers', detail: 'Replace standard YKK tabs with engraved matte metal rings, rectangular bars, or silicone-wrapped pulls.' },
+      { name: 'Split-Chest Printing & Patches', detail: 'Artwork aligned across the left/right front panels or oversized back graphic with zero seam jump.' },
+      { name: 'Concealed Inside Pocket', detail: 'Optional interior passport/phone welt pocket sewn inside the left facing panel.' },
+    ],
+    sizing: {
+      heading: 'Two-Way Zip Fit & Drape Notes',
+      fitNotes: 'Slightly boxy torso with a clean hem pinch so unzipping the bottom slider creates a flattering A-line flare over wide denim or cargo pants.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 59–61 cm | Zip Length 62–64 cm | Shoulder 54–56 cm' },
+        { size: 'M / L', details: 'Chest 63–66 cm | Zip Length 66–68 cm | Shoulder 58–61 cm' },
+        { size: 'XL / 2XL', details: 'Chest 69–72 cm | Zip Length 70–72 cm | Shoulder 63–66 cm' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'How do you stop metal two-way zippers from rippling ("bacon-ing") after washing?',
+        answer: 'We pre-shrink the fleece rolls before cutting, use matched cotton zipper tape tension during single-needle insertion, and stitch a stabilizing stay-line so fabric and tape relax at equal rates.',
+      },
+      {
+        question: 'Can we request chunky #8 metal teeth for a luxury outerwear look?',
+        answer: 'Yes. Standard orders use #5 metal YKK two-way zippers, while #8 chunky brushed nickel, antique brass, or matte black teeth can be sourced for premium drops with slightly longer hardware lead time.',
+      },
+      {
+        question: 'Is split-chest artwork aligned accurately across a center metal zipper?',
+        answer: 'Yes. Our print table masks and positions left and right panels on a registered pallet after measuring the finished zip gap width so text and emblems line up evenly when closed.',
+      },
+      {
+        question: 'Do both sliders on a two-way full-zip hoodie separate completely at the bottom?',
+        answer: 'Yes. Authentic open-end dual-slider zips let wearers open the jacket fully off the body or lift only the lower slider upward for extra hip room while seated.',
+      },
+      {
+        question: 'Can I place an interior chest pocket behind the front fleece facing?',
+        answer: 'Yes. Adding a discreet stitched welt pocket inside the left chest keeps phones and transit cards tucked off the outer split kangaroo pouch.',
+      },
+    ],
+  },
+  {
+    name: 'Vintage Acid Wash Heavyweight Hoodie',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: 'vintage-acid-wash-heavyweight-hoodie',
+    primaryKeyword: 'acid wash hoodie manufacturer',
+    secondaryKeywords: ['custom vintage washed hoodie', 'stone wash hoodie supplier'],
+    metaTitle: 'Acid Wash Hoodie Manufacturer | 450 GSM | Bin Rasool',
+    metaDescription: 'Acid wash hoodie manufacturer in Sialkot delivering 450 GSM mineral-washed vintage fleece with custom fade levels and distressing from 50 pcs MOQ.',
+    h1: 'Acid Wash Hoodie Manufacturer for Mineral-Fade Fleece',
+    intro: [
+      'Bin Rasool Enterprises is an experienced acid wash hoodie manufacturer running controlled mineral-enzyme drum washes on 450 GSM heavyweight cotton fleece to achieve authentic high-low charcoal mottling.',
+      'Whether you need a soft custom vintage washed hoodie with subtle chalky seam highs or a bold marble contrast wash, our wash house calibrates pumice density, dwell time, and softener baths per approved shade standard. As a dependable stone wash hoodie supplier, we pre-wash after cutting and sewing so every seam, pocket edge, and rib cuff fades organically.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/vintage-acid-wash-heavyweight-hoodie-flatlay.jpg',
+        alt: 'acid wash hoodie manufacturer 450 GSM mineral faded charcoal flatlay',
+        caption: '450 GSM mineral acid-washed hoodie with distressed rib edges',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '22–28 business days bulk (10–12 days sample)',
+    specs: [
+      { label: 'Base Fleece', value: '450 GSM 100% combed cotton brushed fleece or French Terry' },
+      { label: 'Wash Technique', value: 'Potassium/mineral acid wash + neutralizer & enzyme soften bath' },
+      { label: 'Edge Distressing', value: 'Optional hand-nicked cuffs, hood lip & kangaroo pocket rim' },
+      { label: 'Post-Wash Shrink', value: 'Already stabilized through full drum wash cycle' },
+      { label: 'Shade Banding', value: 'Grouped per dye lot for consistent boutique presentation' },
+      { label: 'MOQ', value: '50 pcs per wash colorway' },
+    ],
+    fabricHeading: 'Base Fleece for Your Custom Vintage Washed Hoodie',
+    fabricOptions: [
+      { name: '450 GSM Pigment-Dyed Cotton Fleece', detail: 'Formulated specifically to release color cleanly at seams and pocket ridges during mineral washing.' },
+      { name: '450 GSM Loopback French Terry', detail: 'Yields sharper mottled contrast patterns across the flat outer yarn loops.' },
+      { name: '420 GSM Sun-Fade Spray Wash Base', detail: 'Ideal when pairing overall acid mottling with targeted sun-bleached shoulders.' },
+    ],
+    customizationHeading: 'Stone Wash Hoodie Supplier Finishing Options',
+    customizationOptions: [
+      { name: 'Light / Medium / Heavy Fade Levels', detail: 'Choose subtle grey-halo seams, balanced charcoal marble, or dramatic snowy high-contrast acid fade.' },
+      { name: 'Cracked Vintage Plastisol Prints', detail: 'Applied before or after washing so graphics age smoothly right into the cotton grain.' },
+      { name: 'Hand Grinding & Raw Cut Hems', detail: 'Artisanal rotary grinding on rib edges for worn archive aesthetics without structural unraveling.' },
+    ],
+    sizing: {
+      heading: 'Post-Wash Sizing & Shrink Allowance',
+      fitNotes: 'Patterns are drafted oversized before washing to compensate for full drum shrinkage; final garment measurements are verified after tumble drying.',
+      rows: [
+        { size: 'XS / S', details: 'Finished Chest 60–62 cm | Length 65–67 cm | Boxy washed drape' },
+        { size: 'M / L', details: 'Finished Chest 64–67 cm | Length 69–71 cm | Relaxed drop shoulder' },
+        { size: 'XL / 2XL', details: 'Finished Chest 70–73 cm | Length 73–75 cm | Wide vintage silhouette' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Will two acid-washed hoodies in the same bulk batch look 100% identical?',
+        answer: 'No mineral or acid wash produces twin prints—that organic uniqueness is part of the aesthetic. We control chemistry, load weight, and drum time so every piece stays within your approved light-to-dark shade band.',
+      },
+      {
+        question: 'Should graphic screen prints be applied before or after the acid wash cycle?',
+        answer: 'Applying water-based or plastisol print before washing embeds a naturally cracked, faded vintage look. Printing after washing keeps graphics bold, crisp, and high-contrast against the mottled cotton.',
+      },
+      {
+        question: 'Does mineral washing weaken the cotton cuffs or cause holes after a few wears?',
+        answer: 'Uncontrolled bleaching does, which is why we thoroughly neutralize every bath and finish with silicone softening so yarns remain supple and durable. Any nicked edges are kept strictly cosmetic outside load-bearing seams.',
+      },
+      {
+        question: 'Can you keep the inner hood lining darker than the exterior acid-washed shell?',
+        answer: 'Yes. Double-layer hoods can either tumble together for matching vintage contrast or pair a pre-washed outer shell with a softer solid inner jersey lining.',
+      },
+      {
+        question: 'How should buyers care for mineral acid-washed cotton fleece after delivery?',
+        answer: 'We include cold-wash inside-out gentle care icons on every satin wash tag so customers preserve soft marble highlights and prevent pigment transfer onto light laundry.',
+      },
+    ],
+  },
+  {
+    name: 'Quarter-Zip Stand-Collar Fleece Pullover',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: 'quarter-zip-stand-collar-fleece-pullover',
+    primaryKeyword: 'quarter zip fleece pullover manufacturer',
+    secondaryKeywords: ['custom stand collar sweatshirt', '1/4 zip pullover private label'],
+    metaTitle: 'Quarter Zip Fleece Pullover Manufacturer | Bin Rasool',
+    metaDescription: 'Quarter zip fleece pullover manufacturer crafting 420 GSM cadet stand-collar sweatshirts with antique metal zips and hidden pockets from 50 pcs MOQ.',
+    h1: 'Quarter Zip Fleece Pullover Manufacturer (420 GSM)',
+    intro: [
+      'Designed for country-club athleisure and elevated streetwear drops, our factory acts as a quarter zip fleece pullover manufacturer specializing in 420 GSM brushed cotton sweatshirts with structured cadet stand collars.',
+      'Every custom stand collar sweatshirt combines crisp neck framing, antique silver quarter-length metal zippers, and clean concealed side-seam pockets so the front silhouette stays minimal. Buyers launching a 1/4 zip pullover private label line can tailor collar height, contrast piping, and custom metal pull tabs.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/quarterzip-stand-collar-fleece-pullover-flatlay.jpg',
+        alt: 'quarter zip fleece pullover manufacturer flatlay in deep forest green',
+        caption: '420 GSM deep forest green stand-collar quarter-zip pullover',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–24 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric Weight', value: '420 GSM brushed-back combed cotton fleece' },
+      { label: 'Collar Style', value: 'Double-ply self-fabric cadet stand collar (7.5–9 cm tall)' },
+      { label: 'Zipper Spec', value: 'Antique silver metal 1/4 zip with top garage & chin guard' },
+      { label: 'Pockets', value: 'Concealed in-seam side welt pockets (mesh or jersey bags)' },
+      { label: 'Trim', value: 'Matching 2x2 ribbed cuffs & hem with spandex recovery' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Fleece Choices for Your Custom Stand Collar Sweatshirt',
+    fabricOptions: [
+      { name: '420 GSM Combed Cotton Fleece', detail: 'Smooth matte face suited to tonal crest embroidery and rich heritage greens, navies, and creams.' },
+      { name: '400 GSM Heavy Loopback Terry', detail: 'Lighter interior loft for golf, racquet, and transitional campus capsule collections.' },
+      { name: '450 GSM CVC Cotton-Poly Fleece', detail: 'Added structure keeps taller 9 cm funnel collars crisp without flopping open when unzipped.' },
+    ],
+    customizationHeading: '1/4 Zip Pullover Private Label Options',
+    customizationOptions: [
+      { name: 'Custom Collar Contrast Lining', detail: 'Add twill tartan, pinstripe jersey, or tonal herringbone tape inside the stand collar facing.' },
+      { name: 'Ring & Tab Zipper Pullers', detail: 'Leather pull fobs, antique silver rings, or laser-engraved bar pullers matched to brand identity.' },
+      { name: 'Left-Chest Heraldic Embroidery', detail: 'High-count satin crests, felt appliqué letters, or tonal puff emblems positioned cleanly beside the zip placket.' },
+    ],
+    sizing: {
+      heading: 'Stand-Collar Quarter-Zip Fit Guide',
+      fitNotes: 'Tailored relaxed silhouette with balanced shoulder width so it layers comfortably over collared polos, Oxford shirts, or heavyweight tees.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 56–58 cm | Length 66–68 cm | Collar height 8 cm' },
+        { size: 'M / L', details: 'Chest 60–63 cm | Length 70–72 cm | Collar height 8.5 cm' },
+        { size: 'XL / 2XL', details: 'Chest 66–69 cm | Length 74–76 cm | Collar height 8.5 cm' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Does the stand collar fold neatly flat when worn half-unzipped?',
+        answer: 'Yes. We sandwich a subtle light fusible or self-fabric double layer inside the collar stand so it stands tall when zipped up and folds cleanly outward without creasing when open.',
+      },
+      {
+        question: 'Can you replace the antique silver zip with a concealed reverse-coil nylon zipper?',
+        answer: 'Yes. Many golf and minimalist athleisure brands prefer hidden coil zips with tonal fabric pullers for a cleaner front panel, and we can sample either metal or coil.',
+      },
+      {
+        question: 'Are side-seam pockets strong enough to hold a phone without dragging the hem?',
+        answer: 'We anchor the pocket bags directly into the bottom rib seam with double bar-tacks and lightweight jersey linings so items sit securely instead of sagging below the waist.',
+      },
+      {
+        question: 'Is a quarter-zip cadet collar stiff enough for crisp studio flatlay photography?',
+        answer: 'Yes. Double-ply brushed fleece reinforced lightly along the inner collar stand keeps the neckline standing cleanly upright both zipped and half-open.',
+      },
+      {
+        question: 'Can I swap side-seam welt pockets for a centered kangaroo pouch on a quarter-zip?',
+        answer: 'Yes. Both minimal hidden side pockets and classic front kangaroo pouches cut cleanly off our 420 GSM pullover marker with zero extra pattern fee.',
+      },
+    ],
+  },
+  {
+    name: 'Classic 400 GSM Heavyweight Crewneck',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: 'classic-400-gsm-heavyweight-crewneck',
+    primaryKeyword: 'heavyweight crewneck sweatshirt manufacturer',
+    secondaryKeywords: ['custom 400 GSM crewneck', 'heavyweight crewneck wholesale'],
+    metaTitle: 'Heavyweight Crewneck Sweatshirt Manufacturer | Bin Rasool',
+    metaDescription: 'Heavyweight crewneck sweatshirt manufacturer sewing 400 GSM brushed cotton crews with V-stitch neck inserts and double-needle ribs from 50 pcs MOQ.',
+    h1: 'Heavyweight Crewneck Sweatshirt Manufacturer (400 GSM)',
+    intro: [
+      'Built on heritage collegiate block patterns, our unit operates as a heavyweight crewneck sweatshirt manufacturer turning out 400 GSM brushed cotton crews with classic triangular V-stitch neck inserts and wide double-needle rib trims.',
+      'Whether you are sampling a custom 400 GSM crewneck for a university capsule or planning a heavyweight crewneck wholesale restock in core navy, black, and heather grey, every collar is set tightly to resist bacon-neck rippling over dozens of wash cycles.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/400gsm-heavyweight-crewneck-sweatshirt-flatlay.jpg',
+        alt: 'heavyweight crewneck sweatshirt manufacturer navy 400 GSM flatlay',
+        caption: '400 GSM brushed navy crewneck with V-stitch neck insert',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '16–22 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric Weight', value: '400 GSM (11.8 oz/yd²) brushed-back cotton fleece' },
+      { label: 'Collar Detail', value: '2.8 cm thick 2x2 rib neckline with stitched triangular V-gusset' },
+      { label: 'Seams', value: 'Twin-needle coverstitch along collar, armholes, cuffs & hem' },
+      { label: 'Side Panels', value: 'Optional reverse-weave ribbed side gussets for mobility' },
+      { label: 'Colorfastness', value: 'Reactive piece-dyed, Grade 4+ wash fastness' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Fabric Choices for Your Custom 400 GSM Crewneck',
+    fabricOptions: [
+      { name: '400 GSM Ringspun Brushed Fleece', detail: 'Cozy fleece pile inside paired with a smooth knit exterior built for vintage collegiate plastisol prints.' },
+      { name: '400 GSM Reverse-Weave Cross-Grain', detail: 'Cut horizontally with side rib gussets to virtually eliminate vertical length shrinkage.' },
+      { name: '380 GSM Unbrushed French Terry', detail: 'Crisp lightweight alternative for year-round office-to-street programs.' },
+    ],
+    customizationHeading: 'Heavyweight Crewneck Wholesale Branding',
+    customizationOptions: [
+      { name: 'Vintage Collegiate Felt & Chain Stitch', detail: 'Cut wool-felt block letters stitched onto chest panels with classic looped chain-stitch outlines.' },
+      { name: 'Custom Locker Loop & Woven Hem Tag', detail: 'Back-neck locker loop, exterior jock tag above the left hem, and bespoke satin care label.' },
+      { name: 'Crackle & Water-Based Screen Printing', detail: 'Breathable soft-hand prints that stretch naturally with athletic jersey textures.' },
+    ],
+    sizing: {
+      heading: 'Classic Collegiate Crewneck Fit',
+      fitNotes: 'Slightly boxy torso with authentic vintage armhole depth and high-recovery ribbed collar framing the collarbone.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 56–58 cm | Length 65–67 cm | Rib hem 7 cm' },
+        { size: 'M / L', details: 'Chest 60–63 cm | Length 69–71 cm | Rib hem 7.5 cm' },
+        { size: 'XL / 2XL', details: 'Chest 66–69 cm | Length 73–75 cm | Rib hem 7.5 cm' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Is the triangular V-stitch neck insert functional or purely decorative?',
+        answer: 'Historically it absorbed neck sweat and added collar stretch; on our modern 400 GSM crewneck we sew a true double-layer ribbed gusset triangle (not just faux stitch lines) for authentic durability and heritage look.',
+      },
+      {
+        question: 'Can I add ribbed side gusset panels like vintage 1990s cross-grain crews?',
+        answer: 'Yes. Side rib panels in matching 2x2 knit give extra room through the torso and stop the garment from shrinking shorter over time—we can quote standard or cross-grain cutting.',
+      },
+      {
+        question: 'How tight should the 2x2 rib neckline be on a custom crewneck sample?',
+        answer: 'We cut neck ribbing roughly 18–22% shorter than the neck opening circumference and blend 5% elastane so it snaps cleanly back against the neck without choking or stretching wavy.',
+      },
+      {
+        question: 'Can we add a subtle exterior woven jock tag above the left waistband rib?',
+        answer: 'Yes. Small 50D damask clamp tags or stitched heritage locker labels add authentic collegiate polish without cluttering the chest print zone.',
+      },
+      {
+        question: 'Does 400 GSM brushed cotton hold embroidery cleanly across the center chest?',
+        answer: 'Yes. We mount cutaway tear stabilizer beneath heavy stitch counts so large arched collegiate wordmarks stay flat without pulling the knit inward.',
+      },
+    ],
+  },
+  {
+    name: 'Heavyweight French Terry Cuffed Joggers',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: 'heavyweight-french-terry-cuffed-joggers',
+    primaryKeyword: 'french terry joggers manufacturer',
+    secondaryKeywords: ['custom heavyweight cuffed sweatpants', 'private label joggers'],
+    metaTitle: 'French Terry Joggers Manufacturer | 450 GSM | Bin Rasool',
+    metaDescription: 'French terry joggers manufacturer crafting 450 GSM cuffed sweatpants with braided drawstrings, metal aglets and zip pockets from 50 pcs low MOQ.',
+    h1: 'French Terry Joggers Manufacturer with Cuffed Ankles',
+    intro: [
+      'Built to pair directly with our oversized fleece tops, Bin Rasool Enterprises acts as a french terry joggers manufacturer producing 450 GSM loopback cuffed sweatpants with triple-channel elastic waistbands and zippered utility pockets.',
+      'Each custom heavyweight cuffed sweatpants pattern is engineered with curved thigh tapering so legs stack neatly above sneakers without bagging out at the knees. Brands building private label joggers can specify extended ecru cotton drawcords, custom metal aglets, and invisible back welt pockets.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/heavyweight-french-terry-cuffed-joggers-flatlay.jpg',
+        alt: 'french terry joggers manufacturer 450 GSM cuffed sweatpants flatlay',
+        caption: '450 GSM French Terry cuffed joggers with zip pockets and ecru cords',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–24 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric Weight', value: '450 GSM 100% combed cotton unbrushed French Terry' },
+      { label: 'Waistband', value: '3-channel encased elastic + extended flat ecru drawcords' },
+      { label: 'Pockets', value: '2 zippered front slash pockets + 1 patch rear pocket' },
+      { label: 'Cuffs', value: 'High-recovery 2x2 ribbed ankle cuffs with elastane' },
+      { label: 'Hardware', value: 'Laser-engraved metal aglets & YKK coil pocket zips' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Loopback Weights for Custom Heavyweight Cuffed Sweatpants',
+    fabricOptions: [
+      { name: '450 GSM Compact French Terry', detail: 'Dense knee recovery prevents baggy distortion during travel and long daily wear.' },
+      { name: '420 GSM Brushed Interior Fleece', detail: 'Adds winter warmth while sharing the exact outer face for matching top-and-bottom capsules.' },
+      { name: '400 GSM Summer Loopback Terry', detail: 'Lighter drape for year-round athleisure collections with lower unit shipping weight.' },
+    ],
+    customizationHeading: 'Private Label Joggers Hardware & Trims',
+    customizationOptions: [
+      { name: 'Zipper Pocket Configurations', detail: 'Choose hidden invisible coil zips, waterproof matte PU taped zips, or contrast pull cords.' },
+      { name: 'Pintuck Front Leg Creases', detail: 'Permanent stitched vertical seam down the front center leg adds tailored streetwear polish.' },
+      { name: 'Matching Dye-Lot Sets', detail: 'Cut joggers from the exact same dye roll as your hoodies to guarantee zero shade mismatch.' },
+    ],
+    sizing: {
+      heading: 'Tapered Cuffed Jogger Fit Spec',
+      fitNotes: 'Mid-to-high rise seat with relaxed thigh clearance tapering cleanly into snug ribbed ankle cuffs.',
+      rows: [
+        { size: 'XS / S', details: 'Waist (relaxed) 35–37 cm | Inseam 71–73 cm | Cuff width 11–12 cm' },
+        { size: 'M / L', details: 'Waist (relaxed) 39–42 cm | Inseam 74–76 cm | Cuff width 12–13 cm' },
+        { size: 'XL / 2XL', details: 'Waist (relaxed) 44–47 cm | Inseam 77–79 cm | Cuff width 13–14 cm' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'How do you keep elastic waistbands on 450 GSM joggers from twisting inside the channel?',
+        answer: 'We run two parallel topstitch rows directly through the encased 45 mm flat elastic along a triple-channel waistband, permanently locking the elastic flat against rolling or twisting.',
+      },
+      {
+        question: 'Can you dye my cuffed joggers and oversized hoodies together in one matching lot?',
+        answer: 'Yes. We always recommend ordering matching tops and bottoms in the same production batch so both pieces come from identical reactive dye rolls for exact color continuity.',
+      },
+      {
+        question: 'What pocket bag fabric prevents heavy wallets from poking through 450 GSM terry?',
+        answer: 'We line zippered front slash pockets with crisp 180 GSM jersey or woven cotton pocketing rather than thin mesh, anchoring the top corners into the waistband seam for stability.',
+      },
+      {
+        question: 'Can cuffed sweatpants be graded with slightly shorter inseams for cropped street styling?',
+        answer: 'Yes. We adjust inseam length in 1–2 cm increments straight on your size chart so ribbed cuffs sit either neatly above high-tops or stacked loosely.',
+      },
+      {
+        question: 'Do zippered slash pockets lie flat when worn with hands empty?',
+        answer: 'Yes. Using narrow concealed coil zips aligned with internal cotton stay-tape keeps front slash openings clean without bulging outward.',
+      },
+    ],
+  },
+  {
+    name: 'Open-Hem Wide-Leg Heavy Sweatpants',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: 'open-hem-wide-leg-heavy-sweatpants',
+    primaryKeyword: 'wide leg sweatpants manufacturer',
+    secondaryKeywords: ['custom open hem sweatpants', 'baggy heavyweight sweatpants supplier'],
+    metaTitle: 'Wide Leg Sweatpants Manufacturer | Open-Hem | Bin Rasool',
+    metaDescription: 'Wide leg sweatpants manufacturer sewing 420 GSM open-hem brushed fleece baggy pants with straight drape and tonal cords from 50 pcs low MOQ.',
+    h1: 'Wide Leg Sweatpants Manufacturer (Open-Hem 420 GSM)',
+    intro: [
+      'Moving beyond tight ankle cuffs, our cutting room operates as a wide leg sweatpants manufacturer delivering 420 GSM ultra-soft brushed fleece trousers with clean open hems and effortless straight-leg fall.',
+      'Each pair of custom open hem sweatpants is graded with generous outseam volume so hems break cleanly over chunky runners or boots. Working with a baggy heavyweight sweatpants supplier lets you tweak leg opening width, raw cut vs. blind-hems, and hidden interior ankle bungees.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/wide-leg-heavy-fleece-sweatpants-flatlay.jpg',
+        alt: 'wide leg sweatpants manufacturer open-hem 420 GSM fleece flatlay',
+        caption: '420 GSM brushed fleece open-hem wide-leg sweatpants',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–24 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric Weight', value: '420 GSM soft-brushed combed cotton fleece' },
+      { label: 'Leg Silhouette', value: 'Relaxed wide straight leg, 26–30 cm flat hem opening' },
+      { label: 'Hem Finish', value: 'Clean twin-needle folded open hem (optional bungee or raw edge)' },
+      { label: 'Waist', value: 'Multi-stitched encased elastic with tonal flat cotton drawcord' },
+      { label: 'Pockets', value: 'Deep side-seam slash pockets + single back patch pocket' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Fleece Options for Custom Open Hem Sweatpants',
+    fabricOptions: [
+      { name: '420 GSM Ultra-Soft Brushed Fleece', detail: 'Fluid vertical drape stops wide legs from ballooning stiffly outward at the knee.' },
+      { name: '450 GSM Heavy Loopback Terry', detail: 'Extra column weight for brands chasing structured stacked puddle hems.' },
+      { name: '400 GSM Double-Face Interlock Jersey', detail: 'Ultra-clean smooth look both inside and out for minimal luxury loungewear.' },
+    ],
+    customizationHeading: 'Baggy Heavyweight Sweatpants Supplier Details',
+    customizationOptions: [
+      { name: 'Concealed Hem Toggle Cinch', detail: 'Add hidden interior shock-cord toggles so wearers can swap between open-hem and cinched balloon fits.' },
+      { name: 'Raw-Edge vs. Turned Hem', detail: 'Choose neat coverstitched hems, split heel vents, or raw frayed edges reinforced with a stay-stitch.' },
+      { name: 'Subtle Tonal Embroidery', detail: 'Micro logo embroidery below the left pocket or across the back hip pocket seam.' },
+    ],
+    sizing: {
+      heading: 'Wide-Leg Open-Hem Sizing Chart',
+      fitNotes: 'Slightly lengthened inseam designed to stack gently on sneakers without dragging underneath the heel.',
+      rows: [
+        { size: 'XS / S', details: 'Waist 35–37 cm | Inseam 75–77 cm | Hem opening 26–27 cm' },
+        { size: 'M / L', details: 'Waist 39–42 cm | Inseam 78–80 cm | Hem opening 27.5–28.5 cm' },
+        { size: 'XL / 2XL', details: 'Waist 44–47 cm | Inseam 81–83 cm | Hem opening 29–30.5 cm' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Can you add small heel-split notches so wide hems drape smoothly over chunky footwear?',
+        answer: 'Yes. We can add reinforced 4–6 cm outseam ankle splits with interior bar-tack tabs so the trouser opens neatly over bulky sneakers without splitting higher.',
+      },
+      {
+        question: 'What is the ideal fabric weight for wide-leg sweatpants so they drape instead of sticking out?',
+        answer: 'Between 400 and 450 GSM works best: light enough to fall fluidly downward with movement, yet dense enough that pockets and knees hold shape cleanly.',
+      },
+      {
+        question: 'Can wearers still adjust an open hem if we order the hidden shock-cord option?',
+        answer: 'Yes. We thread a thin elastic cord with matte mini cord-locks inside the lower hem tunnel so customers can wear them wide open or cinched around the ankle.',
+      },
+      {
+        question: 'Can we add a vertical front pintuck crease down wide-leg heavy sweatpants?',
+        answer: 'Yes. Running a permanent 2 mm edge-stitched pintuck from waistband to open hem gives relaxed sweatpants sharper tailored trouser structure.',
+      },
+      {
+        question: 'How do you reinforce open rear hems against fraying on footwear?',
+        answer: 'Twin-needle coverstitch folded hems hold up tightly against sneaker heel friction; optional heel-guard twill tape inside the rear cuff adds even longer lifespan.',
+      },
+    ],
+  },
+  {
+    name: 'Raw-Edge Sleeveless Heavy Gym Hoodie',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: 'raw-edge-sleeveless-heavy-gym-hoodie',
+    primaryKeyword: 'sleeveless hoodie manufacturer',
+    secondaryKeywords: ['custom cut-off gym hoodie', 'raw edge sleeveless hoodie'],
+    metaTitle: 'Sleeveless Hoodie Manufacturer | Raw-Edge | Bin Rasool',
+    metaDescription: 'Sleeveless hoodie manufacturer crafting 400 GSM loopback cotton cut-off gym hoodies with stay-stitched raw armholes and crossover hoods. MOQ 50 pcs.',
+    h1: 'Sleeveless Hoodie Manufacturer for Raw-Edge Gym Covers',
+    intro: [
+      'Engineered for bodybuilding warm-ups and boxing gym drops, our workshop serves as a sleeveless hoodie manufacturer producing 400 GSM loopback cotton cut-offs with stay-stitched raw armholes and structured 3-panel crossover hoods.',
+      'Unlike DIY scissors cuts that unravel after one wash, every custom cut-off gym hoodie gets a hidden single-needle lockstitch just inside the armhole edge so the raw edge curls gently without tearing past the line. Buyers ordering this raw edge sleeveless hoodie get tailored armhole drops that expose deltoids without gaping at the waist.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/raw-edge-sleeveless-french-terry-hoodie-flatlay.jpg',
+        alt: 'sleeveless hoodie manufacturer raw-edge 400 GSM gym cut-off flatlay',
+        caption: '400 GSM loopback sleeveless gym hoodie with stay-stitched raw armholes',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '16–22 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric Weight', value: '400 GSM unbrushed loopback French Terry (100% cotton)' },
+      { label: 'Armhole Finish', value: 'Raw-cut edge with hidden lockstitch curl-stop reinforcement' },
+      { label: 'Hood Style', value: '3-panel double-layer crossover hood' },
+      { label: 'Hem & Pocket', value: 'Wide 2x2 ribbed waistband + kangaroo front pouch' },
+      { label: 'Breathability', value: 'Loopback interior wicks warm-up sweat faster than brushed fleece' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Fabrics for Your Custom Cut-Off Gym Hoodie',
+    fabricOptions: [
+      { name: '400 GSM Loopback French Terry', detail: 'Absorbs perspiration cleanly and curls neatly at raw edges without fluffy lint fallout.' },
+      { name: '360 GSM Enzyme-Washed Terry', detail: 'Softer vintage pump-cover feel tailored to distressed charcoal and washed olive lines.' },
+      { name: '420 GSM Cotton-Poly Athletic Terry', detail: 'Adds stretch memory for high-volume training brands and boxing gym apparel.' },
+    ],
+    customizationHeading: 'Raw Edge Sleeveless Hoodie Customization',
+    customizationOptions: [
+      { name: 'Armhole Drop Depth Control', detail: 'Specify standard athletic cut, moderate shoulder cap, or deep side-lat bodybuilding drop.' },
+      { name: 'Distressed Back & Chest Prints', detail: 'High-contrast plastisol, puff ink, or vintage cracked screen graphics across wide front/back panels.' },
+      { name: 'Private Label Gym Branding', detail: 'Tagless interior neck prints eliminate scratchy tags during heavy overhead barbell sets.' },
+    ],
+    sizing: {
+      heading: 'Sleeveless Gym Hoodie Fit Spec',
+      fitNotes: 'Boxy chest profile with wide shoulder straps and angled armhole curves tuned for overhead mobility.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 56–58 cm | Length 67–69 cm | Armhole opening 26–28 cm' },
+        { size: 'M / L', details: 'Chest 60–63 cm | Length 71–73 cm | Armhole opening 29–31 cm' },
+        { size: 'XL / 2XL', details: 'Chest 66–69 cm | Length 75–77 cm | Armhole opening 32–34 cm' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Will raw-cut armholes keep fraying further with every wash?',
+        answer: 'No. We run a discreet tonal lockstitch 4–6 mm inside the raw edge so only the outer lip rolls slightly for that authentic cut-off vibe without ever unraveling into the shoulder seam.',
+      },
+      {
+        question: 'Why use loopback French Terry instead of brushed fleece on a sleeveless hoodie?',
+        answer: 'Brushed fleece drops tiny fibers onto sweaty skin and gym mats when cut raw, whereas unbrushed French Terry produces a clean, tidy raw edge and stays far cooler during training.',
+      },
+      {
+        question: 'Can we switch the bottom from a 2x2 rib band to a raw-edge cropped hem too?',
+        answer: 'Yes. Many lifting and fightwear labels pair raw-cut armholes with a stay-stitched raw bottom hem for a cohesive cut-off pump-cover silhouette.',
+      },
+      {
+        question: 'Can the shoulder cap width be widened to cover more deltoid on bodybuilding cuts?',
+        answer: 'Yes. We can grade either classic wide drop-shoulder muscle caps or narrow cutaway armholes depending on your brand aesthetic.',
+      },
+      {
+        question: 'Does a raw-edge sleeveless hoodie work with heavyweight puff printing on the back?',
+        answer: 'Yes. Our 400 GSM loopback French Terry offers a flat smooth outer face that cures crisp raised puff graphics cleanly across wide back panels.',
+      },
+    ],
+  },
+  {
+    name: 'Thermal Waffle-Lined Winter Zip Hoodie',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: 'thermal-waffle-lined-winter-zip-hoodie',
+    primaryKeyword: 'thermal lined hoodie manufacturer',
+    secondaryKeywords: ['custom waffle lined zip hoodie', 'winter heavyweight hoodie supplier'],
+    metaTitle: 'Thermal Lined Hoodie Manufacturer | 480 GSM | Bin Rasool',
+    metaDescription: 'Thermal lined hoodie manufacturer building 480 GSM heavy fleece zip jackets fully lined in 220 GSM waffle cotton with brass YKK zips. MOQ 50 pcs.',
+    h1: 'Thermal Lined Hoodie Manufacturer with Waffle Interior',
+    intro: [
+      'Built for sub-zero workwear and cold-weather street capsules, Bin Rasool Enterprises acts as a thermal lined hoodie manufacturer combining a 480 GSM heavy brushed fleece shell with a full 220 GSM waffle-knit thermal cotton lining (700 GSM combined warmth).',
+      'Every custom waffle lined zip hoodie traps dead air inside its honeycomb interior pockets from hood crown to wrist cuff, anchored by an antique brass metal front zipper. As a winter heavyweight hoodie supplier, we grade sleeves slightly wider inside so the double-layer build never binds when worn over flannels or thermals.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/thermal-waffle-lined-winter-zip-hoodie-flatlay.jpg',
+        alt: 'thermal lined hoodie manufacturer olive 480 GSM waffle interior flatlay',
+        caption: '480 GSM winter zip hoodie lined with 220 GSM waffle cotton',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '22–28 business days bulk (10–12 days sample)',
+    specs: [
+      { label: 'Outer Shell', value: '480 GSM heavy brushed cotton fleece' },
+      { label: 'Inner Lining', value: '220 GSM cotton waffle-knit thermal throughout body, hood & sleeves' },
+      { label: 'Combined Weight', value: 'Approx. 700 GSM dual-layer thermal insulation' },
+      { label: 'Zipper', value: 'Antique brass #5 or #8 heavy metal YKK front zip' },
+      { label: 'Pockets', value: 'Bar-tacked split pouch pockets + inner welt pocket' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Shell & Lining Combinations for Custom Waffle Lined Zip Hoodies',
+    fabricOptions: [
+      { name: '480 GSM Fleece + 220 GSM Waffle Cotton', detail: 'Heritage outdoor-workwear combo delivering jacket-level insulation with natural cotton breathability.' },
+      { name: '460 GSM Duck Canvas Hybrid Outer', detail: 'Swap sleeve or front shell sections to water-repellent twill for workwear jackets.' },
+      { name: '480 GSM Acid-Washed Outer + Ecru Waffle', detail: 'Contrast natural ecru lining adds unmistakable visual texture when worn unzipped.' },
+    ],
+    customizationHeading: 'Winter Heavyweight Hoodie Supplier Options',
+    customizationOptions: [
+      { name: 'Contrast Waffle Colorways', detail: 'Line olive, charcoal, or black shells with off-white, oatmeal, or tonal waffle-knit cotton.' },
+      { name: 'Triple-Needle Workwear Seams', detail: 'Reinforced flat-felled shoulder seams and copper-style rivets at kangaroo pocket corners.' },
+      { name: 'Custom Woven Patch & Neck Locker Loop', detail: 'Heavy grosgrain hanger loop and exterior woven workwear badge sewn above the hem.' },
+    ],
+    sizing: {
+      heading: 'Dual-Layer Winter Zip Fit Notes',
+      fitNotes: 'Drafted with extra interior ease to account for the 220 GSM waffle thermal layer while keeping shoulders structured.',
+      rows: [
+        { size: 'XS / S', details: 'Chest (outer) 60–62 cm | Length 65–67 cm | Combined weight ~1.25 kg' },
+        { size: 'M / L', details: 'Chest (outer) 64–67 cm | Length 69–71 cm | Combined weight ~1.40 kg' },
+        { size: 'XL / 2XL', details: 'Chest (outer) 70–73 cm | Length 73–75 cm | Combined weight ~1.55 kg' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Does the 220 GSM waffle lining extend through the sleeves as well as the body?',
+        answer: 'Yes. Full body, hood, and sleeves are thermal waffle-lined. If you prefer easier sliding over flannel shirts, we can optionally swap only the sleeve interiors to smooth quilted satin or nylon taffeta.',
+      },
+      {
+        question: 'How do you manage differential shrinkage between the outer fleece and inner waffle knit?',
+        answer: 'Waffle knit relaxes differently than brushed fleece, so both fabrics are pre-shrunk separately before cutting and tacked at the armholes, cuffs, and bottom hem so the lining never peeks out below the rib.',
+      },
+      {
+        question: 'Does this thermal zip hoodie replace a mid-weight outerwear jacket?',
+        answer: 'Yes. At roughly 700 GSM combined weight, many streetwear and workwear brands position it directly as a transitional winter jacket with lower duty/construction cost than filled puffers.',
+      },
+      {
+        question: 'Is the hood adjustable with heavy flat drawcords or left clean cord-free?',
+        answer: 'Either style is available. Most winter workwear labels select chunky flat braided cotton cords with antique metal eyelets matching the front zipper.',
+      },
+      {
+        question: 'How long does proto sampling take on dual-layer thermal waffle-lined hoodies?',
+        answer: 'Because both outer 480 GSM fleece and inner 220 GSM waffle cotton are pre-shrunk and sewn separately, allow 10–12 business days for physical proto sampling.',
+      },
+    ],
+  },
+  {
+    name: '3D High-Density Puff-Printed Hoodie',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: '3d-high-density-puff-printed-hoodie',
+    primaryKeyword: 'puff print hoodie manufacturer',
+    secondaryKeywords: ['custom 3D puff print hoodie', 'high density print hoodie'],
+    metaTitle: 'Puff Print Hoodie Manufacturer | 3D Raised | Bin Rasool',
+    metaDescription: 'Puff print hoodie manufacturer producing 450 GSM heavyweight combed cotton hoodies with raised 3D matte silicone puff prints from 50 pcs low MOQ.',
+    h1: 'Puff Print Hoodie Manufacturer (3D High-Density Ink)',
+    intro: [
+      'When flat screen ink fails to stand out in product photography, our decoration floor works as a puff print hoodie manufacturer pairing 450 GSM jet-black combed cotton fleece with calibrated raised 3D matte cream silicone and plastisol puff graphics.',
+      'Each custom 3D puff print hoodie passes through controlled tunnel curing temperatures so the foaming additive expands evenly without over-baking, scorching, or cracking after washing. Buyers ordering a high density print hoodie can combine matte puff lettering with flat base underlays, reflective accents, or chenille outlines.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/3d-puff-print-heavyweight-hoodie-flatlay.jpg',
+        alt: 'puff print hoodie manufacturer 450 GSM black hoodie with 3D matte print',
+        caption: '450 GSM jet-black hoodie with raised 3D matte cream puff print',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–25 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Base Garment', value: '450 GSM jet-black 100% combed cotton fleece' },
+      { label: 'Ink System', value: '3D matte silicone / plastisol high-density puff ink' },
+      { label: 'Relief Height', value: '1.0 mm to 2.5 mm controlled expansion height' },
+      { label: 'Mesh Count', value: 'Low-mesh thick emulsion stencil screens for crisp walls' },
+      { label: 'Wash Test', value: 'Cold-wash adhesion tested to resist flaking & cracking' },
+      { label: 'MOQ', value: '50 pcs per graphic colorway' },
+    ],
+    fabricHeading: 'Best Fleece Surfaces for Custom 3D Puff Print Hoodies',
+    fabricOptions: [
+      { name: '450 GSM Compact Combed Cotton', detail: 'Low surface fuzz lets thick puff ink expand into sharp architectural walls with zero halo fibers.' },
+      { name: '500 GSM Brushed Fleece', detail: 'Heavy backing supports oversized back-panel raised graphics without warping the drape.' },
+      { name: '430 GSM Jet-Black Reactive Dyed', detail: 'Deep saturated ground makes cream, bone, neon, and tonal black-on-black puff pop sharply.' },
+    ],
+    customizationHeading: 'High Density Print Hoodie Artwork Techniques',
+    customizationOptions: [
+      { name: 'Tonal Matte Black-on-Black Puff', detail: 'Subtle sculptural relief branding favored by minimalist European and US luxury streetwear labels.' },
+      { name: 'Multi-Layer Hybrid Graphics', detail: 'Combine flat discharge base textures, glossy silicone highlights, and raised matte puff typography in one design.' },
+      { name: 'Oversized Across-Pocket Placement', detail: 'Specialty split-pallet curing lets graphics flow seamlessly across chest, sleeves, or hood crowns.' },
+    ],
+    sizing: {
+      heading: 'Graphic-Ready Boxy Hoodie Fit',
+      fitNotes: 'Cut with wide smooth chest and back panels so large 32–38 cm puff graphics sit squarely without wrapping awkwardly under the arms.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 60–62 cm | Max chest print width ~30 cm | Length 65–67 cm' },
+        { size: 'M / L', details: 'Chest 64–67 cm | Max chest print width ~34 cm | Length 69–71 cm' },
+        { size: 'XL / 2XL', details: 'Chest 70–73 cm | Max chest print width ~36 cm | Length 73–75 cm' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why does puff ink sometimes crack or look bumpy on cheap blanks?',
+        answer: 'Over-curing makes foam additives brittle, and uneven heat across a loose belt dryer creates flat spots. We test cure each ink batch with infrared probes on compact combed cotton for uniform velvet-matte height.',
+      },
+      {
+        question: 'How thin can font strokes be in a 3D puff-printed graphic?',
+        answer: 'Because puff expands both upward and slightly outward, ultra-thin hairline serifs can close together. Keeping line weights above 2.5–3 mm yields the cleanest sharp 3D edges.',
+      },
+      {
+        question: 'Should customers iron directly over a high-density puff hoodie print?',
+        answer: 'No—direct hot iron contact flattens foam relief permanently. We print inside-out cold-wash and hang-dry care icons directly onto your custom woven care label.',
+      },
+      {
+        question: 'Can multi-color designs mix flat screen ink beside raised 3D puff elements?',
+        answer: 'Yes. We register flat plastisol or matte base layers first and flash-cure 3D puff overlays selectively so only key headlines or crests rise off the fleece.',
+      },
+      {
+        question: 'Does raised matte puff ink resist cracking across sleeve elbow bends?',
+        answer: 'When placed on wide chest, back, or shoulder yokes with proper elasticizer blend and calibrated belt-dryer heat, matte puff flexes smoothly without flaking.',
+      },
+    ],
+  },
+  {
+    name: 'Heavyweight French Terry Sweat Shorts',
+    category: 'Heavyweight Hoodies & Fleece',
+    categorySlug: 'hoodies-manufacturer',
+    categoryLabel: 'Heavyweight Hoodies & Fleece',
+    contactCategory: 'Heavyweight Hoodies & Fleece',
+    slug: 'heavyweight-french-terry-sweat-shorts',
+    primaryKeyword: 'sweat shorts manufacturer',
+    secondaryKeywords: ['custom french terry shorts', 'heavyweight fleece shorts private label'],
+    metaTitle: 'Sweat Shorts Manufacturer | 400 GSM Terry | Bin Rasool',
+    metaDescription: 'Sweat shorts manufacturer making 400 GSM loopback French Terry 6-inch shorts with deep welt pockets and knotted cords from 50 pcs low MOQ.',
+    h1: 'Sweat Shorts Manufacturer (400 GSM French Terry)',
+    intro: [
+      'Built for spring/summer athleisure drops, our factory serves as a sweat shorts manufacturer turning out 400 GSM loopback French Terry shorts with a clean 6-inch inseam, deep welt pockets, and knotted cotton drawcords.',
+      'Each pair of custom french terry shorts balances dense heavyweight drape against airy thigh clearance so hems never cling during movement. Brands expanding heavyweight fleece shorts private label lines can request raw-cut hems, 5" or 7" inseams, and custom dye-to-match hoodies.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/hoodies/heavyweight-french-terry-sweat-shorts-flatlay.jpg',
+        alt: 'sweat shorts manufacturer 400 GSM heather grey French Terry flatlay',
+        caption: '400 GSM athletic heather grey French Terry sweat shorts',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '16–22 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric Weight', value: '400 GSM loopback combed cotton French Terry' },
+      { label: 'Inseam Option', value: '6-inch standard (5" and 7" blocks available)' },
+      { label: 'Waistband', value: 'Multi-stitched elastic waistband with thick knotted drawcord' },
+      { label: 'Pockets', value: 'Deep bar-tacked side welt pockets + 1 rear patch pocket' },
+      { label: 'Hem Finish', value: 'Double-needle turned hem or raw-edge curl-stopped cut' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Fabric Choices for Custom French Terry Shorts',
+    fabricOptions: [
+      { name: '400 GSM Athletic Heather Grey Terry', detail: 'Classic loopback marl yarn that hides creases and resists fading across summer wears.' },
+      { name: '420 GSM Pigment-Washed Fleece', detail: 'Softly aged matte finish tuned for coastal surf and skate collections.' },
+      { name: '360 GSM Lightweight Cotton Terry', detail: 'Cooler summer option for resort wear and high-heat gym markets.' },
+    ],
+    customizationHeading: 'Heavyweight Fleece Shorts Private Label Branding',
+    customizationOptions: [
+      { name: 'Lower-Thigh Embroidery or Puff', detail: 'Crisp tonal script, chenille badges, or high-density screen crests aligned above the left hem.' },
+      { name: 'Custom Cord & Eyelet Finishes', detail: 'Raw knotted flat ecru cords, braided ropes, or laser-engraved metal tips matched to eyelets.' },
+      { name: 'Hidden Zipper Phone Pocket', detail: 'Concealed side-seam zip pocket keeps phones secure during travel and gym sessions.' },
+    ],
+    sizing: {
+      heading: '6-Inch French Terry Short Sizing',
+      fitNotes: 'Above-knee relaxed box silhouette with clean leg flare that maintains volume without ballooning.',
+      rows: [
+        { size: 'XS / S', details: 'Waist (relaxed) 35–37 cm | Inseam 15 cm (6") | Leg opening 29–30 cm' },
+        { size: 'M / L', details: 'Waist (relaxed) 39–42 cm | Inseam 15.5 cm (6") | Leg opening 31–32 cm' },
+        { size: 'XL / 2XL', details: 'Waist (relaxed) 44–47 cm | Inseam 16 cm (6.3") | Leg opening 33–34.5 cm' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Can we order both raw-edge hems and neat folded hems within one 100-piece run?',
+        answer: 'Yes. Cutting raw vs. folded hems uses the same body fabric and dye lot—we recommend confirming at least 50 pcs per finish variation for clean production tracking.',
+      },
+      {
+        question: 'How deep are the welt pockets on a 6-inch sweat short?',
+        answer: 'We engineer angled jersey pocket bags deep enough to hold a modern smartphone completely inside the short without the phone corner peeking below a 6-inch leg opening.',
+      },
+      {
+        question: 'Do athletic heather grey shorts shrink differently than piece-dyed black shorts?',
+        answer: 'Heather grey is yarn-dyed before knitting, whereas solid blacks and olives undergo wet piece dyeing. We calibrate each marker independently so both deliver matched finished dimensions.',
+      },
+      {
+        question: 'Can we add a rear buttoned or zippered welt pocket to 400 GSM sweat shorts?',
+        answer: 'Yes. Upgrading the standard rear patch pocket to a concealed zip welt keeps wallets secure during travel and post-gym errands.',
+      },
+      {
+        question: 'What is the ideal waistband height on 6-inch heavyweight sweat shorts?',
+        answer: 'Most street and gym labels pick a 4.5–5 cm multi-channel flat elastic band topped with thick knotted drawcords so shorts stay anchored without rolling.',
+      },
+    ],
+  },
+];

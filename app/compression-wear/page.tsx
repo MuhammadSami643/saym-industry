@@ -4,11 +4,12 @@ import { getFaqsByPage } from '../lib/faqsStore';
 
 export const dynamic = 'force-dynamic';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
+import { getProductDetailHref } from '../lib/productLookup';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Custom Compression Wear & Baselayer Factory",
-  description: "Custom compression wear manufacturer in Sialkot. 4-way stretch baselayers, flatlock rash guards, moisture-wicking tops & 50 pcs MOQ. Fast prototype sampling.",
+  title: "Compression Wear Manufacturer in Pakistan",
+  description: "Compression wear manufacturer in Pakistan sewing 4-way stretch tights, thermal baselayers and padded shirts. 7–10 day sampling and 50 pcs MOQ.",
   keywords: [
     "compression wear manufacturer",
     "baselayer manufacturer",
@@ -151,7 +152,7 @@ export default async function CompressionWearPage() {
           <div className="pl-hero-grid">
             <div>
               <span className="pl-kicker">HIGH-PERFORMANCE BASELAYERS &bull; SIALKOT, PAKISTAN</span>
-              <h1>Compression Wear Manufacturer &amp; Baselayer Factory</h1>
+              <h1>Compression Wear Manufacturer in Pakistan</h1>
               <p>
                 OEM compression wear manufacturer in Sialkot, Pakistan. We specialize in high-performance muscle recovery compression tights, thermal long sleeve baselayers, 4-needle flatlock compression shorts, football padded compression gear and wholesale custom arm sleeves.
               </p>
@@ -226,26 +227,35 @@ export default async function CompressionWearPage() {
           </div>
 
           <div className="sw-category-grid">
-            {COMPRESSION_CATEGORIES.map((cat, idx) => (
+            {COMPRESSION_CATEGORIES.map((cat, idx) => {
+              const href = getProductDetailHref(cat.title) || cat.link;
+              return (
               <article key={idx} className="sw-category-card">
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <Link href={href} style={{ display: 'block' }}>
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
                 <div className="sw-category-card-body">
-                  <h3>{cat.title}</h3>
+                  <h3>
+                    <Link href={href} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {cat.title}
+                    </Link>
+                  </h3>
                   <p>{cat.description}</p>
-                  <Link href={cat.link} className="sw-category-link">
-                    <span>Get Factory Quote</span>
+                  <Link href={href} className="sw-category-link">
+                    <span>View Specs &amp; Quote</span>
                     <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
                     </svg>
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* Section 4: Technical Specifications Table */}

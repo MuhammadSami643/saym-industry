@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ['sharp'],
   async headers() {
     return [
       {
@@ -65,6 +66,11 @@ const nextConfig: NextConfig = {
       {
         source: '/boxing-gear-manufacturer-bulk',
         destination: '/boxing-gear-manufacturer',
+        permanent: true,
+      },
+      {
+        source: '/mma-gear/pro-mma-competition-fight-gloves-official-4-oz',
+        destination: '/mma-gear/pro-mma-competition-fight-gloves-4-oz',
         permanent: true,
       },
       {

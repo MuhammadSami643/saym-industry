@@ -3,27 +3,61 @@ import BreadcrumbJsonLd from './BreadcrumbJsonLd';
 import FaqSection from './FaqSection';
 import { ArrowRightIcon } from './AdminIcons';
 
+export interface RegionalProductLine {
+  label: string;
+  href: string;
+  heading: string;
+  summary: string;
+  ctaLabel: string;
+}
+
+export interface RegionalSpecRow {
+  topic: string;
+  detail: string;
+  note: string;
+}
+
 export interface RegionalMarketConfig {
   slug: string;
   marketName: string;
   countryName: string;
   badge: string;
+  metaTitle?: string;
   title: string;
   description: string;
-  heroIntro?: string;
+  heroIntro: string;
+  heroSummaryTitle: string;
+  heroSummaryText: string;
   keywords?: string[];
   metrics: { val: string; lbl: string }[];
   marketFocus: {
+    kicker: string;
     heading: string;
+    intro: string;
+    ctaLabel: string;
     points: { title: string; desc: string }[];
   };
-  commercials: {
-    moq: string;
-    sampleLeadTime: string;
-    bulkLeadTime: string;
-    shippingMode: string;
-    paymentTerms: string;
-    compliance: string;
+  commercialsSection: {
+    kicker: string;
+    heading: string;
+    headers: [string, string, string];
+    tradeNotice?: string;
+    rows: RegionalSpecRow[];
+  };
+  productLinesSection: {
+    kicker: string;
+    heading: string;
+    lines: RegionalProductLine[];
+  };
+  ctaSection: {
+    heading: string;
+    text: string;
+    buttonLabel: string;
+  };
+  faqSection: {
+    title: string;
+    subtitle: string;
+    badge: string;
   };
   faqs: { question: string; answer: string }[];
 }
@@ -32,7 +66,6 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
   return (
     <div className="regional-private-label-page">
       <main style={{ minHeight: '60vh' }}>
-
         {/* Hero Section */}
         <section className="pl-hero">
           <div className="container">
@@ -49,18 +82,18 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
               <div>
                 <span className="pl-kicker">{config.badge}</span>
                 <h1>{config.title}</h1>
-                <p>{config.heroIntro || config.description}</p>
+                <p>{config.heroIntro}</p>
               </div>
 
               <div className="pl-summary">
-                <strong>Factory Direct Sialkot to {config.countryName}</strong>
-                <p>Full-package OEM activewear production with custom damask woven labels, frosted zip polybags and express international air &amp; sea cargo.</p>
+                <strong>{config.heroSummaryTitle}</strong>
+                <p>{config.heroSummaryText}</p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Key Commercial Metrics Bar */}
+        {/* Key Metrics Bar */}
         <section className="section" style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0', padding: '36px 0' }}>
           <div className="container">
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
@@ -79,14 +112,14 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
           <div className="container content">
             <div className="pl-split">
               <div>
-                <span className="pl-label">Regional Compliance &amp; Sizing</span>
+                <span className="pl-label">{config.marketFocus.kicker}</span>
                 <h2>{config.marketFocus.heading}</h2>
                 <p className="muted" style={{ lineHeight: 1.7, fontSize: '15px' }}>
-                  Sourcing apparel from Pakistan for {config.countryName} brands requires strict adherence to local sizing standards, textile compliance, fast DHL sampling and retail-ready packaging. Bin Rasool Enterprises provides complete end-to-end support from Sialkot.
+                  {config.marketFocus.intro}
                 </p>
                 <div style={{ marginTop: '24px' }}>
                   <Link href="/contact-us" className="btn btn-primary" style={{ padding: '12px 24px' }}>
-                    Request {config.countryName} Price Quote
+                    {config.marketFocus.ctaLabel}
                   </Link>
                 </div>
               </div>
@@ -103,13 +136,13 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
           </div>
         </section>
 
-        {/* Sourcing Specifications Matrix */}
+        {/* Commercial Specifications Matrix */}
         <section className="section" style={{ background: 'var(--bg-light)' }}>
           <div className="container content">
-            <span className="pl-label">Commercial Specifications</span>
-            <h2>Export terms &amp; production workflow for {config.countryName}</h2>
+            <span className="pl-label">{config.commercialsSection.kicker}</span>
+            <h2>{config.commercialsSection.heading}</h2>
 
-            {['USA', 'Europe', 'Germany', 'France', 'Netherlands', 'Italy', 'Spain'].includes(config.countryName) && (
+            {config.commercialsSection.tradeNotice && (
               <div
                 style={{
                   marginTop: '16px',
@@ -122,90 +155,53 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
                   lineHeight: 1.6,
                 }}
               >
-                <strong>Trade &amp; Duties Notice (Updated Dec 2026):</strong>{' '}
-                {config.countryName === 'USA' ? (
-                  <>
-                    US import duties depend on HTS classification and current tariff schedules (see{' '}
-                    <a href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer" style={{ color: '#0f172a', textDecoration: 'underline' }}>
-                      USITC HTS
-                    </a>
-                    ). DDP quotes reflect duties at quote time and may change; FOB Karachi is always available.
-                  </>
-                ) : (
-                  <>
-                    EU imports from Pakistan may qualify for GSP+ preferential tariff treatment with valid origin documentation (see{' '}
-                    <a href="https://trade.ec.europa.eu/" target="_blank" rel="noopener noreferrer" style={{ color: '#0f172a', textDecoration: 'underline' }}>
-                      European Commission Trade
-                    </a>
-                    ). DDP quotes reflect duties at quote time; FOB Karachi is always available.
-                  </>
-                )}
+                {config.commercialsSection.tradeNotice}
               </div>
             )}
-            
+
             <div className="pl-table-wrapper" style={{ marginTop: '24px' }}>
               <table className="pl-table">
                 <thead>
                   <tr>
-                    <th>Commercial Detail</th>
-                    <th>Specification Standard</th>
-                    <th>Buyer Advantage</th>
+                    <th>{config.commercialsSection.headers[0]}</th>
+                    <th>{config.commercialsSection.headers[1]}</th>
+                    <th>{config.commercialsSection.headers[2]}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td><strong>Minimum Order Quantity (MOQ)</strong></td>
-                    <td>{config.commercials.moq}</td>
-                    <td>Low risk inventory testing for new drops &amp; capsule collections.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Proto Sample Lead Time</strong></td>
-                    <td>{config.commercials.sampleLeadTime}</td>
-                    <td>Fast fit and fabric sign-off before committing to bulk cutting.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Bulk Production Turnaround</strong></td>
-                    <td>{config.commercials.bulkLeadTime}</td>
-                    <td>Reliable replenishment and on-time seasonal drops.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Freight &amp; Delivery Terms</strong></td>
-                    <td>{config.commercials.shippingMode}</td>
-                    <td>Direct door delivery with customs clearance handled smoothly.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Textile &amp; Safety Compliance</strong></td>
-                    <td>{config.commercials.compliance}</td>
-                    <td>Certified fabrics safe for retail, gym members and online sales.</td>
-                  </tr>
+                  {config.commercialsSection.rows.map((row, rIdx) => (
+                    <tr key={rIdx}>
+                      <td><strong>{row.topic}</strong></td>
+                      <td>{row.detail}</td>
+                      <td>{row.note}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
           </div>
         </section>
 
-        {/* Core Product Categories */}
+        {/* Full Product Lines Covered (Activewear, Hoodies & Streetwear, Teamwear, Fight Gear, Denim) */}
         <section className="section">
           <div className="container content">
-            <span className="pl-label">Manufactured in Sialkot</span>
-            <h2>Specialized activewear categories for {config.countryName}</h2>
+            <span className="pl-label">{config.productLinesSection.kicker}</span>
+            <h2>{config.productLinesSection.heading}</h2>
 
-            <div className="pl-category-grid">
-              <Link className="pl-category" href="/fitness-wear-manufacturer">
-                <h3>Gym &amp; Activewear</h3>
-                <p className="muted">Squat-proof compression leggings, seamless sports bras, tapered fleece joggers and dry-fit performance tops.</p>
-                <span className="category-mfg-link"><span>Custom Gym &amp; Activewear</span><ArrowRightIcon size={15} /></span>
-              </Link>
-              <Link className="pl-category" href="/sportswear-manufacturer">
-                <h3>Sportswear &amp; Teamwear</h3>
-                <p className="muted">Sublimated club soccer jerseys, basketball kits, warm-up tracksuits and custom coach athletic jackets.</p>
-                <span className="category-mfg-link"><span>OEM Sportswear &amp; Team Kits</span><ArrowRightIcon size={15} /></span>
-              </Link>
-              <Link className="pl-category" href="/boxing-gear-manufacturer-bulk">
-                <h3>Boxing &amp; Combat Fightwear</h3>
-                <p className="muted">Competition satin trunks, BJJ rash guards, MMA fight shorts, corner walkout robes and leather equipment.</p>
-                <span className="category-mfg-link"><span>Explore Boxing Wear</span><ArrowRightIcon size={15} /></span>
-              </Link>
+            <div className="pl-category-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))' }}>
+              {config.productLinesSection.lines.map((line, lIdx) => (
+                <Link key={lIdx} className="pl-category" href={line.href}>
+                  <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--brand-orange-dark, #c2410c)', marginBottom: '6px' }}>
+                    {line.label}
+                  </span>
+                  <h3>{line.heading}</h3>
+                  <p className="muted">{line.summary}</p>
+                  <span className="category-mfg-link">
+                    <span>{line.ctaLabel}</span>
+                    <ArrowRightIcon size={15} />
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -215,11 +211,11 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
           <div className="container">
             <div className="pl-cta">
               <div>
-                <h2>Ready to manufacture for {config.countryName}?</h2>
-                <p>Send your tech pack, reference photos, target quantities and branding requirements. We will provide a direct factory quotation within 24 hours.</p>
+                <h2>{config.ctaSection.heading}</h2>
+                <p>{config.ctaSection.text}</p>
               </div>
               <Link href="/contact-us" className="btn btn-primary" style={{ whiteSpace: 'nowrap', padding: '14px 28px' }}>
-                Contact Factory Team
+                {config.ctaSection.buttonLabel}
               </Link>
             </div>
           </div>
@@ -227,32 +223,32 @@ export default function RegionalPrivateLabelTemplate({ config }: { config: Regio
 
         {/* FAQs */}
         <FaqSection
-          title={`${config.countryName} Private Label Activewear FAQs`}
-          subtitle={`Frequently asked questions by ${config.countryName} activewear brands, gym owners and distributors.`}
+          title={config.faqSection.title}
+          subtitle={config.faqSection.subtitle}
           items={config.faqs}
-          categoryBadge={`${config.countryName} Sourcing`}
+          categoryBadge={config.faqSection.badge}
         />
 
         {/* Related Markets Navigation */}
         <section className="section" style={{ background: 'var(--bg-light)', padding: '40px 0' }}>
           <div className="container content">
-            <span className="pl-label">Other Export Markets</span>
-            <div className="pl-related-pills">
-              <Link href="/private-label-activewear-manufacturer-usa" className="pl-related-pill">USA Brands</Link>
-              <Link href="/private-label-activewear-manufacturer-uk" className="pl-related-pill">UK Fitness Brands</Link>
-              <Link href="/private-label-activewear-manufacturer-europe" className="pl-related-pill">European Union</Link>
-              <Link href="/private-label-activewear-manufacturer-germany" className="pl-related-pill">Germany Brands</Link>
-              <Link href="/private-label-activewear-manufacturer-france" className="pl-related-pill">France Activewear</Link>
-              <Link href="/private-label-activewear-manufacturer-netherlands" className="pl-related-pill">Netherlands Importers</Link>
-              <Link href="/private-label-activewear-manufacturer-italy" className="pl-related-pill">Italy Boutiques</Link>
-              <Link href="/private-label-activewear-manufacturer-spain" className="pl-related-pill">Spain Sports Labels</Link>
-              <Link href="/private-label-activewear-manufacturer-australia" className="pl-related-pill">Australia &amp; NZ</Link>
-              <Link href="/activewear-manufacturer-for-startups" className="pl-related-pill">Startup Brand Entry</Link>
-              <Link href="/private-label-manufacturing" className="pl-related-pill" style={{ borderColor: 'var(--brand-orange)' }}>All Private Label Programs</Link>
-            </div>
+            <span className="pl-label">Export Regions</span>
+            <nav aria-label="Export market pages" className="pl-related-pills">
+              <Link href="/private-label-activewear-manufacturer-usa" className="pl-related-pill">USA</Link>
+              <Link href="/private-label-activewear-manufacturer-uk" className="pl-related-pill">UK</Link>
+              <Link href="/private-label-activewear-manufacturer-europe" className="pl-related-pill">Europe</Link>
+              <Link href="/private-label-activewear-manufacturer-germany" className="pl-related-pill">Germany</Link>
+              <Link href="/private-label-activewear-manufacturer-france" className="pl-related-pill">France</Link>
+              <Link href="/private-label-activewear-manufacturer-netherlands" className="pl-related-pill">Netherlands</Link>
+              <Link href="/private-label-activewear-manufacturer-italy" className="pl-related-pill">Italy</Link>
+              <Link href="/private-label-activewear-manufacturer-spain" className="pl-related-pill">Spain</Link>
+              <Link href="/private-label-activewear-manufacturer-australia" className="pl-related-pill">Australia</Link>
+              <Link href="/private-label-activewear-manufacturer-new-zealand" className="pl-related-pill">New Zealand</Link>
+              <Link href="/private-label-activewear-manufacturer-south-africa" className="pl-related-pill">South Africa</Link>
+              <Link href="/activewear-manufacturer-for-startups" className="pl-related-pill">Startups</Link>
+            </nav>
           </div>
         </section>
-
       </main>
     </div>
   );

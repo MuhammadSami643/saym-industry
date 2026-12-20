@@ -1,8 +1,22 @@
 import { getSupabaseAdmin } from './supabase';
-import { type FaqItem, type PageFaqConfig, PAGE_CONFIGS } from './faqs';
+import {
+  type FaqItem,
+  type PageFaqConfig,
+  PAGE_CONFIGS,
+  PRODUCT_FAQ_CONFIGS,
+  ALL_FAQ_PAGE_CONFIGS,
+} from './faqs';
+import { ALL_PRODUCT_DETAILS } from './productData';
 
 export type { FaqItem, PageFaqConfig };
-export { PAGE_CONFIGS };
+export { PAGE_CONFIGS, PRODUCT_FAQ_CONFIGS, ALL_FAQ_PAGE_CONFIGS };
+
+const PRODUCT_DEFAULT_FAQS_MAP = new Map<string, FaqItem[]>(
+  ALL_PRODUCT_DETAILS.map((p) => [
+    `product:${p.slug}`,
+    p.faqs.map((f, idx) => ({ id: `${p.slug}-faq-${idx + 1}`, ...f })),
+  ])
+);
 
 const FAQS_ROW_ID = 'global_faqs';
 
@@ -35,12 +49,20 @@ export async function getAllPagesFaqs(): Promise<Record<string, FaqItem[]>> {
     }
   });
 
+  // Seed default built-in FAQs for any product page not yet overridden in Supabase
+  PRODUCT_FAQ_CONFIGS.forEach((p) => {
+    if (!Array.isArray(result[p.key])) {
+      result[p.key] = PRODUCT_DEFAULT_FAQS_MAP.get(p.key) || [];
+    }
+  });
+
   return result;
 }
 
 export async function getFaqsByPage(pageKey: string): Promise<FaqItem[]> {
   const all = await getAllPagesFaqs();
-  return Array.isArray(all[pageKey]) ? all[pageKey] : [];
+  if (Array.isArray(all[pageKey])) return all[pageKey];
+  return PRODUCT_DEFAULT_FAQS_MAP.get(pageKey) || [];
 }
 
 export async function saveFaqsForPage(pageKey: string, items: FaqItem[]): Promise<FaqItem[]> {

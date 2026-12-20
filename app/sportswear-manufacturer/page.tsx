@@ -4,11 +4,12 @@ import { getFaqsByPage } from '../lib/faqsStore';
 export const dynamic = 'force-dynamic';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
+import { getProductDetailHref } from '../lib/productLookup';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Custom Sportswear & Teamwear Manufacturer",
-  description: "OEM custom sportswear & sublimated teamwear manufacturer in Sialkot. Moisture-wicking soccer jerseys, basketball kits & 50 pcs MOQ. Direct factory pricing.",
+  title: "Custom Sportswear Manufacturer in Sialkot",
+  description: "Sportswear manufacturer in Sialkot crafting sublimated soccer, basketball, rugby, cricket and club kits. 7–10 day sampling and 50 pcs MOQ export.",
   keywords: [
     "sportswear manufacturer",
     "custom sportswear manufacturer",
@@ -193,7 +194,7 @@ export default async function SportswearManufacturerPage() {
           <div className="pl-hero-grid">
             <div>
               <span className="pl-kicker">CUSTOM SPORTSWEAR MANUFACTURER &bull; SIALKOT, PAKISTAN</span>
-              <h1>Sportswear Manufacturer &amp; Custom Teamwear Exporter</h1>
+              <h1>Sportswear Manufacturer in Sialkot</h1>
               <p>
                 Looking for a verified custom sportswear manufacturer in Sialkot? Bin Rasool Enterprises is an OEM custom sportswear manufacturer and exporter in Sialkot, Pakistan, making custom teamwear, soccer jerseys, basketball uniforms, presentation tracksuits, athletic training wear and dye-sublimation apparel for clubs, brands and wholesalers worldwide.
               </p>
@@ -229,26 +230,35 @@ export default async function SportswearManufacturerPage() {
           </div>
 
           <div className="sw-category-grid">
-            {CATEGORIES.map((cat, idx) => (
+            {CATEGORIES.map((cat, idx) => {
+              const href = getProductDetailHref(cat.title) || cat.link;
+              return (
               <article key={idx} className="sw-category-card">
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <Link href={href} style={{ display: 'block' }}>
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
                 <div className="sw-category-card-body">
-                  <h3>{cat.title}</h3>
+                  <h3>
+                    <Link href={href} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {cat.title}
+                    </Link>
+                  </h3>
                   <p>{cat.description}</p>
-                  <Link href={cat.link} className="sw-category-link">
-                    <span>Get Factory Quote</span>
+                  <Link href={href} className="sw-category-link">
+                    <span>View Specs &amp; Quote</span>
                     <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
                     </svg>
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* Technical B2B Production Specification Cards */}

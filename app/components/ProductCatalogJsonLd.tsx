@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Product } from '@/app/actions';
+import { getProductDetailHref } from '@/app/lib/productLookup';
 
 interface ProductCatalogJsonLdProps {
   products: Product[];
@@ -12,6 +13,7 @@ export default function ProductCatalogJsonLd({ products }: ProductCatalogJsonLdP
     const imageUrl = product.image_url?.startsWith('http')
       ? product.image_url
       : `${baseUrl}${product.image_url || '/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg'}`;
+    const detailHref = getProductDetailHref(product.name);
 
     return {
       '@type': 'Product',
@@ -19,6 +21,7 @@ export default function ProductCatalogJsonLd({ products }: ProductCatalogJsonLdP
       name: product.name,
       description: product.description,
       image: imageUrl,
+      ...(detailHref ? { url: `${baseUrl}${detailHref}` } : {}),
       sku: product.id || `BRE-${index + 1}`,
       category: product.category,
       brand: {

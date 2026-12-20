@@ -4,11 +4,12 @@ import { getFaqsByPage } from '../lib/faqsStore';
 export const dynamic = 'force-dynamic';
 import Link from 'next/link';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
+import { getProductDetailHref } from '../lib/productLookup';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Private Label Fitness & Activewear Factory",
-  description: "Private label activewear & gym clothing manufacturer in Sialkot. Squat-proof 75/25 nylon spandex leggings, sports bras & 50 pcs MOQ. Get factory quote.",
+  title: "Custom Gym Wear Manufacturer in Pakistan",
+  description: "Gym wear manufacturer in Pakistan producing squat-proof leggings, sports bras, seamless sets and joggers. 7–10 day sampling and 50 pcs MOQ from Sialkot.",
   keywords: [
     "fitness wear manufacturer",
     "activewear manufacturer",
@@ -196,7 +197,7 @@ export default async function FitnessWearManufacturerPage() {
           <div className="pl-hero-grid">
             <div>
               <span className="pl-kicker">PRIVATE LABEL ACTIVEWEAR &bull; SIALKOT, PAKISTAN</span>
-              <h1>Custom Fitness Wear &amp; Activewear Manufacturer</h1>
+              <h1>Gym Wear Manufacturer in Pakistan</h1>
               <p>
                 Bin Rasool Enterprises is a premier OEM activewear and fitness clothing manufacturer in Sialkot, Pakistan. We engineer squat-proof leggings, supportive sports bras, seamless sets, tapered joggers and oversized gym tees for emerging fitness brands, creators and international gym chains.
               </p>
@@ -233,7 +234,7 @@ export default async function FitnessWearManufacturerPage() {
                 Activewear buyers demand garments that perform under heavy strain and look flattering on camera. We formulate our technical fabrics using micro-denier nylon and premium elastane, delivering high compressive recovery, four-way stretch and zero transparency.
               </p>
               <p className="muted" style={{ margin: 0, color: '#475569', fontSize: '15.5px', lineHeight: '1.75' }}>
-                From custom woven neck labels and soft-touch satin wash care tags to branded frosted EVA zipper polybags, we handle every detail so your collection arrives retail-ready for e-commerce and Amazon FBA.
+                From custom woven neck labels and soft-touch satin wash care tags to branded frosted EVA zipper polybags, we handle every detail so your collection arrives retail-ready for e-commerce.
               </p>
             </div>
           </div>
@@ -254,26 +255,35 @@ export default async function FitnessWearManufacturerPage() {
           </div>
 
           <div className="sw-category-grid">
-            {FITNESS_CATEGORIES.map((cat, idx) => (
+            {FITNESS_CATEGORIES.map((cat, idx) => {
+              const href = getProductDetailHref(cat.title) || cat.link;
+              return (
               <article key={idx} className="sw-category-card">
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <Link href={href} style={{ display: 'block' }}>
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
                 <div className="sw-category-card-body">
-                  <h3>{cat.title}</h3>
+                  <h3>
+                    <Link href={href} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {cat.title}
+                    </Link>
+                  </h3>
                   <p>{cat.description}</p>
-                  <Link href={cat.link} className="sw-category-link">
-                    <span>Get Factory Quote</span>
+                  <Link href={href} className="sw-category-link">
+                    <span>View Specs &amp; Quote</span>
                     <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
                     </svg>
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* Section 4: Technical Specifications */}

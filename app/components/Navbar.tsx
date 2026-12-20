@@ -59,6 +59,15 @@ export default function Navbar() {
     '/compression-wear',
     '/jeans-manufacturer',
     '/product-catalog',
+    '/custom-embroidery-manufacturer',
+    '/sublimation-printing-manufacturer',
+    '/screen-printing-manufacturer',
+    '/puff-printing-manufacturer',
+    '/garment-washing-dyeing',
+    '/cut-and-sew-manufacturer',
+    '/no-gi-apparel-manufacturer',
+    '/martial-arts-uniform-manufacturer',
+    '/fight-gear-for-gyms-and-academies',
   ].some(p => pathname === p || pathname?.startsWith(p + '/'));
   const isTrackOrder = pathname === '/track-order';
   const isBlog = pathname === '/blog' || pathname?.startsWith('/blog/');
@@ -243,6 +252,39 @@ export default function Navbar() {
                   </Link>
                   <Link href="/private-label-manufacturing" className={pathname === '/private-label-manufacturing' || pathname === '/private-label' ? 'is-active' : ''} onClick={handleLinkClick}>
                     Private Label Trims &amp; Packaging
+                  </Link>
+
+                  <div style={{ margin: '8px 12px', borderTop: '1px solid #e2e8f0' }}></div>
+
+                  <div style={{ padding: '6px 16px 4px', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#64748b' }}>
+                    Techniques &amp; Fight-Gear Programs
+                  </div>
+                  <Link href="/cut-and-sew-manufacturer" className={pathname === '/cut-and-sew-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                    Cut &amp; Sew Manufacturing
+                  </Link>
+                  <Link href="/custom-embroidery-manufacturer" className={pathname === '/custom-embroidery-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                    Custom Embroidery
+                  </Link>
+                  <Link href="/sublimation-printing-manufacturer" className={pathname === '/sublimation-printing-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                    Sublimation Printing
+                  </Link>
+                  <Link href="/screen-printing-manufacturer" className={pathname === '/screen-printing-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                    Screen Printing
+                  </Link>
+                  <Link href="/puff-printing-manufacturer" className={pathname === '/puff-printing-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                    3D Puff Printing
+                  </Link>
+                  <Link href="/garment-washing-dyeing" className={pathname === '/garment-washing-dyeing' ? 'is-active' : ''} onClick={handleLinkClick}>
+                    Garment Washing &amp; Dyeing
+                  </Link>
+                  <Link href="/no-gi-apparel-manufacturer" className={pathname === '/no-gi-apparel-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                    No-Gi Apparel
+                  </Link>
+                  <Link href="/martial-arts-uniform-manufacturer" className={pathname === '/martial-arts-uniform-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                    Martial Arts Uniforms
+                  </Link>
+                  <Link href="/fight-gear-for-gyms-and-academies" className={pathname === '/fight-gear-for-gyms-and-academies' ? 'is-active' : ''} onClick={handleLinkClick}>
+                    Gym &amp; Academy Wholesale
                   </Link>
 
                   <div style={{ margin: '8px 12px', borderTop: '1px solid #e2e8f0' }}></div>

@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Global Shipping & Export Logistics',
-  description: 'Worldwide apparel shipping from Sialkot, Pakistan via DHL Express Air (4-6 days), air cargo & sea freight. DDP delivery & export documentation.',
+  description: 'Worldwide apparel shipping from Sialkot, Pakistan by express courier (DHL, UPS or FedEx, 4–6 business days), air cargo (6–9 days) & ocean freight (18–25 days).',
   alternates: {
     canonical: '/shipping-export',
   },
@@ -32,7 +32,7 @@ const SHIPPING_MODES = [
     title: 'Consolidated Air Cargo (6–9 Days)',
     badge: 'Mid-Size Restocks',
     description: 'Cost-effective airport-to-airport or door-to-door air freight for 300–1,500+ piece bulk apparel orders requiring fast seasonal turnaround.',
-    specs: ['Lower Per-Kg Freight Rate', 'Palletized Export Cartons', 'Major Global Airports'],
+    specs: ['Lower Per-Kg Freight Rate', 'Export Cartons', 'Major Global Airports'],
   },
   {
     title: 'Ocean Freight FCL / LCL (18–25 Days)',
@@ -52,12 +52,12 @@ const EXPORT_DOCS = [
     desc: 'Every courier and air freight shipment is dispatched with an official Airway Bill (AWB) or Bill of Lading and real-time tracking link.',
   },
   {
-    title: 'DDP (Delivered Duty Paid) Options',
-    desc: 'Available for USA, UK, Europe and Australia buyers—we coordinate customs clearance and duties so cartons arrive directly at your door.',
+    title: 'Express Courier Door Delivery',
+    desc: 'Orders ship worldwide by express courier such as DHL, UPS or FedEx for fast door delivery, with tracking.',
   },
   {
-    title: 'Barcode & FBA Carton Labeling',
-    desc: 'Custom SKU barcode stickers, polybag suffocation warnings and Amazon FBA / 3PL pallet & master carton markings applied before dispatch.',
+    title: 'Export Carton Preparation',
+    desc: 'Garments are folded inside frosted zip polybags and packed cleanly into labeled double-wall export cartons with itemized size ratios.',
   },
 ];
 
@@ -80,7 +80,7 @@ export default async function ShippingExportPage() {
             Worldwide Apparel Shipping &amp; Export Logistics
           </h1>
           <p style={{ maxWidth: '760px', color: '#cbd5e1', fontSize: '17px', lineHeight: 1.65, margin: 0 }}>
-            From 7–10 day proto samples to full wholesale bulk containers, Bin Rasool Enterprises manages reliable door-to-door air courier, DDP freight and ocean shipping to 40+ countries.
+            From 7–10 day proto samples to full wholesale bulk containers, orders ship worldwide by express courier such as DHL, UPS or FedEx for fast door delivery, with tracking.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '26px' }}>
             <Link href="/contact-us" className="btn btn-primary">
@@ -156,7 +156,7 @@ export default async function ShippingExportPage() {
           <span className="pl-label">Dedicated Export Corridors</span>
           <h2>Explore our regional export programs</h2>
           <div className="link-grid" style={{ marginTop: '24px' }}>
-            <Link className="intent-link" href="/private-label-activewear-manufacturer-usa"><strong>USA Export Program</strong><span>DDP air cargo &amp; Amazon FBA carton prep to US warehouses.</span></Link>
+            <Link className="intent-link" href="/private-label-activewear-manufacturer-usa"><strong>USA Export Program</strong><span>Express courier shipping via DHL, UPS or FedEx with live tracking.</span></Link>
             <Link className="intent-link" href="/private-label-activewear-manufacturer-uk"><strong>UK Export Program</strong><span>Express DHL air to London Heathrow &amp; Manchester.</span></Link>
             <Link className="intent-link" href="/private-label-activewear-manufacturer-europe"><strong>Europe (EU) Program</strong><span>Streamlined EU customs &amp; multi-country distribution.</span></Link>
             <Link className="intent-link" href="/private-label-activewear-manufacturer-australia"><strong>Australia Export Program</strong><span>Direct air &amp; sea freight to Sydney, Melbourne &amp; Brisbane.</span></Link>
@@ -169,7 +169,7 @@ export default async function ShippingExportPage() {
       {/* FAQs */}
       <FaqSection
         title="Shipping &amp; Export FAQs"
-        subtitle="Answers on transit times, DDP customs clearance, packaging and export documentation."
+        subtitle="Answers on transit times, courier tracking, packaging and export documentation."
         items={faqs}
         categoryBadge="Global Logistics"
       />

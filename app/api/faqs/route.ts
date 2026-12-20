@@ -5,7 +5,7 @@ import {
   getAllPagesFaqs,
   getFaqsByPage,
   saveFaqsForPage,
-  PAGE_CONFIGS,
+  ALL_FAQ_PAGE_CONFIGS,
 } from '@/app/lib/faqsStore';
 
 export const dynamic = 'force-dynamic';
@@ -17,7 +17,7 @@ export async function GET(request: Request) {
 
     if (page) {
       const items = await getFaqsByPage(page);
-      const pageConfig = PAGE_CONFIGS.find((p) => p.key === page);
+      const pageConfig = ALL_FAQ_PAGE_CONFIGS.find((p) => p.key === page);
       return NextResponse.json({
         success: true,
         pageKey: page,
@@ -30,7 +30,7 @@ export async function GET(request: Request) {
     const allFaqs = await getAllPagesFaqs();
     return NextResponse.json({
       success: true,
-      pages: PAGE_CONFIGS,
+      pages: ALL_FAQ_PAGE_CONFIGS,
       faqs: allFaqs,
     });
   } catch (err: any) {
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     }
 
     const saved = await saveFaqsForPage(pageKey, items);
-    const pageCfg = PAGE_CONFIGS.find((p) => p.key === pageKey);
+    const pageCfg = ALL_FAQ_PAGE_CONFIGS.find((p) => p.key === pageKey);
     if (pageCfg?.route) {
       revalidatePath(pageCfg.route);
     }
@@ -107,7 +107,7 @@ export async function DELETE(request: Request) {
     const updated = currentItems.filter((item) => item.id !== id);
     const saved = await saveFaqsForPage(pageKey, updated);
 
-    const pageCfg = PAGE_CONFIGS.find((p) => p.key === pageKey);
+    const pageCfg = ALL_FAQ_PAGE_CONFIGS.find((p) => p.key === pageKey);
     if (pageCfg?.route) {
       revalidatePath(pageCfg.route);
     }

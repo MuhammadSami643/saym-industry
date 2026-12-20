@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import type { MetadataRoute } from 'next';
 import { getPublishedBlogs } from './lib/blogsStore';
+import { getAllProductDetails } from './lib/productLookup';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,6 +35,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { route: '/order-sample', file: 'app/order-sample/page.tsx' },
     { route: '/contact-us', file: 'app/contact-us/page.tsx' },
     { route: '/linesheet', file: 'app/linesheet/page.tsx' },
+    { route: '/markets', file: 'app/markets/page.tsx' },
+    { route: '/privacy-policy', file: 'app/privacy-policy/page.tsx' },
+    { route: '/terms', file: 'app/terms/page.tsx' },
     { route: '/blog', file: 'app/blog/page.tsx' },
   ];
 
@@ -79,7 +83,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  // 3. Dynamic Blog Articles (Real DB updated_at / created_at)
+  // 3. Capability, Technique & Fight-Gear Landing Pages (Fixed lastModified date)
+  const FIXED_CONTENT_DATE = new Date('2026-12-21');
+  const capabilitySlugs = [
+    'custom-embroidery-manufacturer',
+    'sublimation-printing-manufacturer',
+    'screen-printing-manufacturer',
+    'puff-printing-manufacturer',
+    'garment-washing-dyeing',
+    'cut-and-sew-manufacturer',
+    'no-gi-apparel-manufacturer',
+    'martial-arts-uniform-manufacturer',
+    'fight-gear-for-gyms-and-academies',
+  ];
+  const capabilityPages: MetadataRoute.Sitemap = capabilitySlugs.map((slug) => ({
+    url: `${baseUrl}/${slug}`,
+    lastModified: FIXED_CONTENT_DATE,
+  }));
+
+  // 4. Individual Static Product Detail Pages (Fixed lastModified date)
+  const productPages: MetadataRoute.Sitemap = getAllProductDetails().map((product) => ({
+    url: `${baseUrl}/${product.categorySlug}/${product.slug}`,
+    lastModified: FIXED_CONTENT_DATE,
+  }));
+
+  // 5. Dynamic Blog Articles (Real DB updated_at / created_at)
   const publishedBlogs = await getPublishedBlogs();
   const blogPages: MetadataRoute.Sitemap = publishedBlogs.map((post) => {
     const rawDate = post.updated_at || post.created_at;
@@ -91,5 +119,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [...staticPages, ...categoryPages, ...blogPages];
+  return [...staticPages, ...categoryPages, ...capabilityPages, ...productPages, ...blogPages];
 }

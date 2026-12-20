@@ -1,0 +1,928 @@
+import type { ProductDetailPage } from '../productDetailTypes';
+
+export const TRACKSUITS_PRODUCTS: ProductDetailPage[] = [
+  {
+    name: 'Poly-Tricot Athletic Presentation Tracksuit',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'poly-tricot-athletic-presentation-tracksuit',
+    primaryKeyword: 'tricot tracksuit manufacturer',
+    secondaryKeywords: ['custom team presentation tracksuit', 'polyester tracksuit supplier'],
+    metaTitle: 'Tricot Tracksuit Manufacturer | Team Sets | Bin Rasool',
+    metaDescription: 'Tricot tracksuit manufacturer sewing high-density poly-tricot full-zip jackets with dual sleeve stripes and zippered-cuff tapered pants. MOQ 50 sets.',
+    h1: 'Tricot Tracksuit Manufacturer (Presentation Sets)',
+    intro: [
+      'Classic team travel uniforms live on clean sleeve striping, crisp collars, and snag-proof luster. Bin Rasool Enterprises acts as a tricot tracksuit manufacturer crafting high-density poly-tricot full-zip warm-up jackets paired with tapered zippered-cuff track pants.',
+      'Each custom team presentation tracksuit balances smooth brushed interior comfort against a wrinkle-resistant outer sheen built to survive crammed team kit bags. As a direct polyester tracksuit supplier, we match custom sewn woven sleeve tapes, embroidered club crests, and zippered pocket bags.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/poly-tricot-team-presentation-tracksuit-flatlay.jpg',
+        alt: 'tricot tracksuit manufacturer full-zip presentation tracksuit flatlay',
+        caption: 'High-density poly-tricot presentation jacket & ankle-zip tapered pants',
+      },
+    ],
+    moq: '50 sets',
+    leadTime: '20–26 business days bulk (8–12 days sample)',
+    specs: [
+      { label: 'Fabric', value: '240–260 GSM high-density brushed-back poly-tricot' },
+      { label: 'Jacket', value: 'Full-zip stand collar with dual sewn woven sleeve stripes' },
+      { label: 'Pants', value: 'Tapered athletic cut + 20 cm concealed ankle zippers' },
+      { label: 'Pockets', value: 'Zippered front slash pockets on jacket & pants' },
+      { label: 'Hardware', value: 'Durable YKK or custom-molded metal/coil zippers' },
+      { label: 'MOQ', value: '50 matched sets per colorway' },
+    ],
+    fabricHeading: 'Weights for a Custom Team Presentation Tracksuit',
+    fabricOptions: [
+      { name: '250 GSM Brushed-Back Poly-Tricot', detail: 'Classic matte-sheen athletic team uniform knit resisting snags and travel creasing.' },
+      { name: '230 GSM Smooth Matte Interlock Tricot', detail: 'Modern low-luster European football travel suit aesthetic.' },
+      { name: 'Mesh-Lined Breathable Jacket Option', detail: 'Adds airy liner comfort for warm indoor basketball and volleyball tournaments.' },
+    ],
+    customizationHeading: 'Polyester Tracksuit Supplier Details',
+    customizationOptions: [
+      { name: 'Custom Woven Jacquard Sleeve Tapes', detail: 'Sew custom logo-repeat taping down sleeves and outseams instead of plain white stripes.' },
+      { name: 'Player Initials & Squad Numbers', detail: 'Heat-seal or embroider individual small squad numbers cleanly on left chest and right thigh.' },
+      { name: 'Split Jacket & Pant Sizing', detail: 'Allow academies to mix M jackets with L pants cleanly in team travel bags.' },
+    ],
+    sizing: {
+      heading: 'Presentation Tracksuit Sizing',
+      fitNotes: 'Tailored athletic taper suited for wearing cleanly over match kits or standalone lifestyle styling.',
+      rows: [
+        { size: 'Youth (YS–YXL)', details: 'Ages 6–14 | Scaled stripe widths & safe ankle zip guards' },
+        { size: 'Adult S – L', details: 'Jacket chest 52–58 cm | Pant inseam 75–79 cm' },
+        { size: 'Adult XL – 3XL', details: 'Jacket chest 61–69 cm | Extended rise & calf ankle zips' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Can clubs use real sewn double-stripe webbing instead of printed stripes?',
+        answer: 'Yes. We stitch raised woven twill or jacquard knit stripes along shoulder-to-cuff and hip-to-ankle seams so stripes never crack or fade out.',
+      },
+      {
+        question: 'Do concealed ankle zippers let players pull track pants off over cleats?',
+        answer: 'Yes. Installing 20–22 cm auto-lock coil ankle zippers opens the lower cuff wide enough to clear trainers and studded boots cleanly.',
+      },
+      {
+        question: 'Will brushed-back poly-tricot snag easily on Velcro shoe straps or kit bags?',
+        answer: 'Tightly locked high-density warp-knitted tricot resists pulling and snagging noticeably better than loose cheap shiny polyester.',
+      },
+      {
+        question: 'Can we add custom embroidered club founding dates along the rear stand collar?',
+        answer: 'Yes. Crisp small-scale satin stitch lettering just below the collar edge adds elevated pro-club authenticity.',
+      },
+      {
+        question: 'Are matching youth academy presentation suits graded off identical sleeve stripe widths?',
+        answer: 'Yes. We scale stripe ribbons proportionally on YS–YXL youth jackets so junior kits mirror senior first-team looks cleanly.',
+      },
+    ],
+  },
+  {
+    name: 'Heavyweight French Terry Streetwear Tracksuit',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'heavyweight-french-terry-streetwear-tracksuit',
+    primaryKeyword: 'french terry tracksuit manufacturer',
+    secondaryKeywords: ['custom streetwear sweatsuit', 'heavyweight tracksuit private label'],
+    metaTitle: 'French Terry Tracksuit Manufacturer | 420 GSM | Bin Rasool',
+    metaDescription: 'French terry tracksuit manufacturer crafting 420 GSM vintage washed loopback hoodies and cuffed sweatpants cut from matched dye lots. MOQ 50 sets.',
+    h1: 'French Terry Tracksuit Manufacturer (420 GSM Set)',
+    intro: [
+      'A heavyweight sweatsuit sells on unified drape and exact color match between top and bottom. Bin Rasool Enterprises acts as a french terry tracksuit manufacturer sewing 420 GSM 100% combed cotton loopback sets pairing boxy pullover hoodies with relaxed cuffed sweatpants.',
+      'Each custom streetwear sweatsuit runs through synchronized enzyme garment washing for soft vintage charcoal highs and lows. Brands ordering heavyweight tracksuit private label drops can swap cuffed ankles for wide open hems or add matching 3D puff chest crests.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/heavyweight-french-terry-streetwear-tracksuit-flatlay.jpg',
+        alt: 'french terry tracksuit manufacturer 420 GSM washed charcoal sweatsuit flatlay',
+        caption: '420 GSM washed charcoal French Terry streetwear hoodie & jogger set',
+      },
+    ],
+    moq: '50 sets',
+    leadTime: '20–26 business days bulk (8–12 days sample)',
+    specs: [
+      { label: 'Fabric', value: '420 GSM 100% combed cotton loopback French Terry' },
+      { label: 'Wash Finish', value: 'Garment enzyme washed vintage matte finish (+/- 3% shrink)' },
+      { label: 'Top Cut', value: 'Boxy drop-shoulder pullover hoodie, double-layer hood' },
+      { label: 'Bottom Cut', value: 'Relaxed cuffed sweatpants, triple-channel elastic waist' },
+      { label: 'Color Match', value: 'Cut & washed from synchronized dye lots for zero tone shift' },
+      { label: 'MOQ', value: '50 matched sets per colorway' },
+    ],
+    fabricHeading: 'Fleece Options for a Custom Streetwear Sweatsuit',
+    fabricOptions: [
+      { name: '420 GSM Loopback French Terry', detail: 'Breathable interior loops keep full streetwear sets wearable across spring, fall, and travel.' },
+      { name: '460 GSM Brushed Fleece Upgrade', detail: 'Step up interior warmth and boxy shoulder weight for peak winter luxury drops.' },
+      { name: 'Mineral Acid-Wash Treatment', detail: 'Elevate washed charcoal with dramatic marble highs along pockets and shoulder ribs.' },
+    ],
+    customizationHeading: 'Heavyweight Tracksuit Private Label Finishes',
+    customizationOptions: [
+      { name: 'Mirrored Puff or Chenille Branding', detail: 'Echo chest emblem typography subtly down the left jogger thigh for cohesive identity.' },
+      { name: 'Custom Laser-Engraved Metal Hardware', detail: 'Coordinate gunmetal aglets and eyelets across hoodie drawcords and waist ties.' },
+      { name: 'Individual Gusseted EVA Set Bags', detail: 'Fold matching hoodie and joggers together inside one thick frosted zipper bag.' },
+    ],
+    sizing: {
+      heading: 'Streetwear Sweatsuit Sizing Chart',
+      fitNotes: 'Boxy relaxed top proportions paired with mid-rise tapered cuffed joggers for clean sneaker stack.',
+      rows: [
+        { size: 'XS / S', details: 'Hoodie chest 59–61 cm | Pant waist 35–37 cm (flat)' },
+        { size: 'M / L', details: 'Hoodie chest 63–66 cm | Pant waist 39–42 cm (flat)' },
+        { size: 'XL / 2XL', details: 'Hoodie chest 69–72 cm | Pant waist 44–47 cm (flat)' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why order hoodies and joggers together as a tracksuit set instead of separate orders?',
+        answer: 'Buying tops and bottoms inside one batch guarantees both garments share identical yarn lots and enzyme wash cycles, preventing subtle charcoal vs. black shade mismatch.',
+      },
+      {
+        question: 'Can we convert the cuffed jogger bottoms into open-hem wide-leg pants inside the same set?',
+        answer: 'Yes. Many streetwear labels pair our boxy 420 GSM hoodie with straight open-hem trousers using identical rib trims and matching dye-lot fleece.',
+      },
+      {
+        question: 'How bulky is one packed 420 GSM tracksuit set for fulfillment and air shipping?',
+        answer: 'A complete size-L set weighs roughly 1.45–1.60 kg inside a gusseted frosted EVA pouch, helping you estimate DHL and e-commerce postage accurately before launch.',
+      },
+      {
+        question: 'Can we include oversized chenille back graphics on the tracksuit hoodie?',
+        answer: 'Yes. Dense 420 GSM loopback cotton supports wide back appliqué crests smoothly without dragging the double-layer hood backward.',
+      },
+      {
+        question: 'Do matching cuffed sweatpants include hidden back welt pockets for wallets?',
+        answer: 'Yes. Upgrading rear patch pockets to clean slit welt pockets streamlines streetwear tailoring while securing daily carry.',
+      },
+    ],
+  },
+  {
+    name: 'Retro 90s Crinkle Nylon Windbreaker Tracksuit',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'retro-90s-crinkle-nylon-windbreaker-tracksuit',
+    primaryKeyword: 'nylon windbreaker tracksuit manufacturer',
+    secondaryKeywords: ['custom crinkle nylon tracksuit', 'retro shell suit supplier'],
+    metaTitle: 'Nylon Windbreaker Tracksuit Manufacturer | Bin Rasool',
+    metaDescription: 'Nylon windbreaker tracksuit manufacturer sewing color-blocked crinkle taslan shell jackets and bungee-toggle pants with mesh lining. MOQ 50 sets.',
+    h1: 'Nylon Windbreaker Tracksuit Manufacturer (90s Crinkle)',
+    intro: [
+      'Throwback shell suits rely on authentic matte crinkle texture and razor-sharp chevron panel alignment. Our outerwear floor acts as a nylon windbreaker tracksuit manufacturer crafting color-blocked crinkle taslan jackets paired with bungee-toggle wind pants.',
+      'Each custom crinkle nylon tracksuit gets breathable soft mesh lining inside so shells stay airy instead of clammy against bare skin. As a specialized retro shell suit supplier, we cut sharp geometric forest green, white, black, and neon color-blocks cleanly to your tech pack.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/retro-crinkle-nylon-windbreaker-tracksuit-flatlay.jpg',
+        alt: 'nylon windbreaker tracksuit manufacturer 90s crinkle taslan flatlay',
+        caption: 'Color-blocked forest green, white & black crinkle nylon shell tracksuit',
+      },
+    ],
+    moq: '50 sets',
+    leadTime: '22–28 business days bulk (10–14 days sample)',
+    specs: [
+      { label: 'Outer Shell', value: '115–135 GSM crinkle nylon taslan (DWR water-repellent)' },
+      { label: 'Lining', value: 'Breathable soft poly micro-mesh torso + smooth taffeta sleeves' },
+      { label: 'Cut & Colorblock', value: 'Precision chevron panel stitching & contrast piping' },
+      { label: 'Pants Ankles', value: 'Adjustable elastic bungee shock-cords with matte cord-locks' },
+      { label: 'Hardware', value: 'High-contrast zipper pulls & elastic cuff/hem gathers' },
+      { label: 'MOQ', value: '50 sets per color-block' },
+    ],
+    fabricHeading: 'Shell Options for a Custom Crinkle Nylon Tracksuit',
+    fabricOptions: [
+      { name: '120 GSM Matte Crinkle Taslan', detail: 'Authentic dry vintage 90s rustle and crinkled memory that hides suitcase creases naturally.' },
+      { name: '130 GSM Micro-Ripstop Nylon', detail: 'Crisper technical grid texture tuned for outdoor streetwear and gorpcore collections.' },
+      { name: 'DWR Light-Rain Repellent Coating', detail: 'Causes light mist and drizzle to bead straight off shoulders without adding stiffness.' },
+    ],
+    customizationHeading: 'Retro Shell Suit Supplier Finishing Details',
+    customizationOptions: [
+      { name: 'Custom Multi-Panel Chevron Cuts', detail: 'Combine up to 4 bold colorways across V-chests, shoulder stripes, and lower calf flashes.' },
+      { name: 'Packable Concealed Zip Pockets', detail: 'Zip-secure hand pockets keep phones safe while cycling or commuting in light rain.' },
+      { name: 'Direct Chest Embroidery & Woven Badges', detail: 'Stabilized backing keeps dense logos flat without puckering crisp crinkle nylon.' },
+    ],
+    sizing: {
+      heading: '90s Retro Shell Suit Fit Chart',
+      fitNotes: 'Authentic relaxed baggy 90s volume across sleeves and thighs with cinched elastic cuffs.',
+      rows: [
+        { size: 'XS / S', details: 'Jacket chest 59–61 cm | Wide dropped armhole | Pant 24–25 cm cuff' },
+        { size: 'M / L', details: 'Jacket chest 63–66 cm | Adjustable hem & ankle toggles' },
+        { size: 'XL / 2XL', details: 'Jacket chest 69–73 cm | Classic baggy throwback drape' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why line crinkle nylon sleeves with smooth taffeta while using mesh in the torso?',
+        answer: 'Mesh dumps chest heat and blocks sweat-sticking, while smooth taffeta inside sleeves lets hands glide effortlessly through over hoodies or long-sleeve tees.',
+      },
+      {
+        question: 'How do you keep sharp white chevron chest panels aligned cleanly across the center zipper?',
+        answer: 'Panels are cut on laser-notched pattern markers and pinned with matched top/bottom registration marks right along the zipper tape so points form a crisp V when zipped.',
+      },
+      {
+        question: 'Does light rain DWR coating wash away immediately after the first gentle wash?',
+        answer: 'Quality C0/DWR finishes endure multiple cold washes cleanly; avoid harsh fabric softeners so water-beading performance remains effective.',
+      },
+      {
+        question: 'Can we add a hidden fold-out storm hood inside the jacket collar?',
+        answer: 'Yes. A lightweight matching taslan hood tucks invisibly behind a low-profile rear collar zip when skies stay clear.',
+      },
+      {
+        question: 'Does mesh interior lining snag easily on metal watches or bracelets?',
+        answer: 'We use tight micro-hole snag-resistant poly mesh in the body paired with slick taffeta sleeves so wrists glide cleanly through.',
+      },
+    ],
+  },
+  {
+    name: 'Quarter-Zip Performance Warm-Up Tracksuit',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'quarter-zip-performance-warm-up-tracksuit',
+    primaryKeyword: 'warm-up tracksuit manufacturer',
+    secondaryKeywords: ['custom quarter zip training tracksuit', 'team warm up suit'],
+    metaTitle: 'Warm-Up Tracksuit Manufacturer | Quarter-Zip | Bin Rasool',
+    metaDescription: 'Warm-up tracksuit manufacturer crafting 240 GSM 4-way stretch quarter-zip tops with thumbholes and slim tapered training joggers. MOQ 50 sets.',
+    h1: 'Warm-Up Tracksuit Manufacturer (Quarter-Zip Stretch)',
+    intro: [
+      'Pre-match warm-ups demand snug athletic layering without loose zippers flapping against the neck. Our sportswear floor acts as a warm-up tracksuit manufacturer crafting 240 GSM 4-way stretch double-knit quarter-zip pullovers paired with slim tapered joggers.',
+      'Each custom quarter zip training tracksuit adds integrated wrist thumbholes and flexible ankle cuffs built for soccer, rugby, and track clubs. Academies ordering a team warm up suit can dial in tonal heather charcoal, club navy, or subtle sublimated sleeve panels.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/quarterzip-performance-warmup-tracksuit-flatlay.jpg',
+        alt: 'warm-up tracksuit manufacturer heather charcoal quarter-zip set flatlay',
+        caption: '240 GSM stretch heather charcoal quarter-zip warm-up tracksuit',
+      },
+    ],
+    moq: '50 sets',
+    leadTime: '18–24 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric', value: '240 GSM 4-way stretch double-knit poly-spandex' },
+      { label: 'Top Feature', value: 'Auto-lock 1/4 reverse-coil zip + chin guard + thumbholes' },
+      { label: 'Pants Fit', value: 'Slim tapered athletic training cut + zippered pockets' },
+      { label: 'Ankles', value: '18 cm concealed ankle zippers for cleat clearance' },
+      { label: 'Branding', value: 'Silicone heat-seal crests, embroidered badges or sublimation' },
+      { label: 'MOQ', value: '50 sets per colorway' },
+    ],
+    fabricHeading: 'Stretch Knits for a Custom Quarter Zip Training Tracksuit',
+    fabricOptions: [
+      { name: '240 GSM Smooth Double-Knit Stretch', detail: 'Four-way recovery knit moving cleanly through lunges, sprints, and dynamic warm-ups.' },
+      { name: '220 GSM Heather Performance Marl', detail: 'Premium European training-ground look hiding light field scuffs naturally.' },
+      { name: 'Brushed Cold-Morning Fleece Backing', detail: 'Optional light warmth upgrade for winter Northern European academy seasons.' },
+    ],
+    customizationHeading: 'Team Warm Up Suit Club Details',
+    customizationOptions: [
+      { name: 'Tonal Chest & Thigh Squad Numbers', detail: 'Clean minimal matte transfers personalize every player kit inside one roster.' },
+      { name: 'Sublimated Forearm Panel Flashes', detail: 'Inject sharp club colors purely onto raglan sleeve inserts while keeping the torso minimal.' },
+      { name: 'Silicone Inner Hem Anchor', detail: 'Optional bottom-hem grip tape keeps pullovers tucked neatly during stretching.' },
+    ],
+    sizing: {
+      heading: 'Quarter-Zip Warm-Up Suit Sizing',
+      fitNotes: 'Streamlined pro-club silhouette hugging close enough for unrestricted drills without baggy flap.',
+      rows: [
+        { size: 'Youth (YS–YXL)', details: 'Ages 6–14 | Durable auto-lock zips & tapered calves' },
+        { size: 'Adult S – L', details: 'Chest 49–55 cm | Slim articulated knee jogger fit' },
+        { size: 'Adult XL – 3XL', details: 'Chest 58–66 cm | Extended reach thumbhole sleeves' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why do pro football academies prefer quarter-zips over full-zip jackets for warm-up drills?',
+        answer: 'Quarter-zips stay smooth and flat across the lower chest when running or sliding, removing bulk and reducing accidental zipper snags during active ball drills.',
+      },
+      {
+        question: 'Can clubs swap the heather charcoal top to a lighter breathable back panel?',
+        answer: 'Yes. Adding a micro-mesh upper back panel boosts sweat evaporation without altering the sleek front quarter-zip appearance.',
+      },
+      {
+        question: 'Do concealed ankle zippers stay reliable against mud and grass?',
+        answer: 'We install coated coil nylon zippers (which resist mud-jamming far better than chunky metal teeth) protected inside narrow fabric facing lips.',
+      },
+      {
+        question: 'Can we customize contrasting zipper pull cords in exact club Pantone colours?',
+        answer: 'Yes. Swapping standard black pulls for branded rubberized tabs matched to club crests boosts team polish subtly.',
+      },
+      {
+        question: 'Do slim tapered warm-up pants stretch cleanly during deep hamstring lunges?',
+        answer: 'Yes. Four-way stretch double-knit fabric paired with curved knee ease handles explosive sprint drills unrestrictedly.',
+      },
+    ],
+  },
+  {
+    name: 'Luxury Velvet / Velour Casual Tracksuit',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'luxury-velvet-velour-casual-tracksuit',
+    primaryKeyword: 'velour tracksuit manufacturer',
+    secondaryKeywords: ['custom velvet tracksuit', 'velour sweatsuit private label'],
+    metaTitle: 'Velour Tracksuit Manufacturer | 320 GSM | Bin Rasool',
+    metaDescription: 'Velour tracksuit manufacturer crafting plush 320 GSM stretch velour zip jackets with metal zippers and straight-leg pants. MOQ 50 sets.',
+    h1: 'Velour Tracksuit Manufacturer (320 GSM Plush Set)',
+    intro: [
+      'Early-2000s luxury loungewear demands deep light-catching nap and crisp hardware weight. Our apparel unit serves as a velour tracksuit manufacturer cutting plush 320 GSM stretch velour full-zip jackets topped with gold metal zippers and relaxed straight-leg pants.',
+      'Each custom velvet tracksuit keeps nap direction aligned consistently across both front panels and pants so wine reds, blacks, and emeralds reflect even luster. Brands ordering velour sweatsuit private label drops can add custom rhinestone scripts, tonal satin embroidery, or branded zip rings.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/luxury-velvet-velour-tracksuit-flatlay.jpg',
+        alt: 'velour tracksuit manufacturer burgundy 320 GSM plush set flatlay',
+        caption: '320 GSM deep burgundy velour full-zip jacket & straight-leg pants',
+      },
+    ],
+    moq: '50 sets',
+    leadTime: '20–26 business days bulk (8–12 days sample)',
+    specs: [
+      { label: 'Fabric', value: '320 GSM plush cotton-poly-spandex stretch velour' },
+      { label: 'Jacket', value: 'Full-zip stand/hooded collar with gold metal YKK zipper' },
+      { label: 'Pants', value: 'Relaxed straight-leg open hem or tapered rib ankle option' },
+      { label: 'Pockets', value: 'Deep side slash pockets + optional back flap snap pockets' },
+      { label: 'Nap Control', value: 'Single-direction marker cutting guarantees uniform sheen' },
+      { label: 'MOQ', value: '50 sets per colorway' },
+    ],
+    fabricHeading: 'Plush Pile Options for a Custom Velvet Tracksuit',
+    fabricOptions: [
+      { name: '320 GSM Cotton-Rich Plush Velour', detail: 'Soft breathable pile with understated rich sheen ideal for boutique Y2K streetwear.' },
+      { name: '300 GSM Stretch Poly-Spandex Velour', detail: 'Sleeker luminous drape suited to fitted women’s zip-up hoodie and flare sets.' },
+      { name: 'Heavyweight Crushed Velvet Edition', detail: 'Textured high-contrast light reflections built for capsule evening drops.' },
+    ],
+    customizationHeading: 'Velour Sweatsuit Private Label Details',
+    customizationOptions: [
+      { name: 'Custom Gold/Chrome Logo Zip Pullers', detail: 'Swap basic pulls for sculpted circular rings or engraved gothic crest charms.' },
+      { name: 'Hot-Fix Rhinestone or Gold Embroidery', detail: 'Apply sparkling crystal back scripts or dense metallic crest stitching across chests and hips.' },
+      { name: 'Contrast Piping & Ribbed Waist Trim', detail: 'Frame raglan shoulders and pocket tops with satin gold or cream piping cords.' },
+    ],
+    sizing: {
+      heading: 'Velour Tracksuit Fit Profiles',
+      fitNotes: 'Cut relaxed unisex straight-leg or tailored women’s fitted crop-top + flared-bottom sets.',
+      rows: [
+        { size: 'XS / S', details: 'Unisex boxy chest 56–58 cm | Women’s fitted crop option available' },
+        { size: 'M / L', details: 'Unisex chest 60–63 cm | Straight-leg plush drape' },
+        { size: 'XL / 2XL', details: 'Unisex chest 66–69 cm | Deep soft jersey pocket linings' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why must velour panels always be cut pointing in one single nap direction?',
+        answer: 'If one sleeve is flipped upside down on the marker to save fabric, light hits the pile oppositely—making one arm look noticeably lighter or darker than the chest.',
+      },
+      {
+        question: 'Can you prevent embroidery stitches from sinking and disappearing inside fluffy velour pile?',
+        answer: 'Yes. We lay clear water-soluble topping film over the velour surface during embroidery so every satin stitch sits crisp and elevated above the plush pile.',
+      },
+      {
+        question: 'Do gold metal zippers snag delicate velour fibers near the placket?',
+        answer: 'Adding a clean self-fabric or satin zipper facing tape behind the center metal track protects the soft nap edge and smooths opening/closing.',
+      },
+      {
+        question: 'Can we replace straight open hems with snug velvet elastic joggers?',
+        answer: 'Yes. Both relaxed 2000s straight-leg open hems and tapered cuffed ankle builds cut cleanly from our 320 GSM stretch velour roll.',
+      },
+      {
+        question: 'How should buyers wash plush velour tracksuits to protect surface sheen?',
+        answer: 'We place cold-wash inside-out gentle care icons on satin seam tags so velvet pile stays lofty, glossy, and lint-free.',
+      },
+    ],
+  },
+  {
+    name: 'Reflective 3M Night-Runner Tracksuit',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'reflective-3m-night-runner-tracksuit',
+    primaryKeyword: 'reflective tracksuit manufacturer',
+    secondaryKeywords: ['custom reflective running suit', 'reflective streetwear tracksuit'],
+    metaTitle: 'Reflective Tracksuit Manufacturer | 3M Trim | Bin Rasool',
+    metaDescription: 'Reflective tracksuit manufacturer sewing matte wind-resistant jackets and runner pants with 3M reflective chevron piping. MOQ 50 sets.',
+    h1: 'Reflective Tracksuit Manufacturer (3M Night-Runner)',
+    intro: [
+      'Dawn runners and night-time city commuters demand sharp low-light visibility without looking like fluorescent road vests. Bin Rasool Enterprises acts as a reflective tracksuit manufacturer pairing matte black wind-resistant shells with crisp silver 3M reflective chevron piping across jackets and runner pants.',
+      'In daylight, each custom reflective running suit reads sleek and minimal; under headlights or flash photography, piping flashes brilliant bright white. Brands ordering a reflective streetwear tracksuit can extend 3M accents onto zipper pulls, chest crests, and calf zips.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/reflective-3m-night-runner-tracksuit-flatlay.jpg',
+        alt: 'reflective tracksuit manufacturer matte black 3M chevron piping flatlay',
+        caption: 'Matte black wind-resistant tracksuit with silver 3M reflective chevrons',
+      },
+    ],
+    moq: '50 sets',
+    leadTime: '20–26 business days bulk (8–12 days sample)',
+    specs: [
+      { label: 'Outer Shell', value: '130–150 GSM matte wind-resistant stretch woven polyester/nylon' },
+      { label: 'Reflective Trim', value: '3M-grade silver reflective sewn piping & heat-bonded chevrons' },
+      { label: 'Lining', value: 'Breathable soft micro-mesh venting panel across upper back' },
+      { label: 'Storage', value: 'Zippered storm pockets + reflective phone sleeve' },
+      { label: 'Ankles', value: 'Tapered runner calves with reflective ankle zippers' },
+      { label: 'MOQ', value: '50 sets per colorway' },
+    ],
+    fabricHeading: 'Technical Shells for a Custom Reflective Running Suit',
+    fabricOptions: [
+      { name: '140 GSM Matte 4-Way Stretch Woven', detail: 'Quiet swish-free athletic shell that repels wind chill cleanly on night miles.' },
+      { name: 'Full Iridescent Reflective Fabric Option', detail: 'Swap subtle piping trims for full rainbow/silver flash-reflective outerwear panels.' },
+      { name: 'Laser-Perforated Vent Back Yoke', detail: 'Micro-holes beneath the rear storm flap dump running heat cleanly.' },
+    ],
+    customizationHeading: 'Reflective Streetwear Tracksuit Upgrades',
+    customizationOptions: [
+      { name: 'Custom 3M Flash Chest/Back Logos', detail: 'Subtle matte charcoal logos by day that ignite bright silver under flash cameras.' },
+      { name: 'Reflective Woven Drawcords', detail: 'Fleck waist ties and hood shock-cords with interwoven silver safety filament.' },
+      { name: 'Zip-Out Stowaway Hood', detail: 'Keep sleek stand-collar profiles clean while concealing an emergency drizzle hood.' },
+    ],
+    sizing: {
+      heading: 'Night-Runner Tracksuit Sizing',
+      fitNotes: 'Trim athletic windbreaker cut sized cleanly to layer over a long-sleeve base tee without billowing.',
+      rows: [
+        { size: 'XS / S', details: 'Jacket chest 52–54 cm | Tapered calf 13–14 cm zip opening' },
+        { size: 'M / L', details: 'Jacket chest 56–59 cm | Full 360-degree reflective seam layout' },
+        { size: 'XL / 2XL', details: 'Jacket chest 62–66 cm | Extended sleeve reach with thumb tabs' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Does sewn silver reflective piping crack faster than cheap printed reflective stripes?',
+        answer: 'Yes—printed strips often crack across elbow folds. Real sewn reflective piping bends naturally along seam lines and withstands washes far better.',
+      },
+      {
+        question: 'Can we test how bright the 3M piping photographs under smartphone camera flash before bulk?',
+        answer: 'Yes. During proto sampling we shoot both daylight and dark-room flash verification photos/videos so you confirm reflectivity impact immediately.',
+      },
+      {
+        question: 'Is this night-runner shell noisy when swinging arms briskly?',
+        answer: 'Unlike stiff crinkle nylon, our matte 140 GSM stretch woven shell is engineered soft and quiet for distraction-free distance running.',
+      },
+      {
+        question: 'Can we add a waterproof chest media pocket with internal headphone port?',
+        answer: 'Yes. A bonded matte zip chest sleeve secures compact phones cleanly during brisk tempo runs and bike commutes.',
+      },
+      {
+        question: 'Do articulated knee seams prevent tight pulling behind the calf while running?',
+        answer: 'Yes. Subtle forward knee darts track stride geometry smoothly while keeping reflective piping crisp down the outer leg.',
+      },
+    ],
+  },
+  {
+    name: 'Weatherproof Micro-Ripstop Sideline Tracksuit',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'weatherproof-micro-ripstop-sideline-tracksuit',
+    primaryKeyword: 'waterproof tracksuit manufacturer',
+    secondaryKeywords: ['custom ripstop rain suit', 'sideline team tracksuit'],
+    metaTitle: 'Waterproof Tracksuit Manufacturer | Ripstop | Bin Rasool',
+    metaDescription: 'Waterproof tracksuit manufacturer crafting tactical micro-ripstop sideline rain suits with stowaway hoods and taped ankle zips. MOQ 50 sets.',
+    h1: 'Waterproof Tracksuit Manufacturer (Ripstop Sideline)',
+    intro: [
+      'Wet touchlines and drenched training camps expose basic windbreakers within minutes. Bin Rasool Enterprises acts as a waterproof tracksuit manufacturer producing technical diamond micro-ripstop sideline suits equipped with stowaway hoods and waterproof taped ankle-zip pants.',
+      'Each custom ripstop rain suit blocks wind gusts and sheds steady rain without restricting coaching mobility. Clubs ordering a sideline team tracksuit can add storm-flap zippers, seam-sealed shoulders, and breathable mesh linings.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/weatherproof-micro-ripstop-sideline-tracksuit-flatlay.jpg',
+        alt: 'waterproof tracksuit manufacturer steel grey micro-ripstop sideline suit flatlay',
+        caption: 'Weatherproof micro-ripstop sideline jacket with stowaway hood & taped ankle zips',
+      },
+    ],
+    moq: '50 sets',
+    leadTime: '22–28 business days bulk (10–14 days sample)',
+    specs: [
+      { label: 'Shell Fabric', value: 'Diamond micro-ripstop nylon/poly + PU waterproof coating' },
+      { label: 'Hood', value: 'Roll-away stowaway hood concealed inside zippered stand collar' },
+      { label: 'Zippers', value: 'PU-taped waterproof front, pocket & ankle zippers' },
+      { label: 'Seam Shield', value: 'Optional internal heat-taped critical shoulder & hood seams' },
+      { label: 'Lining', value: 'Breathable airy mesh inner lining + taffeta sleeve glides' },
+      { label: 'MOQ', value: '50 sets per colorway' },
+    ],
+    fabricHeading: 'Weather Shells for a Custom Ripstop Rain Suit',
+    fabricOptions: [
+      { name: 'Micro-Ripstop + PU Waterproof Membrane', detail: 'Tough grid-weave exterior engineered for driving drizzle and wet grass kneeling.' },
+      { name: '3-Layer Bonded Softshell Option', detail: 'Quiet matte storm-shell upgrade favored by pro rugby and football coaching staffs.' },
+      { name: 'Heavy Fleece-Lined Winter Rain Upgrade', detail: 'Swap thin mesh inside for polar micro-fleece lining on freezing winter touchlines.' },
+    ],
+    customizationHeading: 'Sideline Team Tracksuit Features',
+    customizationOptions: [
+      { name: 'Hook-and-Loop Adjustable Wrist Cuffs', detail: 'Seal rain tightly out around watches and gloves with molded rubber cuff tabs.' },
+      { name: 'Rear Cape Ventilation Flap', detail: 'Overlapping back shoulder vent keeps dry air flowing inside active training sessions.' },
+      { name: 'High-Contrast Welded Club Badges', detail: 'Heat-sealed TPU crests keep waterproof integrity intact without punching needle holes.' },
+    ],
+    sizing: {
+      heading: 'Sideline Rain Tracksuit Fit Guide',
+      fitNotes: 'Cut slightly roomy across chest and thighs to slip smoothly over match jerseys, hoodies, and boots.',
+      rows: [
+        { size: 'Youth (YS–YXL)', details: 'Scaled stowaway collar & weatherproof zip flaps' },
+        { size: 'Adult S – L', details: 'Chest 56–62 cm (outer) | Easy layer over team hoodies' },
+        { size: 'Adult XL – 3XL', details: 'Chest 65–74 cm (outer) | Wide cleat-friendly ankle zips' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why apply welded TPU heat-seal club logos instead of direct embroidery on waterproof jackets?',
+        answer: 'Embroidery punches hundreds of tiny needle holes directly through the waterproof membrane. Welded TPU or rubberized heat-seal badges keep the chest 100% sealed against rain.',
+      },
+      {
+        question: 'Does the stowaway hood add awkward bulk to the stand collar when tucked away?',
+        answer: 'We cut the concealed hood out of a thinner packable nylon so it folds neatly flat inside the collar zipper pocket without choking the neck.',
+      },
+      {
+        question: 'Can clubs order matching waterproof sideline jackets standalone without the rain pants?',
+        answer: 'Yes. Many coaching staffs order full sets for academy travel while grabbing standalone sideline rain shells for match-day subs.',
+      },
+      {
+        question: 'Can clubs add breathable zippered underarm pit-vents for active coaching drills?',
+        answer: 'Yes. Concealed mesh-backed armpit zips release excess heat quickly without sacrificing windproof outer storm protection.',
+      },
+      {
+        question: 'Does the micro-ripstop rain pant waistband fit securely over heavy jeans or track pants?',
+        answer: 'Yes. Wide gathered elastic paired with heavy drawcords and side zip pockets slips effortlessly over match-day layers.',
+      },
+    ],
+  },
+  {
+    name: 'Sublimated Club Training Drill Tracksuit',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'sublimated-club-training-drill-tracksuit',
+    primaryKeyword: 'sublimated tracksuit manufacturer',
+    secondaryKeywords: ['custom club training tracksuit', 'football drill suit supplier'],
+    metaTitle: 'Sublimated Tracksuit Manufacturer | Club Kits | Bin Rasool',
+    metaDescription: 'Sublimated tracksuit manufacturer crafting 220 GSM dry-fit poly interlock jackets with geometric gradient sleeves and slim drill pants. MOQ 50 sets.',
+    h1: 'Sublimated Tracksuit Manufacturer (Club Drill Sets)',
+    intro: [
+      'Clubs running intricate sponsor gradients and bespoke shard patterns need full ink freedom across tracksuits too. Our sportswear team acts as a sublimated tracksuit manufacturer sewing 220 GSM dry-fit poly interlock drill jackets with digital geometric sleeves matched to slim training pants.',
+      'Each custom club training tracksuit embeds colors straight into polyester fibers so team graphics survive muddy grass tackles and hot weekly washes cleanly. As a dependable football drill suit supplier, we deliver exact Pantone continuity matching your game jerseys.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/sublimated-club-training-drill-tracksuit-flatlay.jpg',
+        alt: 'sublimated tracksuit manufacturer geometric sleeve club drill suit flatlay',
+        caption: '220 GSM dry-fit sublimated club training drill jacket & slim pants',
+      },
+    ],
+    moq: '50 sets',
+    leadTime: '18–24 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric', value: '220 GSM smooth dry-fit poly-interlock (4-way stretch option)' },
+      { label: 'Printing', value: 'Edge-to-edge Italian dye sublimation across sleeves/body/panels' },
+      { label: 'Jacket', value: 'Full-zip or 1/4-zip stand collar with zip side pockets' },
+      { label: 'Pants', value: 'Slim tapered football drill cut + concealed ankle zips' },
+      { label: 'Roster Data', value: 'Custom squad numbers, initials & sponsor names included' },
+      { label: 'MOQ', value: '50 sets per club design' },
+    ],
+    fabricHeading: 'Print-Ready Knits for a Custom Club Training Tracksuit',
+    fabricOptions: [
+      { name: '220 GSM Smooth Interlock Poly', detail: 'Crisp matte print surface showcasing razor-sharp gradients and micro-crest watermarks.' },
+      { name: '240 GSM Stretch Drill Knit', detail: 'Enhanced knee flexibility built specifically for dynamic sprint and cone drills.' },
+      { name: '250 GSM Brushed Sublimation Fleece', detail: 'Soft winter loft inside while preserving full vibrant sublimation on the outer shell.' },
+    ],
+    customizationHeading: 'Football Drill Suit Supplier Perks',
+    customizationOptions: [
+      { name: 'Zero Extra Fee for Multi-Color Graphics', detail: 'Print complex fades, camo sleeves, and multi-sponsor chests in one sublimation pass.' },
+      { name: 'Home-Kit Graphic Extension', detail: 'Mirror your exact match-day jersey texture across tracksuits and travel bags.' },
+      { name: 'Numbered Individual Kit Bags', detail: 'Sort youth and adult players by squad number before export packing.' },
+    ],
+    sizing: {
+      heading: 'Club Training Drill Suit Sizing',
+      fitNotes: 'Athletic European tapered silhouette designed specifically for unrestricted footwork and ball drills.',
+      rows: [
+        { size: 'Youth (YS–YXL)', details: 'Ages 6–14 | Scaled digital sublimation & reinforced knees' },
+        { size: 'Adult S – L', details: 'Slim pro-cut tapered calf | Full-zip or 1/4-zip options' },
+        { size: 'Adult XL – 3XL', details: 'Athletic room with stretch gusseted crotch' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Can clubs use the exact same vector sublimation artwork from our match jersey on this tracksuit?',
+        answer: 'Yes. Send over your match-kit AI/PDF files and our graphic team adapts gradients, sponsor spacing, and sleeve fades directly onto the drill tracksuit panels.',
+      },
+      {
+        question: 'Does deep black sublimation stay true dark black on 220 GSM interlock?',
+        answer: 'Yes—we calibrate high-density ink profiles and dwell heat on tightly spun matte interlock to achieve rich saturated blacks with minimal shine.',
+      },
+      {
+        question: 'Can players pick individual initials embroidered cleanly over a sublimated left chest?',
+        answer: 'Yes. Combining crisp all-over sublimation backgrounds with small embroidered player initials adds premium pro-club polish.',
+      },
+      {
+        question: 'Can we print subtle sponsor watermarks across the entire back torso?',
+        answer: 'Yes. Full-coverage digital dye sublimation lets background crests, maps, or diagonal pinstripes run smoothly with zero stiff ink weight.',
+      },
+      {
+        question: 'Do sublimated drill tracksuits maintain colourfastness across sunny summer camps?',
+        answer: 'Yes. High-temp ink infusion locks pigment inside polyester filaments, resisting UV fading and chlorine poolside drips cleanly.',
+      },
+    ],
+  },
+  {
+    name: 'Athletic Tricot Stand-Collar Track Jacket',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'athletic-tricot-stand-collar-track-jacket',
+    primaryKeyword: 'track jacket manufacturer',
+    secondaryKeywords: ['custom tricot track top', 'stand collar track jacket wholesale'],
+    metaTitle: 'Track Jacket Manufacturer | Tricot Stand-Collar | Bin Rasool',
+    metaDescription: 'Track jacket manufacturer producing high-density poly-tricot stand-collar tops with dual sleeve stripes and zip pockets. MOQ 50 pcs.',
+    h1: 'Track Jacket Manufacturer (Tricot Stand-Collar Top)',
+    intro: [
+      'Sold standalone without pants, a classic racing-green track top moves equally well across terrace streetwear, music merch, and soccer boutiques. Bin Rasool Enterprises acts as a track jacket manufacturer crafting high-density poly-tricot stand-collar jackets with crisp dual white sleeve stripes and metal zippers.',
+      'Each custom tricot track top holds sharp collar posture without flopping flat. Buyers placing stand collar track jacket wholesale orders can specify vintage raglan cuts, ribbed cuff stripes, and embroidered crest hits.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/athletic-tricot-stand-collar-track-jacket-flatlay.jpg',
+        alt: 'track jacket manufacturer racing green tricot stand-collar flatlay',
+        caption: 'Racing green high-density poly-tricot stand-collar track jacket',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–24 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric', value: '250 GSM high-density brushed-back poly-tricot' },
+      { label: 'Collar', value: 'Double-layer crisp stand-up rib/self-fabric funnel collar' },
+      { label: 'Sleeves', value: 'Set-in or raglan with dual sewn woven sleeve stripes' },
+      { label: 'Hardware', value: 'Polished metal center zip + zippered front welt pockets' },
+      { label: 'Trims', value: 'Snug yarn-dyed 2x2 ribbed cuffs & waistband' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Fabrics for a Custom Tricot Track Top',
+    fabricOptions: [
+      { name: '250 GSM Classic Matte-Sheen Tricot', detail: 'Heritage British terrace feel with durable snag-resistant face and soft inner brush.' },
+      { name: '280 GSM Heavy Retro Interlock', detail: 'Slightly weightier structured drape built for luxury streetwear collaborations.' },
+      { name: 'Yarn-Dyed Contrast Raglan Option', detail: 'Contrast cream sleeves on bottle green, burgundy, or navy bodies.' },
+    ],
+    customizationHeading: 'Stand Collar Track Jacket Wholesale Upgrades',
+    customizationOptions: [
+      { name: 'Custom Woven Monogram Sleeve Taping', detail: 'Replace plain white dual stripes with repeating brand wordmark jacquard ribbon.' },
+      { name: 'Brand-Molded Metal Zip Puller', detail: 'Elevate terrace nostalgia with custom oval/shield engraved nickel zipper tabs.' },
+      { name: 'Left-Chest Heritage Crest Embroidery', detail: 'Add tight satin badges, woven laurel wreaths, or felt collegiate initials.' },
+    ],
+    sizing: {
+      heading: 'Stand-Collar Track Jacket Fit',
+      fitNotes: 'Authentic vintage regular silhouette sitting right at the hip with gentle cuff taper.',
+      rows: [
+        { size: 'XS / S', details: 'Chest 52–54 cm | Length 65–67 cm | Stand collar 7 cm' },
+        { size: 'M / L', details: 'Chest 56–59 cm | Length 68–70 cm | Clean raglan or set-in arm' },
+        { size: 'XL / 2XL', details: 'Chest 62–66 cm | Length 72–74 cm | Wide rib waist recovery' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Can streetwear brands order track jackets standalone at 50 pcs without matching pants?',
+        answer: 'Yes. Standalone track tops in deep racing green, burgundy, navy, and black are among our strongest single-SKU streetwear releases.',
+      },
+      {
+        question: 'How do you keep a poly-tricot stand collar upright without collapsing outward?',
+        answer: 'We cut the stand collar double-ply with matched 2x2 ribbed interlining tension so it frames the neck crisply whether zipped fully up or worn open.',
+      },
+      {
+        question: 'Will custom metal zippers corrode or catch during frequent washing?',
+        answer: 'We source plated nickel/brass anti-rust YKK-grade zippers backed inside by smooth tricot facing tape for effortless zipping.',
+      },
+      {
+        question: 'Can we match custom striped 2x2 ribbed cuffs directly to dual sleeve stripes?',
+        answer: 'Yes. Knitting custom yarn-dyed tipping along wrist cuffs and waistbands ties classic terrace track silhouettes together cohesively.',
+      },
+      {
+        question: 'Is an interior slip pocket available inside standalone tricot track tops?',
+        answer: 'Yes. Extending the front slash pocket bags internally adds deep zero-bulk storage for keys and transit passes.',
+      },
+    ],
+  },
+  {
+    name: 'Tapered Track Pants with Ankle Zippers',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'tapered-track-pants-with-ankle-zippers',
+    primaryKeyword: 'track pants manufacturer',
+    secondaryKeywords: ['custom tapered track pants', 'ankle zip training pants'],
+    metaTitle: 'Track Pants Manufacturer | Ankle-Zip Cut | Bin Rasool',
+    metaDescription: 'Track pants manufacturer sewing technical double-knit pants with dual contrast side stripes, zip pockets and concealed ankle zippers. MOQ 50 pcs.',
+    h1: 'Track Pants Manufacturer (Tapered Ankle-Zip)',
+    intro: [
+      'Everyday athletic trousers win repeat buyers when the calf taper sits crisp and ankle zips disappear neatly inside the seam. Bin Rasool Enterprises acts as a track pants manufacturer producing technical double-knit poly-spandex trousers with dual white side stripes and smooth concealed bottom zippers.',
+      'Each pair of custom tapered track pants resists knee bagging across travel days and gym sessions alike. Buyers sourcing ankle zip training pants can tailor stripe width, thigh room, and hidden rear zip pockets.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/tapered-track-pants-ankle-zippers-flatlay.jpg',
+        alt: 'track pants manufacturer jet black tapered pants with ankle zippers flatlay',
+        caption: 'Technical double-knit tapered track pants with side stripes & ankle zips',
+      },
+    ],
+    moq: '50 pcs',
+    leadTime: '18–24 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric', value: '240–260 GSM technical double-knit poly-spandex' },
+      { label: 'Ankle Zip', value: '20 cm concealed auto-lock nylon coil zippers' },
+      { label: 'Side Stripes', value: 'Dual sewn woven twill stripes (custom colors/widths)' },
+      { label: 'Pockets', value: 'Zippered front slash pockets + optional back welt zip' },
+      { label: 'Waist', value: 'Flat wide multi-stitched elastic + internal drawcord' },
+      { label: 'MOQ', value: '50 pcs per colorway' },
+    ],
+    fabricHeading: 'Double-Knit Options for Custom Tapered Track Pants',
+    fabricOptions: [
+      { name: '250 GSM Technical Double-Knit Poly-Spandex', detail: 'Four-way recovery knit with clean matte finish that resists knee bagging and pilling.' },
+      { name: '250 GSM Brushed-Back Tricot', detail: 'Traditional smooth-sheen track feel matching our standalone stand-collar track jackets.' },
+      { name: 'Heavy 280 GSM Interlock Pique', detail: 'Structured elevated drape suited to luxury athletic leisurewear.' },
+    ],
+    customizationHeading: 'Ankle Zip Training Pants Details',
+    customizationOptions: [
+      { name: 'Snapped Full Side Tear-Away Option', detail: 'Convert ankle zips into classic 90s snap-side breakaway basketball track pants.' },
+      { name: 'Custom Woven Logo Side Tape', detail: 'Run repeating jacquard brand typography cleanly from hip down to ankle cuff.' },
+      { name: 'Straight Open-Hem Alternative', detail: 'Drop the zipper slightly wider for relaxed stacked sneaker styling.' },
+    ],
+    sizing: {
+      heading: 'Tapered Track Pants Sizing Chart',
+      fitNotes: 'Mid-rise comfortable seat tapering snugly down below the knee with smooth zipper gusset.',
+      rows: [
+        { size: 'XS / S', details: 'Waist 34–37 cm (flat) | Inseam 74–76 cm | Hem zip 13 cm' },
+        { size: 'M / L', details: 'Waist 39–42 cm (flat) | Inseam 77–79 cm | Hem zip 14 cm' },
+        { size: 'XL / 2XL', details: 'Waist 44–48 cm (flat) | Inseam 80–82 cm | Hem zip 15 cm' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Can ankle zips unzip upward over sneakers without exposing raw lining?',
+        answer: 'Yes. We sew a clean triangular fabric gusset behind every ankle zipper track so unzipping widens the cuff smoothly with finished interior edges.',
+      },
+      {
+        question: 'Do side stripes stay flat after washing or pucker along double-knit fabric?',
+        answer: 'We pre-steam both the polyester body roll and woven twill side tape before sewing so differential stretch never puckers the outseam.',
+      },
+      {
+        question: 'Can we omit the ankle zippers for a clean minimalist cuff while keeping the tapered fit?',
+        answer: 'Yes—both zipped open cuffs and clean closed tapered/elasticated cuffs run off the exact same pattern block.',
+      },
+      {
+        question: 'Can we add subtle contrast piping down the center front pintuck line?',
+        answer: 'Yes. Sewn flat front creases or micro-piping elevate basic training trousers into polished off-pitch lifestyle staples.',
+      },
+      {
+        question: 'Are lower calf zippers lined smoothly inside to protect bare ankles?',
+        answer: 'Yes. Soft fabric facing flaps sit behind every auto-lock coil zipper so cold metal never rubs directly against skin.',
+      },
+    ],
+  },
+  {
+    name: 'Heavyweight Fleece Full-Zip Winter Tracksuit',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'heavyweight-fleece-full-zip-winter-tracksuit',
+    primaryKeyword: 'fleece tracksuit manufacturer',
+    secondaryKeywords: ['custom winter tracksuit', 'heavyweight zip sweatsuit'],
+    metaTitle: 'Fleece Tracksuit Manufacturer | 450 GSM Winter | Bin Rasool',
+    metaDescription: 'Fleece tracksuit manufacturer building 450 GSM brushed-back cotton full-zip hoodies and matching sweatpants with metal trims. MOQ 50 sets.',
+    h1: 'Fleece Tracksuit Manufacturer (450 GSM Full-Zip Winter)',
+    intro: [
+      'Cold-weather travel uniforms demand thick brushed insulation combined with quick zip-off convenience. Our knit division acts as a fleece tracksuit manufacturer producing 450 GSM ultra-heavy brushed cotton full-zip hoodie and sweatpant sets anchored by polished metal hardware.',
+      'Each custom winter tracksuit cuts top and bottom from identical heather grey or piece-dyed rolls for spotless tone consistency. Brands selling a heavyweight zip sweatsuit can upgrade to double-slider two-way zippers, zippered cargo thighs, and heavy metal aglets.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/heavyweight-fleece-fullzip-winter-tracksuit-flatlay.jpg',
+        alt: 'fleece tracksuit manufacturer 450 GSM heather grey full-zip winter set flatlay',
+        caption: '450 GSM brushed-back heather grey full-zip hoodie & sweatpants set',
+      },
+    ],
+    moq: '50 sets',
+    leadTime: '20–26 business days bulk (8–12 days sample)',
+    specs: [
+      { label: 'Fabric', value: '450 GSM ultra-heavy brushed-back combed cotton fleece' },
+      { label: 'Hoodie', value: 'Full-zip double-layer structured hood + split pouch pockets' },
+      { label: 'Hardware', value: 'Heavy metal YKK zipper + engraved eyelets & metal aglets' },
+      { label: 'Pants', value: 'Matching heavyweight joggers (cuffed or open-hem options)' },
+      { label: 'Shrinkage', value: 'Pre-shrunk enzyme softened (+/- 3% wash tolerance)' },
+      { label: 'MOQ', value: '50 matched sets per colorway' },
+    ],
+    fabricHeading: 'Warm Fleece Blends for a Custom Winter Tracksuit',
+    fabricOptions: [
+      { name: '450 GSM Heather Grey Brushed Fleece', detail: 'Timeless yarn-dyed athletic marl built for daily airport runs and winter street wear.' },
+      { name: '480 GSM 80/20 Heavy Cotton-Poly', detail: 'Extra tensile warmth with reduced dryer shrinkage for high-volume retail orders.' },
+      { name: 'Thermal Waffle-Lined Hood Upgrade', detail: 'Line only the hood interior (or full jacket) with waffle cotton for added cold protection.' },
+    ],
+    customizationHeading: 'Heavyweight Zip Sweatsuit Upgrades',
+    customizationOptions: [
+      { name: 'Two-Way Dual Slider Metal Zip', detail: 'Let wearers unzip bottom-up over wide cargo pants or high-rise belts.' },
+      { name: 'Matched Split-Chest & Thigh Embroidery', detail: 'Balance subtle tonal crest logos cleanly across zip hoodie and left pant pocket.' },
+      { name: 'Anti-Pilling Silicone Wash Bath', detail: 'Smooths surface yarn fuzz so heavy winter fleece stays crisp after dozens of wears.' },
+    ],
+    sizing: {
+      heading: 'Full-Zip Winter Tracksuit Sizing',
+      fitNotes: 'Slightly boxy hoodie tailored smoothly over tees paired with roomy tapered or straight winter sweatpants.',
+      rows: [
+        { size: 'XS / S', details: 'Hoodie chest 59–61 cm | Total set weight ~1.50 kg' },
+        { size: 'M / L', details: 'Hoodie chest 63–66 cm | Reinforced YKK zip tape' },
+        { size: 'XL / 2XL', details: 'Hoodie chest 69–72 cm | Deep zippered side pant pockets' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Can buyers mix heavyweight full-zip jackets with straight open-hem sweatpants instead of cuffed?',
+        answer: 'Yes. Open-hem wide-leg bottoms and classic cuffed joggers share the exact same 450 GSM brushed fleece lot and dye match.',
+      },
+      {
+        question: 'Does brushed cotton fleece shed fuzz inside the zip hoodie during the first few washes?',
+        answer: 'We vacuum-brush and pre-wash heavy rolls prior to finishing to remove loose mill fibers dramatically, keeping shedding minimal on dark tees.',
+      },
+      {
+        question: 'Are matching metal eyelets and drawcord tips safe against washer corrosion?',
+        answer: 'Yes. We use electroplated anti-rust zinc-alloy hardware finished with protective matte clear-coating tested for routine home washing.',
+      },
+      {
+        question: 'Can buyers pair a heavyweight winter zip hoodie with matching cargo sweatpants?',
+        answer: 'Yes. Cutting both pieces inside one batch lets brands build cohesive 450 GSM winter capsule drops with exact dye consistency.',
+      },
+      {
+        question: 'Do double-needle topstitched front pockets hold phones flat without drooping?',
+        answer: 'Yes. Split pouch openings anchored securely into the lower rib seam and zipper tape keep everyday carry tucked neatly.',
+      },
+    ],
+  },
+  {
+    name: 'Summer French Terry Short Tracksuit',
+    category: 'Custom Tracksuits & Warmups',
+    categorySlug: 'tracksuits-manufacturer',
+    categoryLabel: 'Custom Tracksuits & Warmups',
+    contactCategory: 'Tracksuits & Warmups',
+    slug: 'summer-french-terry-short-tracksuit',
+    primaryKeyword: 'short set manufacturer',
+    secondaryKeywords: ['custom summer shorts tracksuit', 'french terry short set private label'],
+    metaTitle: 'Short Set Manufacturer | Summer Terry Sets | Bin Rasool',
+    metaDescription: 'Short set manufacturer crafting 360 GSM loopback cotton boxy short-sleeve crews paired with 6-inch sweat shorts. MOQ 50 sets.',
+    h1: 'Short Set Manufacturer (Summer French Terry Sets)',
+    intro: [
+      'Two-piece summer sweat sets consistently top DTC conversion charts from April through September. Bin Rasool Enterprises acts as a short set manufacturer pairing 360 GSM combed cotton boxy short-sleeve crewneck tops with matching 6-inch athletic loopback sweat shorts.',
+      'Each custom summer shorts tracksuit delivers breathable unbrushed drape in crisp bone cream, oat, sage, or faded charcoal. Brands launching a french terry short set private label drop can request matching raw edges, tonal puff crests, or collared zip-polo top upgrades.',
+    ],
+    images: [
+      {
+        src: '/images/catalog/tracksuits/summer-french-terry-short-tracksuit-flatlay.jpg',
+        alt: 'short set manufacturer bone cream 360 GSM French Terry short set flatlay',
+        caption: '360 GSM bone cream boxy short-sleeve crewneck & 6" sweat shorts set',
+      },
+    ],
+    moq: '50 sets',
+    leadTime: '16–22 business days bulk (7–10 days sample)',
+    specs: [
+      { label: 'Fabric', value: '360 GSM 100% combed cotton unbrushed loopback French Terry' },
+      { label: 'Top Cut', value: 'Boxy short-sleeve drop-shoulder crewneck, wide neck rib' },
+      { label: 'Shorts Cut', value: '6-inch inseam relaxed sweat shorts + deep welt pockets' },
+      { label: 'Color Match', value: 'Identical reactive dye lot for top and bottom unity' },
+      { label: 'Hems', value: 'Neat twin-needle coverstitch OR curl-stopped raw hem' },
+      { label: 'MOQ', value: '50 matched sets per colorway' },
+    ],
+    fabricHeading: 'Summer Weights for a Custom Summer Shorts Tracksuit',
+    fabricOptions: [
+      { name: '360 GSM Combed Loopback Terry', detail: 'Airy breathable warmth that drapes structured instead of clinging like a thin jersey tee.' },
+      { name: '320 GSM Toweling Cotton Terry', detail: 'Resort-ready plush outer loop texture tailored to holiday swimwear & beach clubs.' },
+      { name: '380 GSM Vintage Enzyme Washed', detail: 'Pre-softened coastal earth tones ready for clean tonal chest/leg embroidery.' },
+    ],
+    customizationHeading: 'French Terry Short Set Private Label Details',
+    customizationOptions: [
+      { name: 'Open-Collar Resort Polo Option', detail: 'Swap classic crewneck tee tops for button-free Johnny-collar short-sleeve terry polos.' },
+      { name: 'Matching Rope & Aglet Details', detail: 'Coordinate thick natural ecru cotton cords cleanly with woven hem clamp labels.' },
+      { name: 'Single-Bag Set Merchandising', detail: 'Ship folded top + shorts bundled inside one frosted pouch for effortless warehouse pick-pack.' },
+    ],
+    sizing: {
+      heading: 'Summer Short Set Sizing Chart',
+      fitNotes: 'Relaxed resort fit across shoulders paired with clean mid-thigh 6" shorts.',
+      rows: [
+        { size: 'XS / S', details: 'Top chest 56–58 cm | Shorts waist 35–37 cm | 6" inseam' },
+        { size: 'M / L', details: 'Top chest 60–63 cm | Shorts waist 39–42 cm | 6" inseam' },
+        { size: 'XL / 2XL', details: 'Top chest 66–69 cm | Shorts waist 44–47 cm | 6.5" inseam' },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Does a 360 GSM bone cream French Terry set stay non-transparent in bright summer sunlight?',
+        answer: 'Yes. Loopback terry sits more than double the weight of basic jersey tees, keeping bone cream and oat sets completely opaque without bulky lining.',
+      },
+      {
+        question: 'Can we swap the shorts pocket lining to light jersey so they dry fast after pool days?',
+        answer: 'Yes. Cutting internal pocket bags from 160 GSM combed jersey cuts bulk down flat against the thigh while aiding quick drying.',
+      },
+      {
+        question: 'Do raw-edge sleeves work well on 360 GSM loopback short-sleeve sets?',
+        answer: 'Very well—running a discreet lockstitch just inside the raw sleeve and short hem creates a crisp slight roll without unraveling across washes.',
+      },
+      {
+        question: 'Can we swap crewneck short-sleeve tops for matching zip-polo or boxy tees?',
+        answer: 'Yes. Retaining identical 360 GSM loopback dye rolls allows versatile warm-weather top silhouettes alongside matching 6" shorts.',
+      },
+      {
+        question: 'Are lighter pastel colorways available for summer resort capsule collections?',
+        answer: 'Yes. Bone cream, sage, muted sky, dusty rose, and washed sand hold crisp opaque drape cleanly in 360 GSM French Terry.',
+      },
+    ],
+  },
+];

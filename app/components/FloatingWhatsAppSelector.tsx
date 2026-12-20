@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useRef } from 'react';
 import { WhatsAppIcon, ArrowRightIcon } from './AdminIcons';
@@ -282,7 +282,7 @@ export default function FloatingWhatsAppSelector() {
       `• Destination Country: ${selectedCountry.name}`,
       techPackNote.trim() ? `• Specific Fabric / Fit Notes: ${techPackNote.trim()}` : null,
       ``,
-      `Please provide bulk FOB/DDP export pricing, fabric availability and current sample lead time.`,
+      `Please provide bulk export pricing, fabric availability and current sample lead time.`,
     ]
       .filter(Boolean)
       .join('\n');

@@ -20,6 +20,7 @@ export default function FaqsManagerClient({
   const [deleteTarget, setDeleteTarget] = useState<{ id: string; question: string } | null>(null);
   const [selectedPageKey, setSelectedPageKey] = useState<string>(initialPages?.[0]?.key || 'home');
   const [searchQuery, setSearchQuery] = useState('');
+  const [pageSearchQuery, setPageSearchQuery] = useState('');
   const [isPending, startTransition] = useTransition();
 
   // Custom Glassmorphic Dropdown State
@@ -31,8 +32,8 @@ export default function FaqsManagerClient({
     fetch('/api/faqs')
       .then(res => res.json())
       .then(json => {
-        if (json && json.data && Object.keys(json.data).length > 0) {
-          setFaqsByPage(json.data);
+        if (json && json.faqs && Object.keys(json.faqs).length > 0) {
+          setFaqsByPage(json.faqs);
         }
       })
       .catch(() => {});
@@ -480,7 +481,37 @@ export default function FaqsManagerClient({
                       boxShadow: '0 20px 40px rgba(0, 0, 0, 0.75), 0 0 20px rgba(0, 229, 153, 0.12)',
                     }}
                   >
-                    {pages.map((p) => {
+                    <div style={{ position: 'sticky', top: 0, zIndex: 2, background: 'rgba(11, 17, 21, 0.98)', paddingBottom: '6px' }}>
+                      <input
+                        type="text"
+                        value={pageSearchQuery}
+                        onChange={(e) => setPageSearchQuery(e.target.value)}
+                        placeholder="Search 132 pages (core or product)..."
+                        onClick={(e) => e.stopPropagation()}
+                        style={{
+                          width: '100%',
+                          boxSizing: 'border-box',
+                          background: 'rgba(15, 23, 42, 0.95)',
+                          color: '#ffffff',
+                          border: '1px solid rgba(52, 211, 153, 0.35)',
+                          borderRadius: '8px',
+                          padding: '8px 10px',
+                          fontSize: '12.5px',
+                          outline: 'none',
+                        }}
+                      />
+                    </div>
+                    {pages
+                      .filter((p) => {
+                        const q = pageSearchQuery.trim().toLowerCase();
+                        if (!q) return true;
+                        return (
+                          p.label.toLowerCase().includes(q) ||
+                          p.route.toLowerCase().includes(q) ||
+                          (p.badge || '').toLowerCase().includes(q)
+                        );
+                      })
+                      .map((p) => {
                       const count = (faqsByPage[p.key] || []).length;
                       const isSelected = p.key === selectedPageKey;
                       return (

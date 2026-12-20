@@ -148,7 +148,7 @@ export default async function Home() {
                         <span className="real-trust-icon">05</span>
                         <div>
                             <strong>Global Logistics &amp; Export Incoterms</strong>
-                            <p className="muted">FOB Karachi handling, formal dry port customs clearing and scheduled DHL / FedEx Priority air cargo door-to-door delivery.</p>
+                            <p className="muted">Direct factory handling, export paperwork and worldwide shipping by express courier such as DHL, UPS or FedEx for fast door delivery, with tracking.</p>
                         </div>
                     </article>
                 </div>
@@ -188,7 +188,7 @@ export default async function Home() {
                     </article>
                                     <article className="audience-card">
                         <h3>Online Fitness Retailers</h3>
-                        <p className="muted">Build private label products for e-commerce with size identification, barcode labels, branded packaging and replenishment potential.</p>
+                        <p className="muted">Build private label products for e-commerce with size identification, branded packaging and replenishment potential.</p>
                     </article>
                             </div>
         </div>
@@ -307,7 +307,7 @@ export default async function Home() {
                     <ul>
                         <li>Woven, printed, care and size labels</li>
                         <li>Screen print, heat transfer, sublimation and embroidery</li>
-                        <li>Custom hang tags and barcode labels</li>
+                        <li>Custom hang tags and size labels</li>
                         <li>Branded poly bags and retail packaging</li>
                         <li>Custom colors, panels, trims and size ranges</li>
                         <li>Export carton markings and packing instructions</li>
@@ -358,7 +358,7 @@ export default async function Home() {
             <div className="process-grid">
                 <article className="process-card">
                     <h3>01. Product Brief &amp; Sourcing</h3>
-                    <p className="muted">Share your tech packs or physical samples with target GSM, fabric compositions, colors and order volumes for accurate FOB cost breakdown.</p>
+                    <p className="muted">Share your tech packs or physical samples with target GSM, fabric compositions, colors and order volumes for accurate factory cost breakdown.</p>
                 </article>
                 <article className="process-card">
                     <h3>02. Scope &amp; Commercial Terms</h3>

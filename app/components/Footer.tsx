@@ -27,13 +27,13 @@ function getCategorySpecs(pathname: string): SpecData {
       badge: "USA Export Division • Sialkot to United States",
       title: "Bin Rasool Enterprises — USA B2B Apparel Sourcing & Export Specifications",
       moqBadge: "50 Pieces / Style",
-      moqText: "Tailored for US DTC brands, fitness gyms, Amazon FBA sellers and sports clubs.",
+      moqText: "Tailored for US DTC brands, fitness gyms, and sports clubs.",
       leadBadge: "7–10d DHL Express to USA",
       leadText: "Door-to-door delivery with live tracking to New York, California, Texas, Florida and all 50 states.",
-      techBadge: "US Sizing & Care Compliance",
-      techText: "FTC-compliant satin labels, English care icons, RN/CA labeling support and frosted polybags.",
-      logisticsBadge: "DDP Air & Ocean Freight",
-      logisticsText: "Customs clearance handled. Priority air cargo (4-6 days) or cost-effective ocean freight.",
+      techBadge: "US Sizing & Care Labels",
+      techText: "Care and size labels printed from buyer-supplied text in any language, plus frosted polybags.",
+      logisticsBadge: "Express Courier Shipping",
+      logisticsText: "Orders ship worldwide by express courier such as DHL, UPS or FedEx for fast door delivery, with tracking.",
     };
   }
 
@@ -47,7 +47,7 @@ function getCategorySpecs(pathname: string): SpecData {
       leadBadge: "7–10d DHL/FedEx to UK",
       leadText: "Direct air freight into London Heathrow and Manchester with 3-5 business days transit.",
       techBadge: "UK Sizing & Standards",
-      techText: "UK/EU metric grading, OEKO-TEX certified reactive dyes and 50D damask woven neck labels.",
+      techText: "Custom size grading to your measurements, reactive-dyed fabrics and 50D damask woven neck labels.",
       logisticsBadge: "Zero Port Delay Customs",
       logisticsText: "Formal export paperwork, EUR1 / REX origin documentation and scheduled courier dispatch.",
     };
@@ -78,7 +78,7 @@ function getCategorySpecs(pathname: string): SpecData {
       moqText: "Accessible opening runs for Kiwi gymwear labels, athleisure boutiques and rugby/sports clubs.",
       leadBadge: "7–10d DHL to New Zealand",
       leadText: "Express air transit into Auckland (AKL), Wellington (WLG) and Christchurch (CHC) with customs entry.",
-      techBadge: "AS/NZS & All-Weather Knits",
+      techBadge: "All-Weather Performance Knits",
       techText: "Thermal merino blends, UPF 50+ UV blocking and 4-needle flatlock seams for New Zealand's varied climates.",
       logisticsBadge: "NZ Customs & GST Compliance",
       logisticsText: "Formal export documentation, door-to-door courier or sea freight to Port of Auckland & Lyttelton.",
@@ -110,10 +110,10 @@ function getCategorySpecs(pathname: string): SpecData {
       moqText: "Präzisionsfertigung for German fitness brands, CrossFit boxes and European sports clubs.",
       leadBadge: "7–10d DHL Express to Germany",
       leadText: "Fast customs clearance via Frankfurt Hub with 3-4 days DHL Express door delivery across Germany.",
-      techBadge: "DIN Standards & OEKO-TEX",
-      techText: "Azo-free certified reactive dyes, German metric grading and strict dimensional wash stability.",
-      logisticsBadge: "EU REACH & Direct Customs",
-      logisticsText: "Direct delivery to Berlin, Munich, Hamburg, Frankfurt with complete EUR1/REX documentation.",
+      techBadge: "Custom Sizing & Reactive Dyes",
+      techText: "Custom size grading to buyer measurements, reactive-dyed fabrics and consistent wash stability.",
+      logisticsBadge: "Express Courier Shipping",
+      logisticsText: "Orders ship worldwide by express courier such as DHL, UPS or FedEx for fast door delivery, with tracking.",
     };
   }
 
@@ -142,8 +142,8 @@ function getCategorySpecs(pathname: string): SpecData {
       moqText: "Built for Dutch sportswear distributors, e-commerce sellers and combat fight gyms.",
       leadBadge: "7–10d Express to Netherlands",
       leadText: "Direct courier via Amsterdam Schiphol or maritime container freight via Port of Rotterdam.",
-      techBadge: "Tall-Fit Grading & Interlock",
-      techText: "Calibrated for Northern European tall body dimensions, squat-proof 280 GSM interlock knits.",
+      techBadge: "Custom Size Grading & Interlock",
+      techText: "Graded to your own measurement charts in squat-proof 280 GSM interlock knits.",
       logisticsBadge: "European Logistics Gateway",
       logisticsText: "Fast customs clearance through Schiphol with door-to-door distribution across the Benelux.",
     };
@@ -190,8 +190,8 @@ function getCategorySpecs(pathname: string): SpecData {
       moqText: "Built for EU fitness brands, multi-country distributors and private label retailers.",
       leadBadge: "7–10d DHL Express to Europe",
       leadText: "Express courier to Germany, France, Netherlands, Italy, Spain, Sweden and all EU nations.",
-      techBadge: "EU REACH Compliant Dyes",
-      techText: "Azo-free certified dyeing, eco-friendly water-based inks and multi-language care labels.",
+      techBadge: "Custom Dyeing & Labels",
+      techText: "Care and size labels printed from the text the buyer supplies, in any language.",
       logisticsBadge: "Direct EU Freight Hubs",
       logisticsText: "Direct handling via Frankfurt & Amsterdam hubs with full customs clearing assistance.",
     };
@@ -219,7 +219,7 @@ function getCategorySpecs(pathname: string): SpecData {
       badge: "Martial Arts & MMA Division • Sialkot, Pakistan",
       title: "Bin Rasool Enterprises — Custom BJJ Gis, Rashguards & MMA Fight Shorts Specs",
       moqBadge: "50 Units / Design",
-      moqText: "Custom IBJJF-compliant BJJ Gis and sublimation rashguards for dojos, academies and fight labels.",
+      moqText: "Custom BJJ Gis cut to IBJJF uniform guidelines and sublimation rashguards for dojos, academies and fight labels.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Pre-production prototypes with reinforced triple-stitched stress points and custom collar EVA foam.",
       techBadge: "350–550 GSM Pearl Weave & Sublimation",
@@ -303,9 +303,9 @@ function getCategorySpecs(pathname: string): SpecData {
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Complete trim approval cards dispatched with physical fabric swatches before bulk production.",
       techBadge: "50D Damask & Frosted EVA Bags",
-      techText: "50D high-density damask woven labels, 400 GSM foil-stamped hang tags, frosted zipper polybags, FNSKU barcoding.",
-      logisticsBadge: "Amazon FBA & Retail Direct",
-      logisticsText: "Amazon FBA ready carton packing, palletization and direct export to USA, UK & Europe distribution centers.",
+      techText: "50D high-density damask woven labels, 400 GSM foil-stamped hang tags and frosted zipper polybags.",
+      logisticsBadge: "Worldwide Express Dispatch",
+      logisticsText: "Orders ship worldwide by express courier such as DHL, UPS or FedEx for fast door delivery, with tracking.",
     };
   }
 
@@ -321,7 +321,7 @@ function getCategorySpecs(pathname: string): SpecData {
       techBadge: "450–500 GSM French Terry",
       techText: "Heavyweight fleece, puff screen printing, vintage acid wash and 50D damask neck labels.",
       logisticsBadge: "Global Streetwear Export",
-      logisticsText: "Custom frosted zipper polybags, retail barcode stickers and worldwide express shipping.",
+      logisticsText: "Custom frosted zipper polybags and worldwide express courier shipping.",
     };
   }
 
@@ -385,7 +385,7 @@ function getCategorySpecs(pathname: string): SpecData {
       techBadge: "11–14oz Selvedge & Stretch",
       techText: "Ring-spun selvedge, raw indigo, enzyme stone wash, laser whiskers and leather back patches.",
       logisticsBadge: "Retail-Ready Export",
-      logisticsText: "Custom brass rivets, shank buttons, pocket bags, barcoded hangtags and global freight.",
+      logisticsText: "Custom brass rivets, shank buttons, pocket bags, woven tags and global express courier.",
     };
   }
 
@@ -723,6 +723,12 @@ export default function Footer() {
             <p className="footer-title">Services</p>
             <ul className="footer-list">
               <li><Link href="/private-label-manufacturing">Private Label</Link></li>
+              <li><Link href="/cut-and-sew-manufacturer">Cut &amp; Sew</Link></li>
+              <li><Link href="/custom-embroidery-manufacturer">Custom Embroidery</Link></li>
+              <li><Link href="/sublimation-printing-manufacturer">Sublimation Printing</Link></li>
+              <li><Link href="/screen-printing-manufacturer">Screen Printing</Link></li>
+              <li><Link href="/puff-printing-manufacturer">Puff Printing</Link></li>
+              <li><Link href="/garment-washing-dyeing">Garment Washing</Link></li>
               <li><Link href="/linesheet">2026 Line Sheet (PDF)</Link></li>
               <li><Link href="/low-moq-activewear-manufacturer">Low MOQ Production</Link></li>
               <li><Link href="/sampling-process">Order Sampling</Link></li>
@@ -738,6 +744,9 @@ export default function Footer() {
               <li><Link href="/sportswear-manufacturer">Sportswear &amp; Teamwear</Link></li>
               <li><Link href="/boxing-gear-manufacturer">Boxing &amp; Fight Gear</Link></li>
               <li><Link href="/mma-gear">MMA &amp; BJJ Gear</Link></li>
+              <li><Link href="/no-gi-apparel-manufacturer">No-Gi Apparel</Link></li>
+              <li><Link href="/martial-arts-uniform-manufacturer">Martial Arts Uniforms</Link></li>
+              <li><Link href="/fight-gear-for-gyms-and-academies">Academy Fight Gear</Link></li>
               <li><Link href="/compression-wear">Compression Wear</Link></li>
               <li><Link href="/hoodies-manufacturer">Heavyweight Hoodies</Link></li>
               <li><Link href="/streetwear-manufacturer">Streetwear</Link></li>

@@ -5,11 +5,12 @@ export const dynamic = 'force-dynamic';
 import Link from 'next/link';
 import { ArrowRightIcon } from '../components/AdminIcons';
 import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
+import { getProductDetailHref } from '../lib/productLookup';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Custom Cut & Sew Streetwear Factory",
-  description: "Custom cut & sew streetwear manufacturer in Sialkot. 450+ GSM hoodies, boxy tees, varsity jackets & 50 pcs MOQ. Fast DHL sampling worldwide. Request quote.",
+  title: "Custom Streetwear Manufacturer in Pakistan",
+  description: "Streetwear manufacturer in Pakistan building boxy tees, cargos, varsity and puffer jackets in cut and sew runs. 7–10 day sampling and 30–50 pcs MOQ.",
   keywords: [
     "streetwear manufacturer",
     "custom streetwear",
@@ -146,7 +147,7 @@ export default async function StreetwearPage() {
           <div className="pl-hero-grid">
             <div>
               <span className="pl-kicker">LUXURY CUT &amp; SEW STREETWEAR &bull; SIALKOT, PAKISTAN</span>
-              <h1>Heavyweight Streetwear &amp; Apparel Manufacturer</h1>
+              <h1>Streetwear Manufacturer in Pakistan</h1>
               <p>
                 450+ GSM heavyweight French Terry hoodies, vintage acid wash oversized tees, baggy cargo sweatpants, wool-leather varsity jackets and luxury streetwear collections crafted with puff print, distressed hems and high-density embroidery.
               </p>
@@ -162,7 +163,7 @@ export default async function StreetwearPage() {
 
             <div className="pl-summary">
               <strong>Oversized Fits. Vintage Washes.</strong>
-              <p>280 GSM boxy tees, 450 GSM hoodies, cargo sweatpants, wool varsity jackets and acid wash finishing with 50 pcs MOQ and fast DHL sampling.</p>
+              <p>280 GSM boxy tees, 450 GSM hoodies, cargo sweatpants, wool varsity jackets and acid wash finishing with 30–50 pcs MOQ and fast DHL sampling.</p>
             </div>
           </div>
         </div>
@@ -175,17 +176,17 @@ export default async function StreetwearPage() {
             <div>
               <span className="pl-label">Streetwear Manufacturing</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                Cut &amp; Sew Streetwear Manufacturer with 50 Pcs Low MOQ
+                Cut &amp; Sew Streetwear Manufacturer with 30–50 Pcs Low MOQ
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
                 We translate streetwear tech packs into retail-grade garments with proprietary boxy fits, drop-shoulder silhouettes, thick 1-inch neck collars and high-end wash treatments.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
-                <li><strong>240Ã¢â‚¬"280 GSM Heavyweight Combed Cotton Tees</strong> Ã¢â‚¬" Pre-shrunk, compact weave with thick neck ribbing.</li>
-                <li><strong>Heavyweight Cargo &amp; Utility Sweatpants</strong> Ã¢â‚¬" 3D gusset pockets, adjustable bungee cords and metal eyelets.</li>
-                <li><strong>Melton Wool &amp; Genuine Leather Varsity Jackets</strong> Ã¢â‚¬" Quilted diamond lining and chenille chest crests.</li>
-                <li><strong>Water-Resistant Technical Windbreakers &amp; Puffers</strong> Ã¢â‚¬" Bonded ripstop shells with concealed storm zippers.</li>
-                <li><strong>Acid Wash, Mineral Wash &amp; Enzyme Distress</strong> Ã¢â‚¬" Authentic vintage fade and unique artisan wash effects.</li>
+                <li><strong>240–280 GSM Heavyweight Combed Cotton Tees</strong> – Pre-shrunk, compact weave with thick neck ribbing.</li>
+                <li><strong>Heavyweight Cargo &amp; Utility Sweatpants</strong> – 3D gusset pockets, adjustable bungee cords and metal eyelets.</li>
+                <li><strong>Melton Wool &amp; Genuine Leather Varsity Jackets</strong> – Quilted diamond lining and chenille chest crests.</li>
+                <li><strong>Water-Resistant Technical Windbreakers &amp; Puffers</strong> – Bonded ripstop shells with concealed storm zippers.</li>
+                <li><strong>Acid Wash, Mineral Wash &amp; Enzyme Distress</strong> – Authentic vintage fade and unique artisan wash effects.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Streetwear Production
@@ -199,10 +200,10 @@ export default async function StreetwearPage() {
                 style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
               />
               <div style={{ padding: '24px', background: '#fff' }}>
-                <span className="card-tag">Low MOQ from 50 pcs</span>
+                <span className="card-tag">Low MOQ from 30–50 pcs</span>
                 <h3 style={{ margin: '8px 0 6px', color: '#0f172a' }}>Direct Factory Production</h3>
                 <p className="muted" style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
-                  Full private label package: branded neck tags, barcoded hangtags, frosted EVA bags and physical DHL samples.
+                  Full private label package: branded neck tags, hangtags, frosted EVA bags and physical DHL samples.
                 </p>
               </div>
             </div>
@@ -220,24 +221,33 @@ export default async function StreetwearPage() {
           </div>
 
           <div className="sw-category-grid">
-            {STREETWEAR_CATEGORIES.map((cat, idx) => (
+            {STREETWEAR_CATEGORIES.map((cat, idx) => {
+              const href = getProductDetailHref(cat.title) || cat.link;
+              return (
               <article key={idx} className="sw-category-card">
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <Link href={href} style={{ display: 'block' }}>
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
                 <div className="sw-category-card-body">
-                  <h3>{cat.title}</h3>
+                  <h3>
+                    <Link href={href} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {cat.title}
+                    </Link>
+                  </h3>
                   <p>{cat.description}</p>
-                  <Link href={cat.link} className="sw-category-link">
-                    <span>Get Factory Quote</span>
+                  <Link href={href} className="sw-category-link">
+                    <span>View Specs &amp; Quote</span>
                     <ArrowRightIcon size={15} />
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* Related Collections Section */}

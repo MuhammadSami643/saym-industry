@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { getSupabaseAdmin } from './supabase';
+import { applyBrWatermark } from './watermark';
 
 export const BLOG_MEDIA_BUCKET = 'blog-media';
 export const MAX_BLOG_MEDIA_SIZE = 10 * 1024 * 1024; // 10 MB
@@ -106,7 +107,7 @@ export async function listBlogMedia(params: {
 
 export async function uploadBlogMediaFile(
   file: File,
-  meta: { category?: string; altText?: string; caption?: string }
+  meta: { category?: string; altText?: string; caption?: string; watermark?: boolean }
 ): Promise<BlogMediaItem> {
   if (!file || typeof file.arrayBuffer !== 'function') {
     throw new Error('Invalid file payload.');
@@ -145,7 +146,16 @@ export async function uploadBlogMediaFile(
 
   const db = getSupabaseAdmin();
   const bytes = await file.arrayBuffer();
-  const buffer = Buffer.from(bytes);
+  let buffer: Buffer = Buffer.from(bytes);
+
+  if (meta.watermark !== false) {
+    try {
+      const wm = await applyBrWatermark(buffer, ext);
+      buffer = wm.buffer;
+    } catch (wmErr) {
+      console.error('[BlogMediaStore] BR watermark failed, uploading original:', wmErr);
+    }
+  }
 
   const { error: uploadErr } = await db.storage
     .from(BLOG_MEDIA_BUCKET)
@@ -176,7 +186,7 @@ export async function uploadBlogMediaFile(
     alt_text: (meta.altText || '').trim(),
     caption: (meta.caption || '').trim(),
     mime_type: mime,
-    file_size: file.size,
+    file_size: buffer.length,
     created_at: now,
     updated_at: now,
   };

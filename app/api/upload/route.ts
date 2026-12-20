@@ -1,4 +1,5 @@
 import { requireAdminAuth } from '@/app/lib/adminAuth';
+import { applyBrWatermark } from '@/app/lib/watermark';
 import { NextResponse } from 'next/server';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
@@ -32,8 +33,8 @@ const ALLOWED_EXTENSIONS = new Set([
 
 export async function POST(request: Request) {
   try {
-  const authErr = await requireAdminAuth();
-  if (authErr) return authErr;
+    const authErr = await requireAdminAuth();
+    if (authErr) return authErr;
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
 
@@ -75,7 +76,28 @@ export async function POST(request: Request) {
     }
 
     const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
+    let buffer: Buffer = Buffer.from(bytes);
+
+    // Automatically stamp the BR brand mark on uploaded raster images
+    // (skip customer tech packs, videos, SVGs, or when watermark=false is passed)
+    const watermarkParam = String(formData.get('watermark') ?? 'true').toLowerCase();
+    const shouldWatermark =
+      isImage &&
+      ext !== '.svg' &&
+      subFolder !== 'techpacks' &&
+      watermarkParam !== 'false' &&
+      watermarkParam !== '0';
+
+    let watermarked = false;
+    if (shouldWatermark) {
+      try {
+        const result = await applyBrWatermark(buffer, ext);
+        buffer = result.buffer;
+        watermarked = result.applied;
+      } catch (wmErr) {
+        console.error('BR watermark failed, saving original image:', wmErr);
+      }
+    }
 
     // Ensure upload directory exists
     const uploadDir = path.join(process.cwd(), 'public', 'uploads', subFolder);
@@ -95,9 +117,10 @@ export async function POST(request: Request) {
       success: true,
       url: publicUrl,
       fileName: originalName,
-      fileSize: file.size,
+      fileSize: buffer.length,
       mimeType: file.type || (isVideo ? 'video/mp4' : 'application/octet-stream'),
-      isVideo
+      isVideo,
+      watermarked,
     });
   } catch (err: any) {
     console.error('File upload error in /api/upload:', err);
@@ -107,4 +130,3 @@ export async function POST(request: Request) {
     );
   }
 }
-

@@ -143,7 +143,7 @@ const RELATED_SERVICES = [
   { name: "Sportswear Manufacturer", href: "/sportswear-manufacturer" },
   { name: "Fitness Wear Manufacturer", href: "/fitness-wear-manufacturer" },
   { name: "Custom Hoodies & Streetwear", href: "/hoodies-manufacturer" },
-  { name: "MMA & Combat Gear Bulk", href: "/boxing-gear-manufacturer-bulk" },
+  { name: "MMA & Combat Gear Bulk", href: "/boxing-gear-manufacturer" },
   { name: "USA Combat Brands", href: "/private-label-activewear-manufacturer-usa" },
   { name: "UK Sports Brands", href: "/private-label-activewear-manufacturer-uk" },
   { name: "Europe Gym Importers", href: "/private-label-activewear-manufacturer-europe" },

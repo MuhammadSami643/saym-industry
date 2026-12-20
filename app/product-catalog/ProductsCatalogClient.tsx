@@ -5,6 +5,7 @@ import Link from 'next/link';
 import SampleOrderModal, { SampleProductInfo } from '@/app/components/SampleOrderModal';
 import DownloadCatalogModal from '@/app/components/DownloadCatalogModal';
 import { useCurrency } from '@/app/lib/currency';
+import { getProductDetailHref } from '@/app/lib/productLookup';
 import type { Product } from '@/app/actions';
 import { ArrowRightIcon } from '@/app/components/AdminIcons';
 
@@ -197,7 +198,9 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
         </div>
       ) : (
         <div className="catalog-products-grid">
-          {filteredProducts.map((p) => (
+          {filteredProducts.map((p) => {
+            const detailHref = getProductDetailHref(p.name);
+            return (
             <div
               key={p.id || p.name}
               className="catalog-item-card"
@@ -212,13 +215,25 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
                   overflow: 'hidden',
                 }}
               >
-                <img
-                  src={p.image_url || '/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg'}
-                  alt={p.name}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                />
+                {detailHref ? (
+                  <Link href={detailHref} style={{ display: 'block', width: '100%', height: '100%' }}>
+                    <img
+                      src={p.image_url || '/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg'}
+                      alt={p.name}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                  </Link>
+                ) : (
+                  <img
+                    src={p.image_url || '/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg'}
+                    alt={p.name}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  />
+                )}
               </div>
 
               {/* Product Info */}
@@ -245,7 +260,13 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
                     lineHeight: 1.35,
                   }}
                 >
-                  {p.name}
+                  {detailHref ? (
+                    <Link href={detailHref} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {p.name}
+                    </Link>
+                  ) : (
+                    p.name
+                  )}
                 </h3>
 
                 <p
@@ -279,33 +300,61 @@ export default function ProductsCatalogClient({ initialProducts }: ProductsCatal
                   </span>
                 </div>
 
-                {/* B2B Direct Inquiry Action */}
-                <button
-                  type="button"
-                  onClick={() => handleOpenSampleModal(p)}
-                  style={{
-                    width: '100%',
-                    background: '#0f172a',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: '6px',
-                    padding: '9px 12px',
-                    fontSize: '12.5px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    transition: 'background 0.15s ease',
-                  }}
-                >
-                  <span>Inquire This Style</span>
-                  <ArrowRightIcon size={12} />
-                </button>
+                {/* B2B Direct Inquiry & Detail Page Actions */}
+                <div style={{ display: 'grid', gap: '8px' }}>
+                  {detailHref && (
+                    <Link
+                      href={detailHref}
+                      className="pdp-catalog-btn"
+                      style={{
+                        width: '100%',
+                        background: '#0f172a',
+                        color: '#ffffff',
+                        border: 'none',
+                        borderRadius: '6px',
+                        padding: '9px 12px',
+                        fontSize: '12.5px',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '6px',
+                        boxSizing: 'border-box',
+                      }}
+                    >
+                      <span>View Specs &amp; Quote</span>
+                      <ArrowRightIcon size={12} />
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleOpenSampleModal(p)}
+                    className={detailHref ? 'pdp-sample-btn' : 'pdp-catalog-btn'}
+                    style={{
+                      width: '100%',
+                      background: detailHref ? '#ffffff' : '#0f172a',
+                      color: detailHref ? '#0f172a' : '#ffffff',
+                      border: detailHref ? '1px solid #cbd5e1' : 'none',
+                      borderRadius: '6px',
+                      padding: '8px 12px',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '6px',
+                      transition: 'background 0.15s ease',
+                    }}
+                  >
+                    <span>Order Sample</span>
+                  </button>
+                </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

@@ -67,7 +67,7 @@ const STANDARD_FACTORY_STAGES = [
   {
     stage: '06',
     title: 'Custom Polybagging, Export Boxing & Courier Dispatch',
-    desc: 'Individual frosted polybags, barcode labeling, export carton packing and DHL air handover.',
+    desc: 'Individual frosted polybags, export carton packing and express courier handover.',
     date: 'Stage 06'
   },
   {
@@ -140,7 +140,6 @@ export default function TrackOrderPage() {
 
   return (
     <div className="track-order-page">
-      <meta name="robots" content="noindex,follow" />
       {/* Universal Hero Header */}
       <section className="hero">
         <div className="container">
