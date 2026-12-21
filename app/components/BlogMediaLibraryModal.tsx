@@ -259,7 +259,7 @@ export default function BlogMediaLibraryModal({
               setSearch(e.target.value);
               setPage(1);
             }}
-            placeholder="Search filename, alt text, or caption..."
+            placeholder="Search filename, alt text or caption..."
             style={{
               width: '100%',
               background: 'transparent',
@@ -363,7 +363,7 @@ export default function BlogMediaLibraryModal({
         </div>
       ) : items.length === 0 ? (
         <div style={{ padding: '48px', textAlign: 'center', color: '#64748b', fontSize: '13px', background: '#0d1316', borderRadius: '12px', border: '1px dashed rgba(255,255,255,0.1)' }}>
-          No images found. Upload JPG, PNG, or WebP factory images (max 10 MB) above.
+          No images found. Upload JPG, PNG or WebP factory images (max 10 MB) above.
         </div>
       ) : (
         <div

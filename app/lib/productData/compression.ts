@@ -15,8 +15,8 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Compression tights manufacturer crafting 280 GSM nylon-spandex graduated recovery tights with ergonomic 4-needle flatlock mapping. MOQ 50 pcs.',
     h1: 'Compression Tights Manufacturer (280 GSM Recovery)',
     intro: [
-      'Serious recovery gear calibrates fabric tension differently at the ankle, calf, and quad rather than squeezing uniformly. Bin Rasool Enterprises acts as a compression tights manufacturer producing 280 GSM high-stretch nylon-spandex tights engineered with ergonomic 4-needle 6-thread contour panel mapping.',
-      'Each pair of custom men\'s recovery tights stabilizes major muscle bellies against sprint vibration and post-leg-day soreness. Buyers sourcing graduated compression leggings can specify reflective calf ticks, plush jacquard waistbands, and internal drawcords.',
+      'Serious recovery gear calibrates fabric tension differently at the ankle, calf and quad rather than squeezing uniformly. Bin Rasool Enterprises acts as a compression tights manufacturer producing 280 GSM high-stretch nylon-spandex tights engineered with ergonomic 4-needle 6-thread contour panel mapping.',
+      'Each pair of custom men\'s recovery tights stabilizes major muscle bellies against sprint vibration and post-leg-day soreness. Buyers sourcing graduated compression leggings can specify reflective calf ticks, plush jacquard waistbands and internal drawcords.',
     ],
     images: [
       {
@@ -43,7 +43,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Graduated Compression Leggings Details',
     customizationOptions: [
-      { name: 'Targeted Muscle-Support Seam Lines', detail: 'Highlight hamstring, IT-band, and quad contours in silver, charcoal, or tonal thread.' },
+      { name: 'Targeted Muscle-Support Seam Lines', detail: 'Highlight hamstring, IT-band and quad contours in silver, charcoal or tonal thread.' },
       { name: 'Lower-Back Zip Key Envelope', detail: 'Stash energy gels or car keys tightly at the lumbar spine with zero bounce.' },
       { name: 'Custom Calf Reflective Accents', detail: 'Heat-bonded silver chevrons increase dawn road-running visibility.' },
     ],
@@ -92,7 +92,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Thermal baselayer manufacturer sewing 220 GSM brushed micro-fleece poly-spandex long-sleeve tops with mock necks and thumbholes. MOQ 50 pcs.',
     h1: 'Thermal Baselayer Manufacturer (Brushed-Fleece Top)',
     intro: [
-      'Sub-freezing morning runs, winter soccer matches, and ski trips demand insulation that breathes instead of trapping chilly sweat. Our factory acts as a thermal baselayer manufacturer producing 220 GSM poly-spandex compression tops lined inside with plush brushed micro-fleece.',
+      'Sub-freezing morning runs, winter soccer matches and ski trips demand insulation that breathes instead of trapping chilly sweat. Our factory acts as a thermal baselayer manufacturer producing 220 GSM poly-spandex compression tops lined inside with plush brushed micro-fleece.',
       'Each custom fleece lined base layer frames the throat with a snug low mock-neck and finishes wrists with reinforced thumbhole cuffs. Buyers ordering a cold weather compression top can pair matching thermal tights cut from identical dye rolls.',
     ],
     images: [
@@ -140,7 +140,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can clubs match thermal baselayer neck colors directly to UEFA/league jersey rules?',
-        answer: 'Yes. Most leagues require under-shirts to match the primary sleeve color—we dye core blacks, navies, whites, reds, and greens cleanly from 50 pcs.',
+        answer: 'Yes. Most leagues require under-shirts to match the primary sleeve color—we dye core blacks, navies, whites, reds and greens cleanly from 50 pcs.',
       },
       {
         question: 'Will a low mock-neck bunch uncomfortably beneath outer football jerseys?',
@@ -170,7 +170,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     h1: 'Compression Shorts Manufacturer (7" Phone Pocket)',
     intro: [
       'Inner-thigh friction and bouncing pockets derail high-volume workouts quickly. Bin Rasool Enterprises acts as a compression shorts manufacturer sewing 250 GSM multi-panel 7-inch compression shorts equipped with aerated mesh crotch gussets and snug outer-thigh phone sleeves.',
-      'Each pair of custom compression shorts with pocket transfers phone weight cleanly up to the waistband so devices stay still during sprints and box jumps. Brands ordering 7 inch compression shorts can customize inseam lengths, cup sleeves, and jacquard logo waistbands.',
+      'Each pair of custom compression shorts with pocket transfers phone weight cleanly up to the waistband so devices stay still during sprints and box jumps. Brands ordering 7 inch compression shorts can customize inseam lengths, cup sleeves and jacquard logo waistbands.',
     ],
     images: [
       {
@@ -191,7 +191,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Knits for Custom Compression Shorts with Pocket',
     fabricOptions: [
-      { name: '250 GSM Smooth Poly-Spandex', detail: 'Quick-drying durable base suited to sports under-shorts, CrossFit, and team conditioning.' },
+      { name: '250 GSM Smooth Poly-Spandex', detail: 'Quick-drying durable base suited to sports under-shorts, CrossFit and team conditioning.' },
       { name: '260 GSM Nylon-Spandex Matte', detail: 'Silky soft premium hand-feel favored by DTC running and gym lifestyle brands.' },
       { name: 'Antibacterial Cool-Mesh Gusset', detail: 'Breathable stretch panel positioned cleanly to cut heat buildup during long runs.' },
     ],
@@ -221,11 +221,11 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we omit the outer thigh pocket for teams wearing these purely as base layers under jerseys?',
-        answer: 'Yes. Football, rugby, and basketball teams often order the exact same 7" anti-chafe block clean without pockets to reduce cost and layering bulk.',
+        answer: 'Yes. Football, rugby and basketball teams often order the exact same 7" anti-chafe block clean without pockets to reduce cost and layering bulk.',
       },
       {
         question: 'Can we offer a shorter 5-inch variant alongside 7-inch shorts in the same batch?',
-        answer: 'Yes. Using the exact same waistband, mesh gusset, and pocket geometry lets you launch dual length SKUs efficiently.',
+        answer: 'Yes. Using the exact same waistband, mesh gusset and pocket geometry lets you launch dual length SKUs efficiently.',
       },
       {
         question: 'Does the flatlock seam along the thigh pocket stay smooth under heavy squat sleeves?',
@@ -246,8 +246,8 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Padded compression shirt manufacturer building contact-sport compression vests with 9 mm hexagonal EVA foam rib, sternum and shoulder pads. MOQ 50 pcs.',
     h1: 'Padded Compression Shirt Manufacturer (9 mm EVA)',
     intro: [
-      'Contact collisions across gridiron, rugby, and lacrosse demand impact absorption that moves with the torso instead of shifting out of place. Bin Rasool Enterprises acts as a padded compression shirt manufacturer sewing sleeveless vests armored with 9 mm molded hexagonal EVA foam over ribs, sternum, and shoulders.',
-      'Each custom protective football shirt stitches individual flex-cell pads inside breathable stretch pockets so pads wrap cleanly around joints. Brands sourcing a rugby padded baselayer can configure short-sleeve, sleeveless, or 5-pad/7-pad layouts.',
+      'Contact collisions across gridiron, rugby and lacrosse demand impact absorption that moves with the torso instead of shifting out of place. Bin Rasool Enterprises acts as a padded compression shirt manufacturer sewing sleeveless vests armored with 9 mm molded hexagonal EVA foam over ribs, sternum and shoulders.',
+      'Each custom protective football shirt stitches individual flex-cell pads inside breathable stretch pockets so pads wrap cleanly around joints. Brands sourcing a rugby padded baselayer can configure short-sleeve, sleeveless or 5-pad/7-pad layouts.',
     ],
     images: [
       {
@@ -274,8 +274,8 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Rugby Padded Baselayer Configurations',
     customizationOptions: [
-      { name: '5-Pad vs. 7-Pad Protection Layouts', detail: 'Configure chest + ribs + shoulders, or add bicep and lower-spine impact shields.' },
-      { name: 'Sleeveless Tank vs. Short-Sleeve Cut', detail: 'Match league preferences across American football, rugby union, lacrosse, and basketball.' },
+      { name: '5-Pad vs. 7-Pad Protection Layouts', detail: 'Configure chest + ribs + shoulders or add bicep and lower-spine impact shields.' },
+      { name: 'Sleeveless Tank vs. Short-Sleeve Cut', detail: 'Match league preferences across American football, rugby union, lacrosse and basketball.' },
       { name: 'Brand Chest Transfers & Contrast Stitching', detail: 'Highlight geometric hex lines with sharp tonal or contrast flatlock stitching.' },
     ],
     sizing: {
@@ -302,7 +302,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we add custom contrast stitching framing each hexagonal EVA armor zone?',
-        answer: 'Yes. Contrast silver, neon, or team-color flatlock threads turn functional protective channels into sharp visual athlete armor.',
+        answer: 'Yes. Contrast silver, neon or team-color flatlock threads turn functional protective channels into sharp visual athlete armor.',
       },
       {
         question: 'Does the padded vest hold shape snugly under loose mesh practice jerseys?',
@@ -323,7 +323,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Compression arm sleeves manufacturer producing 240 GSM circular-knit sleeves with articulated elbows and silicone wave grips. MOQ 50 pairs.',
     h1: 'Compression Arm Sleeves Manufacturer (Pairs)',
     intro: [
-      'Shooter sleeves, turf protection, and UV cycling shields share one critical requirement: they must never slide down mid-game. Our plant operates as a compression arm sleeves manufacturer producing 240 GSM high-elasticity sleeves with anatomical elbow zones and non-slip internal silicone wave grip tape.',
+      'Shooter sleeves, turf protection and UV cycling shields share one critical requirement: they must never slide down mid-game. Our plant operates as a compression arm sleeves manufacturer producing 240 GSM high-elasticity sleeves with anatomical elbow zones and non-slip internal silicone wave grip tape.',
       'Available in smooth dye-sublimated poly-spandex or circular-knit stretch tubes, our custom sublimated arm sleeves deliver vibrant team colors with zero peeling. Buyers placing athletic arm sleeve wholesale orders can order pairs packed cleanly on hanging retail header cards.',
     ],
     images: [
@@ -345,9 +345,9 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Knits for Custom Sublimated Arm Sleeves',
     fabricOptions: [
-      { name: '240 GSM Smooth Poly-Spandex (Sublimated)', detail: 'Ideal for all-over flames, camo, sponsor repeats, and vivid esports/basketball palettes.' },
+      { name: '240 GSM Smooth Poly-Spandex (Sublimated)', detail: 'Ideal for all-over flames, camo, sponsor repeats and vivid esports/basketball palettes.' },
       { name: 'Circular-Knit Seamless Nylon-Spandex', detail: 'Zero-seam uniform wrap suited to sleek solid minimalist shooting sleeves.' },
-      { name: 'UV-Cooling Ice-Silk Option', detail: 'Featherlight cooling sleeve favored by golf, baseball, tennis, and cycling retailers.' },
+      { name: 'UV-Cooling Ice-Silk Option', detail: 'Featherlight cooling sleeve favored by golf, baseball, tennis and cycling retailers.' },
     ],
     customizationHeading: 'Athletic Arm Sleeve Wholesale Options',
     customizationOptions: [
@@ -401,7 +401,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     h1: 'Camo Compression Leggings Manufacturer (260 GSM)',
     intro: [
       'Sublimated camouflage exposes poor print alignment and white stretch bleed immediately. Bin Rasool Enterprises acts as a camo compression leggings manufacturer printing 260 GSM full-length tactical spats with rich non-fade dye sublimation and precision seam-matched flatlock panels.',
-      'Each pair of custom sublimated compression tights retains deep blacks, charcoals, and muted olives even under max quad flexion. As a direct printed compression pants supplier, we print custom vector camo, woodland, tiger-stripe, and digital geometric patterns.',
+      'Each pair of custom sublimated compression tights retains deep blacks, charcoals and muted olives even under max quad flexion. As a direct printed compression pants supplier, we print custom vector camo, woodland, tiger-stripe and digital geometric patterns.',
     ],
     images: [
       {
@@ -423,7 +423,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     fabricHeading: 'Best Print Bases for Custom Sublimated Compression Tights',
     fabricOptions: [
       { name: '260 GSM Matte Poly-Spandex Interlock', detail: 'Zero shiny sheen—tactical dark greys and olive camos look stealthy rather than glossy.' },
-      { name: '245 GSM Cool-Touch Grappling Spandex', detail: 'Flexible mid-weight weave built for MMA, CrossFit, and obstacle-course racing.' },
+      { name: '245 GSM Cool-Touch Grappling Spandex', detail: 'Flexible mid-weight weave built for MMA, CrossFit and obstacle-course racing.' },
       { name: 'Brushed Cold-Weather Camo Option', detail: 'Print exact camo designs onto fleece-lined thermal bases for winter outdoor drops.' },
     ],
     customizationHeading: 'Printed Compression Pants Supplier Artwork Options',
@@ -478,7 +478,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     h1: 'Compression Shirt Manufacturer (Short-Sleeve Muscle Fit)',
     intro: [
       'A great compression tee accentuates shoulder taper cleanly while dumping sweat out of the chest and armpits fast. Our activewear line acts as a compression shirt manufacturer sewing 220 GSM high-recovery short-sleeve raglan tops with laser-vented underarm panels and ergonomic contour seams.',
-      'Each custom short sleeve compression top hugs arms cleanly without pinching bicep blood flow. Buyers developing a muscle fit baselayer tee line can choose crisp tonal black seams, subtle metallic chest transfers, or contrast raglan sleeves.',
+      'Each custom short sleeve compression top hugs arms cleanly without pinching bicep blood flow. Buyers developing a muscle fit baselayer tee line can choose crisp tonal black seams, subtle metallic chest transfers or contrast raglan sleeves.',
     ],
     images: [
       {
@@ -511,7 +511,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     ],
     sizing: {
       heading: 'Short-Sleeve Muscle-Fit Compression Sizing',
-      fitNotes: 'Cut snug across chest, shoulders, and biceps with athletic V-taper narrowing at the waist.',
+      fitNotes: 'Cut snug across chest, shoulders and biceps with athletic V-taper narrowing at the waist.',
       rows: [
         { size: 'XS / S', details: 'Chest 84–94 cm | Snug mid-bicep cuff | Length 65–67 cm' },
         { size: 'M / L', details: 'Chest 95–106 cm | Contoured chest seam mapping' },
@@ -528,7 +528,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
         answer: 'No. Because synthetic polyester/nylon fibers seal smoothly under precision laser heat, each tiny perforation resists unraveling cleanly.',
       },
       {
-        question: 'Can buyers launch core black, white, and charcoal inside one initial capsule?',
+        question: 'Can buyers launch core black, white and charcoal inside one initial capsule?',
         answer: 'Yes—50 pcs per style and colour across mixed S–2XL sizes lets fitness brands stock staple monochrome muscle-fit tees right away.',
       },
       {
@@ -554,8 +554,8 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Calf compression sleeves manufacturer knitting 260 GSM circular sleeves with diamond Achilles support zones and non-slip ribbed cuffs. MOQ 50 pairs.',
     h1: 'Calf Compression Sleeves Manufacturer (Circular-Knit)',
     intro: [
-      'Distance runners, soccer players, and trail hikers wear calf sleeves to dampen lower-leg oscillation without sacrificing their favorite socks. Bin Rasool Enterprises acts as a calf compression sleeves manufacturer knitting 260 GSM circular-knit tubes featuring diamond-weave Achilles support and wide non-slip ribbed cuffs.',
-      'Each pair of custom running calf sleeves applies progressive squeeze widest around the ankle narrowing slightly toward the knee bend. Buyers placing calf sleeve wholesale orders can add reflective rear ticks, custom knit-in stripes, and branded hanging cards.',
+      'Distance runners, soccer players and trail hikers wear calf sleeves to dampen lower-leg oscillation without sacrificing their favorite socks. Bin Rasool Enterprises acts as a calf compression sleeves manufacturer knitting 260 GSM circular-knit tubes featuring diamond-weave Achilles support and wide non-slip ribbed cuffs.',
+      'Each pair of custom running calf sleeves applies progressive squeeze widest around the ankle narrowing slightly toward the knee bend. Buyers placing calf sleeve wholesale orders can add reflective rear ticks, custom knit-in stripes and branded hanging cards.',
     ],
     images: [
       {
@@ -577,7 +577,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     fabricHeading: 'Yarns for Custom Running Calf Sleeves',
     fabricOptions: [
       { name: '260 GSM Nylon-Spandex Firm Graduated Knit', detail: 'Tight crisp hold tailored to marathon runners and explosive basketball players.' },
-      { name: 'Moisture-Wicking Cool-Dry Poly Blend', detail: 'Rapid-evaporation texture tuned for wet mud races, soccer, and OCR events.' },
+      { name: 'Moisture-Wicking Cool-Dry Poly Blend', detail: 'Rapid-evaporation texture tuned for wet mud races, soccer and OCR events.' },
       { name: 'Sublimated Team Stripe Edition', detail: 'Flatlock poly-spandex alternative matching full-color club sock patterns.' },
     ],
     customizationHeading: 'Calf Sleeve Wholesale Branding',
@@ -633,7 +633,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     h1: "Women's Compression Leggings Manufacturer (270 GSM)",
     intro: [
       'True technical sculpting tights deliver firmer muscular bounce control than soft lounge leggings. Bin Rasool Enterprises acts as a women\'s compression leggings manufacturer cutting 270 GSM high-density interlock tights crowned by double-layered high-rise waistbands and silver high-visibility reflective trim calf chevrons.',
-      'Each pair of custom sculpting tights hugs glutes, quads, and calves uniformly without turning transparent in full daylight. Buyers building high waist compression tights private label collections can specify zero front-rise seams, zip waist pockets, and matte earth colorways.',
+      'Each pair of custom sculpting tights hugs glutes, quads and calves uniformly without turning transparent in full daylight. Buyers building high waist compression tights private label collections can specify zero front-rise seams, zip waist pockets and matte earth colorways.',
     ],
     images: [
       {
@@ -662,7 +662,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     customizationOptions: [
       { name: 'Internal Waist Drawcord Tuning', detail: 'Hidden continuous cord keeps tights rock steady during marathon pacing with loaded pockets.' },
       { name: 'Ankle Zipper Entry Panels', detail: 'Add 14 cm concealed reverse-coil zips so runners slip tights over trail shoes easily.' },
-      { name: 'Reflective Piping & Micro-Dots', detail: 'Customize chevron angles, dot grids, or calf wordmarks in silver reflective film.' },
+      { name: 'Reflective Piping & Micro-Dots', detail: 'Customize chevron angles, dot grids or calf wordmarks in silver reflective film.' },
     ],
     sizing: {
       heading: "Women's Sculpting Compression Sizing",
@@ -676,7 +676,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'How are technical running compression tights different from standard brushed yoga leggings?',
-        answer: 'Running compression tights use higher-density 270 GSM interlock with extra elastane recovery, firmer waistband anchoring (often with hidden drawcords), and reflective road-safety detailing.',
+        answer: 'Running compression tights use higher-density 270 GSM interlock with extra elastane recovery, firmer waistband anchoring (often with hidden drawcords) and reflective road-safety detailing.',
       },
       {
         question: 'Do silver high-visibility reflective trim calf chevrons crack after repeated leg stretches?',
@@ -710,8 +710,8 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     metaDescription: "Women's compression crop top manufacturer knitting 250 GSM long-sleeve baselayer crops with ribbed underbands, thumbholes and mesh zones. MOQ 50 pcs.",
     h1: "Women's Compression Crop Top Manufacturer (Baselayer)",
     intro: [
-      'Blending core-warming compression with sleek studio proportions, our activewear plant acts as a women\'s compression crop top manufacturer producing 250 GSM circular-knit long-sleeve crops anchored by wide ribbed underbands, wrist thumbholes, and breathable micro-mesh contour panels.',
-      'Each custom baselayer crop top delivers firmer torso stabilization than casual seamless lounge crops. As a specialist women\'s compression top supplier, we support earth-toned active collections, monochrome gym drops, and matching compression tights.',
+      'Blending core-warming compression with sleek studio proportions, our activewear plant acts as a women\'s compression crop top manufacturer producing 250 GSM circular-knit long-sleeve crops anchored by wide ribbed underbands, wrist thumbholes and breathable micro-mesh contour panels.',
+      'Each custom baselayer crop top delivers firmer torso stabilization than casual seamless lounge crops. As a specialist women\'s compression top supplier, we support earth-toned active collections, monochrome gym drops and matching compression tights.',
     ],
     images: [
       {
@@ -732,7 +732,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Seamless Knits for a Custom Baselayer Crop Top',
     fabricOptions: [
-      { name: '250 GSM Firm Nylon-Spandex Knit', detail: 'Supportive bounce-reducing wrap tailored to HIIT, rowing, and cool-weather road runs.' },
+      { name: '250 GSM Firm Nylon-Spandex Knit', detail: 'Supportive bounce-reducing wrap tailored to HIIT, rowing and cool-weather road runs.' },
       { name: 'Ribbed Thermal Micro-Loop', detail: 'Slightly loftier warm knit suited to autumn outdoor bootcamps and ski layers.' },
       { name: 'Space-Dye Heather Marl Yarn', detail: 'Subtle organic flecks hide workout perspiration across chest and armpit zones.' },
     ],
@@ -762,11 +762,11 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'How does 250 GSM compression crop knit compare to softer 200 GSM lifestyle tops?',
-        answer: 'It offers noticeably tighter forearm and core recovery hold, holds structured neckline shape longer, and remains opaque under overhead studio lights.',
+        answer: 'It offers noticeably tighter forearm and core recovery hold, holds structured neckline shape longer and remains opaque under overhead studio lights.',
       },
       {
         question: 'Can we match a cropped baselayer top directly to our sculpting running tights?',
-        answer: 'Yes. Dyeing both items inside one coordinated mill batch ensures matching studio neutrals, marls, or bold seasonal shades.',
+        answer: 'Yes. Dyeing both items inside one coordinated mill batch ensures matching studio neutrals, marls or bold seasonal shades.',
       },
       {
         question: 'Are flatlock shoulder joins kept soft under heavy running hydration vests?',
@@ -788,7 +788,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     h1: 'Compression Suit Manufacturer (2-Piece Recovery Set)',
     intro: [
       'Serious athletic brands and pro academies package matched upper-and-lower recovery suits as flagship performance SKUs. Bin Rasool Enterprises acts as a compression suit manufacturer sewing 2-piece 280 GSM calibrated high-pressure sets pairing a long-sleeve crewneck top with full-length tights.',
-      'Each custom recovery compression set uses striking silver 4-needle flatlock seams mapping shoulder, core, and leg muscle groups from matched dye lots. Buyers ordering a full body compression set can customize waistbands, contrast thread palettes, and gift-ready frosted box/bag packaging.',
+      'Each custom recovery compression set uses striking silver 4-needle flatlock seams mapping shoulder, core and leg muscle groups from matched dye lots. Buyers ordering a full body compression set can customize waistbands, contrast thread palettes and gift-ready frosted box/bag packaging.',
     ],
     images: [
       {
@@ -815,7 +815,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Full Body Compression Set Upgrades',
     customizationOptions: [
-      { name: 'Custom Contrast Thread Mapping', detail: 'Pair jet-black suits with metallic silver, electric blue, crimson, or stealth charcoal seams.' },
+      { name: 'Custom Contrast Thread Mapping', detail: 'Pair jet-black suits with metallic silver, electric blue, crimson or stealth charcoal seams.' },
       { name: 'Silicone Internal Hem Lock', detail: 'Keeps long-sleeve top neatly overlapping the tights waistband with zero skin gap.' },
       { name: 'Rigid Presentation Gift Box', detail: 'Upgrade polybag packing to matte magnetic retail cartons for premium athlete positioning.' },
     ],
@@ -864,8 +864,8 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Sliding shorts manufacturer sewing 240 GSM poly-spandex shorts with 8 mm molded EVA thigh/hip pads and groin cup pockets. Low MOQ from 50 pcs.',
     h1: 'Sliding Shorts Manufacturer (8 mm EVA Impact Pads)',
     intro: [
-      'Dirt diamonds, hardwood dives, and turf tackles chew up outer thighs quickly without integrated impact padding. Bin Rasool Enterprises acts as a sliding shorts manufacturer crafting 240 GSM poly-spandex shorts armored with 8 mm molded EVA hip/thigh pads and built-in groin cup pockets.',
-      'Each pair of custom padded compression shorts stays smooth and invisible under baggy baseball pants or basketball shorts. Working directly with a baseball sliding shorts supplier gives youth leagues and contact brands control over pad quilting, cup pocket entry, and elastic waistbands.',
+      'Dirt diamonds, hardwood dives and turf tackles chew up outer thighs quickly without integrated impact padding. Bin Rasool Enterprises acts as a sliding shorts manufacturer crafting 240 GSM poly-spandex shorts armored with 8 mm molded EVA hip/thigh pads and built-in groin cup pockets.',
+      'Each pair of custom padded compression shorts stays smooth and invisible under baggy baseball pants or basketball shorts. Working directly with a baseball sliding shorts supplier gives youth leagues and contact brands control over pad quilting, cup pocket entry and elastic waistbands.',
     ],
     images: [
       {

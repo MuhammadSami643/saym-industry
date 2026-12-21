@@ -27,7 +27,7 @@ function getCategorySpecs(pathname: string): SpecData {
       badge: "USA Export Division • Sialkot to United States",
       title: "Bin Rasool Enterprises — USA B2B Apparel Sourcing & Export Specifications",
       moqBadge: "50 Pieces / Style & Colour",
-      moqText: "Tailored for US DTC brands, fitness gyms, and sports clubs.",
+      moqText: "Tailored for US DTC brands, fitness gyms and sports clubs.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Door-to-door delivery with live tracking to New York, California, Texas, Florida and all 50 states.",
       techBadge: "US Sizing & Care Labels",

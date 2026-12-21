@@ -387,7 +387,7 @@ export default function AdminMediaManager() {
         {activeTab === 'hero' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div style={{ fontSize: '12px', color: '#94a3b8', background: 'rgba(255,255,255,0.03)', padding: '12px 16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-              💡 <strong>Pro Tip:</strong> Hero slider images display in 16:9 or 21:9 full-bleed panoramic aspect ratio. High-resolution images (WebP, JPG, or PNG under 5MB) work best. Click <strong>"📷 Upload From PC"</strong> on any slide to replace its background instantly.
+              💡 <strong>Pro Tip:</strong> Hero slider images display in 16:9 or 21:9 full-bleed panoramic aspect ratio. High-resolution images (WebP, JPG or PNG under 5MB) work best. Click <strong>"📷 Upload From PC"</strong> on any slide to replace its background instantly.
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(460px, 1fr))', gap: '20px' }}>
@@ -978,7 +978,7 @@ export default function AdminMediaManager() {
               Reset Media to Factory Defaults?
             </h3>
             <p style={{ margin: '0 0 18px', fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
-              This will restore all hero slides, category cards, and featured products to the original factory media preset in Supabase.
+              This will restore all hero slides, category cards and featured products to the original factory media preset in Supabase.
             </p>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
               <button

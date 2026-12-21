@@ -15,7 +15,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     h1: 'Sparring Boxing Gloves Manufacturer (16 oz Leather)',
     intro: [
       'Heavy sparring rounds protect both fighter hands and sparring partner jaws. Working from Sialkot’s historic combat-goods hub, Bin Rasool Enterprises acts as a sparring boxing gloves manufacturer handcrafting A-grade cowhide 16 oz gloves packed with shock-absorbing multi-layer IMF foam.',
-      'Every pair of custom 16 oz boxing gloves pairs an ergonomic pre-curved fist cavity with ventilated mesh palms and a wide hook-and-loop wrist lock. Brands ordering leather sparring gloves private label lines can customize thumb attachment angles, metallic foils, and embossed cuff patches.',
+      'Every pair of custom 16 oz boxing gloves pairs an ergonomic pre-curved fist cavity with ventilated mesh palms and a wide hook-and-loop wrist lock. Brands ordering leather sparring gloves private label lines can customize thumb attachment angles, metallic foils and embossed cuff patches.',
     ],
     images: [
       {
@@ -42,8 +42,8 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Leather Sparring Gloves Private Label Finishes',
     customizationOptions: [
-      { name: 'Raised Embossed Cuff Badges', detail: 'Sew thick rubberized PVC, metallic gold-foil, or embroidered leather patches across wrist straps.' },
-      { name: 'Dual-Tone Color Blocking', detail: 'Combine matte black shells with crimson thumbs, metallic silver cuffs, or cream piping.' },
+      { name: 'Raised Embossed Cuff Badges', detail: 'Sew thick rubberized PVC, metallic gold-foil or embroidered leather patches across wrist straps.' },
+      { name: 'Dual-Tone Color Blocking', detail: 'Combine matte black shells with crimson thumbs, metallic silver cuffs or cream piping.' },
       { name: 'Mesh Carry Bag & Retail Hang Card', detail: 'Pack each pair inside breathable branded drawstring bags ready for pro-shop display.' },
     ],
     sizing: {
@@ -66,7 +66,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we test vegan microfiber alongside genuine cowhide in our opening sample order?',
-        answer: 'Yes. Ordering one pair in A-grade cowhide and one in matte microfiber lets you benchmark hand-feel, seam gloss, and price tier before committing to bulk.',
+        answer: 'Yes. Ordering one pair in A-grade cowhide and one in matte microfiber lets you benchmark hand-feel, seam gloss and price tier before committing to bulk.',
       },
       {
         question: 'Can we add ventilated pinhole clusters across the palm and thumb inner lining?',
@@ -92,7 +92,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     h1: 'Lace-Up Boxing Gloves Manufacturer (10 oz Pro Fight)',
     intro: [
       'Title-fight night demands compact knuckle feedback and rock-solid taped wrist lock. Bin Rasool Enterprises operates as a lace-up boxing gloves manufacturer handcrafting streamlined 10 oz crimson cowhide gloves stuffed with responsive latex-horsehair padding blends.',
-      'Each pair of custom 10 oz fight gloves is shaped slimmer than gym sparring gloves for crisp punching pop through the tape. Working with a dedicated pro competition gloves supplier gives promotions control over metallic colorways, foil logo zones, and extended lace-tunnel geometry.',
+      'Each pair of custom 10 oz fight gloves is shaped slimmer than gym sparring gloves for crisp punching pop through the tape. Working with a dedicated pro competition gloves supplier gives promotions control over metallic colorways, foil logo zones and extended lace-tunnel geometry.',
     ],
     images: [
       {
@@ -119,9 +119,9 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Pro Competition Gloves Supplier Branding',
     customizationOptions: [
-      { name: 'Promotion Event Foil Stamping', detail: 'Add fight-night dates, commission tags, or promoter emblems cleanly on back-of-hand panels.' },
+      { name: 'Promotion Event Foil Stamping', detail: 'Add fight-night dates, commission tags or promoter emblems cleanly on back-of-hand panels.' },
       { name: 'Raised Lace-Track Piping', detail: 'Double-welted channels guide athletic tape smoothly around the fighter wrist cuff.' },
-      { name: 'Contrast Flat Cotton Fight Laces', detail: 'Swap classic white laces for black, gold, or crimson woven cords matched to trunks.' },
+      { name: 'Contrast Flat Cotton Fight Laces', detail: 'Swap classic white laces for black, gold or crimson woven cords matched to trunks.' },
     ],
     sizing: {
       heading: 'Competition Fight Glove Weight Spec',
@@ -168,8 +168,8 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Boxing trunks manufacturer sewing 220 GSM heavyweight poly-satin fight shorts with 4-inch multi-channel waists and contrast panels. MOQ 30 pcs.',
     h1: 'Boxing Trunks Manufacturer (220 GSM Satin Shorts)',
     intro: [
-      'A fighter’s ring entrance silhouette starts at the waist. Bin Rasool Enterprises operates as a boxing trunks manufacturer crafting 220 GSM heavyweight poly-satin shorts anchored by wide 4-inch multi-channel elastic waistbands, bold contrast side panels, and curved leg mobility slits.',
-      'Each pair of custom satin boxing shorts slides smoothly over groin protectors without riding tight during pivots. Working with a direct fight trunks supplier gives fight camps and promotions tackle-twill lettering, metallic gold braid trims, and custom embroidered waist patches.',
+      'A fighter’s ring entrance silhouette starts at the waist. Bin Rasool Enterprises operates as a boxing trunks manufacturer crafting 220 GSM heavyweight poly-satin shorts anchored by wide 4-inch multi-channel elastic waistbands, bold contrast side panels and curved leg mobility slits.',
+      'Each pair of custom satin boxing shorts slides smoothly over groin protectors without riding tight during pivots. Working with a direct fight trunks supplier gives fight camps and promotions tackle-twill lettering, metallic gold braid trims and custom embroidered waist patches.',
     ],
     images: [
       {
@@ -185,7 +185,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       { label: 'Waistband', value: '4-inch (10 cm) multi-channel encased elastic + internal drawcord' },
       { label: 'Cut & Mobility', value: 'Wide mid-thigh leg opening + 12 cm reinforced curved side slits' },
       { label: 'Trim', value: 'Contrast gold/silver side stripes & satin piping borders' },
-      { label: 'Branding', value: 'Layered tackle-twill embroidery, sublimation, or woven patches' },
+      { label: 'Branding', value: 'Layered tackle-twill embroidery, sublimation or woven patches' },
       { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Ring Fabrics for Custom Satin Boxing Shorts',
@@ -246,7 +246,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     h1: 'Boxing Robe Manufacturer for Hooded Ring Walkouts',
     intro: [
       'A ring walk sets the drama before the opening bell sounds. Our fightwear unit operates as a boxing robe manufacturer sewing full-length heavyweight black silk-satin hooded walkout robes framed with crisp contrast shawl lapels and matching satin waist sashes.',
-      'Each custom fighter walkout robe gives wide shoulder room to slip cleanly over warmed-up arms and taped hands. Buyers ordering a satin ring entrance robe can choose metallic back embroidery, oversized drooping hoods, and matching cornerman jackets.',
+      'Each custom fighter walkout robe gives wide shoulder room to slip cleanly over warmed-up arms and taped hands. Buyers ordering a satin ring entrance robe can choose metallic back embroidery, oversized drooping hoods and matching cornerman jackets.',
     ],
     images: [
       {
@@ -273,8 +273,8 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Satin Ring Entrance Robe Branding',
     customizationOptions: [
-      { name: 'Oversized Back Tackle-Twill Crest', detail: 'High-impact stitched club emblems, nicknames, or metallic thread scripts across the upper back.' },
-      { name: 'Piping Trim & Gold Sleeve Bands', detail: 'Add crisp metallic satin cords tracing hood edges, bell cuffs, and shawl lapels.' },
+      { name: 'Oversized Back Tackle-Twill Crest', detail: 'High-impact stitched club emblems, nicknames or metallic thread scripts across the upper back.' },
+      { name: 'Piping Trim & Gold Sleeve Bands', detail: 'Add crisp metallic satin cords tracing hood edges, bell cuffs and shawl lapels.' },
       { name: 'Wide Bell Sleeve Geometry', detail: 'Generous sleeve opening prevents snagging taped wrists and laced gloves during removal.' },
     ],
     sizing: {
@@ -301,7 +301,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we add deep hidden side-seam pockets to walkout robes for mouthguard cases?',
-        answer: 'Yes. Discreet satin-lined side pockets let fighters keep wraps, scissors, or earpieces handy backstage without altering the sleek outer sweep.',
+        answer: 'Yes. Discreet satin-lined side pockets let fighters keep wraps, scissors or earpieces handy backstage without altering the sleek outer sweep.',
       },
       {
         question: 'Are belt loops sewn double-reinforced so thick satin sashes stay secure?',
@@ -322,8 +322,8 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Cornerman jacket manufacturer sewing silky poly-satin ringside coach jackets with snap fronts, dual chest pockets and contrast piping. MOQ 30 pcs.',
     h1: 'Cornerman Jacket Manufacturer for Ringside Coaches',
     intro: [
-      'A sharp corner crew looks unmistakable on broadcast ringside cameras. Bin Rasool Enterprises acts as a cornerman jacket manufacturer crafting tailored silky poly-satin button-up shirts/jackets with contrast collars, dual chest pockets, and crisp piping details.',
-      'Each custom boxing corner jacket resists spit-bucket splashes and wipes clean quickly between rounds. Fight gyms ordering a cohesive fight team coach jacket bundle can match white, black, or burgundy trims directly to their athlete trunks and walkout robes.',
+      'A sharp corner crew looks unmistakable on broadcast ringside cameras. Bin Rasool Enterprises acts as a cornerman jacket manufacturer crafting tailored silky poly-satin button-up shirts/jackets with contrast collars, dual chest pockets and crisp piping details.',
+      'Each custom boxing corner jacket resists spit-bucket splashes and wipes clean quickly between rounds. Fight gyms ordering a cohesive fight team coach jacket bundle can match white, black or burgundy trims directly to their athlete trunks and walkout robes.',
     ],
     images: [
       {
@@ -366,11 +366,11 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Can white satin cornerman jackets resist quick marks between rounds?',
-        answer: 'Synthetic filament poly-satin absorbs far less moisture than cotton, so water, ice splashes, and light scuffs wipe clean far faster during broadcast bouts.',
+        answer: 'Synthetic filament poly-satin absorbs far less moisture than cotton, so water, ice splashes and light scuffs wipe clean far faster during broadcast bouts.',
       },
       {
-        question: 'Can we order matching 3-piece ringside packs (trunks, robe, and cornerman jacket)?',
-        answer: 'Yes. Bundling all three pieces from one dye-matched fabric batch guarantees identical whites, blacks, and gold piping accents for the entire fight camp.',
+        question: 'Can we order matching 3-piece ringside packs (trunks, robe and cornerman jacket)?',
+        answer: 'Yes. Bundling all three pieces from one dye-matched fabric batch guarantees identical whites, blacks and gold piping accents for the entire fight camp.',
       },
       {
         question: 'Are metal snap buttons durable against aggressive laundry washing?',
@@ -382,7 +382,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Are custom embroidered country flags or gym patches included on sleeves?',
-        answer: 'Yes. Left and right sleeve cuffs accept high-count satin crests, woven patches, or bold promoter sponsor transfers cleanly.',
+        answer: 'Yes. Left and right sleeve cuffs accept high-count satin crests, woven patches or bold promoter sponsor transfers cleanly.',
       },
     ],
   },
@@ -399,8 +399,8 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Boxing head guard manufacturer crafting cowhide leather sparring headgear with sculpted cheeks, padded ears and crown lace adjustment. MOQ 30 pcs.',
     h1: 'Boxing Head Guard Manufacturer (Full-Protection Leather)',
     intro: [
-      'Sparring headgear must absorb sharp shots without blinding peripheral vision. Our Sialkot combat workshop serves as a boxing head guard manufacturer sewing A-grade cowhide headgear equipped with sculpted cheek pads, reinforced ear crossbars, and lace-up crown adjustment.',
-      'Each piece of custom leather sparring headgear uses soft suede or anti-slip microfiber inside to stop sliding downward when sweat pours mid-round. As a specialized full face headguard supplier, we build cheek-protector, Mexican-style, and steel face-bar models.',
+      'Sparring headgear must absorb sharp shots without blinding peripheral vision. Our Sialkot combat workshop serves as a boxing head guard manufacturer sewing A-grade cowhide headgear equipped with sculpted cheek pads, reinforced ear crossbars and lace-up crown adjustment.',
+      'Each piece of custom leather sparring headgear uses soft suede or anti-slip microfiber inside to stop sliding downward when sweat pours mid-round. As a specialized full face headguard supplier, we build cheek-protector, Mexican-style and steel face-bar models.',
     ],
     images: [
       {
@@ -476,7 +476,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Focus mitts manufacturer crafting curved leather punch pads with shock-absorbing layered foam, coach palm balls and wrist wedges. MOQ 30 pairs.',
     h1: 'Focus Mitts Manufacturer (Curved Leather Pads)',
     intro: [
-      'Coaches holding pads six hours a day feel every cheap foam slab right in their elbows. Bin Rasool Enterprises acts as a focus mitts manufacturer sewing ergonomically curved cowhide punch mitts built with multi-layer shock foam, internal palm balls, and raised wrist wedges.',
+      'Coaches holding pads six hours a day feel every cheap foam slab right in their elbows. Bin Rasool Enterprises acts as a focus mitts manufacturer sewing ergonomically curved cowhide punch mitts built with multi-layer shock foam, internal palm balls and raised wrist wedges.',
       'Each pair of custom leather punch mitts centers a crisp contrasting target bullseye over the sweet spot so combinations land sharp and loud. Buyers partnering with our curved focus pads supplier line can choose compact micro-mitts for speed boxing or thick pads for kickboxing drills.',
     ],
     images: [
@@ -528,7 +528,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we request matching Thai pads or belly protectors using the exact same leather?',
-        answer: 'Yes. Many combat gyms build a unified coach equipment bundle—focus mitts, curved Thai kick pads, and belly shields—in one matching color batch.',
+        answer: 'Yes. Many combat gyms build a unified coach equipment bundle—focus mitts, curved Thai kick pads and belly shields—in one matching color batch.',
       },
       {
         question: 'Can we offer extra-thick curved elbow-saving gel inserts inside the palm core?',
@@ -575,7 +575,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Shell & Foam Specs for Custom Leather Shin Instep Guards',
     fabricOptions: [
-      { name: 'Full-Grain A-Grade Cowhide', detail: 'Tough outer hide resists toenail scuffs, Velcro snags, and heavy checking impact.' },
+      { name: 'Full-Grain A-Grade Cowhide', detail: 'Tough outer hide resists toenail scuffs, Velcro snags and heavy checking impact.' },
       { name: 'Dual-Layer Raised Tibial Ridge', detail: 'Adds extra center-shin foam thickness right along the sharpest bone ridge.' },
       { name: 'Synthetic Microfiber Lightweight', detail: 'Wipes sanitize-clean quickly for busy commercial kickboxing studios.' },
     ],
@@ -658,7 +658,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Boxing Corner Towel with Logo & Wrap Branding',
     customizationOptions: [
-      { name: 'Woven/Rubber Velcro Closure Patch', detail: 'Stamp crisp raised silicone, damask woven, or embroidered brand tabs on every wrap end.' },
+      { name: 'Woven/Rubber Velcro Closure Patch', detail: 'Stamp crisp raised silicone, damask woven or embroidered brand tabs on every wrap end.' },
       { name: 'Jacquard Woven vs. Embroidered Towels', detail: 'Weave bold two-tone brand banners straight into terry loops or stitch satin corner crests.' },
       { name: 'Thumb-Loop Color Piping & This Side Down', detail: 'Print handy beginner wrapping arrows directly on interior starter ends.' },
     ],
@@ -674,7 +674,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Can clubs order custom hand wraps standalone without towels in bulk color assortments?',
-        answer: 'Yes. Gyms frequently mix black, crimson, royal, and military green 180" wraps inside one retail display box order with custom logo Velcro tabs.',
+        answer: 'Yes. Gyms frequently mix black, crimson, royal and military green 180" wraps inside one retail display box order with custom logo Velcro tabs.',
       },
       {
         question: 'How do you keep Velcro wrap ends from shredding the fabric webbing inside washing machines?',

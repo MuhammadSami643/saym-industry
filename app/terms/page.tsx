@@ -3,20 +3,20 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
   description:
-    'B2B manufacturing terms and conditions for custom apparel quotations, sample development, bulk production, and export shipping.',
+    'B2B manufacturing terms and conditions for custom apparel quotations, sample development, bulk production and export shipping.',
   alternates: {
     canonical: '/terms',
   },
   openGraph: {
     title: "Terms & Conditions | Bin Rasool",
-    description: "B2B manufacturing terms and conditions for custom apparel quotations, sample development, bulk production, and export shipping.",
+    description: "B2B manufacturing terms and conditions for custom apparel quotations, sample development, bulk production and export shipping.",
     url: "/terms",
     images: [{ url: '/images/site/site-og-cover.webp', width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Terms & Conditions | Bin Rasool",
-    description: "B2B manufacturing terms and conditions for custom apparel quotations, sample development, bulk production, and export shipping.",
+    description: "B2B manufacturing terms and conditions for custom apparel quotations, sample development, bulk production and export shipping.",
     images: ["/images/site/site-og-cover.webp"],
   },
 };
@@ -33,13 +33,13 @@ export default function TermsPage() {
 
           <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a' }}>1. Quotations &amp; MOQ</h2>
           <p style={{ color: '#475569', lineHeight: 1.7 }}>
-            All factory quotations are based on confirmed tech packs, fabric GSM, branding methods, and order quantities.
+            All factory quotations are based on confirmed tech packs, fabric GSM, branding methods and order quantities.
             Standard MOQs start from 50 pieces per style and colour on stock fabrics; custom-dyed or special-GSM orders are confirmed per mill.
           </p>
 
           <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginTop: '24px' }}>2. Sample Development &amp; Bulk Lead Times</h2>
           <p style={{ color: '#475569', lineHeight: 1.7 }}>
-            Proto samples typically take 7–10 business days after specification confirmation, and standard bulk production takes
+            Proto samples typically take 7–10 business days after specification confirmation and standard bulk production takes
             3–4 weeks after sample approval and deposit receipt.
           </p>
 

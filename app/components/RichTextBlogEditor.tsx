@@ -94,7 +94,7 @@ export default function RichTextBlogEditor({
         nocookie: true,
       }),
       Placeholder.configure({
-        placeholder: 'Write your B2B manufacturing article here... Use H2/H3 headings, tables, and factory images from the Media Library.',
+        placeholder: 'Write your B2B manufacturing article here... Use H2/H3 headings, tables and factory images from the Media Library.',
       }),
     ],
     content: value || '',
@@ -174,7 +174,7 @@ export default function RichTextBlogEditor({
       return;
     }
     if (!/^https?:\/\//i.test(trimmed) && !trimmed.startsWith('/') && !trimmed.startsWith('mailto:')) {
-      if (onNotify) onNotify('Link must start with https://, http://, /, or mailto:', 'error');
+      if (onNotify) onNotify('Link must start with https://, http://, / or mailto:', 'error');
       return;
     }
     editor.chain().focus().extendMarkRange('link').setLink({ href: trimmed }).run();

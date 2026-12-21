@@ -30,13 +30,13 @@ const SAMPLING_STEPS = [
   {
     badge: 'Step 01 • Brief & Tech Pack',
     title: 'Tech Pack or Reference Review',
-    description: 'Send your CAD tech pack, measurement chart, or reference garment photos with target GSM and Pantone colors. Our pattern masters verify construction details within 24 hours.',
+    description: 'Send your CAD tech pack, measurement chart or reference garment photos with target GSM and Pantone colors. Our pattern masters verify construction details within 24 hours.',
     specs: ['Tech Pack or Photos', 'Size Spec Grading', '24h Feasibility Check'],
   },
   {
     badge: 'Step 02 • Materials',
     title: 'Fabric, Dye & Custom Trim Prep',
-    description: 'We source your exact fabric blend (e.g. 75/25 Nylon-Spandex or 450–500 GSM French Terry) and prepare custom woven neck labels, silicone transfers, or hang tags.',
+    description: 'We source your exact fabric blend (e.g. 75/25 Nylon-Spandex or 450–500 GSM French Terry) and prepare custom woven neck labels, silicone transfers or hang tags.',
     specs: ['Exact GSM Matching', 'Pantone Colorways', 'Custom Brand Trims'],
   },
   {
@@ -48,7 +48,7 @@ const SAMPLING_STEPS = [
   {
     badge: 'Step 04 • Approval',
     title: 'DHL Express Delivery & Golden Sample',
-    description: 'Your sample ships via DHL Express (4–6 days transit). Once you test the fit, fabric, and wash durability and approve it as your Golden Sample, bulk production begins.',
+    description: 'Your sample ships via DHL Express (4–6 days transit). Once you test the fit, fabric and wash durability and approve it as your Golden Sample, bulk production begins.',
     specs: ['4–6 Days DHL Air', 'Fit & Wash Testing', 'Golden Sample Sign-Off'],
   },
 ];

@@ -15,7 +15,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Heavyweight T-Shirt Manufacturer (280 GSM Boxy)',
     intro: [
       'A luxury blank tee earns repeat customers through collar structure and shoulder drape that never shrinks crooked. Bin Rasool Enterprises acts as a heavyweight t-shirt manufacturer cutting 280 GSM 100% combed ringspun cotton into structured boxy drop-shoulder tees finished with thick 1-inch neck ribbing.',
-      'Each custom boxy tee 280 GSM resists twisting side seams and feels substantial enough to stand away from the chest instead of clinging flat. Brands scaling an oversized t-shirt private label staple can choose washed vintage black, garment-dyed earth palettes, and crisp screen/puff chest hits.',
+      'Each custom boxy tee 280 GSM resists twisting side seams and feels substantial enough to stand away from the chest instead of clinging flat. Brands scaling an oversized t-shirt private label staple can choose washed vintage black, garment-dyed earth palettes and crisp screen/puff chest hits.',
     ],
     images: [
       {
@@ -65,7 +65,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
         answer: 'Tightly combed single jersey breathes cleanly while standing slightly off the torso (better airflow than clinging thin tees)—making it a strong year-round luxury blank.',
       },
       {
-        question: 'Can we run garment-dyed pigment colors like washed espresso, bone, and olive at 50 pcs?',
+        question: 'Can we run garment-dyed pigment colors like washed espresso, bone and olive at 50 pcs?',
         answer: 'Yes. Stocked core tones and popular garment washes start cleanly at 50 pcs per shade with full XS–2XL mixed sizing.',
       },
       {
@@ -119,7 +119,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Washed Oversized T-Shirt Supplier Upgrades',
     customizationOptions: [
-      { name: 'Print-Before vs. Print-After Wash', detail: 'Print prior to mineral bath for cracked aged archive ink, or post-wash for crisp vivid graphics.' },
+      { name: 'Print-Before vs. Print-After Wash', detail: 'Print prior to mineral bath for cracked aged archive ink or post-wash for crisp vivid graphics.' },
       { name: 'Subtle Rotary Hand-Grinding', detail: 'Add tiny realistic collar/hem pin-nick abrasions without punching risky body holes.' },
       { name: 'Sun-Fade Shoulder Spray Option', detail: 'Gradient burnt-brown or dusty-grey shoulder bleaching evokes authentic thrift-store patina.' },
     ],
@@ -142,7 +142,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
         answer: 'No—rotary grinding stays strictly cosmetic on the outer folded millimeter of the thick 1x1 collar lip, keeping internal lockstitch joins totally untouched.',
       },
       {
-        question: 'Can we run charcoal, washed olive, and dusty brown acid washes in one capsule?',
+        question: 'Can we run charcoal, washed olive and dusty brown acid washes in one capsule?',
         answer: 'Yes. Keeping each shade at 50 pcs lets labels showcase a complete tonal vintage capsule without over-investing in single colorways.',
       },
       {
@@ -151,7 +151,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Will enzyme acid washing leave any harsh chemical smell inside packed polybags?',
-        answer: 'No. Every wash batch undergoes thorough rinsing, softening, and tumble drying so garments arrive fresh and boutique-ready.',
+        answer: 'No. Every wash batch undergoes thorough rinsing, softening and tumble drying so garments arrive fresh and boutique-ready.',
       },
     ],
   },
@@ -169,7 +169,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Mock Neck Long Sleeve Manufacturer (290 GSM Boxy)',
     intro: [
       'A tall structured mock neck instantly upgrades basic long-sleeve layering under varsity jackets and vests. Bin Rasool Enterprises acts as a mock neck long sleeve manufacturer cutting 290 GSM compact combed cotton jersey topped by crisp 1.5-inch ribbed mock-neck collars and snug wrist cuffs.',
-      'Each custom heavyweight long sleeve tee hangs cleanly boxy off broad dropped shoulders with minimal logos and luxury minimal proportions. Buyers developing a boxy mockneck shirt capsule can specify custom Pantone earth dyes, thumbhole cuffs, or discreet center-collar embroidery.',
+      'Each custom heavyweight long sleeve tee hangs cleanly boxy off broad dropped shoulders with minimal logos and luxury minimal proportions. Buyers developing a boxy mockneck shirt capsule can specify custom Pantone earth dyes, thumbhole cuffs or discreet center-collar embroidery.',
     ],
     images: [
       {
@@ -245,7 +245,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Cargo sweatpants manufacturer crafting 450 GSM French Terry sweatpants with 3D bellowed cargo pockets, hidden snaps and drawcords. MOQ 50 pcs.',
     h1: 'Cargo Sweatpants Manufacturer (450 GSM Terry)',
     intro: [
-      'Stitching heavy 3D cargo pockets onto flimsy fleece drags pants awkwardly toward the floor. Bin Rasool Enterprises acts as a cargo sweatpants manufacturer cutting dense 450 GSM loopback French Terry trousers engineered to support dual bellowed side pockets, hidden snap flaps, and extended ecru cords.',
+      'Stitching heavy 3D cargo pockets onto flimsy fleece drags pants awkwardly toward the floor. Bin Rasool Enterprises acts as a cargo sweatpants manufacturer cutting dense 450 GSM loopback French Terry trousers engineered to support dual bellowed side pockets, hidden snap flaps and extended ecru cords.',
       'Each pair of custom fleece cargo pants balances utility volume against crisp draped silhouettes. Brands launching heavyweight cargo joggers can select bungee-toggle open hems or snug ribbed cuffs paired with custom metal aglets.',
     ],
     images: [
@@ -289,7 +289,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'How do you keep 3D cargo pockets from drooping out of shape on knit cotton sweatpants?',
-        answer: 'Dense 450 GSM loopback terry resists vertical sag far better than light fleece, and we line underside pocket flaps with woven cotton twill anchoring snaps tightly inside.',
+        answer: 'Dense 450 GSM loopback terry resists vertical sag far better than light fleece and we line underside pocket flaps with woven cotton twill anchoring snaps tightly inside.',
       },
       {
         question: 'Are hidden metal snap flaps comfortable when leaning sideways or sitting down?',
@@ -322,8 +322,8 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Puffer jacket manufacturer crafting matte water-resistant micro-ripstop baffled down/synthetic winter jackets with storm collars. MOQ 30 pcs.',
     h1: 'Puffer Jacket Manufacturer (Matte Nylon Baffle)',
     intro: [
-      'A high-end cropped winter puffer sells strictly on loft fullness, crisp matte shell texture, and leak-proof baffle quilting. Bin Rasool Enterprises acts as a puffer jacket manufacturer building matte black water-resistant micro-ripstop jackets insulated with lofty down-alternative or genuine duck-down fills.',
-      'Each custom down jacket tops out with an insulated high storm collar, concealed snap storm flap, and hidden hem cinch bungees for that signature puffy cropped drape. Brands launching a nylon puffer private label line can tailor baffle widths, two-way YKK or equivalent metal zippers, and interior fleece-lined handwarmers.',
+      'A high-end cropped winter puffer sells strictly on loft fullness, crisp matte shell texture and leak-proof baffle quilting. Bin Rasool Enterprises acts as a puffer jacket manufacturer building matte black water-resistant micro-ripstop jackets insulated with lofty down-alternative or genuine duck-down fills.',
+      'Each custom down jacket tops out with an insulated high storm collar, concealed snap storm flap and hidden hem cinch bungees for that signature puffy cropped drape. Brands launching a nylon puffer private label line can tailor baffle widths, two-way YKK or equivalent metal zippers and interior fleece-lined handwarmers.',
     ],
     images: [
       {
@@ -350,7 +350,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Nylon Puffer Private Label Finishes',
     customizationOptions: [
-      { name: 'Internal Concealed Zip Valuables Pocket', detail: 'Keep phones, passports, and wallets warm and secure inside the smooth taffeta chest lining.' },
+      { name: 'Internal Concealed Zip Valuables Pocket', detail: 'Keep phones, passports and wallets warm and secure inside the smooth taffeta chest lining.' },
       { name: 'Brushed Tricot Handwarmer Bags', detail: 'Line outer zip pockets inside with cozy micro-fleece for freezing commutes.' },
       { name: 'Detachable Zip-Off Hood Variant', detail: 'Add optional baffled storm hood snapping cleanly behind the high funnel collar.' },
     ],
@@ -399,8 +399,8 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Parachute pants manufacturer sewing diamond micro-ripstop wide cargo pants with pleated knees and bungee toggle cuffs. Low MOQ from 50 pcs.',
     h1: 'Parachute Pants Manufacturer (Ripstop Cargo)',
     intro: [
-      'Balloon volume around the knee sets authentic parachute cargos apart from ordinary straight work pants. Bin Rasool Enterprises acts as a parachute pants manufacturer crafting military olive-drab diamond ripstop trousers engineered with articulated pleated knees, deep utility cargo pockets, and adjustable toggle ankles.',
-      'Each pair of custom ripstop cargo pants stays crisp and featherlight for spring/summer travel while holding dramatic sculptural silhouette. Buyers ordering baggy parachute cargos can tune waist toggles, pocket straps, and water-repellent nylon-cotton blends.',
+      'Balloon volume around the knee sets authentic parachute cargos apart from ordinary straight work pants. Bin Rasool Enterprises acts as a parachute pants manufacturer crafting military olive-drab diamond ripstop trousers engineered with articulated pleated knees, deep utility cargo pockets and adjustable toggle ankles.',
+      'Each pair of custom ripstop cargo pants stays crisp and featherlight for spring/summer travel while holding dramatic sculptural silhouette. Buyers ordering baggy parachute cargos can tune waist toggles, pocket straps and water-repellent nylon-cotton blends.',
     ],
     images: [
       {
@@ -421,7 +421,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Ripstop Options for Custom Ripstop Cargo Pants',
     fabricOptions: [
-      { name: '155 GSM Matte Nylon-Cotton Ripstop', detail: 'Best balance of dry crisp parachute rustle, breathability, and grid tear strength.' },
+      { name: '155 GSM Matte Nylon-Cotton Ripstop', detail: 'Best balance of dry crisp parachute rustle, breathability and grid tear strength.' },
       { name: '125 GSM Ultralight Crinkle Nylon', detail: 'Featherweight packable gorpcore edition suited to humid summers and festivals.' },
       { name: 'DWR Light Water-Repellent Coating', detail: 'Sheds brief street showers cleanly without sticky plastic feel inside.' },
     ],
@@ -429,7 +429,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     customizationOptions: [
       { name: 'Knee-Zip Convertible Shorts Option', detail: 'Add concealed horizontal knee zips converting cargos rapidly into wide utility shorts.' },
       { name: 'Contrast Webbing Belt & D-Ring', detail: 'Integrate sewn tactical nylon click-belt loops right around the gathered elastic waist.' },
-      { name: 'Custom Dyed Color Palette', detail: 'Military olive, stone grey, jet black, washed sand, and muted rust.' },
+      { name: 'Custom Dyed Color Palette', detail: 'Military olive, stone grey, jet black, washed sand and muted rust.' },
     ],
     sizing: {
       heading: 'Parachute Cargo Fit Chart',
@@ -476,8 +476,8 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Varsity jacket manufacturer crafting 26 oz Melton wool bodies with genuine cowhide leather sleeves, striped ribs and quilted linings. MOQ 30 pcs.',
     h1: 'Varsity Jacket Manufacturer (Wool & Leather)',
     intro: [
-      'A true heirloom letterman jacket weighs heavy on the shoulders and smells unmistakably of wool and full-grain leather. Bin Rasool Enterprises acts as a varsity jacket manufacturer sewing 26 oz deep navy Melton wool bodies paired with genuine cream cowhide leather sleeves, striped 2x2 knit ribbing, and diamond-quilted satin interiors.',
-      'Each custom letterman jacket welcomes towering chenille patches, direct chain-stitch scripts, and custom enamel snap caps. Brands building a wool leather varsity private label drop can mix color palettes, vegan microfiber sleeves, or custom interior woven collector tags.',
+      'A true heirloom letterman jacket weighs heavy on the shoulders and smells unmistakably of wool and full-grain leather. Bin Rasool Enterprises acts as a varsity jacket manufacturer sewing 26 oz deep navy Melton wool bodies paired with genuine cream cowhide leather sleeves, striped 2x2 knit ribbing and diamond-quilted satin interiors.',
+      'Each custom letterman jacket welcomes towering chenille patches, direct chain-stitch scripts and custom enamel snap caps. Brands building a wool leather varsity private label drop can mix color palettes, vegan microfiber sleeves or custom interior woven collector tags.',
     ],
     images: [
       {
@@ -554,7 +554,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Cargo Shorts Manufacturer (420 GSM Street Terry)',
     intro: [
       'Blending plush sweat-short comfort with rugged pleated utility pockets turns one basic SKU into a warm-weather flagship. Bin Rasool Enterprises acts as a cargo shorts manufacturer cutting 420 GSM washed faded black cotton French Terry finished with flat chunky ecru cords and a 7-inch streetwear knee drop.',
-      'Each pair of custom french terry cargo shorts resists pocket sag through bar-tacked outer seams and firm twill flap backings. As a direct streetwear shorts supplier, we match faded charcoal tops, boxy tees, and raw-edge sleeveless hoodies off matching dye baths.',
+      'Each pair of custom french terry cargo shorts resists pocket sag through bar-tacked outer seams and firm twill flap backings. As a direct streetwear shorts supplier, we match faded charcoal tops, boxy tees and raw-edge sleeveless hoodies off matching dye baths.',
     ],
     images: [
       {
@@ -630,8 +630,8 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Anorak jacket manufacturer crafting two-tone water-repellent ripstop pullover windbreakers with waterproof quarter-zips and kangaroo flaps. MOQ 50 pcs.',
     h1: 'Anorak Jacket Manufacturer (Micro-Ripstop Pullover)',
     intro: [
-      'A sleek half-zip anorak anchors modern gorpcore and transitional streetwear lines instantly. Bin Rasool Enterprises acts as an anorak jacket manufacturer cutting two-tone charcoal and jet-black water-repellent micro-ripstop shells fitted with waterproof quarter-zips, oversized kangaroo flap pockets, and bungee cinch hoods.',
-      'Each custom windbreaker pullover packs breathable mesh back venting so commuters stay dry outside without steaming up inside. As a dedicated ripstop anorak supplier, we engineer side-hem entry zips, welded chest branding, and storm-sealed pocket flaps.',
+      'A sleek half-zip anorak anchors modern gorpcore and transitional streetwear lines instantly. Bin Rasool Enterprises acts as an anorak jacket manufacturer cutting two-tone charcoal and jet-black water-repellent micro-ripstop shells fitted with waterproof quarter-zips, oversized kangaroo flap pockets and bungee cinch hoods.',
+      'Each custom windbreaker pullover packs breathable mesh back venting so commuters stay dry outside without steaming up inside. As a dedicated ripstop anorak supplier, we engineer side-hem entry zips, welded chest branding and storm-sealed pocket flaps.',
     ],
     images: [
       {
@@ -653,7 +653,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     fabricHeading: 'Technical Shells for a Custom Windbreaker Pullover',
     fabricOptions: [
       { name: '130 GSM DWR Micro-Ripstop', detail: 'Grid-weave tear resistance shedding wind and drizzle with quiet matte sophistication.' },
-      { name: 'Two-Tone Color-Block Paneling', detail: 'Combine charcoal/black, stone/olive, or cream/navy seamlessly across chest yokes.' },
+      { name: 'Two-Tone Color-Block Paneling', detail: 'Combine charcoal/black, stone/olive or cream/navy seamlessly across chest yokes.' },
       { name: 'Packable Self-Pouch Pocket Build', detail: 'Engineer the front kangaroo pouch to flip inside-out converting into a tiny travel sling.' },
     ],
     customizationHeading: 'Ripstop Anorak Supplier Details',
@@ -686,7 +686,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we customize the oversized kangaroo flap pocket shape (angled vs. straight)?',
-        answer: 'Yes. Angled tactical storm flaps, dual vertical zip handwarmer tunnels, and hidden key clips all modify easily on the CAD block.',
+        answer: 'Yes. Angled tactical storm flaps, dual vertical zip handwarmer tunnels and hidden key clips all modify easily on the CAD block.',
       },
       {
         question: 'Does the 3-panel bungee cinch hood keep peripheral vision clear in rain?',
@@ -708,7 +708,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Coach Jacket Manufacturer (Heavy Twill Snap)',
     intro: [
       'Swapping shiny cheap nylon for matte cotton twill elevates classic sideline coach jackets straight into timeless workwear outerwear. Bin Rasool Enterprises acts as a coach jacket manufacturer cutting heavyweight 100% cotton canvas twill in deep forest green accented with matte tonal snap buttons and adjustable bottom drawcords.',
-      'Each custom coaches jacket frames necks cleanly with a fold-down pointed collar and secures daily carry inside deep welt pockets. Buyers sourcing a twill snap jacket can choose crisp flannel lining, quilted satin warmth, or unlined spring shells.',
+      'Each custom coaches jacket frames necks cleanly with a fold-down pointed collar and secures daily carry inside deep welt pockets. Buyers sourcing a twill snap jacket can choose crisp flannel lining, quilted satin warmth or unlined spring shells.',
     ],
     images: [
       {
@@ -736,7 +736,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     customizationHeading: 'Twill Snap Jacket Branding Options',
     customizationOptions: [
       { name: 'Chain-Stitch Arch Back Graphics', detail: 'Iconic vintage mechanic/workwear back lettering framed cleanly over wide cotton canvas.' },
-      { name: 'Engraved Tonal Snap Fasteners', detail: 'Color-match matte forest, obsidian, or brass snaps directly to body fabric.' },
+      { name: 'Engraved Tonal Snap Fasteners', detail: 'Color-match matte forest, obsidian or brass snaps directly to body fabric.' },
       { name: 'Contrast Corduroy Top Collar', detail: 'Swap outer collar top facing for soft espresso or tan wide-wale corduroy.' },
     ],
     sizing: {
@@ -784,8 +784,8 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Sherpa fleece jacket manufacturer crafting 360 GSM deep-pile sherpa jackets with contrast taslan chest zip pockets and mesh lining. MOQ 30 pcs.',
     h1: 'Sherpa Fleece Jacket Manufacturer (360 GSM Pile)',
     intro: [
-      'Classic alpine-inspired fleece jackets hinge on lush deep-pile texture contrasted by crisp woven utility pockets. Bin Rasool Enterprises acts as a sherpa fleece jacket manufacturer cutting high-loft 360 GSM cream sherpa paired with black taslan nylon chest zip pockets, tall stand collars, and breathable micro-mesh linings.',
-      'Each custom sherpa zip jacket seals wind chill out using Lycra binding tape around cuffs and waist hems. Brands sourcing a deep pile fleece jacket can swap cream bodies for espresso, olive, or all-over jacquard outdoor prints.',
+      'Classic alpine-inspired fleece jackets hinge on lush deep-pile texture contrasted by crisp woven utility pockets. Bin Rasool Enterprises acts as a sherpa fleece jacket manufacturer cutting high-loft 360 GSM cream sherpa paired with black taslan nylon chest zip pockets, tall stand collars and breathable micro-mesh linings.',
+      'Each custom sherpa zip jacket seals wind chill out using Lycra binding tape around cuffs and waist hems. Brands sourcing a deep pile fleece jacket can swap cream bodies for espresso, olive or all-over jacquard outdoor prints.',
     ],
     images: [
       {
@@ -818,7 +818,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     ],
     sizing: {
       heading: 'Deep-Pile Sherpa Zip Fit Chart',
-      fitNotes: 'Relaxed outdoor mid-layer silhouette shaped to slip effortlessly over tees, flannels, or thin hoodies.',
+      fitNotes: 'Relaxed outdoor mid-layer silhouette shaped to slip effortlessly over tees, flannels or thin hoodies.',
       rows: [
         { size: 'XS / S', details: 'Chest 56–58 cm | Length 65–67 cm | Stand collar 8 cm' },
         { size: 'M / L', details: 'Chest 60–64 cm | Length 68–70 cm | Contrast zip chest pocket' },
@@ -861,8 +861,8 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Waffle thermal shirt manufacturer crafting 320 GSM stone-washed honeycomb waffle-knit long-sleeves with micro-distressed hems. MOQ 50 pcs.',
     h1: 'Waffle Thermal Shirt Manufacturer (320 GSM Vintage)',
     intro: [
-      'Chunky honeycomb waffle knit bridges layering ease and standalone sweater presence better than flat jersey. Bin Rasool Enterprises acts as a waffle thermal shirt manufacturer sewing 320 GSM stone-washed slate grey waffle cotton tees finished with subtle micro-distressed hems, wide dropped shoulders, and crisp ribbed cuffs.',
-      'Each custom waffle knit long sleeve softens straight through enzyme drum washing while holding its raised square pocket texture. Buyers creating a distressed thermal tee can add raw reverse-seam flatlocks, raglan layering sleeves, or vintage pigment fade tones.',
+      'Chunky honeycomb waffle knit bridges layering ease and standalone sweater presence better than flat jersey. Bin Rasool Enterprises acts as a waffle thermal shirt manufacturer sewing 320 GSM stone-washed slate grey waffle cotton tees finished with subtle micro-distressed hems, wide dropped shoulders and crisp ribbed cuffs.',
+      'Each custom waffle knit long sleeve softens straight through enzyme drum washing while holding its raised square pocket texture. Buyers creating a distressed thermal tee can add raw reverse-seam flatlocks, raglan layering sleeves or vintage pigment fade tones.',
     ],
     images: [
       {
@@ -909,7 +909,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Why does standard thick plastisol printing look cracked on chunky waffle knit shirts?',
-        answer: 'Thick ink spans across open honeycomb gaps and cracks immediately when stretched. Water-based vintage inks, direct embroidery, or subtle woven hem tabs yield far cleaner finishes.',
+        answer: 'Thick ink spans across open honeycomb gaps and cracks immediately when stretched. Water-based vintage inks, direct embroidery or subtle woven hem tabs yield far cleaner finishes.',
       },
       {
         question: 'Can we order both stone-washed slate grey and washed bone cream in one drop?',

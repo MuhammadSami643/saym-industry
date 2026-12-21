@@ -3,6 +3,12 @@
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useState, useEffect } from 'react';
 import Link from 'next/link';
+import {
+  DEFAULT_BANK_DETAILS,
+  INVOICE_STATUS_META,
+  InvoiceRecord,
+  calculateInvoiceTotals,
+} from '@/app/lib/invoicesTypes';
 
 function parseQuantity(raw: string): number {
   const match = raw.match(/(\d+)[\s\-–]*(\d+)?/);
@@ -14,7 +20,7 @@ function parseQuantity(raw: string): number {
 
 function parseNotes(raw: string): React.ReactNode[] {
   if (!raw) return [];
-  const lines = raw.split('\n').filter(l => l.trim() !== '');
+  const lines = raw.split('\n').filter((l) => l.trim() !== '');
   return lines.map((line, idx) => {
     const colonIdx = line.indexOf(':');
     if (colonIdx > 0) {
@@ -33,51 +39,113 @@ function parseNotes(raw: string): React.ReactNode[] {
 
 function InvoiceContent() {
   const searchParams = useSearchParams();
+  const invoiceIdParam = searchParams.get('id');
 
-  // Query parameters or smart defaults
-  const buyerName = searchParams.get('name') || 'International Partner';
-  const company = searchParams.get('company') || 'Apparel Label';
-  const email = searchParams.get('email') || 'buyer@brand.com';
-  const phone = searchParams.get('phone') || '+1 555 0192';
-  const country = searchParams.get('country') || 'United States';
-  const garment = searchParams.get('garment') || 'Heavyweight Custom Hoodie (450 GSM French Terry)';
-  const rawQuantity = searchParams.get('quantity') || '250';
-  const quantity = parseQuantity(rawQuantity);
-  const unitCost = parseFloat(searchParams.get('unitCost') || '16.50');
-  const currencyCode = searchParams.get('currency') || 'USD';
-  const currencySymbol = searchParams.get('symbol') || '$';
-  const techpackUrl = searchParams.get('techpackUrl') || '';
-  const notes = searchParams.get('notes') || 'Private label woven labels, 3D puff print, custom polybags.';
+  const [savedInvoice, setSavedInvoice] = useState<InvoiceRecord | null>(null);
+  const [loading, setLoading] = useState<boolean>(Boolean(invoiceIdParam));
+  const [loadError, setLoadError] = useState<string>('');
+  const [fallbackNo, setFallbackNo] = useState('');
+  const [fallbackDate, setFallbackDate] = useState('');
 
-  const [invoiceNo, setInvoiceNo] = useState('');
-  const [invoiceDate, setInvoiceDate] = useState('');
-
-  // Generate invoice number and date on client only to avoid hydration mismatch
   useEffect(() => {
-    setInvoiceNo(`BRE-PI-${Date.now().toString().slice(-6)}`);
-    setInvoiceDate(new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }));
-  }, []);
+    if (!invoiceIdParam) {
+      setFallbackNo(`BRE-PI-${Date.now().toString().slice(-6)}`);
+      setFallbackDate(new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }));
+      return;
+    }
 
-  const subtotal = quantity * unitCost;
-  let discountPct = 0;
-  if (quantity >= 1000) discountPct = 0.25;
-  else if (quantity >= 500) discountPct = 0.18;
-  else if (quantity >= 250) discountPct = 0.12;
-  else if (quantity >= 100) discountPct = 0.05;
+    let cancelled = false;
+    setLoading(true);
+    setLoadError('');
+    fetch(`/api/invoices?id=${encodeURIComponent(invoiceIdParam)}`, { cache: 'no-store' })
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Invoice not found');
+        if (!cancelled) setSavedInvoice(data.invoice);
+      })
+      .catch((err) => {
+        if (!cancelled) setLoadError(err?.message || 'Unable to load invoice');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
 
-  const discountAmount = subtotal * discountPct;
-  const grandTotal = subtotal - discountAmount;
+    return () => {
+      cancelled = true;
+    };
+  }, [invoiceIdParam]);
 
-  const handlePrint = () => {
-    window.print();
+  if (loading) {
+    return <div style={{ padding: '60px', textAlign: 'center', color: '#475569' }}>Loading invoice...</div>;
+  }
+
+  if (invoiceIdParam && loadError) {
+    return (
+      <div style={{ padding: '60px 20px', textAlign: 'center', maxWidth: '520px', margin: '0 auto' }}>
+        <h2 style={{ color: '#0f172a', marginBottom: '8px' }}>Invoice Not Found</h2>
+        <p style={{ color: '#64748b', marginBottom: '20px' }}>{loadError}</p>
+        <Link href="/contact-us" style={{ color: '#d97706', fontWeight: 700 }}>
+          &larr; Back to Contact Us
+        </Link>
+      </div>
+    );
+  }
+
+  // Legacy query-param fallback when no ?id= is provided
+  const inv: InvoiceRecord = savedInvoice || {
+    id: fallbackNo || 'BRE-PI-DRAFT',
+    invoiceType: 'PROFORMA INVOICE',
+    status: 'draft',
+    issueDate: fallbackDate,
+    dueDate: 'Valid for 30 Days',
+    validityDays: 30,
+    buyerName: searchParams.get('name') || 'International Partner',
+    company: searchParams.get('company') || 'Apparel Label',
+    email: searchParams.get('email') || 'buyer@brand.com',
+    phone: searchParams.get('phone') || '+1 555 0192',
+    country: searchParams.get('country') || 'United States',
+    incoterm: 'EXW Sialkot / Express Courier',
+    shipmentMode: 'DHL / UPS / FedEx Express Air',
+    paymentTerms: 'Custom Deposit T/T, Balance Before Dispatch',
+    leadTime: '3–4 Weeks after sample approval',
+    currency: searchParams.get('currency') || 'USD',
+    currencySymbol: searchParams.get('symbol') || '$',
+    items: [
+      {
+        id: 'legacy-1',
+        description: searchParams.get('garment') || 'Heavyweight Custom Hoodie (450 GSM French Terry)',
+        specs: 'Custom cut & sew production with OEM private label woven neck tags, care labels and polybag packaging.',
+        quantity: parseQuantity(searchParams.get('quantity') || '250'),
+        unitPrice: parseFloat(searchParams.get('unitCost') || '16.50'),
+      },
+    ],
+    discountType: 'percent',
+    discountValue: 0,
+    shippingCost: 0,
+    taxOrOtherLabel: 'Other Charges',
+    taxOrOtherAmount: 0,
+    initialDepositAmount: 0,
+    payments: [],
+    ...DEFAULT_BANK_DETAILS,
+    notes: searchParams.get('notes') || '',
+    buyerNotes: '',
+    techpackUrl: searchParams.get('techpackUrl') || '',
+    emailHistory: [],
+    createdAt: '',
+    updatedAt: '',
   };
+
+  const totals = calculateInvoiceTotals(inv);
+  const sym = inv.currencySymbol || '$';
+  const code = inv.currency || 'USD';
+  const statusMeta = INVOICE_STATUS_META[inv.status] || INVOICE_STATUS_META.issued;
 
   return (
     <div style={{ background: '#f1f5f9', minHeight: '100vh', padding: '30px 16px' }}>
       {/* Action Header - Hidden during print */}
       <div className="no-print" style={{ maxWidth: '900px', margin: '0 auto 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <Link
-          href="/contact-us"
+          href={savedInvoice ? '/admin/invoices' : '/contact-us'}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -85,34 +153,32 @@ function InvoiceContent() {
             fontSize: '13px',
             fontWeight: 700,
             color: '#475569',
-            textDecoration: 'none'
+            textDecoration: 'none',
           }}
         >
-          ← Back to RFQ Estimator
+          &larr; {savedInvoice ? 'Back to Invoices Manager' : 'Back to RFQ Estimator'}
         </Link>
 
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <button
-            type="button"
-            onClick={handlePrint}
-            style={{
-              background: '#0f172a',
-              color: '#ffffff',
-              border: 'none',
-              borderRadius: '8px',
-              padding: '10px 20px',
-              fontSize: '14px',
-              fontWeight: 800,
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
-            }}
-          >
-            <span>🖨️</span> Print / Save as PDF
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          style={{
+            background: '#0f172a',
+            color: '#ffffff',
+            border: 'none',
+            borderRadius: '8px',
+            padding: '10px 20px',
+            fontSize: '14px',
+            fontWeight: 800,
+            cursor: 'pointer',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+          }}
+        >
+          <span>Print / Save as PDF</span>
+        </button>
       </div>
 
       {/* Printable Invoice Sheet */}
@@ -124,14 +190,13 @@ function InvoiceContent() {
           background: '#ffffff',
           borderRadius: '12px',
           border: '1px solid #e2e8f0',
-          padding: '48px 40px',
+          padding: '44px 40px',
           boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
           color: '#1e293b',
-          fontFamily: 'inherit'
         }}
       >
         {/* Top Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #0f172a', paddingBottom: '24px', marginBottom: '28px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #0f172a', paddingBottom: '24px', marginBottom: '28px', gap: '20px', flexWrap: 'wrap' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
               <img src="/images/site/logo.webp" alt="Bin Rasool Enterprises" style={{ height: '48px', width: 'auto', objectFit: 'contain' }} />
@@ -139,155 +204,184 @@ function InvoiceContent() {
                 <h1 style={{ fontSize: '22px', fontWeight: 900, margin: 0, color: '#0f172a', letterSpacing: '0.02em' }}>
                   Bin Rasool Enterprises
                 </h1>
-                <div style={{ fontSize: '11px', textTransform: 'uppercase', color: '#f3a626', fontWeight: 800, letterSpacing: '0.06em' }}>
+                <div style={{ fontSize: '11px', textTransform: 'uppercase', color: '#d97706', fontWeight: 800, letterSpacing: '0.06em' }}>
                   Custom Sportswear, Streetwear &amp; Boxing Gear Exporter
                 </div>
               </div>
             </div>
-
-            <div style={{ fontSize: '12px', color: '#64748b', lineHeight: 2 }}>
+            <div style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.9 }}>
               Pakki Kotli, Daska Road, Sialkot 51310, Pakistan<br />
-              Sales: sales@binrasoolenterprises.com<br />
-              General: info@binrasoolenterprises.com<br />
-              Web: www.binrasoolenterprises.com<br />
-              NTN / Export Reg: PK-SKT-788219-01
+              Sales: sales@binrasoolenterprises.com &bull; General: info@binrasoolenterprises.com<br />
+              Web: www.binrasoolenterprises.com &bull; Export Reg: PK-SKT-788219-01
             </div>
           </div>
 
-          <div style={{ textAlign: 'right' }}>
-            <div style={{ background: '#f8fafc', padding: '12px 18px', borderRadius: '8px', border: '1px solid #e2e8f0', textAlign: 'left' }}>
-              <div style={{ fontSize: '11px', textTransform: 'uppercase', color: '#64748b', fontWeight: 800 }}>Document Type</div>
-              <div style={{ fontSize: '16px', fontWeight: 900, color: '#0f172a' }}>PROFORMA INVOICE</div>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#f3a626', marginTop: '4px' }}>{invoiceNo}</div>
-              <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>Date: {invoiceDate}</div>
-              <div style={{ fontSize: '11px', color: '#16a34a', fontWeight: 700, marginTop: '2px' }}>Valid for 30 Days</div>
+          <div style={{ background: '#f8fafc', padding: '12px 18px', borderRadius: '8px', border: '1px solid #e2e8f0', minWidth: '220px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+              <span style={{ fontSize: '11px', textTransform: 'uppercase', color: '#64748b', fontWeight: 800 }}>Document</span>
+              <span style={{ fontSize: '10px', fontWeight: 800, padding: '2px 8px', borderRadius: '999px', background: '#0f172a', color: '#fff', textTransform: 'uppercase' }}>
+                {statusMeta.label}
+              </span>
             </div>
+            <div style={{ fontSize: '16px', fontWeight: 900, color: '#0f172a', marginTop: '4px' }}>{inv.invoiceType}</div>
+            <div style={{ fontSize: '13px', fontWeight: 800, color: '#d97706', marginTop: '4px' }}>{inv.id}</div>
+            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>Issue Date: {inv.issueDate}</div>
+            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>Due Date: {inv.dueDate}</div>
           </div>
         </div>
 
-        {/* 2-Column Buyer & Logistics Info */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginBottom: '32px', fontSize: '13px' }}>
-          {/* Buyer */}
-          <div style={{ background: '#f8fafc', padding: '18px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: '11px', textTransform: 'uppercase', color: '#64748b', fontWeight: 800, marginBottom: '6px' }}>
-              Buyer / Consignee
-            </div>
-            <div style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>{company}</div>
-            <div style={{ color: '#334155', marginTop: '2px' }}>Name: {buyerName}</div>
-            <div style={{ color: '#64748b', marginTop: '2px' }}>Email: {email}</div>
-            <div style={{ color: '#64748b' }}>Phone/WhatsApp: {phone}</div>
-            <div style={{ color: '#64748b', fontWeight: 600 }}>Country: {country}</div>
+        {/* Buyer & Logistics */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '28px', fontSize: '13px' }}>
+          <div style={{ background: '#f8fafc', padding: '16px 18px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+            <div style={{ fontSize: '11px', textTransform: 'uppercase', color: '#64748b', fontWeight: 800, marginBottom: '6px' }}>Buyer / Consignee</div>
+            <div style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>{inv.company || inv.buyerName}</div>
+            {inv.buyerName && <div style={{ color: '#334155', marginTop: '2px' }}>Name: {inv.buyerName}</div>}
+            {inv.email && <div style={{ color: '#64748b', marginTop: '2px' }}>Email: {inv.email}</div>}
+            {inv.phone && <div style={{ color: '#64748b' }}>Phone/WhatsApp: {inv.phone}</div>}
+            {inv.address && <div style={{ color: '#64748b' }}>Address: {inv.address}</div>}
+            {inv.country && <div style={{ color: '#64748b', fontWeight: 600 }}>Country: {inv.country}</div>}
           </div>
 
-          {/* Shipping & Commercial Terms */}
-          <div style={{ background: '#f8fafc', padding: '18px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: '11px', textTransform: 'uppercase', color: '#64748b', fontWeight: 800, marginBottom: '6px' }}>
-              Commercial Shipping Terms
-            </div>
+          <div style={{ background: '#f8fafc', padding: '16px 18px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+            <div style={{ fontSize: '11px', textTransform: 'uppercase', color: '#64748b', fontWeight: 800, marginBottom: '6px' }}>Commercial Terms</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4px 12px' }}>
-              <span style={{ color: '#64748b' }}>Incoterm:</span>
-              <strong style={{ color: '#0f172a' }}>FOB Sialkot Dry Port</strong>
-
-              <span style={{ color: '#64748b' }}>Mode of Shipment:</span>
-              <strong style={{ color: '#0f172a' }}>DHL Express Air / Sea Cargo</strong>
-
+              <span style={{ color: '#64748b' }}>Shipment Mode:</span>
+              <strong style={{ color: '#0f172a' }}>{inv.shipmentMode}</strong>
               <span style={{ color: '#64748b' }}>Payment Terms:</span>
-              <strong style={{ color: '#0f172a' }}>50% Advance T/T, 50% Before Dispatch</strong>
-
-              <span style={{ color: '#64748b' }}>Production Lead Time:</span>
-              <strong style={{ color: '#0f172a' }}>15 - 20 Business Days</strong>
+              <strong style={{ color: '#0f172a' }}>{inv.paymentTerms}</strong>
+              <span style={{ color: '#64748b' }}>Lead Time:</span>
+              <strong style={{ color: '#0f172a' }}>{inv.leadTime}</strong>
+              {inv.initialDepositAmount > 0 && (
+                <>
+                  <span style={{ color: '#64748b' }}>Initial Deposit:</span>
+                  <strong style={{ color: '#b45309' }}>{sym}{inv.initialDepositAmount.toFixed(2)} {code}</strong>
+                </>
+              )}
             </div>
           </div>
         </div>
 
         {/* Itemized Table */}
-        <div style={{ marginBottom: '28px' }}>
+        <div style={{ marginBottom: '26px', overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
             <thead>
               <tr style={{ background: '#0f172a', color: '#ffffff' }}>
-                <th style={{ padding: '12px 14px', borderRadius: '6px 0 0 0' }}>#</th>
-                <th style={{ padding: '12px 14px' }}>Item Description &amp; Custom Specs</th>
-                <th style={{ padding: '12px 14px', textAlign: 'center' }}>Quantity</th>
-                <th style={{ padding: '12px 14px', textAlign: 'right' }}>Unit Price ({currencyCode})</th>
-                <th style={{ padding: '12px 14px', textAlign: 'right', borderRadius: '0 6px 0 0' }}>Total ({currencyCode})</th>
+                <th style={{ padding: '11px 12px' }}>#</th>
+                <th style={{ padding: '11px 12px' }}>Item Description &amp; Specs</th>
+                <th style={{ padding: '11px 12px', textAlign: 'center' }}>Qty</th>
+                <th style={{ padding: '11px 12px', textAlign: 'right' }}>Unit Price ({code})</th>
+                <th style={{ padding: '11px 12px', textAlign: 'right' }}>Total ({code})</th>
               </tr>
             </thead>
             <tbody>
-              <tr style={{ borderBottom: '1px solid #e2e8f0' }}>
-                <td style={{ padding: '16px 14px', verticalAlign: 'top', fontWeight: 700 }}>01</td>
-                <td style={{ padding: '16px 14px', verticalAlign: 'top' }}>
-                  <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '14px' }}>{garment}</div>
-                  <div style={{ fontSize: '12px', color: '#475569', marginTop: '4px' }}>
-                    Custom cut &amp; sew production, grading across S, M, L, XL, 2XL. Includes OEM private label woven neck tags, care labels and individual polybag packaging.
-                  </div>
-                  {notes && (
-                    <div style={{ fontSize: '11px', color: '#64748b', marginTop: '4px', fontStyle: 'italic', whiteSpace: 'pre-line' }}>
-                      {parseNotes(notes)}
-                    </div>
-                  )}
-                  {techpackUrl && (
-                    <div style={{ fontSize: '11px', color: '#0284c7', marginTop: '4px' }}>
-                      Tech Pack Reference: Attached &amp; Validated
-                    </div>
-                  )}
-                </td>
-                <td style={{ padding: '16px 14px', textAlign: 'center', verticalAlign: 'top', fontWeight: 700 }}>
-                  {quantity} pcs
-                </td>
-                <td style={{ padding: '16px 14px', textAlign: 'right', verticalAlign: 'top', fontWeight: 600 }}>
-                  {currencySymbol}{unitCost.toFixed(2)}
-                </td>
-                <td style={{ padding: '16px 14px', textAlign: 'right', verticalAlign: 'top', fontWeight: 800 }}>
-                  {currencySymbol}{subtotal.toFixed(2)}
-                </td>
-              </tr>
+              {inv.items.map((item, idx) => {
+                const lineTotal = (Number(item.quantity) || 0) * (Number(item.unitPrice) || 0);
+                return (
+                  <tr key={item.id || idx} style={{ borderBottom: '1px solid #e2e8f0' }}>
+                    <td style={{ padding: '14px 12px', verticalAlign: 'top', fontWeight: 700 }}>{String(idx + 1).padStart(2, '0')}</td>
+                    <td style={{ padding: '14px 12px', verticalAlign: 'top' }}>
+                      <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '14px' }}>{item.description}</div>
+                      {item.specs && <div style={{ fontSize: '12px', color: '#475569', marginTop: '3px' }}>{item.specs}</div>}
+                    </td>
+                    <td style={{ padding: '14px 12px', textAlign: 'center', verticalAlign: 'top', fontWeight: 700 }}>{item.quantity} pcs</td>
+                    <td style={{ padding: '14px 12px', textAlign: 'right', verticalAlign: 'top' }}>{sym}{(Number(item.unitPrice) || 0).toFixed(2)}</td>
+                    <td style={{ padding: '14px 12px', textAlign: 'right', verticalAlign: 'top', fontWeight: 800 }}>{sym}{lineTotal.toFixed(2)}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
 
-        {/* Totals Breakdown */}
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '32px' }}>
-          <div style={{ width: '320px', background: '#f8fafc', padding: '16px 20px', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '13px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-              <span style={{ color: '#64748b' }}>Subtotal:</span>
-              <strong>{currencySymbol}{subtotal.toFixed(2)} {currencyCode}</strong>
-            </div>
-
-            {discountPct > 0 && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', color: '#16a34a' }}>
-                <span>Volume Discount ({(discountPct * 100)}%):</span>
-                <span>-{currencySymbol}{discountAmount.toFixed(2)}</span>
+        {/* Notes + Totals */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '20px', alignItems: 'start', marginBottom: '28px' }}>
+          <div>
+            {(inv.buyerNotes || inv.notes) && (
+              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '14px 16px', fontSize: '12px' }}>
+                <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '4px', textTransform: 'uppercase' }}>Notes / Instructions</div>
+                {inv.buyerNotes && <div style={{ color: '#334155', whiteSpace: 'pre-line', marginBottom: inv.notes ? '8px' : 0 }}>{inv.buyerNotes}</div>}
+                {inv.notes && <div style={{ whiteSpace: 'pre-line' }}>{parseNotes(inv.notes)}</div>}
               </div>
             )}
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #0f172a', paddingTop: '10px', marginTop: '8px', fontSize: '16px', fontWeight: 900, color: '#0f172a' }}>
-              <span>Total FOB Value:</span>
-              <span style={{ color: 'var(--brand-orange-dark, #d98816)' }}>
-                {currencySymbol}{grandTotal.toFixed(2)} {currencyCode}
-              </span>
+            {inv.payments?.length > 0 && (
+              <div style={{ marginTop: '14px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '12px 14px', fontSize: '12px' }}>
+                <div style={{ fontWeight: 800, color: '#166534', marginBottom: '6px', textTransform: 'uppercase' }}>Payments Received</div>
+                {inv.payments.map((p) => (
+                  <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '3px 0', borderBottom: '1px dashed #bbf7d0' }}>
+                    <span style={{ color: '#166534' }}>
+                      {p.date} &bull; {p.method}{p.reference ? ` (${p.reference})` : ''}
+                    </span>
+                    <strong style={{ color: '#15803d' }}>{sym}{Number(p.amount).toFixed(2)}</strong>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div style={{ background: '#f8fafc', padding: '16px 20px', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '13px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '7px' }}>
+              <span style={{ color: '#64748b' }}>Subtotal:</span>
+              <strong>{sym}{totals.subtotal.toFixed(2)} {code}</strong>
+            </div>
+            {totals.discountAmount > 0 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '7px', color: '#16a34a' }}>
+                <span>Discount ({inv.discountType === 'percent' ? `${inv.discountValue}%` : 'Fixed'}):</span>
+                <span>-{sym}{totals.discountAmount.toFixed(2)}</span>
+              </div>
+            )}
+            {inv.shippingCost > 0 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '7px' }}>
+                <span style={{ color: '#64748b' }}>Shipping / Courier:</span>
+                <strong>{sym}{inv.shippingCost.toFixed(2)}</strong>
+              </div>
+            )}
+            {inv.taxOrOtherAmount !== 0 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '7px' }}>
+                <span style={{ color: '#64748b' }}>{inv.taxOrOtherLabel || 'Other'}:</span>
+                <strong>{sym}{inv.taxOrOtherAmount.toFixed(2)}</strong>
+              </div>
+            )}
+            <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #0f172a', paddingTop: '10px', marginTop: '8px', fontSize: '15px', fontWeight: 900, color: '#0f172a' }}>
+              <span>Grand Total:</span>
+              <span>{sym}{totals.grandTotal.toFixed(2)} {code}</span>
+            </div>
+            {inv.initialDepositAmount > 0 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '8px', fontSize: '12.5px', color: '#b45309' }}>
+                <span>Initial Deposit Required:</span>
+                <strong>{sym}{inv.initialDepositAmount.toFixed(2)}</strong>
+              </div>
+            )}
+            {totals.totalPaid > 0 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '6px', fontSize: '12.5px', color: '#16a34a' }}>
+                <span>Total Paid:</span>
+                <strong>-{sym}{totals.totalPaid.toFixed(2)}</strong>
+              </div>
+            )}
+            <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #cbd5e1', paddingTop: '8px', marginTop: '8px', fontSize: '14px', fontWeight: 900, color: totals.remainingBalance > 0 ? '#b45309' : '#16a34a' }}>
+              <span>Balance Due:</span>
+              <span>{sym}{totals.remainingBalance.toFixed(2)} {code}</span>
             </div>
           </div>
         </div>
 
-        {/* Banking Remittance Coordinates & Terms */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '20px', borderTop: '1px solid #e2e8f0', paddingTop: '24px', fontSize: '12px', color: '#475569' }}>
+        {/* Bank Details & Signature */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '20px', borderTop: '1px solid #e2e8f0', paddingTop: '22px', fontSize: '12px', color: '#475569' }}>
           <div>
             <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: '6px', textTransform: 'uppercase' }}>
-              Official Bank Remittance Coordinates (International Wire T/T):
+              Bank Remittance Coordinates (Wire T/T)
             </div>
             <div style={{ background: '#f8fafc', padding: '12px 16px', borderRadius: '6px', border: '1px solid #e2e8f0', lineHeight: 1.6 }}>
-              <div><strong>Beneficiary Name:</strong> Bin Rasool Enterprises</div>
-              <div><strong>Bank Name:</strong> Habib Bank Limited (HBL) Small Industrial Estate Sialkot</div>
-              <div><strong>Account / IBAN:</strong> PK36HABB0000001234567890</div>
-              <div><strong>SWIFT / BIC Code:</strong> HABBpkka</div>
-              <div><strong>Country:</strong> Pakistan</div>
+              <div><strong>Beneficiary:</strong> {inv.bankAccountName}</div>
+              <div><strong>Bank:</strong> {inv.bankName}</div>
+              <div><strong>Account / IBAN:</strong> {inv.bankIban}</div>
+              <div><strong>SWIFT / BIC:</strong> {inv.bankSwift}</div>
             </div>
           </div>
 
-          {/* Stamp & Authorized Signature */}
           <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center' }}>
-            <div style={{ width: '130px', height: '60px', border: '2px dashed #94a3b8', borderRadius: '8px', display: 'grid', placeItems: 'center', color: '#94a3b8', fontSize: '11px', fontWeight: 700, marginBottom: '6px' }}>
-              OFFICIAL FACTORY STAMP
+            <div style={{ width: '130px', height: '56px', border: '2px dashed #94a3b8', borderRadius: '8px', display: 'grid', placeItems: 'center', color: '#94a3b8', fontSize: '10px', fontWeight: 700, marginBottom: '6px' }}>
+              FACTORY STAMP
             </div>
             <div style={{ borderTop: '1px solid #334155', width: '180px', paddingTop: '6px', fontWeight: 800, color: '#0f172a', fontSize: '12px' }}>
               Authorized Merchandiser
@@ -295,29 +389,13 @@ function InvoiceContent() {
             <div style={{ fontSize: '11px', color: '#64748b' }}>Bin Rasool Enterprises</div>
           </div>
         </div>
-
-        {/* Footer Note */}
-        <div style={{ marginTop: '28px', paddingTop: '14px', borderTop: '1px solid #f1f5f9', textAlign: 'center', fontSize: '11px', color: '#94a3b8' }}>
-          This is an official Proforma Invoice generated by Bin Rasool Enterprises. All export shipments comply with AQL 2.5 quality inspection guidelines and Sialkot Chamber of Commerce &amp; Industry (SCCI) standards.
-        </div>
       </div>
 
-      {/* Print CSS */}
       <style jsx global>{`
         @media print {
-          body {
-            background: #ffffff !important;
-            padding: 0 !important;
-          }
-          .site-header, .site-footer, .no-print, .whatsapp-fab, .back-to-top-fab {
-            display: none !important;
-          }
-          .invoice-sheet {
-            box-shadow: none !important;
-            border: none !important;
-            padding: 0 !important;
-            max-width: 100% !important;
-          }
+          body { background: #ffffff !important; padding: 0 !important; }
+          .site-header, .site-footer, .no-print, .whatsapp-fab, .back-to-top-fab { display: none !important; }
+          .invoice-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
         }
       `}</style>
     </div>
@@ -326,7 +404,7 @@ function InvoiceContent() {
 
 export default function InvoicePage() {
   return (
-    <Suspense fallback={<div style={{ padding: '60px', textAlign: 'center' }}>Loading Proforma Invoice...</div>}>
+    <Suspense fallback={<div style={{ padding: '60px', textAlign: 'center' }}>Loading Invoice...</div>}>
       <InvoiceContent />
     </Suspense>
   );

@@ -15,7 +15,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Squat Proof Leggings Manufacturer in 75/25 Interlock',
     intro: [
       'Operating as a squat proof leggings manufacturer in Sialkot, we cut and sew 240–260 GSM 75/25 nylon-spandex interlock leggings engineered to maintain full matte opacity under deep squat tension and overhead studio lights.',
-      'Each pair of custom high waist leggings incorporates a diamond-shaped double-layer gusset, flatlock anti-chafe seams, and a wide tapered waistband with zero front rise seam option. Brands building private label gym leggings can dial in brushed buttery softness or slick compressive recovery depending on their customer base.',
+      'Each pair of custom high waist leggings incorporates a diamond-shaped double-layer gusset, flatlock anti-chafe seams and a wide tapered waistband with zero front rise seam option. Brands building private label gym leggings can dial in brushed buttery softness or slick compressive recovery depending on their customer base.',
     ],
     images: [
       {
@@ -36,15 +36,15 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Opaque Knits for Custom High Waist Leggings',
     fabricOptions: [
-      { name: '250 GSM Brushed Matte Nylon-Spandex', detail: 'Cloud-soft peach-skin hand-feel suited to studio Pilates, yoga, and everyday athleisure.' },
-      { name: '260 GSM Slick Performance Interlock', detail: 'Higher-gauge matte recovery knit built for heavy deadlifts, CrossFit, and HIIT abrasion.' },
+      { name: '250 GSM Brushed Matte Nylon-Spandex', detail: 'Cloud-soft peach-skin hand-feel suited to studio Pilates, yoga and everyday athleisure.' },
+      { name: '260 GSM Slick Performance Interlock', detail: 'Higher-gauge matte recovery knit built for heavy deadlifts, CrossFit and HIIT abrasion.' },
       { name: '240 GSM Recycled Nylon Interlock', detail: 'Lower-impact knit delivering identical stretch opacity with modern eco positioning.' },
     ],
     customizationHeading: 'Private Label Gym Leggings Features',
     customizationOptions: [
       { name: 'Zero Front-Rise Seam Pattern', detail: 'Clean flat front panel prevents camel-toe tension during squats and lunges.' },
-      { name: 'Tagless Silicone Interior Prints', detail: 'Soft heat-sealed size, brand, and care graphics replace scratchy sewn neck/waist tags.' },
-      { name: 'Inseam Length Grading', detail: 'Offer 23" cropped, 25" 7/8 ankle, or 28" full-length runs off the same waistband block.' },
+      { name: 'Tagless Silicone Interior Prints', detail: 'Soft heat-sealed size, brand and care graphics replace scratchy sewn neck/waist tags.' },
+      { name: 'Inseam Length Grading', detail: 'Offer 23" cropped, 25" 7/8 ankle or 28" full-length runs off the same waistband block.' },
     ],
     sizing: {
       heading: 'High-Waist Interlock Sizing Guide',
@@ -57,7 +57,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     },
     faqs: [
       {
-        question: 'How do you verify opacity on light colors like sage, sand, or dusty mauve?',
+        question: 'How do you verify opacity on light colors like sage, sand or dusty mauve?',
         answer: 'Every interlock roll undergoes a tension stretch check under bright overhead lighting before cutting. For pale shades, we step up yarn denier and weight slightly (260+ GSM) to keep dark underwear fully hidden.',
       },
       {
@@ -91,8 +91,8 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Seamless leggings manufacturer engineering body-mapped micro-ribbed push-up leggings with tubular waists and glute contouring from 50 pcs MOQ.',
     h1: 'Seamless Leggings Manufacturer for Ribbed Push-Up Fits',
     intro: [
-      'Bin Rasool Enterprises serves as a seamless leggings manufacturer delivering circular-knitted micro-ribbed bottoms engineered with body-mapped compression zones around the waist, quads, and under-glute curve.',
-      'By knitting tubular legs with zero outer side seams, our custom ribbed seamless leggings hug like a second skin while resisting seam dig during floor work. Buyers scaling push up leggings wholesale programs can customize rib spacing, eyelet ventilation bands, and under-glute shadow knitting.',
+      'Bin Rasool Enterprises serves as a seamless leggings manufacturer delivering circular-knitted micro-ribbed bottoms engineered with body-mapped compression zones around the waist, quads and under-glute curve.',
+      'By knitting tubular legs with zero outer side seams, our custom ribbed seamless leggings hug like a second skin while resisting seam dig during floor work. Buyers scaling push up leggings wholesale programs can customize rib spacing, eyelet ventilation bands and under-glute shadow knitting.',
     ],
     images: [
       {
@@ -113,7 +113,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Yarn & Texture Options for Custom Ribbed Seamless Leggings',
     fabricOptions: [
-      { name: 'Solid Matte Nylon Micro-Rib', detail: 'Deep saturated jewel tones like slate blue, espresso, and obsidian with sleek vertical lines.' },
+      { name: 'Solid Matte Nylon Micro-Rib', detail: 'Deep saturated jewel tones like slate blue, espresso and obsidian with sleek vertical lines.' },
       { name: 'Heather Marl Space-Dye Seamless', detail: 'Twisted multi-tone yarns mask sweat patches during intense cardio and spin classes.' },
       { name: 'High-Recovery Ribbed Waist + Smooth Leg', detail: 'Contrasts structured ribbed core support with sleek matte quad panels.' },
     ],
@@ -139,7 +139,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can you match a seamless ribbed sports bra or crop top from the exact same yarn dye lot?',
-        answer: 'Yes. Knitting matching tops and ribbed push-up leggings in the same program ensures identical marl texture, shade depth, and elasticity across 2-piece sets.',
+        answer: 'Yes. Knitting matching tops and ribbed push-up leggings in the same program ensures identical marl texture, shade depth and elasticity across 2-piece sets.',
       },
       {
         question: 'Does heat-transfer branding peel off textured vertical ribs?',
@@ -147,7 +147,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we customize vertical rib spacing width on seamless push-up leggings?',
-        answer: 'Yes. Circular seamless machines support fine pin-rib, classic 4 mm athletic rib, or bold wide-channel rib geometries depending on yarn gauge.',
+        answer: 'Yes. Circular seamless machines support fine pin-rib, classic 4 mm athletic rib or bold wide-channel rib geometries depending on yarn gauge.',
       },
       {
         question: 'Are seamless ribbed leggings pre-steamed for consistent flat waist sizing?',
@@ -192,7 +192,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     fabricOptions: [
       { name: '250 GSM Buttery Brushed Nylon-Spandex', detail: 'Soft matte finish that gathers smoothly into tight ruched folds without stiff bulk.' },
       { name: 'Seamless Contour Knit Base', detail: 'Combines knitted crescent glute shading directly into the yarn structure with zero outer stitches.' },
-      { name: '240 GSM Cool-Touch Slick Spandex', detail: 'Dry matte recovery surface ideal for vibrant pastel mauves, espresso, and berry shades.' },
+      { name: '240 GSM Cool-Touch Slick Spandex', detail: 'Dry matte recovery surface ideal for vibrant pastel mauves, espresso and berry shades.' },
     ],
     customizationHeading: 'Contour Leggings Private Label Options',
     customizationOptions: [
@@ -245,8 +245,8 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Sports bra manufacturer making high-impact supportive racerback bras with removable molded pads, brushed underbands and low MOQ from 50 pcs.',
     h1: 'Sports Bra Manufacturer for High-Impact Support',
     intro: [
-      'True bounce control requires structural engineering inside the lining, not just tighter outer fabric. Our activewear unit acts as a sports bra manufacturer producing high, medium, and light-impact silhouettes anchored by brushed underbands, power-mesh lining layers, and removable molded foam cups.',
-      'Every custom high impact sports bra is patterned to stabilize chest movement during running, boxing, and plyometrics without cutting into shoulder blades. Brands launching a private label sports bra low MOQ capsule can select racerback, adjustable clasp, or crisscross back architecture.',
+      'True bounce control requires structural engineering inside the lining, not just tighter outer fabric. Our activewear unit acts as a sports bra manufacturer producing high, medium and light-impact silhouettes anchored by brushed underbands, power-mesh lining layers and removable molded foam cups.',
+      'Every custom high impact sports bra is patterned to stabilize chest movement during running, boxing and plyometrics without cutting into shoulder blades. Brands launching a private label sports bra low MOQ capsule can select racerback, adjustable clasp or crisscross back architecture.',
     ],
     images: [
       {
@@ -262,7 +262,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Inner Support', value: 'Power-mesh stabilization lining + breathable jersey liner' },
       { label: 'Padding', value: 'Removable contoured molded foam cups (side-entry pocket)' },
       { label: 'Underband', value: '38–45 mm plush-brushed high-tension encased or exposed elastic' },
-      { label: 'Back Options', value: 'Racerback, keyhole cutout, or 3-row hook-and-eye clasp' },
+      { label: 'Back Options', value: 'Racerback, keyhole cutout or 3-row hook-and-eye clasp' },
       { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Support Layers for Custom High Impact Sports Bras',
@@ -323,7 +323,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Longline Sports Bra Manufacturer (Square-Neck Yoga Crop)',
     intro: [
       'Designed to transition smoothly from reformer Pilates to coffee runs, our activewear floor serves as a longline sports bra manufacturer crafting extended-length square-neck crop bras with clean strappy cross-back straps.',
-      'Each custom square neck yoga bra uses double-layer brushed matte fabric so no bulky chest seam shows along the crisp horizontal neckline. Working with an experienced yoga crop bra supplier lets you fine-tune torso drop length, strap width, and light-to-medium support lining.',
+      'Each custom square neck yoga bra uses double-layer brushed matte fabric so no bulky chest seam shows along the crisp horizontal neckline. Working with an experienced yoga crop bra supplier lets you fine-tune torso drop length, strap width and light-to-medium support lining.',
     ],
     images: [
       {
@@ -344,14 +344,14 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Soft Knits for Custom Square Neck Yoga Bras',
     fabricOptions: [
-      { name: '235 GSM Cloud-Brushed Nylon-Spandex', detail: 'Feather-light matte hand-feel tailored to earth tones like sage, oat, terracotta, and espresso.' },
+      { name: '235 GSM Cloud-Brushed Nylon-Spandex', detail: 'Feather-light matte hand-feel tailored to earth tones like sage, oat, terracotta and espresso.' },
       { name: '245 GSM Cool-Smooth Interlock', detail: 'Slightly crisper neckline structure for brands targeting hot yoga and studio barre.' },
       { name: 'Ribbed Modal-Spandex Blend', detail: 'Ultra-soft lifestyle studio option positioned for lounge-to-yoga boutiques.' },
     ],
     customizationHeading: 'Yoga Crop Bra Supplier Styling Details',
     customizationOptions: [
       { name: 'Bagged-Out Clean Neckline', detail: 'Zero exposed topstitching along the square neck edge creates a minimalist luxury boutique look.' },
-      { name: 'Custom Strap Architecture', detail: 'Switch between dual parallel cross-straps, asymmetric one-shoulder, or wide halter ties.' },
+      { name: 'Custom Strap Architecture', detail: 'Switch between dual parallel cross-straps, asymmetric one-shoulder or wide halter ties.' },
       { name: 'Tonal Back-Hem Silicone Print', detail: 'Place discreet brand script between the shoulder blades or centered above the lower waist rib.' },
     ],
     sizing: {
@@ -400,7 +400,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Flared Yoga Pants Manufacturer with Crossover V-Waist',
     intro: [
       'Flared studio trousers demand careful balance between hip hug and fluid lower-leg swing. Our cutting floor works as a flared yoga pants manufacturer sewing buttery brushed nylon-spandex pants topped with overlapping crossover V-waistbands.',
-      'Each pair of custom crossover waist flare leggings eliminates harsh center elastic so the V-point frames the waist without pinching. Buyers developing flared leggings private label programs can order petite, regular, and tall inseams in matching batches.',
+      'Each pair of custom crossover waist flare leggings eliminates harsh center elastic so the V-point frames the waist without pinching. Buyers developing flared leggings private label programs can order petite, regular and tall inseams in matching batches.',
     ],
     images: [
       {
@@ -476,8 +476,8 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Biker shorts manufacturer producing 7-inch high-rise compression shorts with side phone pockets, no-dig waistbands and opaque interlock. MOQ 50 pcs.',
     h1: 'Biker Shorts Manufacturer with Side Phone Pockets',
     intro: [
-      'Engineered for high-output legs days, summer running, and studio layering, Bin Rasool Enterprises acts as a biker shorts manufacturer building 7-inch high-rise compression shorts finished with dual ergonomic drop-in phone pockets.',
-      'Each pair of custom high waist gym shorts women relies on high-recovery nylon-spandex hems that refuse to ride up mid-sprint. Brands developing private label biker shorts can choose 5", 6", 7", or 8" inseams with zero front seam options.',
+      'Engineered for high-output legs days, summer running and studio layering, Bin Rasool Enterprises acts as a biker shorts manufacturer building 7-inch high-rise compression shorts finished with dual ergonomic drop-in phone pockets.',
+      'Each pair of custom high waist gym shorts women relies on high-recovery nylon-spandex hems that refuse to ride up mid-sprint. Brands developing private label biker shorts can choose 5", 6", 7" or 8" inseams with zero front seam options.',
     ],
     images: [
       {
@@ -520,7 +520,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'What keeps biker short legs from rolling upward during lunges and sprints?',
-        answer: 'Length and lower-hem elasticity do the heavy lifting: 6–8" inseams extend past the widest quad taper, and pairing coverstitch hems with optional micro silicone wave dots locks them down cleanly.',
+        answer: 'Length and lower-hem elasticity do the heavy lifting: 6–8" inseams extend past the widest quad taper and pairing coverstitch hems with optional micro silicone wave dots locks them down cleanly.',
       },
       {
         question: 'Do side phone pockets sag or weigh down one side of the waistband?',
@@ -554,7 +554,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Seamless Crop Top Manufacturer (Long-Sleeve Raglan)',
     intro: [
       'Cool-morning gym arrivals and studio sessions call for breathable second-skin layers. Our factory works as a seamless crop top manufacturer producing circular-knitted long-sleeve raglan tops fitted with integrated wrist thumbholes and knitted underarm mesh eyelets.',
-      'Every custom long sleeve gym crop top sits smoothly over high-rise waistbands with zero bulky side seams. As a flexible women\'s seamless top supplier, we knit custom ribbed lower bands, contour chest panels, and quarter-zip collar variations.',
+      'Every custom long sleeve gym crop top sits smoothly over high-rise waistbands with zero bulky side seams. As a flexible women\'s seamless top supplier, we knit custom ribbed lower bands, contour chest panels and quarter-zip collar variations.',
     ],
     images: [
       {
@@ -575,7 +575,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Yarns for a Custom Long Sleeve Gym Crop Top',
     fabricOptions: [
-      { name: '220 GSM Solid Matte Nylon Seamless', detail: 'Clean sandy neutrals, stone greys, and blacks suited to minimalist boutique aesthetics.' },
+      { name: '220 GSM Solid Matte Nylon Seamless', detail: 'Clean sandy neutrals, stone greys and blacks suited to minimalist boutique aesthetics.' },
       { name: 'Heather Marl Space-Dye Seamless', detail: 'Soft tonal speckle masks sweat along underarms and upper back naturally.' },
       { name: 'Lightweight Ribbed Thermal Seamless', detail: 'Slightly loftier micro-rib built for outdoor cool-weather jogging clubs.' },
     ],
@@ -605,7 +605,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'How does the sand colorway avoid looking transparent under bright gym mirrors?',
-        answer: 'We increase stitch loop density across the bust panel specifically on light shades like sand, cream, and oat while keeping eyelet venting strictly under the arms and upper center back.',
+        answer: 'We increase stitch loop density across the bust panel specifically on light shades like sand, cream and oat while keeping eyelet venting strictly under the arms and upper center back.',
       },
       {
         question: 'Can buyers convert the crewneck seamless crop to a half-zip collar variation?',
@@ -631,7 +631,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Gym Joggers Manufacturer for Tapered Athletic Fits',
     intro: [
       'Training trousers must hug the calf without restricting quad drive during squats. Our activewear plant operates as a gym joggers manufacturer producing 320 GSM cotton-poly athletic fleece joggers fitted with waterproof bonded zipper pockets and articulated knee darts.',
-      'Each pair of custom tapered joggers combines crisp calf tapering, soft elastic cuffs, and metal-tipped drawcords that stay knotted during sprints. Brands building athletic joggers private label collections can switch between brushed fleece warmth and cooler French Terry loopbacks.',
+      'Each pair of custom tapered joggers combines crisp calf tapering, soft elastic cuffs and metal-tipped drawcords that stay knotted during sprints. Brands building athletic joggers private label collections can switch between brushed fleece warmth and cooler French Terry loopbacks.',
     ],
     images: [
       {
@@ -735,7 +735,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Bodybuilding Pump Cover Wholesale Decoration',
     customizationOptions: [
-      { name: 'Oversized Back Screen Prints', detail: 'Large-format 38 x 48 cm plastisol, water-based discharge, or cracked vintage prints.' },
+      { name: 'Oversized Back Screen Prints', detail: 'Large-format 38 x 48 cm plastisol, water-based discharge or cracked vintage prints.' },
       { name: 'Center-Chest Micro Embroidery', detail: 'Clean small-scale gothic or athletic emblem balanced cleanly below the thick collar.' },
       { name: 'Split-Side Hem Vents', detail: 'Optional 3 cm side vents keep the wide tee hanging cleanly over lifting belts.' },
     ],
@@ -785,7 +785,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     h1: '2 in 1 Running Shorts Manufacturer with Built-In Liner',
     intro: [
       'Blending lightweight stride freedom with zero-chafe thigh support, our plant operates as a 2 in 1 running shorts manufacturer combining 4-way stretch woven outer shells with breathable compression spandex liners.',
-      'Each pair of custom lined gym shorts men includes a bounce-free thigh phone sleeve inside the liner, rear towel loop option, and curved side split hems. Buyers developing workout shorts private label programs can order 5" or 7" outer shells matched to contrast inner liners.',
+      'Each pair of custom lined gym shorts men includes a bounce-free thigh phone sleeve inside the liner, rear towel loop option and curved side split hems. Buyers developing workout shorts private label programs can order 5" or 7" outer shells matched to contrast inner liners.',
     ],
     images: [
       {
@@ -832,7 +832,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we run a contrast color liner—like a grey or orange liner peeking out of black shorts?',
-        answer: 'Yes. Many running and MMA brands pair solid black outer shells with tonal grey, neon, or camo compression liners for visual depth at the split hem.',
+        answer: 'Yes. Many running and MMA brands pair solid black outer shells with tonal grey, neon or camo compression liners for visual depth at the split hem.',
       },
       {
         question: 'Do the outer pockets stay quiet when running empty?',
@@ -861,8 +861,8 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Stringer tank top manufacturer making cotton-spandex bodybuilding Y-back vests with thin shoulder straps and curved scallop hems from 50 pcs MOQ.',
     h1: 'Stringer Tank Top Manufacturer for Bodybuilding Cuts',
     intro: [
-      'Classic golden-era lifting physiques demand clean strap placement that frames traps and rear delts properly. Our factory acts as a stringer tank top manufacturer crafting tapered Y-back vests with deep scoop armholes, thin reinforced straps, and curved scallop bottom hems.',
-      'Each custom bodybuilding stringer uses soft combed cotton-spandex jersey that hugs the chest while draping clean over the waist. Buyers placing y-back gym vest wholesale orders can pick raw curl hems, slim racerbacks, or drop-armhole tank hybrids.',
+      'Classic golden-era lifting physiques demand clean strap placement that frames traps and rear delts properly. Our factory acts as a stringer tank top manufacturer crafting tapered Y-back vests with deep scoop armholes, thin reinforced straps and curved scallop bottom hems.',
+      'Each custom bodybuilding stringer uses soft combed cotton-spandex jersey that hugs the chest while draping clean over the waist. Buyers placing y-back gym vest wholesale orders can pick raw curl hems, slim racerbacks or drop-armhole tank hybrids.',
     ],
     images: [
       {
@@ -889,7 +889,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Y-Back Gym Vest Wholesale Branding',
     customizationOptions: [
-      { name: 'Vertical Spine / Center-Chest Print', detail: 'Crisp plastisol, metallic foil, or high-density puff logos framed cleanly between shoulder straps.' },
+      { name: 'Vertical Spine / Center-Chest Print', detail: 'Crisp plastisol, metallic foil or high-density puff logos framed cleanly between shoulder straps.' },
       { name: 'Custom Strap Width Tuning', detail: 'Choose classic ultra-thin 1.2 cm stringer straps or wider 2.5 cm athletic racerbacks.' },
       { name: 'Tagless Neck Label', detail: 'Smooth heat-transfer interior label ensures zero rubbing against sweaty upper back.' },
     ],
@@ -912,7 +912,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
         answer: 'We feed binding cleanly through a folded folder attachment and lock the upper Y-junction with reinforced bar-tack stitching rather than plain single-needle overlap.',
       },
       {
-        question: 'Can we order burgundy, charcoal, and washed black stringers split inside one drop?',
+        question: 'Can we order burgundy, charcoal and washed black stringers split inside one drop?',
         answer: 'Yes. Each colorway starts at 50 pcs across mixed sizes (S–2XL), letting growing fitness brands test core tones without sitting on oversized inventory.',
       },
       {
@@ -938,8 +938,8 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: "Men's gym baselayer set manufacturer crafting matched compression long-sleeve tops and tights with 4-needle flatlock seams from 50 sets low MOQ.",
     h1: "Men's Gym Baselayer Set Manufacturer (2-Piece Suit)",
     intro: [
-      'Matching compression tops and bottoms simplify cold-weather training, MMA warming, and team under-kit programs. Bin Rasool Enterprises acts as a men\'s gym baselayer set manufacturer cutting coordinated long-sleeve tops and full tights from identical dye-lot 4-way stretch knits.',
-      'Each custom training baselayer top and tights bundle uses 4-needle 6-thread ergonomic flatlock seams to sit completely flush under pads or hoodies. Brands growing a gym base layer private label line can customize waistbands, contrast stitch threads, and matte chest transfers.',
+      'Matching compression tops and bottoms simplify cold-weather training, MMA warming and team under-kit programs. Bin Rasool Enterprises acts as a men\'s gym baselayer set manufacturer cutting coordinated long-sleeve tops and full tights from identical dye-lot 4-way stretch knits.',
+      'Each custom training baselayer top and tights bundle uses 4-needle 6-thread ergonomic flatlock seams to sit completely flush under pads or hoodies. Brands growing a gym base layer private label line can customize waistbands, contrast stitch threads and matte chest transfers.',
     ],
     images: [
       {
@@ -960,15 +960,15 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Fabrics for Custom Training Baselayer Top and Tights',
     fabricOptions: [
-      { name: '220 GSM Poly-Spandex Quick-Dry', detail: 'Crisp smooth glide built for high-output HIIT, football under-kits, and sublimation graphics.' },
+      { name: '220 GSM Poly-Spandex Quick-Dry', detail: 'Crisp smooth glide built for high-output HIIT, football under-kits and sublimation graphics.' },
       { name: '240 GSM Nylon-Spandex Matte', detail: 'Cool silk-matte finish with denser muscular wrap suited to premium gym apparel.' },
       { name: '230 GSM Brushed Thermal Backing', detail: 'Adds light fuzzy interior loft for winter running and outdoor boot camps.' },
     ],
     customizationHeading: 'Gym Base Layer Private Label Enhancements',
     customizationOptions: [
-      { name: 'Contrast Flatlock Thread Mapping', detail: 'Highlight quad, deltoid, and lat seams in silver, orange, or charcoal thread.' },
+      { name: 'Contrast Flatlock Thread Mapping', detail: 'Highlight quad, deltoid and lat seams in silver, orange or charcoal thread.' },
       { name: 'Anti-Ride Silicone Waist Grip', detail: 'Clear silicone wave band inside top hem keeps compression shirts tucked cleanly over tights.' },
-      { name: 'All-Over Digital Sublimation', detail: 'Print edge-to-edge tactical camo, geometric gradients, or club crests onto poly-spandex bases.' },
+      { name: 'All-Over Digital Sublimation', detail: 'Print edge-to-edge tactical camo, geometric gradients or club crests onto poly-spandex bases.' },
     ],
     sizing: {
       heading: '2-Piece Baselayer Suit Fit Spec',
@@ -1015,8 +1015,8 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Performance quarter zip top manufacturer sewing 4-way stretch interlock pullovers with reverse-coil zips, chin guards and raglan sleeves. MOQ 50 pcs.',
     h1: 'Performance Quarter Zip Top Manufacturer (Interlock)',
     intro: [
-      'A staple for track clubs, golf capsules, and cool-weather gyms, our factory acts as a performance quarter zip top manufacturer producing sleek 4-way stretch interlock pullovers with concealed reverse-coil zippers and protective chin guards.',
-      'Each custom athletic 1/4 zip uses articulated raglan sleeves for uninhibited arm swing during runs or warm-ups. Buyers launching a running pullover private label range can add cuff thumbholes, reflective spine strips, and tonal welded chest pockets.',
+      'A staple for track clubs, golf capsules and cool-weather gyms, our factory acts as a performance quarter zip top manufacturer producing sleek 4-way stretch interlock pullovers with concealed reverse-coil zippers and protective chin guards.',
+      'Each custom athletic 1/4 zip uses articulated raglan sleeves for uninhibited arm swing during runs or warm-ups. Buyers launching a running pullover private label range can add cuff thumbholes, reflective spine strips and tonal welded chest pockets.',
     ],
     images: [
       {
@@ -1067,7 +1067,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we sublimate subtle tonal geometric patterns onto navy or charcoal quarter-zips?',
-        answer: 'Yes—light heather, stone, and cobalt bases accept all-over dye sublimation cleanly while dark navy and jet black look sharpest with tonal matte silicone transfers or embroidered crests.',
+        answer: 'Yes—light heather, stone and cobalt bases accept all-over dye sublimation cleanly while dark navy and jet black look sharpest with tonal matte silicone transfers or embroidered crests.',
       },
       {
         question: 'Can we add a hidden welded pocket on the forearm for gym locker fobs or cards?',
@@ -1075,7 +1075,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Does the interlock quarter-zip layer cleanly under padded training vests?',
-        answer: 'Yes. Smooth matte pill-resistant outer yarn glides effortlessly beneath outer windbreakers, down vests, and team shells.',
+        answer: 'Yes. Smooth matte pill-resistant outer yarn glides effortlessly beneath outer windbreakers, down vests and team shells.',
       },
     ],
   },
@@ -1093,7 +1093,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Seamless Gym Set Manufacturer (Matching 2-Piece)',
     intro: [
       'Selling coordinated sets increases average order value immediately—provided the top and bottom shades match seamlessly under daylight. Our plant works as a seamless gym set manufacturer knitting matched ribbed racerback bras and full-length high-waist leggings in single coordinated dye lots.',
-      'Each custom matching workout set arrives folded together in a single branded frosted pouch with unified size tags and coordinated compression tension. Buyers launching a 2 piece activewear set private label drop can pair mocha, slate, sage, or onyx tones with custom silicone transfers.',
+      'Each custom matching workout set arrives folded together in a single branded frosted pouch with unified size tags and coordinated compression tension. Buyers launching a 2 piece activewear set private label drop can pair mocha, slate, sage or onyx tones with custom silicone transfers.',
     ],
     images: [
       {
@@ -1114,7 +1114,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Seamless Knit Sets for Custom Matching Workout Sets',
     fabricOptions: [
-      { name: 'Micro-Rib Solid Nylon Seamless', detail: 'Rich matte earth shades like mocha, espresso, and taupe with cohesive vertical texture.' },
+      { name: 'Micro-Rib Solid Nylon Seamless', detail: 'Rich matte earth shades like mocha, espresso and taupe with cohesive vertical texture.' },
       { name: 'Marl Heather Seamless Knit', detail: 'Camouflages gym sweat gracefully across chest bands and lower backs.' },
       { name: 'Acid-Washed Seamless Finish', detail: 'Subtle faded vintage seam highs created via gentle post-knit dye wash.' },
     ],
@@ -1140,15 +1140,15 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can I swap the racerback bra for a longline square-neck crop inside a 2-piece bundle?',
-        answer: 'Yes. We can pair our high-waist ribbed seamless leggings with racerback, square-neck, or halter crop tops using the same matched yarn lot.',
+        answer: 'Yes. We can pair our high-waist ribbed seamless leggings with racerback, square-neck or halter crop tops using the same matched yarn lot.',
       },
       {
         question: 'Are removable pads packed already inserted into every bra before export?',
-        answer: 'Yes. Our finishing table inserts matched foam cups cleanly into each sports bra, checks orientation, and folds top and bottom neatly into one retail polybag.',
+        answer: 'Yes. Our finishing table inserts matched foam cups cleanly into each sports bra, checks orientation and folds top and bottom neatly into one retail polybag.',
       },
       {
         question: 'Can I bundle a matching long-sleeve seamless crop as an optional 3-piece kit?',
-        answer: 'Yes. Many DTC labels pair our ribbed bra, high-waist leggings, and long-sleeve crop from the exact same mill yarn batch inside one cohesive bundle.',
+        answer: 'Yes. Many DTC labels pair our ribbed bra, high-waist leggings and long-sleeve crop from the exact same mill yarn batch inside one cohesive bundle.',
       },
       {
         question: 'How are matched 2-piece seamless sets labelled for barcode warehouse scanning?',

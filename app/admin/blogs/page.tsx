@@ -1642,7 +1642,7 @@ export default function AdminBlogsPage() {
                     Author New Technical Article
                   </h2>
                   <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#94a3b8' }}>
-                    Save directly as a draft for review, or publish live instantly.
+                    Save directly as a draft for review or publish live instantly.
                   </p>
                 </div>
                 <button

@@ -373,7 +373,7 @@ ${notes || 'Standard brand sizing and fit.'}
                   5. Upload Tech Pack, CAD or Design Sketch (Optional)
                 </label>
                 <TechPackUploader
-                  label="Drop PDF, AI, PSD, ZIP, or Photos here (Max 60MB)"
+                  label="Drop PDF, AI, PSD, ZIP or Photos here (Max 60MB)"
                   onUploaded={(url, name) => {
                     setTechpackUrl(url);
                     setTechpackName(name || null);

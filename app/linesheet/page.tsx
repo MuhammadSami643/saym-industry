@@ -44,7 +44,7 @@ export default async function LineSheetPage({
             Download the 2026 B2B Apparel Line Sheet (PDF)
           </h1>
           <p style={{ margin: '0 0 20px', color: '#475569', fontSize: '14.5px', lineHeight: 1.6 }}>
-            Enter your name and business email to unlock our 2026 fabric GSM specs, MOQ tiers, and private-label options.
+            Enter your name and business email to unlock our 2026 fabric GSM specs, MOQ tiers and private-label options.
           </p>
           <form method="post" action="/api/contact" style={{ display: 'grid', gap: '12px' }}>
             <input type="hidden" name="subject" value="2026 Line Sheet PDF Request" />

@@ -1000,8 +1000,7 @@ WhatsApp: +92 313 3599241`
                   </button>
 
                   <Link
-                    href={`/invoice?name=${encodeURIComponent(inq.name)}&company=${encodeURIComponent(inq.company || '')}&email=${encodeURIComponent(inq.email)}&phone=${encodeURIComponent(inq.phone || '')}&country=${encodeURIComponent(inq.country || '')}&garment=${encodeURIComponent(inq.subject || 'Custom Apparel Batch')}&quantity=${encodeURIComponent(inq.quantity || '')}&techpackUrl=${encodeURIComponent(techpackUrl || '')}&notes=${encodeURIComponent(cleanDetails)}`}
-                    target="_blank"
+                    href={`/admin/invoices?new=1&inquiryId=${encodeURIComponent(inq.id || '')}&name=${encodeURIComponent(inq.name)}&company=${encodeURIComponent(inq.company || '')}&email=${encodeURIComponent(inq.email)}&phone=${encodeURIComponent(inq.phone || '')}&country=${encodeURIComponent(inq.country || '')}&garment=${encodeURIComponent(inq.subject || 'Custom Apparel Batch')}&quantity=${encodeURIComponent(inq.quantity || '')}&techpackUrl=${encodeURIComponent(techpackUrl || '')}&notes=${encodeURIComponent(cleanDetails)}`}
                     style={{
                       background: 'rgba(255, 255, 255, 0.04)',
                       color: '#e2e8f0',
@@ -1019,8 +1018,7 @@ WhatsApp: +92 313 3599241`
                     }}
                   >
                     <FileTextIcon size={14} style={{ color: '#94a3b8' }} />
-                    <span>Proforma Invoice</span>
-                    <ExternalLinkIcon size={12} style={{ color: '#64748b' }} />
+                    <span>Create Invoice</span>
                   </Link>
                   {inq.phone && (
                     <a

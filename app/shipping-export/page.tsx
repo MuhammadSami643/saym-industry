@@ -31,7 +31,7 @@ const SHIPPING_MODES = [
   {
     title: 'DHL / FedEx Express Air (4–6 Days)',
     badge: 'Samples & Low MOQ Drops',
-    description: 'Ideal for 7–10 day proto samples and 50–300 piece opening runs. Dispatched directly from Sialkot with live tracking to your studio, home, or 3PL warehouse.',
+    description: 'Ideal for 7–10 day proto samples and 50–300 piece opening runs. Dispatched directly from Sialkot with live tracking to your studio, home or 3PL warehouse.',
     specs: ['4–6 Business Days Transit', 'Live Door-to-Door Tracking', 'Ideal for 50–300 Pcs'],
   },
   {

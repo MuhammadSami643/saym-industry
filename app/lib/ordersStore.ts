@@ -33,6 +33,8 @@ export interface OrderRecord {
   milestones: OrderMilestone[];
   createdAt?: string;
   inquiryId?: string;
+  closed?: boolean;
+  closedAt?: string;
 }
 
 export async function getAllProductionOrders(): Promise<Record<string, OrderRecord>> {
@@ -268,6 +270,92 @@ export async function updateProductionOrderStage(
   }
 
   return order;
+}
+
+export async function updateProductionOrderDetails(
+  orderId: string,
+  updates: Partial<OrderRecord> & { action?: 'close' | 'reopen' }
+): Promise<OrderRecord | null> {
+  const normalizedId = orderId.trim().toUpperCase();
+  const order = await getProductionOrderById(normalizedId);
+  if (!order) return null;
+
+  const todayStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const STAGES_LIST: OrderRecord['overallStatus'][] = [
+    'Tech Pack',
+    'Cutting',
+    'Stitching & Branding',
+    'Quality Control',
+    'Steam Pressing',
+    'Packaging',
+    'Dispatched',
+  ];
+
+  const { action, orderId: _ignoreId, milestones: _ignoreMilestones, ...fields } = updates;
+  const updated: OrderRecord = { ...order };
+
+  if (typeof fields.clientName === 'string' && fields.clientName.trim()) updated.clientName = fields.clientName.trim();
+  if (typeof fields.brand === 'string' && fields.brand.trim()) updated.brand = fields.brand.trim();
+  if (typeof fields.country === 'string') updated.country = fields.country.trim() || updated.country;
+  if (typeof fields.item === 'string' && fields.item.trim()) updated.item = fields.item.trim();
+  if (typeof fields.quantity === 'string' && fields.quantity.trim()) updated.quantity = fields.quantity.trim();
+  if (typeof fields.fabricSpec === 'string') updated.fabricSpec = fields.fabricSpec.trim();
+  if (typeof fields.targetDispatch === 'string') updated.targetDispatch = fields.targetDispatch.trim();
+  if (typeof fields.carrier === 'string') updated.carrier = fields.carrier.trim();
+  if (typeof fields.trackingNumber === 'string') updated.trackingNumber = fields.trackingNumber.trim();
+
+  if (fields.overallStatus && STAGES_LIST.includes(fields.overallStatus)) {
+    updated.overallStatus = fields.overallStatus;
+    const stageIndex = STAGES_LIST.indexOf(fields.overallStatus);
+    updated.milestones.forEach((m, idx) => {
+      if (idx < stageIndex) {
+        m.completed = true;
+        m.active = false;
+        if (m.date === 'Scheduled' || m.date.startsWith('In Progress')) m.date = 'Completed';
+      } else if (idx === stageIndex) {
+        m.completed = fields.overallStatus === 'Dispatched';
+        m.active = fields.overallStatus !== 'Dispatched';
+        m.date = fields.overallStatus === 'Dispatched' ? `Dispatched (${todayStr})` : `In Progress (${todayStr})`;
+      } else {
+        m.completed = false;
+        m.active = false;
+        m.date = 'Scheduled';
+      }
+    });
+  }
+
+  if (action === 'close') {
+    updated.closed = true;
+    updated.closedAt = new Date().toISOString();
+    updated.overallStatus = 'Dispatched';
+    updated.estimatedRemainingTime = 'Completed & Closed';
+    updated.milestones.forEach((m, idx) => {
+      m.completed = true;
+      m.active = false;
+      if (m.date === 'Scheduled' || m.date.startsWith('In Progress')) {
+        m.date = idx === updated.milestones.length - 1 ? `Closed (${todayStr})` : 'Completed';
+      }
+    });
+  } else if (action === 'reopen') {
+    updated.closed = false;
+    updated.closedAt = undefined;
+    updated.estimatedRemainingTime = 'Active Production';
+  }
+
+  const db = getSupabaseAdmin();
+  const { error } = await db
+    .from('production_orders')
+    .update({
+      data: updated,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', normalizedId);
+
+  if (error) {
+    throw new Error(`[OrdersStore] Failed to update production order "${normalizedId}": ${error.message}`);
+  }
+
+  return updated;
 }
 
 export async function deleteProductionOrder(orderId: string): Promise<boolean> {

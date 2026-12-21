@@ -166,7 +166,7 @@ const SPEC_CARDS = [
   },
   {
     title: "Minimums, sampling and production expectations",
-    content: "These are planning guidelines for straightforward sportswear products: Minimum Order Quantity (MOQ) starts at 50 pieces per style and colour. Sampling takes 7–10 business days after specifications, materials, artwork and payment confirmation. Bulk production takes 3–4 weeks after final sample approval and deposit. Orders ship worldwide by express courier (DHL, UPS or FedEx, 4–6 business days) with tracking, or air/ocean cargo.",
+    content: "These are planning guidelines for straightforward sportswear products: Minimum Order Quantity (MOQ) starts at 50 pieces per style and colour. Sampling takes 7–10 business days after specifications, materials, artwork and payment confirmation. Bulk production takes 3–4 weeks after final sample approval and deposit. Orders ship worldwide by express courier (DHL, UPS or FedEx, 4–6 business days) with tracking or air/ocean cargo.",
   },
 ];
 

@@ -313,7 +313,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
     description: 'Custom activewear, hoodies, teamwear, BJJ gear & denim for EU brands from Sialkot. 7–10 day samples, buyer-supplied labels & 30–50 pcs MOQ.',
     heroIntro: 'Distributors and multi-market brands selling across the European Union rely on a single factory partner for custom grading, unified trim packages and consolidated carton shipping. We sew five full product divisions in Sialkot starting from 30–50 pieces per style and colour.',
     heroSummaryTitle: 'One Partner for Multi-Country EU Launches',
-    heroSummaryText: 'Consistent sizing across repeat drops, care labels printed from your supplied text in any language, and tracked express courier dispatch.',
+    heroSummaryText: 'Consistent sizing across repeat drops, care labels printed from your supplied text in any language and tracked express courier dispatch.',
     keywords: [
       'private label activewear manufacturer europe',
       'custom activewear manufacturer europe',
@@ -464,7 +464,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
     description: 'Activewear, hoodies, teamwear, combat gear & denim for German labels. Centimeter grading, 7–10 day samples & express courier from Sialkot.',
     heroIntro: 'German sportswear buyers expect tight measurement consistency, clear inspection checkpoints and dependable packing documentation. Our Sialkot facility produces activewear, heavyweight fleece, team uniforms, leather fight gear and denim directly for German e-commerce brands and clubs.',
     heroSummaryTitle: 'Built for Specification-Driven Buyers',
-    heroSummaryText: 'Centimeter tech packs, inline quality checks, labels printed from buyer-supplied text in any language, and T/T or L/C payment terms.',
+    heroSummaryText: 'Centimeter tech packs, inline quality checks, labels printed from buyer-supplied text in any language and T/T or L/C payment terms.',
     keywords: [
       'private label activewear manufacturer germany',
       'sportbekleidung hersteller pakistan',
@@ -614,7 +614,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
     description: 'Boutique activewear, brushed fleece, club kits, fightwear & denim for French labels. Custom trims, 7–10 day samples & express courier dispatch.',
     heroIntro: 'French fitness labels, studio boutiques and street-fashion founders prioritize hand-feel, clean stitching and discreet private-label finishing. From our Sialkot workshop we craft all five core lines starting at 30–50 pieces per style and colour with full design confidentiality.',
     heroSummaryTitle: 'Refined Finishing at Low Minimums',
-    heroSummaryText: 'Tonal embroidery, custom matte swing tags, care labels printed from your supplied wording in any language, and tracked courier delivery.',
+    heroSummaryText: 'Tonal embroidery, custom matte swing tags, care labels printed from your supplied wording in any language and tracked courier delivery.',
     keywords: [
       'private label activewear manufacturer france',
       'fabricant vetement de sport pakistan',
@@ -764,7 +764,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
     description: 'Custom activewear, hoodies, tracksuits, fight gear & denim for Dutch brands. Custom size charts, 7–10 day samples & express courier from Sialkot.',
     heroIntro: 'Dutch activewear labels, fitness creators and Benelux importers rely on flexible custom patterning, durable stitchwork and unified trims across seasonal drops. We supply all five manufacturing categories from Sialkot starting at 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Custom Grading & Mixed-Line Sourcing',
-    heroSummaryText: 'Custom size charts made to the buyer’s own measurements, care labels printed from your supplied text, and tracked express courier dispatch.',
+    heroSummaryText: 'Custom size charts made to the buyer’s own measurements, care labels printed from your supplied text and tracked express courier dispatch.',
     keywords: [
       'private label activewear manufacturer netherlands',
       'sportkleding fabrikant pakistan',
@@ -899,7 +899,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
       },
       {
         question: 'How fast do samples and bulk launches ship from Sialkot to the Netherlands?',
-        answer: 'Proto samples sew in 7–10 business days, and orders ship worldwide by express courier such as DHL, UPS or FedEx (4–6 business days) with tracking.',
+        answer: 'Proto samples sew in 7–10 business days and orders ship worldwide by express courier such as DHL, UPS or FedEx (4–6 business days) with tracking.',
       },
     ],
   },

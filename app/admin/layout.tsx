@@ -48,7 +48,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       .catch(() => { });
 
     // 2. Fetch live production orders & floor stats
-    fetch('/api/orders')
+    fetch('/api/orders', { cache: 'no-store' })
       .then(res => (res.ok ? res.json() : null))
       .then(data => {
         if (data && data.orders) {
@@ -61,9 +61,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           orders.forEach(o => {
             const stage = (o.overallStatus || o.currentStage || o.stage || '').toLowerCase();
             const type = (o.type || '').toLowerCase();
-            if (!stage.includes('dispatched') && !stage.includes('delivered')) {
+            if (!o.closed && !stage.includes('dispatched') && !stage.includes('delivered')) {
               active++;
             }
+            if (o.closed) return;
             if (type.includes('sample') || stage.includes('tech pack') || stage.includes('sample')) sampling++;
             if (stage.includes('cutting')) cutting++;
             if (stage.includes('stitching')) stitching++;
@@ -85,7 +86,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     fetchLiveMetrics();
     const onUpdate = () => fetchLiveMetrics();
     window.addEventListener('inquiries-updated', onUpdate);
-    return () => window.removeEventListener('inquiries-updated', onUpdate);
+    window.addEventListener('orders-updated', onUpdate);
+    return () => {
+      window.removeEventListener('inquiries-updated', onUpdate);
+      window.removeEventListener('orders-updated', onUpdate);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -235,6 +240,39 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           -webkit-backdrop-filter: blur(10px) !important;
           border: 1px solid rgba(255, 255, 255, 0.09) !important;
           border-radius: 10px !important;
+        }
+
+        /* Crisp custom light chevron for dark admin selects */
+        select:not([style*="appearance"]) {
+          color-scheme: dark;
+          appearance: none;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+          background-repeat: no-repeat !important;
+          background-position: calc(100% - 12px) center !important;
+          background-size: 14px 14px !important;
+          padding-right: 36px !important;
+          cursor: pointer;
+        }
+        select option {
+          background: #0f172a;
+          color: #f8fafc;
+        }
+
+        /* Clean dark number & date inputs (hide ugly white browser spinner box) */
+        input[type="number"],
+        input[type="date"] {
+          color-scheme: dark;
+        }
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+          -webkit-appearance: none;
+          margin: 0;
+        }
+        input[type="number"] {
+          -moz-appearance: textfield;
+          appearance: textfield;
         }
 
         /* Glass pills and badges */
@@ -413,6 +451,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <UsersIcon size={16} />
               </span>
               <span>Buyer CRM</span>
+            </span>
+          </Link>
+
+          <Link href="/admin/invoices" style={navItemClass('/admin/invoices')}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ width: '20px', height: '20px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: isActive('/admin/invoices') ? '#00e599' : '#94a3b8' }}>
+                <span style={{ fontSize: '14px', lineHeight: 1 }}>$</span>
+              </span>
+              <span>Invoices &amp; Payments</span>
             </span>
           </Link>
 

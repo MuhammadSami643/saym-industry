@@ -15,7 +15,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     h1: '500 GSM Hoodie Manufacturer for Boxy Pullover Fleece',
     intro: [
       'As a dedicated 500 GSM hoodie manufacturer in Sialkot, we knit and sew boxy drop-shoulder pullovers from dense 100% combed ringspun cotton brushed fleece engineered to hold an architectural silhouette through repeated wear and laundering.',
-      'Unlike lighter retail blanks that collapse at the collarbone, our triple-end brushed fleece carries enough vertical weight to keep the double-layered crossover hood upright without internal stiffeners. Brands ordering this heavyweight pullover hoodie low MOQ style get direct control over rib tension, kangaroo pocket geometry, and pre-shrink finishing.',
+      'Unlike lighter retail blanks that collapse at the collarbone, our triple-end brushed fleece carries enough vertical weight to keep the double-layered crossover hood upright without internal stiffeners. Brands ordering this heavyweight pullover hoodie low MOQ style get direct control over rib tension, kangaroo pocket geometry and pre-shrink finishing.',
     ],
     images: [
       {
@@ -44,7 +44,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     customizationOptions: [
       { name: 'High-Density 3D Puff & Plastisol Print', detail: 'Cured onto the smooth ringspun face for crisp edges across the chest or back shoulder yoke.' },
       { name: 'Tonal Satin-Stitch & Chenille Appliqué', detail: 'Backed with cutaway stabilizer so 500 GSM fleece never puckers around dense lettering.' },
-      { name: 'Private Label Neck & Hem Finishing', detail: '50D damask woven neck label, shoulder-to-shoulder herringbone tape, and custom-molded frosted polybag.' },
+      { name: 'Private Label Neck & Hem Finishing', detail: '50D damask woven neck label, shoulder-to-shoulder herringbone tape and custom-molded frosted polybag.' },
     ],
     sizing: {
       heading: 'Custom Boxy Hoodie Fit & Grading Spec',
@@ -92,7 +92,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     h1: 'French Terry Oversized Hoodie Manufacturer (450 GSM)',
     intro: [
       'Bin Rasool Enterprises operates as a specialized french terry oversized hoodie manufacturer producing 450 GSM unbrushed loopback cotton silhouettes for labels that prioritize breathability alongside substantial hand-feel.',
-      'Working as your 450 GSM hoodie supplier, we pair diagonal-loop interior terry with round braided cotton drawcords, custom gunmetal aglets, and firm 2x2 ribbed cuffs. Every custom oversized hoodie private label order runs through enzyme softening so the garment relaxes gracefully without fuzzing or shedding inside.',
+      'Working as your 450 GSM hoodie supplier, we pair diagonal-loop interior terry with round braided cotton drawcords, custom gunmetal aglets and firm 2x2 ribbed cuffs. Every custom oversized hoodie private label order runs through enzyme softening so the garment relaxes gracefully without fuzzing or shedding inside.',
     ],
     images: [
       {
@@ -119,8 +119,8 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Custom Oversized Hoodie Private Label Details',
     customizationOptions: [
-      { name: 'Bespoke Aglets & Eyelets', detail: 'Custom laser-etched gunmetal, matte black, or antique bronze tips matched to debossed eyelets.' },
-      { name: 'Oversized Embroidery & Appliqué', detail: 'Twill tackle patches, chain-stitch script, and multi-layered puff logos on chest or sleeves.' },
+      { name: 'Bespoke Aglets & Eyelets', detail: 'Custom laser-etched gunmetal, matte black or antique bronze tips matched to debossed eyelets.' },
+      { name: 'Oversized Embroidery & Appliqué', detail: 'Twill tackle patches, chain-stitch script and multi-layered puff logos on chest or sleeves.' },
       { name: 'Custom Pantone Lab Dips', detail: 'Stocked earth tones start at 50 pcs; reactive Pantone piece-dyeing confirmed per mill batch.' },
     ],
     sizing: {
@@ -169,7 +169,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     h1: 'Two-Way Zip Hoodie Manufacturer with Dual-Slider Hardware',
     intro: [
       'Engineered for layering versatility, our factory serves as a two-way zip hoodie manufacturer producing 460 GSM brushed fleece jackets anchored by heavy-gauge silver dual-slider YKK or equivalent metal zippers.',
-      'Each custom heavyweight full zip hoodie is stabilized along the center-front tape so the zipper lies completely flat with zero waviness after drying. Buyers ordering double zipper hoodie wholesale programs can choose #5 or chunky #8 teeth in antique silver, brushed nickel, or matte black.',
+      'Each custom heavyweight full zip hoodie is stabilized along the center-front tape so the zipper lies completely flat with zero waviness after drying. Buyers ordering double zipper hoodie wholesale programs can choose #5 or chunky #8 teeth in antique silver, brushed nickel or matte black.',
     ],
     images: [
       {
@@ -196,7 +196,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Double Zipper Hoodie Wholesale Hardware & Branding',
     customizationOptions: [
-      { name: 'Custom-Cast Zip Pullers', detail: 'Replace standard zipper tabs (YKK or equivalent metal zippers) with engraved matte metal rings, rectangular bars, or silicone-wrapped pulls.' },
+      { name: 'Custom-Cast Zip Pullers', detail: 'Replace standard zipper tabs (YKK or equivalent metal zippers) with engraved matte metal rings, rectangular bars or silicone-wrapped pulls.' },
       { name: 'Split-Chest Printing & Patches', detail: 'Artwork aligned across the left/right front panels or oversized back graphic with zero seam jump.' },
       { name: 'Concealed Inside Pocket', detail: 'Optional interior passport/phone welt pocket sewn inside the left facing panel.' },
     ],
@@ -212,11 +212,11 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'How do you stop metal two-way zippers from rippling ("bacon-ing") after washing?',
-        answer: 'We pre-shrink the fleece rolls before cutting, use matched cotton zipper tape tension during single-needle insertion, and stitch a stabilizing stay-line so fabric and tape relax at equal rates.',
+        answer: 'We pre-shrink the fleece rolls before cutting, use matched cotton zipper tape tension during single-needle insertion and stitch a stabilizing stay-line so fabric and tape relax at equal rates.',
       },
       {
         question: 'Can we request chunky #8 metal teeth for a luxury outerwear look?',
-        answer: 'Yes. Standard orders use #5 YKK or equivalent metal zippers, while #8 chunky brushed nickel, antique brass, or matte black teeth can be sourced for premium drops with slightly longer hardware lead time.',
+        answer: 'Yes. Standard orders use #5 YKK or equivalent metal zippers, while #8 chunky brushed nickel, antique brass or matte black teeth can be sourced for premium drops with slightly longer hardware lead time.',
       },
       {
         question: 'Is split-chest artwork aligned accurately across a center metal zipper?',
@@ -246,7 +246,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     h1: 'Acid Wash Hoodie Manufacturer for Mineral-Fade Fleece',
     intro: [
       'Bin Rasool Enterprises is an experienced acid wash hoodie manufacturer running controlled mineral-enzyme drum washes on 450 GSM heavyweight cotton fleece to achieve authentic high-low charcoal mottling.',
-      'Whether you need a soft custom vintage washed hoodie with subtle chalky seam highs or a bold marble contrast wash, our wash house calibrates pumice density, dwell time, and softener baths per approved shade standard. As a dependable stone wash hoodie supplier, we pre-wash after cutting and sewing so every seam, pocket edge, and rib cuff fades organically.',
+      'Whether you need a soft custom vintage washed hoodie with subtle chalky seam highs or a bold marble contrast wash, our wash house calibrates pumice density, dwell time and softener baths per approved shade standard. As a dependable stone wash hoodie supplier, we pre-wash after cutting and sewing so every seam, pocket edge and rib cuff fades organically.',
     ],
     images: [
       {
@@ -273,7 +273,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Stone Wash Hoodie Supplier Finishing Options',
     customizationOptions: [
-      { name: 'Light / Medium / Heavy Fade Levels', detail: 'Choose subtle grey-halo seams, balanced charcoal marble, or dramatic snowy high-contrast acid fade.' },
+      { name: 'Light / Medium / Heavy Fade Levels', detail: 'Choose subtle grey-halo seams, balanced charcoal marble or dramatic snowy high-contrast acid fade.' },
       { name: 'Cracked Vintage Plastisol Prints', detail: 'Applied before or after washing so graphics age smoothly right into the cotton grain.' },
       { name: 'Hand Grinding & Raw Cut Hems', detail: 'Artisanal rotary grinding on rib edges for worn archive aesthetics without structural unraveling.' },
     ],
@@ -289,11 +289,11 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Will two acid-washed hoodies in the same bulk batch look 100% identical?',
-        answer: 'No mineral or acid wash produces twin prints—that organic uniqueness is part of the aesthetic. We control chemistry, load weight, and drum time so every piece stays within your approved light-to-dark shade band.',
+        answer: 'No mineral or acid wash produces twin prints—that organic uniqueness is part of the aesthetic. We control chemistry, load weight and drum time so every piece stays within your approved light-to-dark shade band.',
       },
       {
         question: 'Should graphic screen prints be applied before or after the acid wash cycle?',
-        answer: 'Applying water-based or plastisol print before washing embeds a naturally cracked, faded vintage look. Printing after washing keeps graphics bold, crisp, and high-contrast against the mottled cotton.',
+        answer: 'Applying water-based or plastisol print before washing embeds a naturally cracked, faded vintage look. Printing after washing keeps graphics bold, crisp and high-contrast against the mottled cotton.',
       },
       {
         question: 'Does mineral washing weaken the cotton cuffs or cause holes after a few wears?',
@@ -323,7 +323,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     h1: 'Quarter Zip Fleece Pullover Manufacturer (420 GSM)',
     intro: [
       'Designed for country-club athleisure and elevated streetwear drops, our factory acts as a quarter zip fleece pullover manufacturer specializing in 420 GSM brushed cotton sweatshirts with structured cadet stand collars.',
-      'Every custom stand collar sweatshirt combines crisp neck framing, antique silver quarter-length metal zippers, and clean concealed side-seam pockets so the front silhouette stays minimal. Buyers launching a 1/4 zip pullover private label line can tailor collar height, contrast piping, and custom metal pull tabs.',
+      'Every custom stand collar sweatshirt combines crisp neck framing, antique silver quarter-length metal zippers and clean concealed side-seam pockets so the front silhouette stays minimal. Buyers launching a 1/4 zip pullover private label line can tailor collar height, contrast piping and custom metal pull tabs.',
     ],
     images: [
       {
@@ -344,19 +344,19 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Fleece Choices for Your Custom Stand Collar Sweatshirt',
     fabricOptions: [
-      { name: '420 GSM Combed Cotton Fleece', detail: 'Smooth matte face suited to tonal crest embroidery and rich heritage greens, navies, and creams.' },
-      { name: '400 GSM Heavy Loopback Terry', detail: 'Lighter interior loft for golf, racquet, and transitional campus capsule collections.' },
+      { name: '420 GSM Combed Cotton Fleece', detail: 'Smooth matte face suited to tonal crest embroidery and rich heritage greens, navies and creams.' },
+      { name: '400 GSM Heavy Loopback Terry', detail: 'Lighter interior loft for golf, racquet and transitional campus capsule collections.' },
       { name: '450 GSM CVC Cotton-Poly Fleece', detail: 'Added structure keeps taller 9 cm funnel collars crisp without flopping open when unzipped.' },
     ],
     customizationHeading: '1/4 Zip Pullover Private Label Options',
     customizationOptions: [
-      { name: 'Custom Collar Contrast Lining', detail: 'Add twill tartan, pinstripe jersey, or tonal herringbone tape inside the stand collar facing.' },
-      { name: 'Ring & Tab Zipper Pullers', detail: 'Leather pull fobs, antique silver rings, or laser-engraved bar pullers matched to brand identity.' },
-      { name: 'Left-Chest Heraldic Embroidery', detail: 'High-count satin crests, felt appliqué letters, or tonal puff emblems positioned cleanly beside the zip placket.' },
+      { name: 'Custom Collar Contrast Lining', detail: 'Add twill tartan, pinstripe jersey or tonal herringbone tape inside the stand collar facing.' },
+      { name: 'Ring & Tab Zipper Pullers', detail: 'Leather pull fobs, antique silver rings or laser-engraved bar pullers matched to brand identity.' },
+      { name: 'Left-Chest Heraldic Embroidery', detail: 'High-count satin crests, felt appliqué letters or tonal puff emblems positioned cleanly beside the zip placket.' },
     ],
     sizing: {
       heading: 'Stand-Collar Quarter-Zip Fit Guide',
-      fitNotes: 'Tailored relaxed silhouette with balanced shoulder width so it layers comfortably over collared polos, Oxford shirts, or heavyweight tees.',
+      fitNotes: 'Tailored relaxed silhouette with balanced shoulder width so it layers comfortably over collared polos, Oxford shirts or heavyweight tees.',
       rows: [
         { size: 'XS / S', details: 'Chest 56–58 cm | Length 66–68 cm | Collar height 8 cm' },
         { size: 'M / L', details: 'Chest 60–63 cm | Length 70–72 cm | Collar height 8.5 cm' },
@@ -370,7 +370,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can you replace the antique silver zip with a concealed reverse-coil nylon zipper?',
-        answer: 'Yes. Many golf and minimalist athleisure brands prefer hidden coil zips with tonal fabric pullers for a cleaner front panel, and we can sample either metal or coil.',
+        answer: 'Yes. Many golf and minimalist athleisure brands prefer hidden coil zips with tonal fabric pullers for a cleaner front panel and we can sample either metal or coil.',
       },
       {
         question: 'Are side-seam pockets strong enough to hold a phone without dragging the hem?',
@@ -400,7 +400,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     h1: 'Heavyweight Crewneck Sweatshirt Manufacturer (400 GSM)',
     intro: [
       'Built on heritage collegiate block patterns, our unit operates as a heavyweight crewneck sweatshirt manufacturer turning out 400 GSM brushed cotton crews with classic triangular V-stitch neck inserts and wide double-needle rib trims.',
-      'Whether you are sampling a custom 400 GSM crewneck for a university capsule or planning a heavyweight crewneck wholesale restock in core navy, black, and heather grey, every collar is set tightly to resist bacon-neck rippling over dozens of wash cycles.',
+      'Whether you are sampling a custom 400 GSM crewneck for a university capsule or planning a heavyweight crewneck wholesale restock in core navy, black and heather grey, every collar is set tightly to resist bacon-neck rippling over dozens of wash cycles.',
     ],
     images: [
       {
@@ -428,7 +428,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     customizationHeading: 'Heavyweight Crewneck Wholesale Branding',
     customizationOptions: [
       { name: 'Vintage Collegiate Felt & Chain Stitch', detail: 'Cut wool-felt block letters stitched onto chest panels with classic looped chain-stitch outlines.' },
-      { name: 'Custom Locker Loop & Woven Hem Tag', detail: 'Back-neck locker loop, exterior jock tag above the left hem, and bespoke satin care label.' },
+      { name: 'Custom Locker Loop & Woven Hem Tag', detail: 'Back-neck locker loop, exterior jock tag above the left hem and bespoke satin care label.' },
       { name: 'Crackle & Water-Based Screen Printing', detail: 'Breathable soft-hand prints that stretch naturally with athletic jersey textures.' },
     ],
     sizing: {
@@ -477,7 +477,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     h1: 'French Terry Joggers Manufacturer with Cuffed Ankles',
     intro: [
       'Built to pair directly with our oversized fleece tops, Bin Rasool Enterprises acts as a french terry joggers manufacturer producing 450 GSM loopback cuffed sweatpants with triple-channel elastic waistbands and zippered utility pockets.',
-      'Each custom heavyweight cuffed sweatpants pattern is engineered with curved thigh tapering so legs stack neatly above sneakers without bagging out at the knees. Brands building private label joggers can specify extended ecru cotton drawcords, custom metal aglets, and invisible back welt pockets.',
+      'Each custom heavyweight cuffed sweatpants pattern is engineered with curved thigh tapering so legs stack neatly above sneakers without bagging out at the knees. Brands building private label joggers can specify extended ecru cotton drawcords, custom metal aglets and invisible back welt pockets.',
     ],
     images: [
       {
@@ -504,7 +504,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Private Label Joggers Hardware & Trims',
     customizationOptions: [
-      { name: 'Zipper Pocket Configurations', detail: 'Choose hidden invisible coil zips, waterproof matte PU taped zips, or contrast pull cords.' },
+      { name: 'Zipper Pocket Configurations', detail: 'Choose hidden invisible coil zips, waterproof matte PU taped zips or contrast pull cords.' },
       { name: 'Pintuck Front Leg Creases', detail: 'Permanent stitched vertical seam down the front center leg adds tailored streetwear polish.' },
       { name: 'Matching Dye-Lot Sets', detail: 'Cut joggers from the exact same dye roll as your hoodies to guarantee zero shade mismatch.' },
     ],
@@ -554,7 +554,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     h1: 'Wide Leg Sweatpants Manufacturer (Open-Hem 420 GSM)',
     intro: [
       'Moving beyond tight ankle cuffs, our cutting room operates as a wide leg sweatpants manufacturer delivering 420 GSM ultra-soft brushed fleece trousers with clean open hems and effortless straight-leg fall.',
-      'Each pair of custom open hem sweatpants is graded with generous outseam volume so hems break cleanly over chunky runners or boots. Working with a baggy heavyweight sweatpants supplier lets you tweak leg opening width, raw cut vs. blind-hems, and hidden interior ankle bungees.',
+      'Each pair of custom open hem sweatpants is graded with generous outseam volume so hems break cleanly over chunky runners or boots. Working with a baggy heavyweight sweatpants supplier lets you tweak leg opening width, raw cut vs. blind-hems and hidden interior ankle bungees.',
     ],
     images: [
       {
@@ -582,7 +582,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     customizationHeading: 'Baggy Heavyweight Sweatpants Supplier Details',
     customizationOptions: [
       { name: 'Concealed Hem Toggle Cinch', detail: 'Add hidden interior shock-cord toggles so wearers can swap between open-hem and cinched balloon fits.' },
-      { name: 'Raw-Edge vs. Turned Hem', detail: 'Choose neat coverstitched hems, split heel vents, or raw frayed edges reinforced with a stay-stitch.' },
+      { name: 'Raw-Edge vs. Turned Hem', detail: 'Choose neat coverstitched hems, split heel vents or raw frayed edges reinforced with a stay-stitch.' },
       { name: 'Subtle Tonal Embroidery', detail: 'Micro logo embroidery below the left pocket or across the back hip pocket seam.' },
     ],
     sizing: {
@@ -658,8 +658,8 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Raw Edge Sleeveless Hoodie Customization',
     customizationOptions: [
-      { name: 'Armhole Drop Depth Control', detail: 'Specify standard athletic cut, moderate shoulder cap, or deep side-lat bodybuilding drop.' },
-      { name: 'Distressed Back & Chest Prints', detail: 'High-contrast plastisol, puff ink, or vintage cracked screen graphics across wide front/back panels.' },
+      { name: 'Armhole Drop Depth Control', detail: 'Specify standard athletic cut, moderate shoulder cap or deep side-lat bodybuilding drop.' },
+      { name: 'Distressed Back & Chest Prints', detail: 'High-contrast plastisol, puff ink or vintage cracked screen graphics across wide front/back panels.' },
       { name: 'Private Label Gym Branding', detail: 'Tagless interior neck prints eliminate scratchy tags during heavy overhead barbell sets.' },
     ],
     sizing: {
@@ -735,7 +735,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Winter Heavyweight Hoodie Supplier Options',
     customizationOptions: [
-      { name: 'Contrast Waffle Colorways', detail: 'Line olive, charcoal, or black shells with off-white, oatmeal, or tonal waffle-knit cotton.' },
+      { name: 'Contrast Waffle Colorways', detail: 'Line olive, charcoal or black shells with off-white, oatmeal or tonal waffle-knit cotton.' },
       { name: 'Triple-Needle Workwear Seams', detail: 'Reinforced flat-felled shoulder seams and copper-style rivets at kangaroo pocket corners.' },
       { name: 'Custom Woven Patch & Neck Locker Loop', detail: 'Heavy grosgrain hanger loop and exterior woven workwear badge sewn above the hem.' },
     ],
@@ -751,11 +751,11 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Does the 220 GSM waffle lining extend through the sleeves as well as the body?',
-        answer: 'Yes. Full body, hood, and sleeves are thermal waffle-lined. If you prefer easier sliding over flannel shirts, we can optionally swap only the sleeve interiors to smooth quilted satin or nylon taffeta.',
+        answer: 'Yes. Full body, hood and sleeves are thermal waffle-lined. If you prefer easier sliding over flannel shirts, we can optionally swap only the sleeve interiors to smooth quilted satin or nylon taffeta.',
       },
       {
         question: 'How do you manage differential shrinkage between the outer fleece and inner waffle knit?',
-        answer: 'Waffle knit relaxes differently than brushed fleece, so both fabrics are pre-shrunk separately before cutting and tacked at the armholes, cuffs, and bottom hem so the lining never peeks out below the rib.',
+        answer: 'Waffle knit relaxes differently than brushed fleece, so both fabrics are pre-shrunk separately before cutting and tacked at the armholes, cuffs and bottom hem so the lining never peeks out below the rib.',
       },
       {
         question: 'Does this thermal zip hoodie replace a mid-weight outerwear jacket?',
@@ -785,7 +785,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     h1: 'Puff Print Hoodie Manufacturer (3D High-Density Ink)',
     intro: [
       'When flat screen ink fails to stand out in product photography, our decoration floor works as a puff print hoodie manufacturer pairing 450 GSM jet-black combed cotton fleece with calibrated raised 3D matte cream silicone and plastisol puff graphics.',
-      'Each custom 3D puff print hoodie passes through controlled tunnel curing temperatures so the foaming additive expands evenly without over-baking, scorching, or cracking after washing. Buyers ordering a high density print hoodie can combine matte puff lettering with flat base underlays, reflective accents, or chenille outlines.',
+      'Each custom 3D puff print hoodie passes through controlled tunnel curing temperatures so the foaming additive expands evenly without over-baking, scorching or cracking after washing. Buyers ordering a high density print hoodie can combine matte puff lettering with flat base underlays, reflective accents or chenille outlines.',
     ],
     images: [
       {
@@ -808,13 +808,13 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     fabricOptions: [
       { name: '450 GSM Compact Combed Cotton', detail: 'Low surface fuzz lets thick puff ink expand into sharp architectural walls with zero halo fibers.' },
       { name: '500 GSM Brushed Fleece', detail: 'Heavy backing supports oversized back-panel raised graphics without warping the drape.' },
-      { name: '430 GSM Jet-Black Reactive Dyed', detail: 'Deep saturated ground makes cream, bone, neon, and tonal black-on-black puff pop sharply.' },
+      { name: '430 GSM Jet-Black Reactive Dyed', detail: 'Deep saturated ground makes cream, bone, neon and tonal black-on-black puff pop sharply.' },
     ],
     customizationHeading: 'High Density Print Hoodie Artwork Techniques',
     customizationOptions: [
       { name: 'Tonal Matte Black-on-Black Puff', detail: 'Subtle sculptural relief branding favored by minimalist European and US luxury streetwear labels.' },
-      { name: 'Multi-Layer Hybrid Graphics', detail: 'Combine flat discharge base textures, glossy silicone highlights, and raised matte puff typography in one design.' },
-      { name: 'Oversized Across-Pocket Placement', detail: 'Specialty split-pallet curing lets graphics flow seamlessly across chest, sleeves, or hood crowns.' },
+      { name: 'Multi-Layer Hybrid Graphics', detail: 'Combine flat discharge base textures, glossy silicone highlights and raised matte puff typography in one design.' },
+      { name: 'Oversized Across-Pocket Placement', detail: 'Specialty split-pallet curing lets graphics flow seamlessly across chest, sleeves or hood crowns.' },
     ],
     sizing: {
       heading: 'Graphic-Ready Boxy Hoodie Fit',
@@ -828,7 +828,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Why does puff ink sometimes crack or look bumpy on cheap blanks?',
-        answer: 'Over-curing makes foam additives brittle, and uneven heat across a loose belt dryer creates flat spots. We test cure each ink batch with infrared probes on compact combed cotton for uniform velvet-matte height.',
+        answer: 'Over-curing makes foam additives brittle and uneven heat across a loose belt dryer creates flat spots. We test cure each ink batch with infrared probes on compact combed cotton for uniform velvet-matte height.',
       },
       {
         question: 'How thin can font strokes be in a 3D puff-printed graphic?',
@@ -844,7 +844,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Does raised matte puff ink resist cracking across sleeve elbow bends?',
-        answer: 'When placed on wide chest, back, or shoulder yokes with proper elasticizer blend and calibrated belt-dryer heat, matte puff flexes smoothly without flaking.',
+        answer: 'When placed on wide chest, back or shoulder yokes with proper elasticizer blend and calibrated belt-dryer heat, matte puff flexes smoothly without flaking.',
       },
     ],
   },
@@ -861,8 +861,8 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Sweat shorts manufacturer making 400 GSM loopback French Terry 6-inch shorts with deep welt pockets and knotted cords from 50 pcs low MOQ.',
     h1: 'Sweat Shorts Manufacturer (400 GSM French Terry)',
     intro: [
-      'Built for spring/summer athleisure drops, our factory serves as a sweat shorts manufacturer turning out 400 GSM loopback French Terry shorts with a clean 6-inch inseam, deep welt pockets, and knotted cotton drawcords.',
-      'Each pair of custom french terry shorts balances dense heavyweight drape against airy thigh clearance so hems never cling during movement. Brands expanding heavyweight fleece shorts private label lines can request raw-cut hems, 5" or 7" inseams, and custom dye-to-match hoodies.',
+      'Built for spring/summer athleisure drops, our factory serves as a sweat shorts manufacturer turning out 400 GSM loopback French Terry shorts with a clean 6-inch inseam, deep welt pockets and knotted cotton drawcords.',
+      'Each pair of custom french terry shorts balances dense heavyweight drape against airy thigh clearance so hems never cling during movement. Brands expanding heavyweight fleece shorts private label lines can request raw-cut hems, 5" or 7" inseams and custom dye-to-match hoodies.',
     ],
     images: [
       {
@@ -889,8 +889,8 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Heavyweight Fleece Shorts Private Label Branding',
     customizationOptions: [
-      { name: 'Lower-Thigh Embroidery or Puff', detail: 'Crisp tonal script, chenille badges, or high-density screen crests aligned above the left hem.' },
-      { name: 'Custom Cord & Eyelet Finishes', detail: 'Raw knotted flat ecru cords, braided ropes, or laser-engraved metal tips matched to eyelets.' },
+      { name: 'Lower-Thigh Embroidery or Puff', detail: 'Crisp tonal script, chenille badges or high-density screen crests aligned above the left hem.' },
+      { name: 'Custom Cord & Eyelet Finishes', detail: 'Raw knotted flat ecru cords, braided ropes or laser-engraved metal tips matched to eyelets.' },
       { name: 'Hidden Zipper Phone Pocket', detail: 'Concealed side-seam zip pocket keeps phones secure during travel and gym sessions.' },
     ],
     sizing: {

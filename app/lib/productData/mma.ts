@@ -15,7 +15,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     h1: 'Pearl Weave BJJ Gi Manufacturer (450 GSM IBJJF Spec)',
     intro: [
       'Tournament kimonos balance grip-breaking stiffness against breathable everyday roll weight. Bin Rasool Enterprises acts as a pearl weave BJJ gi manufacturer weaving 450 GSM pre-shrunk cotton jackets paired with 10 oz reinforced ripstop cotton pants.',
-      'Each custom BJJ gi private label uniform anchors an anti-bacterial vulcanized EVA rubber collar wrapped in crisp cotton twill so lapels dry fast and resist sweaty warping. As a direct jiu jitsu gi supplier, we grade full A0–A5, F1–F4, and M0–M4 academy size runs.',
+      'Each custom BJJ gi private label uniform anchors an anti-bacterial vulcanized EVA rubber collar wrapped in crisp cotton twill so lapels dry fast and resist sweaty warping. As a direct jiu jitsu gi supplier, we grade full A0–A5, F1–F4 and M0–M4 academy size runs.',
     ],
     images: [
       {
@@ -43,7 +43,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     customizationHeading: 'Jiu Jitsu Gi Supplier Embroidery & Trim Options',
     customizationOptions: [
       { name: 'Interior Sublimated Rashguard Back Lining', detail: 'Sew custom artwork smoothly inside the upper shoulder yoke for luxury unboxing appeal.' },
-      { name: 'High-Density Direct Embroidery & Patches', detail: 'Apply crisp crest hits on shoulders, lapels, and shin fronts with reinforced backing.' },
+      { name: 'High-Density Direct Embroidery & Patches', detail: 'Apply crisp crest hits on shoulders, lapels and shin fronts with reinforced backing.' },
       { name: 'Custom Contrast Stitching & Seam Tape', detail: 'Highlight hems and sleeve cuffs inside with custom woven academy slogan tape.' },
     ],
     sizing: {
@@ -61,7 +61,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
         answer: 'No. Closed-cell EVA rubber repels moisture completely and snaps dry drastically faster than old-school raw cotton felt collar inserts.',
       },
       {
-        question: 'Can academies mix white, royal blue, and black colors cut to IBJJF uniform guidelines?',
+        question: 'Can academies mix white, royal blue and black colors cut to IBJJF uniform guidelines?',
         answer: 'Yes. Keeping core academy colors at 30 sets each lets schools outfit white-to-black belt rosters cleanly with zero extra embroidery setup charges.',
       },
       {
@@ -92,7 +92,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     h1: 'Gold Weave BJJ Gi Manufacturer (550 GSM Heavyweight)',
     intro: [
       'Old-school Brazilian jiu-jitsu collectors still swear by the thick armor feel of true gold weave. Our combat division acts as a gold weave BJJ gi manufacturer weaving 550 GSM jet-black kimonos accented with rich gold contrast stitching and tubular waist ropes.',
-      'Each custom heavyweight jiu jitsu kimono blends single-weave breathability and double-weave grit so jackets feel virtually indestructible through years of hard sparring. As a dedicated competition gi supplier, we reinforce armpits, skirt vents, and knees with triple-stitched gussets.',
+      'Each custom heavyweight jiu jitsu kimono blends single-weave breathability and double-weave grit so jackets feel virtually indestructible through years of hard sparring. As a dedicated competition gi supplier, we reinforce armpits, skirt vents and knees with triple-stitched gussets.',
     ],
     images: [
       {
@@ -119,7 +119,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Competition Gi Supplier Trim Upgrades',
     customizationOptions: [
-      { name: 'Metallic Gold Contrast Threading', detail: 'Run crisp heavy core-spun gold threads across shoulders, lapels, and pant knee panels.' },
+      { name: 'Metallic Gold Contrast Threading', detail: 'Run crisp heavy core-spun gold threads across shoulders, lapels and pant knee panels.' },
       { name: 'Custom Woven Drawstring & Rope Tips', detail: 'Match gold tubular stretchy rope cords with heat-sealed logo aglets.' },
       { name: 'Matching Sublimated Gi Carry Sack', detail: 'Include a custom printed lightweight cotton or ripstop drawstring bag with each kimono.' },
     ],
@@ -147,7 +147,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we customize the interior shoulder yoke with crisp woven quote tape?',
-        answer: 'Yes. Custom jacquard woven motto strips lining jacket hems, cuffs, and lower pant openings give collector kimonos distinctive identity.',
+        answer: 'Yes. Custom jacquard woven motto strips lining jacket hems, cuffs and lower pant openings give collector kimonos distinctive identity.',
       },
       {
         question: 'How should buyers care for 550 GSM gold weave cotton to preserve softness?',
@@ -170,8 +170,8 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Custom BJJ rash guard manufacturer sewing 250 GSM 4-way stretch sublimated long-sleeve guards with flatlock seams and silicone hem grip. MOQ 50 pcs.',
     h1: 'Custom BJJ Rash Guard Manufacturer (Long-Sleeve)',
     intro: [
-      'Mat burn, gi friction, and sweaty scrambles destroy cheap printed tops fast. Bin Rasool Enterprises acts as a custom BJJ rash guard manufacturer sewing 250 GSM 4-way stretch poly-spandex long-sleeve guards anchored with 4-needle 6-thread flatlock seams and silicone anti-ride waist bands.',
-      'Infused with vibrant dye sublimation, each long sleeve sublimated rashguard keeps full-sleeve graphics, ranked sleeves cut to IBJJF uniform guidelines, and team crests crack-proof even under hard stretching. Brands ordering MMA rash guard private label drops can serve both boxing and BJJ audiences from this single versatile silhouette.',
+      'Mat burn, gi friction and sweaty scrambles destroy cheap printed tops fast. Bin Rasool Enterprises acts as a custom BJJ rash guard manufacturer sewing 250 GSM 4-way stretch poly-spandex long-sleeve guards anchored with 4-needle 6-thread flatlock seams and silicone anti-ride waist bands.',
+      'Infused with vibrant dye sublimation, each long sleeve sublimated rashguard keeps full-sleeve graphics, ranked sleeves cut to IBJJF uniform guidelines and team crests crack-proof even under hard stretching. Brands ordering MMA rash guard private label drops can serve both boxing and BJJ audiences from this single versatile silhouette.',
     ],
     images: [
       {
@@ -203,8 +203,8 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'MMA Rash Guard Private Label Features',
     customizationOptions: [
-      { name: 'Ranked Belt-Color Sleeves', detail: 'Split single artwork smoothly across White, Blue, Purple, Brown, and Black sleeve colorways cut to IBJJF uniform guidelines.' },
-      { name: 'Full-Coverage Sleeve & Spine Prints', detail: 'Edge-to-edge tattoo-style illustrations, tactical camo, and club crests align cleanly across seams.' },
+      { name: 'Ranked Belt-Color Sleeves', detail: 'Split single artwork smoothly across White, Blue, Purple, Brown and Black sleeve colorways cut to IBJJF uniform guidelines.' },
+      { name: 'Full-Coverage Sleeve & Spine Prints', detail: 'Edge-to-edge tattoo-style illustrations, tactical camo and club crests align cleanly across seams.' },
       { name: 'Internal Jacquard Waistband Upgrade', detail: 'Swap thin silicone strips for plush woven branded grip bands along the bottom hem.' },
     ],
     sizing: {
@@ -223,7 +223,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can academies mix all 5 belt-rank colors inside one production order?',
-        answer: 'Yes. Keeping the core chest design identical and simply swapping sleeve ranks across White, Blue, Purple, Brown, and Black is standard for academy rashguard runs.',
+        answer: 'Yes. Keeping the core chest design identical and simply swapping sleeve ranks across White, Blue, Purple, Brown and Black is standard for academy rashguard runs.',
       },
       {
         question: 'How does the internal silicone waist strip handle hot machine washes?',
@@ -280,7 +280,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Ranked Rash Guard Supplier Details',
     customizationOptions: [
-      { name: 'Belt-Rank Sleeve Splits', detail: 'Contrast navy body with crisp charcoal, blue, purple, brown, or black rank sleeves.' },
+      { name: 'Belt-Rank Sleeve Splits', detail: 'Contrast navy body with crisp charcoal, blue, purple, brown or black rank sleeves.' },
       { name: 'Subtle Matte Heat-Seal Neck Tag', detail: 'Zero irritating sewn labels against sweaty collar ties or rear-naked chokes.' },
       { name: 'Matching Grappling Shorts Pairing', detail: 'Color-match short-sleeve tops directly alongside hybrid or board-short fight kits.' },
     ],
@@ -465,7 +465,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can clubs add sponsor logos cleanly right on the outer thigh slit corners?',
-        answer: 'Yes. Printing via non-fade sublimation inks puts unlimited sponsors, national flags, and gradient flashes across front, back, and waistband flaps at zero peeling risk.',
+        answer: 'Yes. Printing via non-fade sublimation inks puts unlimited sponsors, national flags and gradient flashes across front, back and waistband flaps at zero peeling risk.',
       },
       {
         question: 'Can we add laser-perforated side vent holes above the 6-inch mobility splits?',
@@ -518,7 +518,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'MMA Vale Tudo Supplier Options',
     customizationOptions: [
-      { name: 'Custom Jacquard Waistband Branding', detail: 'Weave fighter nicknames, club wordmarks, or gold stripe trims smoothly around the waist.' },
+      { name: 'Custom Jacquard Waistband Branding', detail: 'Weave fighter nicknames, club wordmarks or gold stripe trims smoothly around the waist.' },
       { name: 'Mid-Thigh vs. Short Vale Tudo Inseams', detail: 'Select classic sleek 4–5" fight cut or extended 7" grappling coverage.' },
       { name: 'Matching Rashguard Bundles', detail: 'Co-design matched tops and vale tudo bottoms printed in synchronized sublimation batches.' },
     ],
@@ -534,7 +534,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Why does a 280 GSM vale tudo short feel noticeably more secure than gym biker shorts?',
-        answer: 'Double-layer front/rear paneling, thicker compression modulus, and a built-in cup sleeve plus internal drawstring anchor protection tightly through scrambles where normal gym shorts slip.',
+        answer: 'Double-layer front/rear paneling, thicker compression modulus and a built-in cup sleeve plus internal drawstring anchor protection tightly through scrambles where normal gym shorts slip.',
       },
       {
         question: 'Does silicone anti-ride leg tape pull leg hair or irritate skin?',
@@ -591,12 +591,12 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Waistband', value: 'Authentic 8-strip ruched wide elastic + internal flat cord' },
       { label: 'Cut Style', value: 'Classic short retro wide leg with high curved side mobility slits' },
       { label: 'Trim', value: 'Metallic gold/silver satin edge binding & contrast side stripes' },
-      { label: 'Branding', value: 'Cut-and-sew appliqué, Thai script embroidery, or full sublimation' },
+      { label: 'Branding', value: 'Cut-and-sew appliqué, Thai script embroidery or full sublimation' },
       { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabrics for Custom Satin Kickboxing Shorts',
     fabricOptions: [
-      { name: '220 GSM Glossy Poly-Satin', detail: 'Vibrant jewel tones like royal blue, emerald, and crimson with crisp championship gleam.' },
+      { name: '220 GSM Glossy Poly-Satin', detail: 'Vibrant jewel tones like royal blue, emerald and crimson with crisp championship gleam.' },
       { name: 'Sublimated Breathable Micro-Poly', detail: 'Light modern Bangkok gym feel permitting sharp gradient/temple artwork with zero thick patches.' },
       { name: 'Metallic Gold & Black Brocade Side Panels', detail: 'Authentic ring-night flair along leg triangles and waist patches.' },
     ],
@@ -604,7 +604,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     customizationOptions: [
       { name: 'Cut-and-Sew Appliqué Thai Script', detail: 'Layered satin-lettering crests stitched cleanly across the lower front hem.' },
       { name: 'Traditional Fold-Down Waist Options', detail: 'Calibrate 7–10 cm elastic channeling height for classic Lumpinee or modern sleek retro cuts.' },
-      { name: 'Contrast Curved Side Slit Piping', detail: 'Highlight wide high-kick leg openings with metallic gold, white, or neon binding tape.' },
+      { name: 'Contrast Curved Side Slit Piping', detail: 'Highlight wide high-kick leg openings with metallic gold, white or neon binding tape.' },
     ],
     sizing: {
       heading: 'Muay Thai Short Sizing Chart',
@@ -668,18 +668,18 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Waistband', value: 'Multi-stitched soft elastic waist + internal silicone drawcord' },
       { label: 'Mobility', value: '4-way Lycra inner-leg gusset + 5" bar-tacked side splits' },
       { label: 'Safety Spec', value: 'Pocket-free exterior cut to IBJJF uniform guidelines' },
-      { label: 'Branding', value: 'Matte silicone heat transfer, sublimation, or woven thigh patch' },
+      { label: 'Branding', value: 'Matte silicone heat transfer, sublimation or woven thigh patch' },
       { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Technical Shells for Custom Grappling Shorts Elastic Waist',
     fabricOptions: [
       { name: '165 GSM Tactical Olive Micro-Ripstop', detail: 'Crisp grid-weave tear resistance built for daily mat abrasion and outdoor bootcamp work.' },
       { name: '150 GSM Featherlight Stretch Woven', detail: 'Ultra-cool matte drape favored for warm-climate BJJ academies and cross-training.' },
-      { name: 'Sublimated Matte Poly Base', detail: 'Supports edge-to-edge camo, club stripes, and belt-rank accents with zero stitch snag.' },
+      { name: 'Sublimated Matte Poly Base', detail: 'Supports edge-to-edge camo, club stripes and belt-rank accents with zero stitch snag.' },
     ],
     customizationHeading: 'No-Gi Shorts Supplier Variations',
     customizationOptions: [
-      { name: 'Optional Concealed Zip Pocket (Cross-Fit)', detail: 'Keep totally pocket-free (cut to IBJJF uniform guidelines), or add a welded rear key pocket for lifting.' },
+      { name: 'Optional Concealed Zip Pocket (Cross-Fit)', detail: 'Keep totally pocket-free (cut to IBJJF uniform guidelines) or add a welded rear key pocket for lifting.' },
       { name: '5" Retro vs. 7" Mid-Thigh Cut', detail: 'Modern short above-knee fit highlights quad movement without feeling overly loose.' },
       { name: 'Flat Non-Slip Tie Cord', detail: 'Textured internal drawcord locks flat beneath the waistband so knots stay tucked inside.' },
     ],
@@ -695,7 +695,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Why are Velcro-free elastic-waist hybrid shorts replacing classic board shorts in no-gi gyms?',
-        answer: 'No hard Velcro flap means zero scratching on teammates’ chests, zero snagging on expensive rashguards, and far better comfort for lifting, running, and mat work in one short.',
+        answer: 'No hard Velcro flap means zero scratching on teammates’ chests, zero snagging on expensive rashguards and far better comfort for lifting, running and mat work in one short.',
       },
       {
         question: 'Do these shorts meet strict pocket-free no-gi BJJ competition standards?',
@@ -707,7 +707,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we switch the 4-way stretch micro-ripstop to subtle matte camo sublimation?',
-        answer: 'Yes. Print tonal stealth camo, tiger stripes, or club flashes directly onto stretch woven poly while keeping the zero-pocket exterior cut to IBJJF uniform guidelines.',
+        answer: 'Yes. Print tonal stealth camo, tiger stripes or club flashes directly onto stretch woven poly while keeping the zero-pocket exterior cut to IBJJF uniform guidelines.',
       },
       {
         question: 'How fast do lightweight elastic-waist hybrid shorts dry after consecutive mat sessions?',
@@ -729,7 +729,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     h1: 'MMA Sparring Gloves Manufacturer (7 oz Open-Palm)',
     intro: [
       'Safe MMA sparring calls for thick curved knuckle coverage combined with wide open fingers for wrist control and pummeling. Bin Rasool Enterprises acts as an MMA sparring gloves manufacturer handcrafting matte black cowhide 7 oz gloves with segmented dual-layer foam padding.',
-      'Each pair of custom 7 oz MMA gloves secures cleanly around taped wrists via a double-wrap hook-and-loop strap. Brands partnering with our grappling gloves supplier floor can customize thumb-pad guards, debossed knuckle logos, and contrast stitch piping.',
+      'Each pair of custom 7 oz MMA gloves secures cleanly around taped wrists via a double-wrap hook-and-loop strap. Brands partnering with our grappling gloves supplier floor can customize thumb-pad guards, debossed knuckle logos and contrast stitch piping.',
     ],
     images: [
       {
@@ -756,7 +756,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Grappling Gloves Supplier Finishing Options',
     customizationOptions: [
-      { name: '3D Embossed Knuckle & Strap Branding', detail: 'Print sharp metallic foil, raised rubber PVC, or embossed leather crests on cuffs.' },
+      { name: '3D Embossed Knuckle & Strap Branding', detail: 'Print sharp metallic foil, raised rubber PVC or embossed leather crests on cuffs.' },
       { name: 'Rounded Smooth Finger Piping', detail: 'Soft folded leather edges prevent painful friction burns around teammates’ ears and eyes.' },
       { name: 'Double-Dorsal Ventilation Channels', detail: 'Open inner palm slots let sweat clear rapidly between intense five-minute sparring rounds.' },
     ],
@@ -784,7 +784,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we customize contrasting stitch thread colours around the leather knuckle dome?',
-        answer: 'Yes. Pairing matte cowhide shells with tonal charcoal, crimson, or gold bonded nylon stitching makes logos pop sharply on close-up shots.',
+        answer: 'Yes. Pairing matte cowhide shells with tonal charcoal, crimson or gold bonded nylon stitching makes logos pop sharply on close-up shots.',
       },
       {
         question: 'Are soft padded wrist rims built to avoid scratching faces during clinch pummeling?',
@@ -830,7 +830,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     fabricOptions: [
       { name: 'Crimson Red / Jet Black Pro Cowhide', detail: 'Vibrant aniline-dyed championship hues tailored to blue-corner / red-corner fight nights.' },
       { name: 'Pre-Broken Ergonomic Finger Angles', detail: 'Reduces hand fatigue so fighters switch naturally between closed fists and open grips.' },
-      { name: 'Soft Moisture-Repellent Lining', detail: 'Slick quick-wipe liner stays light through blood, sweat, and Vaseline checks.' },
+      { name: 'Soft Moisture-Repellent Lining', detail: 'Slick quick-wipe liner stays light through blood, sweat and Vaseline checks.' },
     ],
     customizationHeading: 'Leather MMA Gloves Private Label Features',
     customizationOptions: [
@@ -849,7 +849,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     },
     faqs: [
       {
-        question: 'Can fight promotions split 30 pairs across S, M, L, and XL with identical promotion logos?',
+        question: 'Can fight promotions split 30 pairs across S, M, L and XL with identical promotion logos?',
         answer: 'Yes. Mixing fighter sizes cleanly within one 30-pair color run helps regional promotions equip every scheduled weight class efficiently.',
       },
       {
@@ -884,7 +884,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     h1: 'BJJ Belts Manufacturer & Heavy Gi Gear Duffle Bags',
     intro: [
       'Every promotion ceremony deserves dense crisp cotton belts that tie flat without loosening mid-roll. Bin Rasool Enterprises acts as a BJJ belts manufacturer producing 100% thick cotton 8-row stitched rank belts complete with black rank-bar sleeves (white bar for black belts), paired alongside heavy matte-black canvas gi duffle bags.',
-      'Academies placing custom jiu jitsu rank belts wholesale orders can cover White, Blue, Purple, Brown, and Black rosters plus youth stripes cleanly. Pairing belts with a branded gi gear bag custom option turns promotion day into a complete academy retail bundle.',
+      'Academies placing custom jiu jitsu rank belts wholesale orders can cover White, Blue, Purple, Brown and Black rosters plus youth stripes cleanly. Pairing belts with a branded gi gear bag custom option turns promotion day into a complete academy retail bundle.',
     ],
     images: [
       {
@@ -907,7 +907,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     fabricOptions: [
       { name: 'Heavy Brushed 100% Cotton Belt', detail: 'Traditional supple feel that develops rich lived-in faded edges over years of training.' },
       { name: '450 GSM Pearl Weave Belt Edition', detail: 'Matches kimono jacket texture directly for sleek high-end boutique academy lines.' },
-      { name: '16 oz Heavy Matte Canvas Duffle', detail: 'Carries two thick gis, rashguards, flip-flops, and tape rolls with heavy metal D-rings.' },
+      { name: '16 oz Heavy Matte Canvas Duffle', detail: 'Carries two thick gis, rashguards, flip-flops and tape rolls with heavy metal D-rings.' },
     ],
     customizationHeading: 'Gi Gear Bag Custom & Belt Branding',
     customizationOptions: [
@@ -927,7 +927,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Can academies mix all 5 adult belt colors inside one 50-piece wholesale belt order?',
-        answer: 'Yes. Splitting quantities across White, Blue, Purple, Brown, and Black lets schools restock promotion drawers without overbuying rare brown/black sizes.',
+        answer: 'Yes. Splitting quantities across White, Blue, Purple, Brown and Black lets schools restock promotion drawers without overbuying rare brown/black sizes.',
       },
       {
         question: 'Does the thick black rank bar sleeve hold white adhesive promotion stripes firmly?',
@@ -943,7 +943,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Does the heavy canvas duffle include sturdy metal zippers and padded shoulder grips?',
-        answer: 'Yes. Oversized #10 coil zippers, reinforced bottom webbing straps, and padded detachable shoulder pads handle dense wet kimonos reliably.',
+        answer: 'Yes. Oversized #10 coil zippers, reinforced bottom webbing straps and padded detachable shoulder pads handle dense wet kimonos reliably.',
       },
     ],
   },

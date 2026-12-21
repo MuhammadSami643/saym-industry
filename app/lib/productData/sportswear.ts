@@ -15,7 +15,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Custom Soccer Uniform Manufacturer (Match-Day Kits)',
     intro: [
       'From Sunday-league clubs to regional academies, Bin Rasool Enterprises acts as a custom soccer uniform manufacturer delivering full dye-sublimated jerseys and matching shorts built with underarm micro-mesh ventilation panels.',
-      'Because non-fade sublimation inks ink bonds directly into polyester fibers, every sublimated football kit stays breathable with zero heavy vinyl peeling or cracking across player numbers and sponsor chests. As a reliable soccer team kit supplier, we handle variable player names, roster numbering, and youth-to-adult grading in one clean batch.',
+      'Because non-fade sublimation inks ink bonds directly into polyester fibers, every sublimated football kit stays breathable with zero heavy vinyl peeling or cracking across player numbers and sponsor chests. As a reliable soccer team kit supplier, we handle variable player names, roster numbering and youth-to-adult grading in one clean batch.',
     ],
     images: [
       {
@@ -30,20 +30,20 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Jersey Fabric', value: '150–165 GSM moisture-wicking interlock dry-fit polyester' },
       { label: 'Vent Panels', value: '130 GSM aerated micro-mesh underarm & side gussets' },
       { label: 'Printing', value: 'Full all-over dye sublimation (names, numbers & sponsors included)' },
-      { label: 'Collar Options', value: 'V-neck rib, crew neck, mandarin button placket, or polo collar' },
+      { label: 'Collar Options', value: 'V-neck rib, crew neck, mandarin button placket or polo collar' },
       { label: 'Matching Shorts', value: '160 GSM woven/interlock with inner drawcord & split vents' },
       { label: 'MOQ', value: '50 kits (youth & adult rosters mixed)' },
     ],
     fabricHeading: 'Match-Grade Fabrics for a Sublimated Football Kit',
     fabricOptions: [
       { name: '155 GSM Honeycomb Dry-Fit Knit', detail: 'High-wicking textured cell knit engineered to pull sweat outward fast in warm matches.' },
-      { name: '160 GSM Smooth Pro Interlock', detail: 'Crisp sharp ink clarity favored for intricate crest fades, pinstripes, and sponsor text.' },
+      { name: '160 GSM Smooth Pro Interlock', detail: 'Crisp sharp ink clarity favored for intricate crest fades, pinstripes and sponsor text.' },
       { name: '145 GSM Ultra-Light Jacquard Mesh', detail: 'Breathable European match-day texture used across semi-pro academy jerseys.' },
     ],
     customizationHeading: 'Soccer Team Kit Supplier Roster & Badge Upgrades',
     customizationOptions: [
       { name: 'Woven Satin / TPU Club Crests', detail: 'Upgrade flat sublimated crests to raised 3D TPU rubberized heat-seal badges or woven patches.' },
-      { name: 'Zero Extra Fee for Variable Rosters', detail: 'Print unique player surnames, squad numbers, and sleeve league badges across every size.' },
+      { name: 'Zero Extra Fee for Variable Rosters', detail: 'Print unique player surnames, squad numbers and sleeve league badges across every size.' },
       { name: 'Home, Away & Third Kit Packaging', detail: 'Individual zipped bags marked outside by player number for effortless club kit-room handout.' },
     ],
     sizing: {
@@ -62,11 +62,11 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Do sublimated chest sponsor logos crack or feel heavy on sweaty skin?',
-        answer: 'No. Dye sublimation vaporizes pigment right inside the polyester yarn so logos weigh zero extra grams, never peel in dryers, and let fabric breathe across 90 minutes.',
+        answer: 'No. Dye sublimation vaporizes pigment right inside the polyester yarn so logos weigh zero extra grams, never peel in dryers and let fabric breathe across 90 minutes.',
       },
       {
         question: 'What roster file format should a club send for variable names and numbers?',
-        answer: 'A clean Excel or CSV sheet listing Size, Number, Name (optional), and Shorts Size—plus vector AI/PDF/SVG files for crests and sponsor logos—lets us return digital proofs quickly.',
+        answer: 'A clean Excel or CSV sheet listing Size, Number, Name (optional) and Shorts Size—plus vector AI/PDF/SVG files for crests and sponsor logos—lets us return digital proofs quickly.',
       },
       {
         question: 'Can goalkeeper jerseys be ordered in smaller quantities alongside an outfield team kit?',
@@ -92,7 +92,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Goalkeeper Kit Manufacturer with EVA Impact Padding',
     intro: [
       'Diving onto firm grass and turf demands targeted abrasion protection where outfield jerseys stop short. Our teamwear floor operates as a goalkeeper kit manufacturer crafting long-sleeve jerseys reinforced with quilted EVA elbow pads paired with padded hip shorts.',
-      'Each custom padded goalkeeper jersey uses bright high-visibility sublimation ink tones—neon green, solar yellow, coral, or volt—that help keepers command the penalty box. Working directly with a specialist goalie uniform supplier gives clubs control over pad thickness, grip-cuff ribbing, and jersey fit over gloves.',
+      'Each custom padded goalkeeper jersey uses bright high-visibility sublimation ink tones—neon green, solar yellow, coral or volt—that help keepers command the penalty box. Working directly with a specialist goalie uniform supplier gives clubs control over pad thickness, grip-cuff ribbing and jersey fit over gloves.',
     ],
     images: [
       {
@@ -119,7 +119,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Goalie Uniform Supplier Options',
     customizationOptions: [
-      { name: 'Subtle Geometric Camo & Volt Patterns', detail: 'All-over sharp shard, hexagon, or gradient artwork printed sharply across torso and sleeves.' },
+      { name: 'Subtle Geometric Camo & Volt Patterns', detail: 'All-over sharp shard, hexagon or gradient artwork printed sharply across torso and sleeves.' },
       { name: 'Anti-Slip Forearm Silicone Grip', detail: 'Optional thin grip dots printed along inner wrist zones assist wet ball catching.' },
       { name: 'Matching Youth Keeper Trouser Version', detail: 'Swap padded shorts for full-length padded keeper pants for cold winter turf academies.' },
     ],
@@ -138,8 +138,8 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
         answer: 'No. We insert closed-cell perforated EVA foam that repels water completely while allowing air circulation through tiny punched vent channels.',
       },
       {
-        question: 'Can clubs order 50 total goalkeeper kits split across neon green, orange, and black?',
-        answer: 'Yes—splitting colorways inside a keeper program helps clubs supply home, away, and clash colors across multiple youth and senior teams cleanly.',
+        question: 'Can clubs order 50 total goalkeeper kits split across neon green, orange and black?',
+        answer: 'Yes—splitting colorways inside a keeper program helps clubs supply home, away and clash colors across multiple youth and senior teams cleanly.',
       },
       {
         question: 'Why are the forearm cuffs tapered tightly on goalkeeper jerseys?',
@@ -169,7 +169,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Custom Basketball Uniform Manufacturer (Court Sets)',
     intro: [
       'Court kits have to move air fast and stay crisp under bright arena lights. Bin Rasool Enterprises acts as a custom basketball uniform manufacturer pairing V-neck bird-eye mesh sleeveless tanks with matching 9-inch court shorts edged in knit striped ribbing.',
-      'Whether ordering a lightweight sublimated basketball jersey and shorts program or upgrading to stitched tackle-twill crests, our basketball team kit supplier desk builds reversible practice sets and pro game uniforms for academies, leagues, and streetwear hoops brands.',
+      'Whether ordering a lightweight sublimated basketball jersey and shorts program or upgrading to stitched tackle-twill crests, our basketball team kit supplier desk builds reversible practice sets and pro game uniforms for academies, leagues and streetwear hoops brands.',
     ],
     images: [
       {
@@ -182,9 +182,9 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Jersey Fabric', value: '175–220 GSM bird-eye mesh or dazzle-rib polyester' },
-      { label: 'Shorts Length', value: '7", 8", or 9" pro court inseams with side mobility vents' },
+      { label: 'Shorts Length', value: '7", 8" or 9" pro court inseams with side mobility vents' },
       { label: 'Trims', value: 'Yarn-dyed striped 2x2 knit collar, armholes & leg hems' },
-      { label: 'Branding', value: 'Full dye sublimation, heat-seal twill, or zig-zag stitched tackle twill' },
+      { label: 'Branding', value: 'Full dye sublimation, heat-seal twill or zig-zag stitched tackle twill' },
       { label: 'Waistband', value: 'Wide multi-channel elastic with internal flat cotton drawstring' },
       { label: 'MOQ', value: '50 sets (single or reversible)' },
     ],
@@ -212,7 +212,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Can you make custom striped knit rib trim matching our exact team colors?',
-        answer: 'Yes. We flat-knit custom yarn-dyed striped collars, armhole bindings, and side-vent trim ribbons directly to your Pantone palette instead of printing faux stripes.',
+        answer: 'Yes. We flat-knit custom yarn-dyed striped collars, armhole bindings and side-vent trim ribbons directly to your Pantone palette instead of printing faux stripes.',
       },
       {
         question: 'What is the weight difference between reversible practice kits and single-layer game sets?',
@@ -245,7 +245,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Custom baseball jersey manufacturer crafting heavyweight poly-knit button-down pinstripe jerseys with braid piping and tackle twill. MOQ 50 pcs.',
     h1: 'Custom Baseball Jersey Manufacturer (Button-Down)',
     intro: [
-      'Classic diamond style rests on crisp placket alignment and balanced braid piping. Operating as a custom baseball jersey manufacturer, we sew heavyweight poly-knit full 6-button jerseys featuring seamless pinstripe sublimation, raglan sleeves, and curved shirt-tail hems.',
+      'Classic diamond style rests on crisp placket alignment and balanced braid piping. Operating as a custom baseball jersey manufacturer, we sew heavyweight poly-knit full 6-button jerseys featuring seamless pinstripe sublimation, raglan sleeves and curved shirt-tail hems.',
       'Whether producing a lightweight button down baseball jersey sublimated drop for summer leagues or stitched felt-letter streetwear editions, our baseball uniform supplier line lines up pinstripes cleanly across the center-front button overlap.',
     ],
     images: [
@@ -262,7 +262,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Closure', value: 'Full 6-button front placket with reinforced interlining & engraved buttons' },
       { label: 'Trim', value: '6 mm braided soutache piping along placket, collar & sleeve cuffs' },
       { label: 'Hem', value: 'Authentic curved baseball shirt-tail hem' },
-      { label: 'Decoration', value: 'Dye sublimation, tackle-twill script, or chenille chest patches' },
+      { label: 'Decoration', value: 'Dye sublimation, tackle-twill script or chenille chest patches' },
       { label: 'MOQ', value: '50 pcs per team design' },
     ],
     fabricHeading: 'Heavy Knits for Button Down Baseball Jersey Sublimated Runs',
@@ -273,9 +273,9 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Baseball Uniform Supplier Details',
     customizationOptions: [
-      { name: 'Laser-Engraved Branded Buttons', detail: 'Swap blank white buttons for matte black, cream, or wood-tone buttons etched with your logo.' },
+      { name: 'Laser-Engraved Branded Buttons', detail: 'Swap blank white buttons for matte black, cream or wood-tone buttons etched with your logo.' },
       { name: 'Curved Chain-Stitch Chest Script', detail: 'Apply stitched arched script seamlessly across the center button gap without puckering.' },
-      { name: 'Custom Woven Locker Size Tag', detail: 'Authentic front-bottom jock tag displays player name, season year, and size.' },
+      { name: 'Custom Woven Locker Size Tag', detail: 'Authentic front-bottom jock tag displays player name, season year and size.' },
     ],
     sizing: {
       heading: 'Button-Down Baseball Jersey Fit Chart',
@@ -289,7 +289,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'How do you keep diagonal or arched chest lettering lined up cleanly over the button placket?',
-        answer: 'We cut and press arched script on the buttoned finished placket first, slit cleanly between buttons, and finish edges with satin/zig-zag stitching so words align seamlessly.',
+        answer: 'We cut and press arched script on the buttoned finished placket first, slit cleanly between buttons and finish edges with satin/zig-zag stitching so words align seamlessly.',
       },
       {
         question: 'Can you add real sewn braided soutache piping instead of flat printed stripes?',
@@ -301,7 +301,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we leave the button placket clean without front text for minimalist club looks?',
-        answer: 'Yes. Blank vintage pinstripe shells with crisp braid piping, custom engraved buttons, and a left-sleeve embroidered crest look sharp on and off field.',
+        answer: 'Yes. Blank vintage pinstripe shells with crisp braid piping, custom engraved buttons and a left-sleeve embroidered crest look sharp on and off field.',
       },
       {
         question: 'Are sleeve hems reinforced cleanly for sliding catches and bat-swing torque?',
@@ -322,8 +322,8 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Custom rugby jersey manufacturer sewing 280 GSM tear-resistant 4-way stretch match shirts with bar-tacked plackets and reinforced shoulders. MOQ 50.',
     h1: 'Custom Rugby Jersey Manufacturer (280 GSM Match Spec)',
     intro: [
-      'Scrums, mauls, and full-contact tackles shred ordinary soccer fabrics within minutes. Bin Rasool Enterprises acts as a custom rugby jersey manufacturer sewing 280 GSM tear-resistant 4-way stretch match jerseys reinforced with double-ply shoulder yokes and triple-bar-tacked plackets.',
-      'Each sublimated rugby shirt holds crisp hooped stripes, sponsor crests, and back numbers without heavy flaking patches. As an export-focused rugby kit supplier, we supply both tight pro-test silhouettes and traditional cotton-feel club supporter shirts.',
+      'Scrums, mauls and full-contact tackles shred ordinary soccer fabrics within minutes. Bin Rasool Enterprises acts as a custom rugby jersey manufacturer sewing 280 GSM tear-resistant 4-way stretch match jerseys reinforced with double-ply shoulder yokes and triple-bar-tacked plackets.',
+      'Each sublimated rugby shirt holds crisp hooped stripes, sponsor crests and back numbers without heavy flaking patches. As an export-focused rugby kit supplier, we supply both tight pro-test silhouettes and traditional cotton-feel club supporter shirts.',
     ],
     images: [
       {
@@ -337,7 +337,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     specs: [
       { label: 'Fabric', value: '280 GSM tear-resistant 4-way stretch interlock / micro-spandex' },
       { label: 'Shoulder Yoke', value: 'Double-ply reinforced yoke absorbs tackle & scrum friction' },
-      { label: 'Collar Options', value: 'Reinforced rugby loop neck, mandarin, or traditional rubber-button twill' },
+      { label: 'Collar Options', value: 'Reinforced rugby loop neck, mandarin or traditional rubber-button twill' },
       { label: 'Seaming', value: 'Heavy triple-needle / 4-needle flatlock + bar-tacks at stress points' },
       { label: 'Printing', value: 'Full dye sublimation (classic hoops, modern fades & numbers)' },
       { label: 'MOQ', value: '50 pcs per squad design' },
@@ -366,7 +366,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'How do you stop traditional rugby collars from tearing down the chest during tackles?',
-        answer: 'We construct the reinforced loop/V-placket with double-layer backing fabric, heavy woven twill tape inside, and dense triangular bar-tack stitches right at the bottom apex.',
+        answer: 'We construct the reinforced loop/V-placket with double-layer backing fabric, heavy woven twill tape inside and dense triangular bar-tack stitches right at the bottom apex.',
       },
       {
         question: 'Can you add a clear chest grip graphic for wet-weather ball handling?',
@@ -399,8 +399,8 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Custom cricket kit manufacturer sewing breathable honeycomb polo jerseys and athletic trousers with full dye sublimation from 50 kits low MOQ.',
     h1: 'Custom Cricket Kit Manufacturer (Polo & Trousers)',
     intro: [
-      'Full-day T20, ODI, and club matches test breathability under harsh sun. Working from Sialkot’s global sports hub, we operate as a custom cricket kit manufacturer pairing honeycomb dry-fit 3-button polo jerseys with matching athletic cricket trousers.',
-      'Every sublimated cricket jersey keeps team sponsors, gradient fades, and squad numbers crisp through repeated clay and grass washes. As a direct cricket uniform supplier, we match long-sleeve or half-sleeve shirts alongside slim tapered track trousers and floppy sun hats.',
+      'Full-day T20, ODI and club matches test breathability under harsh sun. Working from Sialkot’s global sports hub, we operate as a custom cricket kit manufacturer pairing honeycomb dry-fit 3-button polo jerseys with matching athletic cricket trousers.',
+      'Every sublimated cricket jersey keeps team sponsors, gradient fades and squad numbers crisp through repeated clay and grass washes. As a direct cricket uniform supplier, we match long-sleeve or half-sleeve shirts alongside slim tapered track trousers and floppy sun hats.',
     ],
     images: [
       {
@@ -415,7 +415,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Jersey Fabric', value: '155–170 GSM breathable honeycomb dry-fit polyester' },
       { label: 'Collar Style', value: '3-button polo placket or mandarin athletic zip collar' },
       { label: 'Trousers', value: '180–210 GSM stretch poly-knit with reinforced knee zones & pockets' },
-      { label: 'Sleeve Options', value: 'Half-sleeve, full-sleeve sun protection, or sleeveless sweater vest' },
+      { label: 'Sleeve Options', value: 'Half-sleeve, full-sleeve sun protection or sleeveless sweater vest' },
       { label: 'Printing', value: 'Full dye sublimation (zero crack across sponsor logos)' },
       { label: 'MOQ', value: '50 kits per team design' },
     ],
@@ -429,7 +429,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     customizationOptions: [
       { name: 'Traditional Whites & Colored T20 Editions', detail: 'Produce classic cream/white weekend league kits or bold full-color franchise jerseys.' },
       { name: 'Underarm Aerated Mesh Gussets', detail: 'Expand shoulder rotation cleanly for fast bowlers with extra airflow panels.' },
-      { name: 'Side-Stripe Match Trousers & Pockets', detail: 'Sublimated thigh flashes, zipper pockets, and hem zippers or unfinished hem option.' },
+      { name: 'Side-Stripe Match Trousers & Pockets', detail: 'Sublimated thigh flashes, zipper pockets and hem zippers or unfinished hem option.' },
     ],
     sizing: {
       heading: 'Cricket Polo & Trouser Sizing Chart',
@@ -455,7 +455,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we print breathable side-panel club emblems without adding stiff rubber weight?',
-        answer: 'Yes. Full dye sublimation prints sleeve sponsors, back squad names, and crisp flank designs seamlessly inside the breathable honeycomb yarn.',
+        answer: 'Yes. Full dye sublimation prints sleeve sponsors, back squad names and crisp flank designs seamlessly inside the breathable honeycomb yarn.',
       },
       {
         question: 'Can cricket match trousers ship unhemmed with iron-on tape for exact player tailoring?',
@@ -477,7 +477,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Custom Ice Hockey Jersey Manufacturer (280 GSM Pro)',
     intro: [
       'Rink jerseys must fit effortlessly over bulky shoulder and elbow pads without snagging on board splinters or stick blades. Bin Rasool Enterprises acts as a custom ice hockey jersey manufacturer crafting 280 GSM bird-eye double-knit jerseys with wide V-neck inserts and reinforced double-ply elbows.',
-      'Whether ordering a sleek sublimated hockey jersey for beer leagues or stitched tackle-twill pro-crest editions, our hockey team jersey supplier workshop includes lace-up collar inserts, fight straps, and goalie-cut sizing.',
+      'Whether ordering a sleek sublimated hockey jersey for beer leagues or stitched tackle-twill pro-crest editions, our hockey team jersey supplier workshop includes lace-up collar inserts, fight straps and goalie-cut sizing.',
     ],
     images: [
       {
@@ -553,8 +553,8 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Custom volleyball uniform manufacturer sewing breathable sleeveless V-neck jerseys and matching court shorts with vivid sublimation from 50 sets MOQ.',
     h1: 'Custom Volleyball Uniform Manufacturer (Court Sets)',
     intro: [
-      'Overhead spikes, dives, and quick lateral blocks demand unrestricted shoulder rotation and sweat-shedding knits. Our teamwear floor serves as a custom volleyball uniform manufacturer building sleeveless V-neck jerseys paired with lightweight matching court shorts.',
-      'Each sublimated volleyball jersey holds vivid electric blues, solar yellows, and custom geometric gradients cleanly without sticky heat-transfer weight. Working directly with a specialist volleyball kit supplier lets clubs mix men’s loose shorts with women’s fitted spandex shorts inside one squad run.',
+      'Overhead spikes, dives and quick lateral blocks demand unrestricted shoulder rotation and sweat-shedding knits. Our teamwear floor serves as a custom volleyball uniform manufacturer building sleeveless V-neck jerseys paired with lightweight matching court shorts.',
+      'Each sublimated volleyball jersey holds vivid electric blues, solar yellows and custom geometric gradients cleanly without sticky heat-transfer weight. Working directly with a specialist volleyball kit supplier lets clubs mix men’s loose shorts with women’s fitted spandex shorts inside one squad run.',
     ],
     images: [
       {
@@ -567,7 +567,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Jersey Fabric', value: '150–165 GSM 4-way stretch dry-fit interlock or pin-dot mesh' },
-      { label: 'Cut Options', value: 'Sleeveless V-neck, cap sleeve, or fitted long-sleeve libero shirt' },
+      { label: 'Cut Options', value: 'Sleeveless V-neck, cap sleeve or fitted long-sleeve libero shirt' },
       { label: 'Shorts Options', value: 'Lightweight woven court shorts OR 4" spandex compression shorts' },
       { label: 'Printing', value: 'All-over non-fade sublimation inks (front/back numbers & crests)' },
       { label: 'Seaming', value: 'Flatlock anti-chafe inner seams for floor dives' },
@@ -613,7 +613,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can clubs add sponsor logos on both sleeves of capped-sleeve indoor jerseys?',
-        answer: 'Yes. Our vector proof maps exact chest, spine, waist, and cap-sleeve logo placements before printing your strike-off sample.',
+        answer: 'Yes. Our vector proof maps exact chest, spine, waist and cap-sleeve logo placements before printing your strike-off sample.',
       },
     ],
   },
@@ -630,7 +630,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Warm-up shirt manufacturer producing 160 GSM interlock dry-fit pre-match drill tops with all-over geometric sublimation and raglan sleeves. MOQ 50 pcs.',
     h1: 'Warm-Up Shirt Manufacturer for Pre-Match Drill Tops',
     intro: [
-      'Clubs increasingly showcase boldest artwork on pre-match tops where league jersey rules stay flexible. Bin Rasool Enterprises acts as a warm-up shirt manufacturer producing 160 GSM interlock dry-fit drill shirts printed with full geometric shard, marble, and halftone dye sublimation.',
+      'Clubs increasingly showcase boldest artwork on pre-match tops where league jersey rules stay flexible. Bin Rasool Enterprises acts as a warm-up shirt manufacturer producing 160 GSM interlock dry-fit drill shirts printed with full geometric shard, marble and halftone dye sublimation.',
       'Each custom pre-match training top uses ergonomic raglan sleeves and flatlock side panels so players stretch comfortably without tugging armpits. Buyers ordering a sublimated shooting shirt for basketball or soccer can add breathable back mesh and crisp sleeve sponsor logos.',
     ],
     images: [
@@ -646,13 +646,13 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Fabric', value: '160 GSM smooth moisture-wicking interlock polyester' },
       { label: 'Sleeves', value: 'Short or long-sleeve ergonomic raglan cut' },
       { label: 'Graphic System', value: 'Edge-to-edge non-fade sublimation inks (all-over)' },
-      { label: 'Collar', value: 'Self-fabric crew neck, ribbed V-neck, or quarter-zip' },
+      { label: 'Collar', value: 'Self-fabric crew neck, ribbed V-neck or quarter-zip' },
       { label: 'Stitching', value: 'Twin-needle hem & reinforced collar back-neck taping' },
       { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabrics for a Custom Pre-Match Training Top',
     fabricOptions: [
-      { name: '160 GSM Smooth Dry-Fit Interlock', detail: 'Razor-sharp ink definition makes intricate shard graphics, topographic maps, and gradients pop.' },
+      { name: '160 GSM Smooth Dry-Fit Interlock', detail: 'Razor-sharp ink definition makes intricate shard graphics, topographic maps and gradients pop.' },
       { name: '145 GSM Micro-Mesh Back Hybrid', detail: 'Upgrades back ventilation for humid summer pre-season camp conditioning.' },
       { name: '190 GSM Stretchy Shooting-Shirt Knit', detail: 'Slightly thicker drape tailored to long-sleeve basketball bench warm-ups.' },
     ],
@@ -678,7 +678,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we match a subtle version of the warm-up shirt pattern inside the shorts or quarter-zip?',
-        answer: 'Yes. Extending the exact digital shard/camo asset across warm-up tees, quarter-zips, and sideline tracksuits creates a polished pro-club training capsule.',
+        answer: 'Yes. Extending the exact digital shard/camo asset across warm-up tees, quarter-zips and sideline tracksuits creates a polished pro-club training capsule.',
       },
       {
         question: 'How fast can you deliver a printed digital proof and physical sample of a drill top?',
@@ -708,7 +708,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Custom American Football Jersey Manufacturer (Game Spec)',
     intro: [
       'Gridiron jerseys combine extreme shoulder durability with tight torso grip so defenders gain zero loose handles. Bin Rasool Enterprises acts as a custom american football jersey manufacturer crafting 280 GSM poly-spandex game jerseys built with double-ply dazzle cowl shoulders and breathable mesh bodies.',
-      'Each sublimated football game jersey carries crisp shoulder stripes, roster TV numbers, and elastic sleeve cuffs that lock cleanly around pads. As a direct football team jersey supplier, we support tackle leagues, 7v7 flag squads, and oversized streetwear editions.',
+      'Each sublimated football game jersey carries crisp shoulder stripes, roster TV numbers and elastic sleeve cuffs that lock cleanly around pads. As a direct football team jersey supplier, we support tackle leagues, 7v7 flag squads and oversized streetwear editions.',
     ],
     images: [
       {
@@ -735,7 +735,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Football Team Jersey Supplier Options',
     customizationOptions: [
-      { name: 'TV Numbers on Shoulders & Sleeves', detail: 'Full roster numbers aligned crisply on chest, back, and double-ply dazzle shoulders.' },
+      { name: 'TV Numbers on Shoulders & Sleeves', detail: 'Full roster numbers aligned crisply on chest, back and double-ply dazzle shoulders.' },
       { name: 'Silicone Grip Elastic Hem', detail: 'Optional inner silicone waist strip stops jerseys pulling untucked out of pants.' },
       { name: 'Streetwear Oversized Drop Variant', detail: 'Relaxed pad-free shoulders and dropped elbow sleeves built for vintage music/fashion capsules.' },
     ],
@@ -751,7 +751,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Can you sew two different fabrics—glossy dazzle shoulders and matte mesh body—into one jersey?',
-        answer: 'Yes. Combining double-ply dazzle cowls, stretchy lycra side panels, and heavy breathable mesh body panels is standard on our game-spec gridiron jerseys.',
+        answer: 'Yes. Combining double-ply dazzle cowls, stretchy lycra side panels and heavy breathable mesh body panels is standard on our game-spec gridiron jerseys.',
       },
       {
         question: 'What is the difference between a tackle game jersey and a streetwear replica cut?',
@@ -763,7 +763,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we customize heavy porthole mesh side gussets in a contrasting team colour?',
-        answer: 'Yes. Mixing glossy dazzle shoulders, matte torso knit, and contrasting stretch side gussets gives authentic collegiate game texture.',
+        answer: 'Yes. Mixing glossy dazzle shoulders, matte torso knit and contrasting stretch side gussets gives authentic collegiate game texture.',
       },
       {
         question: 'Are elastic cap-sleeve cuffs reinforced to resist ripping over wide shoulder pads?',
@@ -806,7 +806,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Ultralight Knits for Custom Running Singlet and Shorts',
     fabricOptions: [
-      { name: '120 GSM Laser-Look Pin-Mesh', detail: 'Air-permeable featherlight drape built specifically for humid 5K, 10K, and marathon pacing.' },
+      { name: '120 GSM Laser-Look Pin-Mesh', detail: 'Air-permeable featherlight drape built specifically for humid 5K, 10K and marathon pacing.' },
       { name: '130 GSM Cool-Touch Stretch Woven', detail: 'Four-way stride shell with instant sweat-wicking and crisp non-cling bounce.' },
       { name: '190 GSM Compression Half-Tight Option', detail: 'Swap loose 3" split shorts for slick aerodynamic sprinter half-tights.' },
     ],
@@ -832,11 +832,11 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'How do you prevent race singlets from chafing across the chest on 2-hour marathon runs?',
-        answer: 'Pairing soft micro-filament yarn, smooth bonded or flatlock binding, and zero heavy screen/vinyl patches dramatically cuts repetitive friction chafing.',
+        answer: 'Pairing soft micro-filament yarn, smooth bonded or flatlock binding and zero heavy screen/vinyl patches dramatically cuts repetitive friction chafing.',
       },
       {
         question: 'Can run clubs order separate singlet-only runs without matching split shorts?',
-        answer: 'Yes. Many marathon run crews order custom singlets standalone at 50 pcs MOQ, or bundle them with matching 3" split shorts and half-tights.',
+        answer: 'Yes. Many marathon run crews order custom singlets standalone at 50 pcs MOQ or bundle them with matching 3" split shorts and half-tights.',
       },
       {
         question: 'Can we add matching printed race numbers or team initials along the thigh hem?',
@@ -862,7 +862,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Training Bibs Manufacturer for Scrimmage Vests',
     intro: [
       'Every academy and pro squad burns through high-visibility scrimmage vests weekly. Our workshop serves as a training bibs manufacturer producing fluorescent neon micro-mesh pinnies edged with contrast binding tape to withstand rough tugging during possession drills.',
-      'Each batch of custom scrimmage vests features deep scoop necks and wide armholes for fast pull-on swaps over wet jerseys or rain jackets. Clubs ordering soccer pinnies with logo wholesale can mix neon orange, volt green, cyan, and pink sets cleanly.',
+      'Each batch of custom scrimmage vests features deep scoop necks and wide armholes for fast pull-on swaps over wet jerseys or rain jackets. Clubs ordering soccer pinnies with logo wholesale can mix neon orange, volt green, cyan and pink sets cleanly.',
     ],
     images: [
       {
@@ -895,7 +895,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     ],
     sizing: {
       heading: 'Training Bib Sizing Guide',
-      fitNotes: 'Cut generously to slip effortlessly over winter hoodies, base layers, and bulky football pads.',
+      fitNotes: 'Cut generously to slip effortlessly over winter hoodies, base layers and bulky football pads.',
       rows: [
         { size: 'Junior / Youth', details: 'Width 43–45 cm | Length 56–58 cm (ages 6–13)' },
         { size: 'Adult / Senior', details: 'Width 54–56 cm | Length 68–70 cm (fits S–XL over kit)' },

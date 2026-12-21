@@ -363,7 +363,7 @@ export default async function PrivateLabelPage() {
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 16px', fontWeight: 600, color: '#0f172a' }}>Retail Hang Tags</td>
-                    <td style={{ padding: '14px 16px' }}>400 to 700 GSM coated art card, virgin kraft card, or translucent vellum overlay</td>
+                    <td style={{ padding: '14px 16px' }}>400 to 700 GSM coated art card, virgin kraft card or translucent vellum overlay</td>
                     <td style={{ padding: '14px 16px' }}>Matte velvet soft-touch lamination, metallic hot-stamped foil, spot UV gloss, blind deboss, custom die-cut shapes</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
@@ -476,7 +476,7 @@ export default async function PrivateLabelPage() {
                 </tr>
                 <tr>
                   <td><strong>Custom</strong></td>
-                  <td>Established or technical brands needing proprietary fit, fabric, or construction.</td>
+                  <td>Established or technical brands needing proprietary fit, fabric or construction.</td>
                   <td>Deep control over patterns, panels, seams, materials and trims.</td>
                   <td>Usually longest, because pattern work, testing and revisions take more rounds.</td>
                 </tr>
@@ -485,7 +485,7 @@ export default async function PrivateLabelPage() {
           </div>
 
           <p className="muted" style={{ maxWidth: '850px', marginTop: '20px' }}>
-            Many brands launch with white label or private label, learn from customer response, then move proven styles into deeper customization. MOQ: 50 pieces per style and colour; custom mill-dyed fabrics, custom metal trims, or specialty packaging carry their own supplier minimums.
+            Many brands launch with white label or private label, learn from customer response, then move proven styles into deeper customization. MOQ: 50 pieces per style and colour; custom mill-dyed fabrics, custom metal trims or specialty packaging carry their own supplier minimums.
           </p>
         </div>
       </section>

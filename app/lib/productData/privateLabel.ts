@@ -15,7 +15,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     h1: 'Woven Labels Manufacturer for 50D Damask Neck & Hem Tags',
     intro: [
       'Small branding components separate commodity blanks from retail-ready collections. As a woven labels manufacturer in Sialkot, we weave ultra-fine 50-denier polyester damask threads on precision jacquard looms so micro-typography and intricate crests render sharply without bulky yarn jumps.',
-      'Whether you need center-fold custom damask neck labels for heavyweight hoodies, end-fold size tabs, or wrapped clothing hem tags for denim and tees, every edge is ultrasonically sealed to stay smooth against bare skin.',
+      'Whether you need center-fold custom damask neck labels for heavyweight hoodies, end-fold size tabs or wrapped clothing hem tags for denim and tees, every edge is ultrasonically sealed to stay smooth against bare skin.',
     ],
     images: [
       {
@@ -36,15 +36,15 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Weave Options for Custom Damask Neck Labels',
     fabricOptions: [
-      { name: '50D High-Density Damask', detail: 'Tightest resolution weave for fine serifs, small emblems, and crisp micro-lettering.' },
+      { name: '50D High-Density Damask', detail: 'Tightest resolution weave for fine serifs, small emblems and crisp micro-lettering.' },
       { name: 'Organic Cotton Canvas Print Label', detail: 'Unbleached natural twill tape with soft water-based ink for eco and heritage brands.' },
-      { name: 'Silky Satin Edge-Woven Care Tag', detail: 'Smooth glossy ribbon carrying wash icons, country of origin, and fiber composition.' },
+      { name: 'Silky Satin Edge-Woven Care Tag', detail: 'Smooth glossy ribbon carrying wash icons, country of origin and fiber composition.' },
     ],
     customizationHeading: 'Clothing Hem Tags & Application Placement',
     customizationOptions: [
-      { name: 'Metallic Lurex Yarn Accents', detail: 'Weave subtle gold, silver, or gunmetal threads directly into crest outlines or brand wordmarks.' },
+      { name: 'Metallic Lurex Yarn Accents', detail: 'Weave subtle gold, silver or gunmetal threads directly into crest outlines or brand wordmarks.' },
       { name: 'Size-Integrated Neck Strips', detail: 'Combine main logo and XS–3XL size pip into one clean unit to speed assembly and reduce clutter.' },
-      { name: 'Sleeve, Cuff & Hem Clamps', detail: 'Pre-creased center-fold micro tabs sewn over hoodie pockets, sleeve cuffs, or tee bottom hems.' },
+      { name: 'Sleeve, Cuff & Hem Clamps', detail: 'Pre-creased center-fold micro tabs sewn over hoodie pockets, sleeve cuffs or tee bottom hems.' },
     ],
     sizing: {
       heading: 'Standard Label Fold Dimensions',
@@ -74,7 +74,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Do satin wash-care books include EU/US fiber composition and origin compliance text?',
-        answer: 'Yes. We format mandatory cotton/poly percentages, Made in Pakistan origin, and international ISO wash icons cleanly on every book tag.',
+        answer: 'Yes. We format mandatory cotton/poly percentages, Made in Pakistan origin and international ISO wash icons cleanly on every book tag.',
       },
     ],
   },
@@ -91,7 +91,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Hang tags manufacturer creating 600 GSM velvet matte swing tags with hot-foil stamping, blind debossing and waxed bullet seals. MOQ from 50 pcs.',
     h1: 'Hang Tags Manufacturer for 600 GSM Foil Swing Tags',
     intro: [
-      'Retail unboxing starts at the collar tag. Our packaging division operates as a hang tags manufacturer turning out thick 600 GSM soft-touch velvet matte swing tags stamped with metallic gold foil, blind debossing, and matte black metal eyelets.',
+      'Retail unboxing starts at the collar tag. Our packaging division operates as a hang tags manufacturer turning out thick 600 GSM soft-touch velvet matte swing tags stamped with metallic gold foil, blind debossing and matte black metal eyelets.',
       'Every set of custom foil stamped swing tags pairs cleanly with waxed cotton cords and snap-lock hang tag string seals so garments arrive boutique-ready directly out of the shipping carton.',
     ],
     images: [
@@ -119,13 +119,13 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Hang Tag String Seals & Finishing Upgrades',
     customizationOptions: [
-      { name: 'Engraved Bullet Seal Fasteners', detail: 'Square, round, or cylindrical matte-black snap locks carrying your embossed monogram.' },
-      { name: 'Multi-Card Tiered Bundles', detail: 'Stack main logo card, fabric story mini-card, and QR care sheet on one brass safety pin.' },
+      { name: 'Engraved Bullet Seal Fasteners', detail: 'Square, round or cylindrical matte-black snap locks carrying your embossed monogram.' },
+      { name: 'Multi-Card Tiered Bundles', detail: 'Stack main logo card, fabric story mini-card and QR care sheet on one brass safety pin.' },
       { name: 'Gourd Safety Pins & Ribbon Ties', detail: 'Swap waxed cords for pear-shaped antique metal pins or grosgrain satin ribbons.' },
     ],
     sizing: {
       heading: 'Popular Swing Tag Formats',
-      fitNotes: 'Custom die-cut shapes including rounded corners, chamfered edges, and folded booklets are cut to your exact vector outline.',
+      fitNotes: 'Custom die-cut shapes including rounded corners, chamfered edges and folded booklets are cut to your exact vector outline.',
       rows: [
         { size: 'Standard Retail', details: '50 x 90 mm or 55 x 100 mm vertical rectangle' },
         { size: 'Square Boutique', details: '60 x 60 mm or 65 x 65 mm minimalist card' },
@@ -169,7 +169,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     h1: 'Zipper Polybags Manufacturer for Frosted Matte EVA Bags',
     intro: [
       'First impressions happen before the garment is unfolded. Operating as a zipper polybags manufacturer, we produce translucent frosted matte EVA slide-zipper pouches that protect apparel from transit moisture while turning everyday packing into a reusable brand touchpoint.',
-      'Each batch of custom frosted clothing packaging bags includes smooth plastic slider zips, circular air-vent eyelets for flat carton stacking, and crisp monochrome logo printing. Buyers ordering EVA apparel bags can match pouch sizes precisely to tees, leggings, heavyweight hoodies, or full denim sets.',
+      'Each batch of custom frosted clothing packaging bags includes smooth plastic slider zips, circular air-vent eyelets for flat carton stacking and crisp monochrome logo printing. Buyers ordering EVA apparel bags can match pouch sizes precisely to tees, leggings, heavyweight hoodies or full denim sets.',
     ],
     images: [
       {
@@ -191,7 +191,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     fabricHeading: 'Film Gauges for Custom Frosted Clothing Packaging Bags',
     fabricOptions: [
       { name: '0.16 mm Frosted Matte EVA', detail: 'Soft silky blur obscures folded garment crease shadows while keeping colors subtly visible.' },
-      { name: '0.20 mm Heavyweight Luxury EVA', detail: 'Thicker rigid pouch favored for $150+ hoodies, varsity jackets, and denim capsules.' },
+      { name: '0.20 mm Heavyweight Luxury EVA', detail: 'Thicker rigid pouch favored for $150+ hoodies, varsity jackets and denim capsules.' },
       { name: '100% Biodegradable Frosted CPE', detail: 'Eco-forward soft frosted film tailored to European and Australian sustainable labels.' },
     ],
     customizationHeading: 'EVA Apparel Bags Print & Label Options',
@@ -224,7 +224,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we print metallic silver or soft grey ink on frosted EVA zipper bags?',
-        answer: 'Yes. Monochrome white, jet black, and muted metallic inks cure crisply onto silky frosted matte film for cohesive retail identity.',
+        answer: 'Yes. Monochrome white, jet black and muted metallic inks cure crisply onto silky frosted matte film for cohesive retail identity.',
       },
       {
         question: 'Are reusable matte EVA bags tough enough for customer travel packing?',
@@ -245,8 +245,8 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Drawcords manufacturer supplying braided hoodie cords, metal aglets, eyelets and YKK or equivalent metal zippers. MOQ 50 pcs with garments.',
     h1: 'Drawcords Manufacturer with Engraved Metal Aglets',
     intro: [
-      'Hardware signals garment quality instantly in a buyer’s hand. As a drawcords manufacturer serving streetwear and activewear brands, we produce dense round and flat braided cotton cords tipped with laser-engraved metal aglets, silicone-dipped ends, and custom-stamped eyelets.',
-      'Whether you need custom metal aglets for hoodies in brushed gunmetal, matte black, or antique brass, our sourcing desk acts as a single hoodie hardware supplier coordinating shank buttons, rivets, cord locks, and YKK or equivalent metal zippers across your entire collection.',
+      'Hardware signals garment quality instantly in a buyer’s hand. As a drawcords manufacturer serving streetwear and activewear brands, we produce dense round and flat braided cotton cords tipped with laser-engraved metal aglets, silicone-dipped ends and custom-stamped eyelets.',
+      'Whether you need custom metal aglets for hoodies in brushed gunmetal, matte black or antique brass, our sourcing desk acts as a single hoodie hardware supplier coordinating shank buttons, rivets, cord locks and YKK or equivalent metal zippers across your entire collection.',
     ],
     images: [
       {
@@ -297,11 +297,11 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Are matching eyelets always included when ordering custom metal aglets?',
-        answer: 'We recommend ordering aglets and 12–14 mm eyelets from the same electroplating batch so matte black, gunmetal, or brass tones match perfectly without slight sheen mismatches.',
+        answer: 'We recommend ordering aglets and 12–14 mm eyelets from the same electroplating batch so matte black, gunmetal or brass tones match perfectly without slight sheen mismatches.',
       },
       {
         question: 'Can we supply matching laser-engraved metal jeans shank buttons and rivets too?',
-        answer: 'Yes. Coordinating hoodies, joggers, jackets, and denim trims through one plating desk keeps matte black, gunmetal, and brass hues uniform.',
+        answer: 'Yes. Coordinating hoodies, joggers, jackets and denim trims through one plating desk keeps matte black, gunmetal and brass hues uniform.',
       },
       {
         question: 'How small can custom engraved lettering read cleanly around an 18 mm cylindrical aglet?',
@@ -323,7 +323,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     h1: 'Leather Patches Manufacturer for Denim & Jacron Tags',
     intro: [
       'A crisp waistband patch anchors every denim silhouette and workwear jacket. Working as a leather patches manufacturer, we stamp genuine full-grain vegetable-tanned cowhide and washable kraft Jacron paper into sharp rear waistband tags built to age alongside raw indigo.',
-      'Whether you specify a classic custom jacron jeans patch or thick oil-tanned hide, our tooling presses deep blind debossing, burnt heat-stamps, or metallic foil into cleanly beveled edges. Buyers ordering debossed patch labels can also request belt-pass-through tunnel slots for heritage 5-pocket styling.',
+      'Whether you specify a classic custom jacron jeans patch or thick oil-tanned hide, our tooling presses deep blind debossing, burnt heat-stamps or metallic foil into cleanly beveled edges. Buyers ordering debossed patch labels can also request belt-pass-through tunnel slots for heritage 5-pocket styling.',
     ],
     images: [
       {
@@ -337,7 +337,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     specs: [
       { label: 'Materials', value: 'Full-grain cowhide (2.0–3.0 mm) or washable vegan Jacron paper' },
       { label: 'Stamping', value: 'Heated brass-die blind debossing, burnished brown or foil stamp' },
-      { label: 'Edge Style', value: 'Raw laser-cut, beveled burnished edge, or perimeter stitch groove' },
+      { label: 'Edge Style', value: 'Raw laser-cut, beveled burnished edge or perimeter stitch groove' },
       { label: 'Attachment', value: '2-sided belt pass-through tunnel or 4-sided lockstitch frame' },
       { label: 'Washability', value: 'Jacron & treated hides engineered for enzyme denim washes' },
       { label: 'MOQ', value: 'Applied on 50 pc denim orders (300 pcs standalone patch run)' },
@@ -346,7 +346,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     fabricOptions: [
       { name: 'Vegetable-Tanned Full-Grain Cowhide', detail: 'Thick natural tan hide that darkens gracefully into rich amber patina with wear.' },
       { name: 'Washable Kraft Vegan Jacron', detail: 'Tear-proof cellulose paper stock resembling distressed vintage leather, 100% animal-free.' },
-      { name: 'Matte Black Rubberized PVC / Silicone', detail: 'Weatherproof tactical option suited to cargo denim, windbreakers, and technical outerwear.' },
+      { name: 'Matte Black Rubberized PVC / Silicone', detail: 'Weatherproof tactical option suited to cargo denim, windbreakers and technical outerwear.' },
     ],
     customizationHeading: 'Debossed Patch Labels Die & Finish Options',
     customizationOptions: [
@@ -366,7 +366,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Does vegan Jacron paper survive hot stone washing and home tumble drying?',
-        answer: 'Yes. Genuine Jacron is latex-impregnated washable cellulose fiber—it handles industrial stone and enzyme baths cleanly without disintegrating, puckering, or tearing at needle holes.',
+        answer: 'Yes. Genuine Jacron is latex-impregnated washable cellulose fiber—it handles industrial stone and enzyme baths cleanly without disintegrating, puckering or tearing at needle holes.',
       },
       {
         question: 'Do I have to pay for a new brass stamping die on every denim reorder?',
@@ -378,7 +378,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we laser-cut custom non-rectangular patch outlines like shields or arches?',
-        answer: 'Yes. Submit clean vector AI/SVG die-lines to press bespoke shield, octagonal, or rounded-corner patch silhouettes effortlessly.',
+        answer: 'Yes. Submit clean vector AI/SVG die-lines to press bespoke shield, octagonal or rounded-corner patch silhouettes effortlessly.',
       },
       {
         question: 'Do debossed Jacron patches darken naturally with repeated cold washing?',
@@ -399,8 +399,8 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Jacquard elastic waistband manufacturer weaving 40–50 mm anti-chafe microfiber logo elastics for gymwear, boxing trunks and spats. Low MOQ bundling.',
     h1: 'Jacquard Elastic Waistband Manufacturer (Logo Elastic)',
     intro: [
-      'Signature exposed waistbands instantly elevate compression spats, boxing shorts, and gym leggings. As a jacquard elastic waistband manufacturer, we weave 40 mm to 50 mm high-tension microfiber elastic bands with crisp multi-color typography and plush brushed undersides built to sit smoothly against sweaty skin.',
-      'Working directly with a dedicated branded waistband supplier ensures stretch recovery, warp tension, and custom woven logo elastic clarity hold up cleanly through squat sessions, grappling rolls, and repeated washing.',
+      'Signature exposed waistbands instantly elevate compression spats, boxing shorts and gym leggings. As a jacquard elastic waistband manufacturer, we weave 40 mm to 50 mm high-tension microfiber elastic bands with crisp multi-color typography and plush brushed undersides built to sit smoothly against sweaty skin.',
+      'Working directly with a dedicated branded waistband supplier ensures stretch recovery, warp tension and custom woven logo elastic clarity hold up cleanly through squat sessions, grappling rolls and repeated washing.',
     ],
     images: [
       {
@@ -421,14 +421,14 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Construction Options for Custom Woven Logo Elastic',
     fabricOptions: [
-      { name: 'Microfiber Plush-Back Jacquard', detail: 'Velvet-soft inner face built for direct-skin contact on leggings, sports bras, and spats.' },
+      { name: 'Microfiber Plush-Back Jacquard', detail: 'Velvet-soft inner face built for direct-skin contact on leggings, sports bras and spats.' },
       { name: 'High-Tension Satin Combat Waistband', detail: 'Stiffer 50–100 mm multi-elastic build tuned for boxing trunks and Muay Thai shorts.' },
       { name: 'Knitted Flat-Edge Sports Elastic', detail: 'Thin breathable low-profile elastic for racerback bra underbands and cycling bibs.' },
     ],
     customizationHeading: 'Branded Waistband Supplier Specifications',
     customizationOptions: [
       { name: 'Repeat Interval Calibration', detail: 'Engineer logo repeat spacing so brand names center neatly at front/back without awkward side-seam cuts.' },
-      { name: 'Metallic & Neon Accent Yarns', detail: 'Contrast woven stripes, metallic silver borders, or reflective filament threads woven along top edges.' },
+      { name: 'Metallic & Neon Accent Yarns', detail: 'Contrast woven stripes, metallic silver borders or reflective filament threads woven along top edges.' },
       { name: 'Silicone Grip Wave Coating', detail: 'Optional clear silicone anti-slip print applied inside the elastic band to lock grappling spats in place.' },
     ],
     sizing: {
@@ -451,7 +451,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Does woven jacquard typography fade or peel differently than heat-transferred logos?',
-        answer: 'Because the letters are physically woven from dyed yarns rather than printed on top of rubber, they never crack, peel, or fade—even under high-heat friction and repeated workouts.',
+        answer: 'Because the letters are physically woven from dyed yarns rather than printed on top of rubber, they never crack, peel or fade—even under high-heat friction and repeated workouts.',
       },
       {
         question: 'Can we test two elastic tension strengths during proto sampling before loom bulk?',

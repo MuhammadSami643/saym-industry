@@ -20,6 +20,8 @@ interface BatchOrder {
   targetDispatch: string;
   courier: string;
   trackingNo: string;
+  closed?: boolean;
+  rawQuantity?: string;
 }
 
 const STAGES: BatchOrder['stage'][] = [
@@ -62,6 +64,28 @@ function ProductionFloorInner() {
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<'all' | 'bulk' | 'sample'>('all');
   const [toast, setToast] = useState<{ msg: string; type: 'success' | 'error' } | null>(null);
+
+  // Edit / Close / Delete modal state
+  const [editingBatch, setEditingBatch] = useState<{
+    id: string;
+    brand: string;
+    country: string;
+    item: string;
+    quantity: string;
+    overallStatus: BatchOrder['stage'];
+    targetDispatch: string;
+    carrier: string;
+    trackingNumber: string;
+  } | null>(null);
+  const [savingEdit, setSavingEdit] = useState(false);
+  const [confirmModal, setConfirmModal] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    tone: 'danger' | 'warning';
+    onConfirm: () => Promise<void>;
+  } | null>(null);
+  const [confirmBusy, setConfirmBusy] = useState(false);
 
   const showToast = (msg: string, type: 'success' | 'error' = 'success') => {
     setToast({ msg, type });
@@ -120,6 +144,8 @@ function ProductionFloorInner() {
               targetDispatch: o.targetDispatch || 'In 18 Business Days',
               courier: o.carrier || 'DHL Express Worldwide',
               trackingNo: o.trackingNumber || `AWB-${o.orderId || 'BRE'}-PK`,
+              closed: Boolean(o.closed),
+              rawQuantity: String(o.quantity || parsedQty),
             };
           });
 
@@ -145,6 +171,106 @@ function ProductionFloorInner() {
     setActiveFloor(floor);
     const newUrl = floor === 'all' ? '/admin/production' : `/admin/production?floor=${floor}`;
     router.replace(newUrl, { scroll: false });
+  };
+
+  const openEditBatch = (b: BatchOrder) => {
+    setEditingBatch({
+      id: b.id,
+      brand: b.clientBrand,
+      country: b.country,
+      item: b.item,
+      quantity: b.rawQuantity || String(b.quantity),
+      overallStatus: b.stage,
+      targetDispatch: b.targetDispatch,
+      carrier: b.courier,
+      trackingNumber: b.trackingNo,
+    });
+  };
+
+  const handleSaveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingBatch) return;
+    setSavingEdit(true);
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId: editingBatch.id,
+          updates: {
+            brand: editingBatch.brand,
+            clientName: editingBatch.brand,
+            country: editingBatch.country,
+            item: editingBatch.item,
+            quantity: editingBatch.quantity,
+            overallStatus: editingBatch.overallStatus,
+            targetDispatch: editingBatch.targetDispatch,
+            carrier: editingBatch.carrier,
+            trackingNumber: editingBatch.trackingNumber,
+          },
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Could not update batch.', 'error');
+        return;
+      }
+      showToast(`Batch ${editingBatch.id} updated.`);
+      setEditingBatch(null);
+      window.dispatchEvent(new Event('orders-updated'));
+      fetchOrders();
+    } catch {
+      showToast('Network error updating batch.', 'error');
+    } finally {
+      setSavingEdit(false);
+    }
+  };
+
+  const handleCloseToggle = (b: BatchOrder) => {
+    const closing = !b.closed;
+    setConfirmModal({
+      title: closing ? `Close Batch ${b.id}?` : `Reopen Batch ${b.id}?`,
+      message: closing
+        ? `This will mark ${b.clientBrand}'s batch as Dispatched & Closed and complete all milestones.`
+        : `This will reopen batch ${b.id} back into active production.`,
+      confirmLabel: closing ? 'Close Batch' : 'Reopen Batch',
+      tone: 'warning',
+      onConfirm: async () => {
+        const res = await fetch('/api/orders', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId: b.id, action: closing ? 'close' : 'reopen' }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Action failed.', 'error');
+          return;
+        }
+        showToast(closing ? `Batch ${b.id} closed.` : `Batch ${b.id} reopened.`);
+        window.dispatchEvent(new Event('orders-updated'));
+        fetchOrders();
+      },
+    });
+  };
+
+  const handleDeleteBatch = (b: BatchOrder) => {
+    setConfirmModal({
+      title: `Delete Batch ${b.id}?`,
+      message: `This will permanently delete the production batch for ${b.clientBrand}. This action cannot be undone.`,
+      confirmLabel: 'Delete Permanently',
+      tone: 'danger',
+      onConfirm: async () => {
+        const res = await fetch(`/api/orders?id=${encodeURIComponent(b.id)}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Delete failed.', 'error');
+          return;
+        }
+        showToast(`Batch ${b.id} deleted.`);
+        window.dispatchEvent(new Event('orders-updated'));
+        fetchOrders();
+      },
+    });
   };
 
   const handleNextStage = async (id: string) => {
@@ -177,6 +303,7 @@ function ProductionFloorInner() {
           throw new Error(data.error || 'Failed to update stage in database');
         }
         showToast(`Order ${id} advanced to "${nextStage}".`, 'success');
+        window.dispatchEvent(new Event('orders-updated'));
       } catch (err: any) {
         console.error('Failed to advance order stage:', err);
         setBatches(prev => prev.map(b => b.id === id ? { ...b, stage: prevStage, progress: prevProgress } : b));
@@ -656,12 +783,17 @@ function ProductionFloorInner() {
                 </div>
 
                 {/* Status Badge & Advance Stage Button */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                  {b.closed && (
+                    <span className="tag-pill tag-mint" style={{ padding: '5px 12px', fontSize: '12px', fontWeight: 800 }}>
+                      CLOSED
+                    </span>
+                  )}
                   <span className={`tag-pill ${b.stage === 'Dispatched' ? 'tag-mint' : b.stage === 'Tech Pack' ? 'tag-rose' : 'tag-amber'}`} style={{ padding: '5px 12px', fontSize: '12px' }}>
                     Stage: {b.stage}
                   </span>
 
-                  {b.stage !== 'Dispatched' && (
+                  {!b.closed && b.stage !== 'Dispatched' && (
                     <button
                       type="button"
                       onClick={() => handleNextStage(b.id)}
@@ -751,23 +883,282 @@ function ProductionFloorInner() {
               </div>
 
               {/* Logistics & Tracking Footer */}
-              <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid rgba(255, 255, 255, 0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: '#94a3b8', flexWrap: 'wrap', gap: '8px' }}>
+              <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid rgba(255, 255, 255, 0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: '#94a3b8', flexWrap: 'wrap', gap: '10px' }}>
                 <div>
                   Courier: <strong style={{ color: '#00e599' }}>{b.courier}</strong> &bull; AWB: <code style={{ color: '#ffffff' }}>{b.trackingNo}</code>
                 </div>
-                <Link
-                  href={`/track-order?id=${b.id}`}
-                  target="_blank"
-                  style={{ color: '#00e599', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                >
-                  <span>Open Client Tracking Portal</span>
-                  <ExternalLinkIcon size={12} />
-                </Link>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    onClick={() => openEditBatch(b)}
+                    style={{
+                      padding: '5px 12px',
+                      borderRadius: '8px',
+                      background: 'rgba(255, 255, 255, 0.06)',
+                      color: '#e2e8f0',
+                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      fontSize: '11.5px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCloseToggle(b)}
+                    style={{
+                      padding: '5px 12px',
+                      borderRadius: '8px',
+                      background: b.closed ? 'rgba(251, 191, 36, 0.14)' : 'rgba(0, 229, 153, 0.14)',
+                      color: b.closed ? '#fbbf24' : '#00e599',
+                      border: b.closed ? '1px solid rgba(251, 191, 36, 0.35)' : '1px solid rgba(0, 229, 153, 0.35)',
+                      fontSize: '11.5px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {b.closed ? 'Reopen' : 'Close Batch'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteBatch(b)}
+                    style={{
+                      padding: '5px 12px',
+                      borderRadius: '8px',
+                      background: 'rgba(248, 113, 113, 0.12)',
+                      color: '#f87171',
+                      border: '1px solid rgba(248, 113, 113, 0.28)',
+                      fontSize: '11.5px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Delete
+                  </button>
+                  <Link
+                    href={`/track-order?id=${b.id}`}
+                    target="_blank"
+                    style={{ color: '#00e599', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', marginLeft: '4px' }}
+                  >
+                    <span>Tracking Portal</span>
+                    <ExternalLinkIcon size={12} />
+                  </Link>
+                </div>
               </div>
             </motion.div>
           ))
         )}
       </div>
+
+      {/* Edit Production Batch Modal */}
+      {editingBatch && (
+        <div
+          onClick={() => !savingEdit && setEditingBatch(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.78)',
+            backdropFilter: 'blur(6px)',
+            zIndex: 99999,
+            display: 'grid',
+            placeItems: 'center',
+            padding: '20px',
+          }}
+        >
+          <form
+            onSubmit={handleSaveEdit}
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '580px',
+              background: '#0f172a',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              borderRadius: '16px',
+              padding: '24px',
+              color: '#fff',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.75)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+              <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 800 }}>Edit Batch {editingBatch.id}</h2>
+              <button
+                type="button"
+                onClick={() => setEditingBatch(null)}
+                style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '20px', cursor: 'pointer' }}
+              >
+                ×
+              </button>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '14px' }}>
+              {[
+                { label: 'Client / Brand', key: 'brand' as const },
+                { label: 'Country', key: 'country' as const },
+                { label: 'Garment / Item', key: 'item' as const },
+                { label: 'Quantity', key: 'quantity' as const },
+                { label: 'Target Dispatch', key: 'targetDispatch' as const },
+                { label: 'Courier', key: 'carrier' as const },
+                { label: 'AWB / Tracking #', key: 'trackingNumber' as const },
+              ].map((f) => (
+                <div key={f.key} style={f.key === 'item' ? { gridColumn: '1 / -1' } : undefined}>
+                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', marginBottom: '5px' }}>
+                    {f.label}
+                  </label>
+                  <input
+                    type="text"
+                    value={editingBatch[f.key]}
+                    onChange={(e) => setEditingBatch({ ...editingBatch, [f.key]: e.target.value })}
+                    style={{
+                      width: '100%',
+                      boxSizing: 'border-box',
+                      background: '#090d0f',
+                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      borderRadius: '8px',
+                      padding: '9px 12px',
+                      color: '#fff',
+                      fontSize: '13px',
+                      outline: 'none',
+                    }}
+                  />
+                </div>
+              ))}
+              <div>
+                <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', marginBottom: '5px' }}>
+                  Stage
+                </label>
+                <select
+                  value={editingBatch.overallStatus}
+                  onChange={(e) => setEditingBatch({ ...editingBatch, overallStatus: e.target.value as BatchOrder['stage'] })}
+                  style={{
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    background: '#090d0f',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    borderRadius: '8px',
+                    padding: '9px 12px',
+                    color: '#fff',
+                    fontSize: '13px',
+                    outline: 'none',
+                  }}
+                >
+                  {STAGES.map((st) => (
+                    <option key={st} value={st}>{st}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '18px' }}>
+              <button
+                type="button"
+                onClick={() => setEditingBatch(null)}
+                style={{ padding: '9px 16px', borderRadius: '8px', background: 'rgba(255,255,255,0.06)', color: '#cbd5e1', border: '1px solid rgba(255,255,255,0.12)', fontWeight: 700, cursor: 'pointer' }}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={savingEdit}
+                style={{ padding: '9px 20px', borderRadius: '8px', background: '#00e599', color: '#05140d', border: 'none', fontWeight: 800, cursor: savingEdit ? 'wait' : 'pointer' }}
+              >
+                {savingEdit ? 'Saving...' : 'Save Changes'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Custom Confirmation Popup Modal */}
+      {confirmModal && (
+        <div
+          onClick={() => !confirmBusy && setConfirmModal(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.72)',
+            backdropFilter: 'blur(8px)',
+            zIndex: 100001,
+            display: 'grid',
+            placeItems: 'center',
+            padding: '20px',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '420px',
+              background: '#0f172a',
+              border: confirmModal.tone === 'danger' ? '1px solid rgba(248, 113, 113, 0.35)' : '1px solid rgba(251, 191, 36, 0.38)',
+              borderRadius: '16px',
+              padding: '24px',
+              color: '#fff',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.78)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
+              <div
+                style={{
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '10px',
+                  display: 'grid',
+                  placeItems: 'center',
+                  flexShrink: 0,
+                  background: confirmModal.tone === 'danger' ? 'rgba(248, 113, 113, 0.14)' : 'rgba(251, 191, 36, 0.14)',
+                  border: confirmModal.tone === 'danger' ? '1px solid rgba(248, 113, 113, 0.3)' : '1px solid rgba(251, 191, 36, 0.3)',
+                  color: confirmModal.tone === 'danger' ? '#f87171' : '#fbbf24',
+                  fontSize: '18px',
+                  fontWeight: 900,
+                }}
+              >
+                {confirmModal.tone === 'danger' ? '!' : '?'}
+              </div>
+              <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: '#f8fafc' }}>
+                {confirmModal.title}
+              </h3>
+            </div>
+            <p style={{ margin: '0 0 22px', fontSize: '13.5px', lineHeight: 1.55, color: '#94a3b8' }}>
+              {confirmModal.message}
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+              <button
+                type="button"
+                disabled={confirmBusy}
+                onClick={() => setConfirmModal(null)}
+                style={{ padding: '9px 16px', borderRadius: '8px', background: 'rgba(255,255,255,0.06)', color: '#cbd5e1', border: '1px solid rgba(255,255,255,0.12)', fontWeight: 700, cursor: 'pointer' }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={confirmBusy}
+                onClick={async () => {
+                  setConfirmBusy(true);
+                  try {
+                    await confirmModal.onConfirm();
+                    setConfirmModal(null);
+                  } finally {
+                    setConfirmBusy(false);
+                  }
+                }}
+                style={{
+                  padding: '9px 18px',
+                  borderRadius: '8px',
+                  background: confirmModal.tone === 'danger' ? '#ef4444' : '#f59e0b',
+                  color: confirmModal.tone === 'danger' ? '#fff' : '#0f172a',
+                  border: 'none',
+                  fontWeight: 800,
+                  cursor: confirmBusy ? 'wait' : 'pointer',
+                }}
+              >
+                {confirmBusy ? 'Please wait...' : confirmModal.confirmLabel}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

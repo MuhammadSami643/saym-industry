@@ -296,6 +296,8 @@ export default function FaqsManagerClient({
       {/* Top Header & Page Selector Card */}
       <div
         style={{
+          position: 'relative',
+          zIndex: 40,
           background: 'rgba(15, 23, 42, 0.65)',
           backdropFilter: 'blur(16px)',
           WebkitBackdropFilter: 'blur(16px)',
@@ -393,7 +395,7 @@ export default function FaqsManagerClient({
           }}
         >
           {/* Main Custom Glassmorphic Dropdown */}
-          <div style={{ position: 'relative' }}>
+          <div style={{ position: 'relative', zIndex: 50 }}>
             <label style={{ display: 'block', fontSize: '11px', textTransform: 'uppercase', color: '#94a3b8', fontWeight: 800, marginBottom: '6px', letterSpacing: '0.05em' }}>
               Select Website Page
             </label>
@@ -470,28 +472,35 @@ export default function FaqsManagerClient({
                       left: 0,
                       right: 0,
                       zIndex: 99999,
-                      background: 'rgba(11, 17, 21, 0.97)',
-                      backdropFilter: 'blur(20px)',
-                      WebkitBackdropFilter: 'blur(20px)',
-                      border: '1px solid rgba(52, 211, 153, 0.28)',
+                      background: '#0b1115',
+                      border: '1px solid rgba(52, 211, 153, 0.35)',
                       borderRadius: '12px',
-                      padding: '6px',
+                      padding: 0,
                       maxHeight: '340px',
-                      overflowY: 'auto',
-                      boxShadow: '0 20px 40px rgba(0, 0, 0, 0.75), 0 0 20px rgba(0, 229, 153, 0.12)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      overflow: 'hidden',
+                      boxShadow: '0 20px 48px rgba(0, 0, 0, 0.9), 0 0 24px rgba(0, 229, 153, 0.14)',
                     }}
                   >
-                    <div style={{ position: 'sticky', top: 0, zIndex: 2, background: 'rgba(11, 17, 21, 0.98)', paddingBottom: '6px' }}>
+                    <div
+                      style={{
+                        flexShrink: 0,
+                        background: '#0b1115',
+                        padding: '8px',
+                        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                      }}
+                    >
                       <input
                         type="text"
                         value={pageSearchQuery}
                         onChange={(e) => setPageSearchQuery(e.target.value)}
-                        placeholder="Search 132 pages (core or product)..."
+                        placeholder={`Search ${pages.length} pages (core or product)...`}
                         onClick={(e) => e.stopPropagation()}
                         style={{
                           width: '100%',
                           boxSizing: 'border-box',
-                          background: 'rgba(15, 23, 42, 0.95)',
+                          background: '#0f172a',
                           color: '#ffffff',
                           border: '1px solid rgba(52, 211, 153, 0.35)',
                           borderRadius: '8px',
@@ -501,6 +510,7 @@ export default function FaqsManagerClient({
                         }}
                       />
                     </div>
+                    <div style={{ flex: 1, overflowY: 'auto', padding: '6px', background: '#0b1115' }}>
                     {pages
                       .filter((p) => {
                         const q = pageSearchQuery.trim().toLowerCase();
@@ -581,6 +591,7 @@ export default function FaqsManagerClient({
                         </button>
                       );
                     })}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>

@@ -191,7 +191,7 @@ export default async function JeansPage() {
                 <li><strong>Classic Redline &amp; Custom Colored Selvedge ID</strong> – Authentic shuttle-loom woven outseams with clean selvage edges.</li>
                 <li><strong>Industrial Laundry Washes</strong> – Acid wash, stone wash, enzyme wash, bleach splatters and silicone softener baths.</li>
                 <li><strong>Custom Cast Metal Hardware</strong> – Embossed donut shank buttons, pocket rivets and heavy-duty YKK or equivalent metal zippers.</li>
-                <li><strong>Genuine Leather &amp; Jacron Back Patches</strong> – Hot stamped, debossed, foiled, or laser-etched custom brand patches.</li>
+                <li><strong>Genuine Leather &amp; Jacron Back Patches</strong> – Hot stamped, debossed, foiled or laser-etched custom brand patches.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Inquire About Custom Jeans
@@ -296,7 +296,7 @@ export default async function JeansPage() {
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 16px', fontWeight: 600, color: '#0f172a' }}>Hardware &amp; Trims</td>
                     <td style={{ padding: '14px 16px' }}>Cast zinc donut shank buttons, pocket burr rivets, heavy-duty YKK or equivalent metal zippers (#5 brass fly)</td>
-                    <td style={{ padding: '14px 16px' }}>Custom logo debossing in antique brass, gunmetal, matte black, or polished silver</td>
+                    <td style={{ padding: '14px 16px' }}>Custom logo debossing in antique brass, gunmetal, matte black or polished silver</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 16px', fontWeight: 600, color: '#0f172a' }}>Branding &amp; Patches</td>

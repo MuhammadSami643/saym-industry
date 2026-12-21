@@ -68,7 +68,7 @@ const QC_CHECKS = [
   },
   {
     title: 'Defect Isolation & Rework',
-    desc: 'Any piece failing measurement, stitching, or fabric inspection is immediately pulled from the export batch and replaced.',
+    desc: 'Any piece failing measurement, stitching or fabric inspection is immediately pulled from the export batch and replaced.',
   },
 ];
 

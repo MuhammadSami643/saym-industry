@@ -168,7 +168,7 @@ export const PRODUCT_FAQ_CONFIGS: PageFaqConfig[] = ALL_PRODUCT_DETAILS.map((pro
   route: `/${product.categorySlug}/${product.slug}`,
   badge: product.categoryLabel,
   defaultTitle: `Frequently Asked Questions: ${product.name}`,
-  defaultSubtitle: `Technical details covering fabric specs, private label branding, and MOQ for ${product.name}.`,
+  defaultSubtitle: `Technical details covering fabric specs, private label branding and MOQ for ${product.name}.`,
 }));
 
 export const ALL_FAQ_PAGE_CONFIGS: PageFaqConfig[] = [

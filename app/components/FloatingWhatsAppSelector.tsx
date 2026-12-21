@@ -753,7 +753,7 @@ export default function FloatingWhatsAppSelector() {
                 type="text"
                 value={techPackNote}
                 onChange={(e) => setTechPackNote(e.target.value)}
-                placeholder="e.g. 480 GSM boxy cut, custom pantone dye, or tech pack link..."
+                placeholder="e.g. 480 GSM boxy cut, custom pantone dye or tech pack link..."
                 style={{
                   width: '100%',
                   height: '38px',

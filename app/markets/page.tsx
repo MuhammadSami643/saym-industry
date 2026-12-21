@@ -5,20 +5,20 @@ import { REGIONAL_MARKETS } from '../lib/regionalMarketData';
 export const metadata: Metadata = {
   title: 'Global Export Markets',
   description:
-    'Direct OEM & private label apparel manufacturing export programs from Sialkot, Pakistan for USA, UK, Europe, Australia, Canada, and UAE brands.',
+    'Direct OEM & private label apparel manufacturing export programs from Sialkot, Pakistan for USA, UK, Europe, Australia, Canada and UAE brands.',
   alternates: {
     canonical: '/markets',
   },
   openGraph: {
     title: "Global Export Markets | Bin Rasool",
-    description: "Direct OEM & private label apparel manufacturing export programs from Sialkot, Pakistan for USA, UK, Europe, Australia, Canada, and UAE brands.",
+    description: "Direct OEM & private label apparel manufacturing export programs from Sialkot, Pakistan for USA, UK, Europe, Australia, Canada and UAE brands.",
     url: "/markets",
     images: [{ url: '/images/site/site-og-cover.webp', width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Global Export Markets | Bin Rasool",
-    description: "Direct OEM & private label apparel manufacturing export programs from Sialkot, Pakistan for USA, UK, Europe, Australia, Canada, and UAE brands.",
+    description: "Direct OEM & private label apparel manufacturing export programs from Sialkot, Pakistan for USA, UK, Europe, Australia, Canada and UAE brands.",
     images: ["/images/site/site-og-cover.webp"],
   },
 };
@@ -33,7 +33,7 @@ export default function MarketsHubPage() {
           Global Apparel Export Markets
         </h1>
         <p className="muted" style={{ maxWidth: '680px', fontSize: '15.5px', lineHeight: 1.65, marginBottom: '32px' }}>
-          We manufacture and export custom activewear, sportswear, heavyweight hoodies, and combat gear from Sialkot,
+          We manufacture and export custom activewear, sportswear, heavyweight hoodies and combat gear from Sialkot,
           Pakistan to brands worldwide with 50-piece startup MOQs and DHL/FedEx Air or Sea Freight.
         </p>
 

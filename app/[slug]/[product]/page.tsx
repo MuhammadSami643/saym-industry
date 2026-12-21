@@ -100,7 +100,7 @@ export default async function ProductDetailPageRoute({ params }: PageProps) {
   const manufacturingServices = [
     {
       title: 'Private Label Manufacturing',
-      description: 'Turnkey OEM branding with 50D damask neck labels, foil hang tags, custom hardware, and frosted EVA polybags.',
+      description: 'Turnkey OEM branding with 50D damask neck labels, foil hang tags, custom hardware and frosted EVA polybags.',
       href: '/private-label-manufacturing',
       badge: 'Full Branding',
     },
@@ -112,13 +112,13 @@ export default async function ProductDetailPageRoute({ params }: PageProps) {
     },
     {
       title: 'Order Physical Sample',
-      description: 'Test fit, fabric hand-feel, stitching, and print clarity via custom proto samples shipped worldwide by DHL Express.',
+      description: 'Test fit, fabric hand-feel, stitching and print clarity via custom proto samples shipped worldwide by DHL Express.',
       href: '/order-sample',
       badge: '7–10 Days',
     },
     {
       title: 'Quality Control Process',
-      description: 'In-house 4-stage inspection covering fabric GSM, inline stitching, measurement tolerances, and final packing.',
+      description: 'In-house 4-stage inspection covering fabric GSM, inline stitching, measurement tolerances and final packing.',
       href: '/quality-control',
       badge: 'AQL 2.5 Aligned',
     },
@@ -256,7 +256,7 @@ export default async function ProductDetailPageRoute({ params }: PageProps) {
                   margin: '16px 0 18px',
                 }}
               >
-                <strong>Note on Colour:</strong> The colour shown is a sample reference only — any custom Pantone colour, dye wash, or contrast trim combination can be manufactured to order.
+                <strong>Note on Colour:</strong> The colour shown is a sample reference only — any custom Pantone colour, dye wash or contrast trim combination can be manufactured to order.
               </p>
 
               {/* Key B2B Snapshot Cards */}
@@ -616,7 +616,7 @@ export default async function ProductDetailPageRoute({ params }: PageProps) {
       <FaqSection
         categoryBadge="Product FAQs"
         title={`Frequently Asked Questions: ${product.name}`}
-        subtitle={`Technical details covering fabric specs, private label branding, and MOQ for ${product.name}.`}
+        subtitle={`Technical details covering fabric specs, private label branding and MOQ for ${product.name}.`}
         items={pageFaqs}
         backgroundColor="#ffffff"
       />
@@ -653,7 +653,7 @@ export default async function ProductDetailPageRoute({ params }: PageProps) {
               Get Pricing &amp; Sample Lead Time for {product.name}
             </h2>
             <p style={{ fontSize: '14.5px', color: '#cbd5e1', margin: 0, lineHeight: 1.6 }}>
-              Share your target quantity, colors, and branding brief. Our Sialkot merchandising desk replies within 24 business hours.
+              Share your target quantity, colors and branding brief. Our Sialkot merchandising desk replies within 24 business hours.
             </p>
           </div>
 
@@ -661,7 +661,7 @@ export default async function ProductDetailPageRoute({ params }: PageProps) {
             initialCategory={product.contactCategory}
             initialProduct={product.name}
             heading={`Request OEM Quote: ${product.name}`}
-            subheading="Your selected style is pre-filled below—just add your quantity, branding notes, or attach a tech pack."
+            subheading="Your selected style is pre-filled below—just add your quantity, branding notes or attach a tech pack."
           />
         </div>
       </section>

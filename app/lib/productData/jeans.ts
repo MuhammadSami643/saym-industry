@@ -14,8 +14,8 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Selvedge denim jeans manufacturer crafting 14.5 oz shuttle-loom raw redline jeans with copper rivets, donut buttons and chainstitch hems. MOQ 30 pcs.',
     h1: 'Selvedge Denim Jeans Manufacturer (14.5 oz Redline)',
     intro: [
-      'True heritage denim enthusiasts inspect the turned-up cuff before checking price tags. Bin Rasool Enterprises acts as a selvedge denim jeans manufacturer cutting 14.5 oz shuttle-loom raw indigo redline denim finished with copper rivets, donut shank buttons, and Union-Special style chainstitched hems.',
-      'Each pair of custom raw selvedge jeans starts stiff and dark so wearers mold personal honeycombs and whiskers over months of wear. Brands launching a redline selvedge private label program can choose hidden back-pocket rivets, custom Jacron/cowhide patches, and straight, slim, or relaxed tapered cuts.',
+      'True heritage denim enthusiasts inspect the turned-up cuff before checking price tags. Bin Rasool Enterprises acts as a selvedge denim jeans manufacturer cutting 14.5 oz shuttle-loom raw indigo redline denim finished with copper rivets, donut shank buttons and Union-Special style chainstitched hems.',
+      'Each pair of custom raw selvedge jeans starts stiff and dark so wearers mold personal honeycombs and whiskers over months of wear. Brands launching a redline selvedge private label program can choose hidden back-pocket rivets, custom Jacron/cowhide patches and straight, slim or relaxed tapered cuts.',
     ],
     images: [
       {
@@ -43,7 +43,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     customizationHeading: 'Redline Selvedge Private Label Details',
     customizationOptions: [
       { name: 'Selvedge Coin Pocket Peek Edge', detail: 'Align woven redline edge discreetly along the angled inner watch/coin pocket lip.' },
-      { name: 'Custom Fly Button Stamping', detail: 'Engrave brand crests cleanly across matte iron, brass, or copper donut shanks.' },
+      { name: 'Custom Fly Button Stamping', detail: 'Engrave brand crests cleanly across matte iron, brass or copper donut shanks.' },
       { name: 'Arcuate Back-Pocket Stitching', detail: 'Develop proprietary curved decorative thread arcs anchoring rear spades cleanly.' },
     ],
     sizing: {
@@ -66,7 +66,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we hide custom brand slogans inside the white cotton herringbone pocket bags?',
-        answer: 'Yes. Rotary-printing wash-care lore, edition numbers, or subtle logos onto crisp 100% cotton herringbone pocket bags elevates collector appeal sharply.',
+        answer: 'Yes. Rotary-printing wash-care lore, edition numbers or subtle logos onto crisp 100% cotton herringbone pocket bags elevates collector appeal sharply.',
       },
       {
         question: 'Can we add hidden back-pocket rivets inside the corner seams for heritage purists?',
@@ -92,7 +92,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Baggy Jeans Manufacturer (90s Skater Silhouette)',
     intro: [
       'Skate-era denim relies on balanced hip fullness and clean wide leg columns that swallow bulky cupsole sneakers cleanly. Bin Rasool Enterprises acts as a baggy jeans manufacturer cutting 13.5 oz enzyme stone-washed cotton denim into relaxed 90s loose silhouettes finished with embossed rear leather patches.',
-      'Each pair of custom skater jeans passes through gentle enzyme softening so fabric falls fluidly straight off the hanger rather than sticking out stiffly. Working with a 90s loose fit denim supplier lets streetwear labels dial in 23–27 cm hem openings, light ice blues, and custom riveted coin pockets.',
+      'Each pair of custom skater jeans passes through gentle enzyme softening so fabric falls fluidly straight off the hanger rather than sticking out stiffly. Working with a 90s loose fit denim supplier lets streetwear labels dial in 23–27 cm hem openings, light ice blues and custom riveted coin pockets.',
     ],
     images: [
       {
@@ -147,7 +147,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we customize the depth and curve of the front watch/coin pocket?',
-        answer: 'Yes. Oversized deep watch pockets, angled slash entries, or embroidered mini motifs drop straight onto our 90s skate block.',
+        answer: 'Yes. Oversized deep watch pockets, angled slash entries or embroidered mini motifs drop straight onto our 90s skate block.',
       },
       {
         question: 'Does light stone washing soften thick 13.5 oz seams around the waist button?',
@@ -169,7 +169,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Distressed Jeans Manufacturer (Acid-Wash Streetwear)',
     intro: [
       'Believable distressed denim separates artisanal wash houses from sloppy factory tears that rip apart in one wear. Bin Rasool Enterprises acts as a distressed jeans manufacturer blending high-contrast acid marble stone washing with hand-sanded whiskering and controlled knee shredding.',
-      'Each pair of custom acid wash jeans finishes pocket corners, thighs, and frayed rips cleanly with optional interior patch backing so tears never blow wide open over the kneecap. Buyers ordering ripped streetwear denim can specify light grit sanding through bold blown-out punk distressing.',
+      'Each pair of custom acid wash jeans finishes pocket corners, thighs and frayed rips cleanly with optional interior patch backing so tears never blow wide open over the kneecap. Buyers ordering ripped streetwear denim can specify light grit sanding through bold blown-out punk distressing.',
     ],
     images: [
       {
@@ -196,13 +196,13 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Ripped Streetwear Denim Techniques',
     customizationOptions: [
-      { name: 'Backed Contrast Rip Patches', detail: 'Place raw canvas, tonal denim, plaid flannel, or leather backing behind shredded knee holes.' },
+      { name: 'Backed Contrast Rip Patches', detail: 'Place raw canvas, tonal denim, plaid flannel or leather backing behind shredded knee holes.' },
       { name: 'Controlled Repair Sashiko Stitching', detail: 'Run visible distressed zig-zag darning threads directly across shredded thighs for Japanese boro style.' },
       { name: 'Dirty Oil-Tint Spray Finishing', detail: 'Subtle warm tan spray around knees adds realistic workshop-worn patina.' },
     ],
     sizing: {
       heading: 'Distressed Streetwear Denim Sizing',
-      fitNotes: 'Available across slim stacked, straight relaxed, and wide baggy skater silhouettes.',
+      fitNotes: 'Available across slim stacked, straight relaxed and wide baggy skater silhouettes.',
       rows: [
         { size: 'Waist 28 – 30', details: 'Proportioned knee rip height aligned strictly to leg length' },
         { size: 'Waist 32 – 34', details: 'Reinforced bar-tacks beside shredded pocket rims' },
@@ -220,7 +220,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can buyers approve an exact physical wash-swab before full acid washing?',
-        answer: 'Yes. We always send high-res studio photos (and physical DHL pre-production sample) showing exact marble contrast, rip placement, and weft-thread preservation before bulk runs.',
+        answer: 'Yes. We always send high-res studio photos (and physical DHL pre-production sample) showing exact marble contrast, rip placement and weft-thread preservation before bulk runs.',
       },
       {
         question: 'Can we mix tonal black shredded rips with contrasting raw white warp threads?',
@@ -245,8 +245,8 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Carpenter jeans manufacturer crafting 14 oz vintage-washed double-knee utility denim with hammer loops, rule pockets and triple stitching. MOQ 30 pcs.',
     h1: 'Carpenter Jeans Manufacturer (14 oz Double-Knee)',
     intro: [
-      'Workwear trousers demand real reinforcement hardware instead of decorative flaps. Bin Rasool Enterprises acts as a carpenter jeans manufacturer sewing 14 oz medium vintage-washed utility jeans built with double-layer knee panels, heavy hammer loops, and right-leg ruler pockets.',
-      'Each pair of custom utility denim pants locks outseams down with triple-needle flat-felled stitching and antique rivets. Brands sourcing from our workwear denim supplier line can substitute indigo twill for duck canvas, ecru bull denim, or olive herringbone.',
+      'Workwear trousers demand real reinforcement hardware instead of decorative flaps. Bin Rasool Enterprises acts as a carpenter jeans manufacturer sewing 14 oz medium vintage-washed utility jeans built with double-layer knee panels, heavy hammer loops and right-leg ruler pockets.',
+      'Each pair of custom utility denim pants locks outseams down with triple-needle flat-felled stitching and antique rivets. Brands sourcing from our workwear denim supplier line can substitute indigo twill for duck canvas, ecru bull denim or olive herringbone.',
     ],
     images: [
       {
@@ -268,18 +268,18 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     fabricHeading: 'Workwear Textiles for Custom Utility Denim Pants',
     fabricOptions: [
       { name: '14 oz Mid-Wash Vintage Indigo Denim', detail: 'Tough heritage grain softened gently for streetwear styling right out of the bag.' },
-      { name: '12–14 oz Heavy Duck Canvas Option', detail: 'Classic workwear tan, forest green, espresso, or black canvas variation.' },
+      { name: '12–14 oz Heavy Duck Canvas Option', detail: 'Classic workwear tan, forest green, espresso or black canvas variation.' },
       { name: '13.5 oz Natural Ecru Bull Denim', detail: 'Unbleached painter-pant canvas tailored to summer skate & art-studio capsules.' },
     ],
     customizationHeading: 'Workwear Denim Supplier Upgrades',
     customizationOptions: [
-      { name: 'Contrast Ecru or Gold Triple Stitching', detail: 'Highlight flat-felled carpenter panels sharply across dark indigo, black, or brown washes.' },
+      { name: 'Contrast Ecru or Gold Triple Stitching', detail: 'Highlight flat-felled carpenter panels sharply across dark indigo, black or brown washes.' },
       { name: 'Cleanout Knee-Pad Bottom Slits', detail: 'Add open bottom hems inside double-knee panels for functional jobsite foam inserts.' },
       { name: 'Paint-Splatter Vintage Finishing', detail: 'Artisanal subtle white/cream paint flick finishing tailored to streetwear drops.' },
     ],
     sizing: {
       heading: 'Double-Knee Carpenter Fit Chart',
-      fitNotes: 'Relaxed straight workwear leg room designed for bending, crouching, and heavy leather boots.',
+      fitNotes: 'Relaxed straight workwear leg room designed for bending, crouching and heavy leather boots.',
       rows: [
         { size: 'Waist 28 – 30', details: 'Thigh 32–33 cm | Straight 22–23 cm cuff opening' },
         { size: 'Waist 32 – 34', details: 'Thigh 34–36 cm | Reinforced triple-stitch seat' },
@@ -289,7 +289,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Can buyers mix indigo denim and heavy tan duck canvas inside a carpenter collection?',
-        answer: 'Yes. Using the exact same double-knee carpenter CAD block lets us manufacture denim, black twill, and brown canvas editions seamlessly side by side.',
+        answer: 'Yes. Using the exact same double-knee carpenter CAD block lets us manufacture denim, black twill and brown canvas editions seamlessly side by side.',
       },
       {
         question: 'Are the rivets at the corners of double-knee panels reinforced on the inside?',
@@ -301,7 +301,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we substitute bright antique brass rivets with stealth matte-black hardware?',
-        answer: 'Yes. Blackened oxide rivets, gunmetal donut buttons, and tonal threads adapt carpenter jeans cleanly for minimal urban drops.',
+        answer: 'Yes. Blackened oxide rivets, gunmetal donut buttons and tonal threads adapt carpenter jeans cleanly for minimal urban drops.',
       },
       {
         question: 'Are right-leg utility rule pockets deep enough for modern large smartphones?',
@@ -322,8 +322,8 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Denim jacket manufacturer crafting 15 oz rigid raw Type-III trucker jackets with antique brass shanks, flap chest and welt pockets. MOQ 30 pcs.',
     h1: 'Denim Jacket Manufacturer (15 oz Raw Trucker)',
     intro: [
-      'A classic Type-III trucker jacket lives on sharp V-seam front pleats, sturdy brass shanks, and heavy collar structure. Bin Rasool Enterprises acts as a denim jacket manufacturer sewing rigid 15 oz raw indigo jackets built with dual pointed chest flap pockets, waist cinch tabs, and hidden hand-warmer welt pockets.',
-      'Each custom trucker jacket softens gradually into unique owner creases along the honeycomb elbows. Buyers building a raw denim jacket private label line can select copper contrast stitching, Type-I/II boxy pleated variations, or interior selvedge placket trims.',
+      'A classic Type-III trucker jacket lives on sharp V-seam front pleats, sturdy brass shanks and heavy collar structure. Bin Rasool Enterprises acts as a denim jacket manufacturer sewing rigid 15 oz raw indigo jackets built with dual pointed chest flap pockets, waist cinch tabs and hidden hand-warmer welt pockets.',
+      'Each custom trucker jacket softens gradually into unique owner creases along the honeycomb elbows. Buyers building a raw denim jacket private label line can select copper contrast stitching, Type-I/II boxy pleated variations or interior selvedge placket trims.',
     ],
     images: [
       {
@@ -366,7 +366,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     faqs: [
       {
         question: 'Can buyers switch classic Type-III angled V-seams to vintage boxy Type-II front pleats?',
-        answer: 'Yes. We carry clean patterns for Type-I (single pocket + cinch buckle), Type-II (dual pleated chest), and modern Type-III V-seam truckers.',
+        answer: 'Yes. We carry clean patterns for Type-I (single pocket + cinch buckle), Type-II (dual pleated chest) and modern Type-III V-seam truckers.',
       },
       {
         question: 'Do raw indigo trucker jackets transfer blue dye onto white hoodies underneath at first?',
@@ -400,7 +400,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Stacked Jeans Manufacturer (Overdyed 36" Inseam)',
     intro: [
       'True stacked jeans fail when legs cut too wide or stop short at standard 32" lengths. Bin Rasool Enterprises acts as a stacked jeans manufacturer cutting 12.5 oz sulfur overdyed jet-black stretch denim drafted with extended 36-inch inseams that ripple cleanly from calf to sneaker.',
-      'Each pair of custom black stacked denim uses subtle elastane recovery so narrow ankles slip easily over feet without bagging flat at the knee. As a responsive overdyed jeans supplier, we coordinate matte-black branded shanks, zippers, and tonal leather patches.',
+      'Each pair of custom black stacked denim uses subtle elastane recovery so narrow ankles slip easily over feet without bagging flat at the knee. As a responsive overdyed jeans supplier, we coordinate matte-black branded shanks, zippers and tonal leather patches.',
     ],
     images: [
       {
@@ -429,7 +429,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     customizationOptions: [
       { name: 'Subtle Calf Seam Darting', detail: 'Curved inner-knee/calf darts force stacks to cascade neatly forward over sneakers.' },
       { name: 'Flare-Stack Split Hem Option', detail: 'Add short concealed 12 cm inner-ankle zips to flare stacked cuffs smoothly over boots.' },
-      { name: 'Matte Black Rubberized Hardware', detail: 'Color-match shanks, rivets, and fly zips stealthily to deep overdyed fabric.' },
+      { name: 'Matte Black Rubberized Hardware', detail: 'Color-match shanks, rivets and fly zips stealthily to deep overdyed fabric.' },
     ],
     sizing: {
       heading: '36-Inch Stacked Denim Sizing',
@@ -476,8 +476,8 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Jorts manufacturer crafting 90s baggy enzyme-washed denim shorts with raw frayed hems and YKK or equivalent metal zippers. MOQ 30 pcs.',
     h1: 'Jorts Manufacturer (90s Baggy Denim Shorts)',
     intro: [
-      'Knee-grazing wide denim shorts anchor modern summer streetwear drops across US, UK, and Australian labels. Bin Rasool Enterprises acts as a jorts manufacturer producing 13 oz vintage enzyme-washed 90s baggy jorts finished with controlled raw frayed hems, subtle whisker fades, and YKK or equivalent metal zippers (brass) zip flies.',
-      'Each pair of custom denim shorts includes stay-stitch lock protection above raw cuffs so fringe never creeps upward in the wash. Buyers placing baggy jorts wholesale orders can select classic 11"–13" inseams, clean folded hems, or light distressed carpenter pocket details.',
+      'Knee-grazing wide denim shorts anchor modern summer streetwear drops across US, UK and Australian labels. Bin Rasool Enterprises acts as a jorts manufacturer producing 13 oz vintage enzyme-washed 90s baggy jorts finished with controlled raw frayed hems, subtle whisker fades and YKK or equivalent metal zippers (brass) zip flies.',
+      'Each pair of custom denim shorts includes stay-stitch lock protection above raw cuffs so fringe never creeps upward in the wash. Buyers placing baggy jorts wholesale orders can select classic 11"–13" inseams, clean folded hems or light distressed carpenter pocket details.',
     ],
     images: [
       {
@@ -554,7 +554,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Sherpa Denim Jacket Manufacturer (Winter Trucker)',
     intro: [
       'A lined winter trucker jacket solves cold-weather bulk by mixing plush torso insulation with slick sleeved entry. Bin Rasool Enterprises acts as a sherpa denim jacket manufacturer pairing vintage medium-wash heavy cotton denim with cream faux-sherpa fleece bodies/collars and diamond-quilted satin sleeves.',
-      'Each custom sherpa lined trucker jacket gives crisp brass snap closures so gloved hands pop panels open easily. As a reliable winter denim jacket supplier, we match wash fades, snap engravings, and interior locker loops to brand specifications.',
+      'Each custom sherpa lined trucker jacket gives crisp brass snap closures so gloved hands pop panels open easily. As a reliable winter denim jacket supplier, we match wash fades, snap engravings and interior locker loops to brand specifications.',
     ],
     images: [
       {
@@ -582,7 +582,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     customizationHeading: 'Winter Denim Jacket Supplier Finishing Details',
     customizationOptions: [
       { name: 'Quilted Satin Sleeve Glides', detail: 'Eliminates fuzzy friction so arms slip cleanly over 450 GSM cotton hoodies inside.' },
-      { name: 'Custom Embossed Snap Caps', detail: 'Brand front metal snap caps cleanly in antique brass, copper, or matte black.' },
+      { name: 'Custom Embossed Snap Caps', detail: 'Brand front metal snap caps cleanly in antique brass, copper or matte black.' },
       { name: 'Interior Zip Security Pocket', detail: 'Add a hidden phone/wallet pocket stitched cleanly inside the plush sherpa facing.' },
     ],
     sizing: {
@@ -630,8 +630,8 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: 'Cargo jeans manufacturer sewing washed heavy cotton denim cargos with 3D gusseted bellows pockets, knee darts and toggle bungee cuffs. MOQ 30 pcs.',
     h1: 'Cargo Jeans Manufacturer (3D Tactical Pocket Denim)',
     intro: [
-      'Flat sewn pockets ruin cargo silhouettes as soon as a phone slips inside. Bin Rasool Enterprises acts as a cargo jeans manufacturer crafting washed charcoal-black cotton denim trousers equipped with 3D gusseted bellows cargo pockets, ergonomic knee articulation darts, and adjustable bungee ankle cuffs.',
-      'Each pair of custom denim cargo pants combines structured utility weight with modern tactical streetwear draping. Buyers ordering multi pocket jeans can dial in 6- to 10-pocket layouts, matte hidden snap flaps, and enzyme-faded black, olive, or slate washes.',
+      'Flat sewn pockets ruin cargo silhouettes as soon as a phone slips inside. Bin Rasool Enterprises acts as a cargo jeans manufacturer crafting washed charcoal-black cotton denim trousers equipped with 3D gusseted bellows cargo pockets, ergonomic knee articulation darts and adjustable bungee ankle cuffs.',
+      'Each pair of custom denim cargo pants combines structured utility weight with modern tactical streetwear draping. Buyers ordering multi pocket jeans can dial in 6- to 10-pocket layouts, matte hidden snap flaps and enzyme-faded black, olive or slate washes.',
     ],
     images: [
       {
@@ -686,7 +686,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we reinforce articulated knee seams with double-needle contrast topstitching?',
-        answer: 'Yes. Contrast ash, cream, or tobacco stitch lines sharpen sculpted 3D dart geometry across washed dark denim.',
+        answer: 'Yes. Contrast ash, cream or tobacco stitch lines sharpen sculpted 3D dart geometry across washed dark denim.',
       },
       {
         question: 'Do bungee ankle cord-locks scratch sneakers during walking?',
@@ -708,7 +708,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Bleached Jeans Manufacturer (Splatter Skate Denim)',
     intro: [
       'Hand-finished bleach drops give streetwear collections one-of-a-kind boutique character that flat solid blanks cannot match. Bin Rasool Enterprises acts as a bleached jeans manufacturer applying randomized artisanal bleach-splatter finishes over mid-wash baggy skate denim crowned by raw frayed cuffs.',
-      'Each pair of custom bleach splatter denim is thoroughly neutralized and enzyme-softened afterward so bleach never eats weak spots into cotton thighs. Buyers ordering raw hem jeans can control droplet density—subtle mist speckles, bold painter drips, or two-tone dip-bleach hems.',
+      'Each pair of custom bleach splatter denim is thoroughly neutralized and enzyme-softened afterward so bleach never eats weak spots into cotton thighs. Buyers ordering raw hem jeans can control droplet density—subtle mist speckles, bold painter drips or two-tone dip-bleach hems.',
     ],
     images: [
       {
@@ -784,8 +784,8 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     metaDescription: "Women's wide leg jeans manufacturer sewing high-waisted contoured enzyme-washed wide denim with 5-pocket styling and leather back patches. MOQ 30 pcs.",
     h1: "Women's Wide Leg Jeans Manufacturer (High-Waist)",
     intro: [
-      'A flattering women’s wide-leg jean lives strictly on back-yoke curvature and zero waist gapping at the lumbar. Bin Rasool Enterprises acts as a women\'s wide leg jeans manufacturer drafting high-waisted enzyme-washed cotton denim with contoured waistbands, smooth hip shaping, and effortless wide leg columns.',
-      'Each pair of custom high waisted jeans eliminates rigid back-belt pull so frames sit snug without digging. Brands scaling a women\'s denim private label line can offer short, regular, and tall inseams alongside light vintage, ecru, and washed charcoal finishes.',
+      'A flattering women’s wide-leg jean lives strictly on back-yoke curvature and zero waist gapping at the lumbar. Bin Rasool Enterprises acts as a women\'s wide leg jeans manufacturer drafting high-waisted enzyme-washed cotton denim with contoured waistbands, smooth hip shaping and effortless wide leg columns.',
+      'Each pair of custom high waisted jeans eliminates rigid back-belt pull so frames sit snug without digging. Brands scaling a women\'s denim private label line can offer short, regular and tall inseams alongside light vintage, ecru and washed charcoal finishes.',
     ],
     images: [
       {
@@ -806,7 +806,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Soft Drape Twills for Custom High Waisted Jeans',
     fabricOptions: [
-      { name: '12.5 oz Soft Enzyme-Washed Indigo', detail: 'Light fluid fall that swings effortlessly over loafers, heels, or chunky sneakers.' },
+      { name: '12.5 oz Soft Enzyme-Washed Indigo', detail: 'Light fluid fall that swings effortlessly over loafers, heels or chunky sneakers.' },
       { name: '12 oz Natural Ecru & Cream Twill', detail: 'Clean minimal spring/summer tone requiring higher-density weft for full opacity.' },
       { name: '13 oz 99/1 Comfort Stretch Denim', detail: 'Adds tiny hug ease across curvy hips while preserving authentic non-jegging structure.' },
     ],
@@ -840,7 +840,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we add delicate contrast topstitching along the curved back V-yoke?',
-        answer: 'Yes. Tailored gold, tobacco, or tonal threadwork highlights sculpted seat shaping across light vintage and dark washes.',
+        answer: 'Yes. Tailored gold, tobacco or tonal threadwork highlights sculpted seat shaping across light vintage and dark washes.',
       },
       {
         question: 'Are wide hems finished clean enough for flat loafers or heeled boots?',
@@ -862,7 +862,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     h1: 'Denim Set Manufacturer (2-Piece Raw Selvedge Suit)',
     intro: [
       'A matching Canadian-tuxedo denim set falls apart instantly if the jacket shade shifts slightly lighter than the trousers. Bin Rasool Enterprises acts as a denim set manufacturer cutting 15 oz cross-hatch raw selvedge trucker jackets and matching redline cuffed jeans straight off the exact same loom roll.',
-      'Each custom denim two piece set finishes unified antique brass shank hardware, tobacco topstitching, and turned-up selvedge ID cuffs. Buyers ordering a matching denim jacket and jeans capsule can offer cohesive collector bundles packed together inside heavy kraft boxes.',
+      'Each custom denim two piece set finishes unified antique brass shank hardware, tobacco topstitching and turned-up selvedge ID cuffs. Buyers ordering a matching denim jacket and jeans capsule can offer cohesive collector bundles packed together inside heavy kraft boxes.',
     ],
     images: [
       {
@@ -890,7 +890,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
     customizationHeading: 'Matching Denim Jacket and Jeans Options',
     customizationOptions: [
       { name: 'Numbered Collector Leather Patches', detail: 'Stamp matching limited-run serial edition numbers (e.g., 01/50) on both collar and waist tags.' },
-      { name: 'Coordinated Contrast Stitch Threads', detail: 'Match tobacco orange, lemon gold, or crisp ecru heavy double-needle seams seamlessly.' },
+      { name: 'Coordinated Contrast Stitch Threads', detail: 'Match tobacco orange, lemon gold or crisp ecru heavy double-needle seams seamlessly.' },
       { name: 'Split-Size Retail Fulfillment', detail: 'Bag jackets and jeans separately with matched set tags so buyers pair L jacket + 32 jeans.' },
     ],
     sizing: {

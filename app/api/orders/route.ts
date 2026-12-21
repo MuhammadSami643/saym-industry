@@ -5,6 +5,7 @@ import {
   getProductionOrderById,
   createProductionOrderFromInquiry,
   updateProductionOrderStage,
+  updateProductionOrderDetails,
   deleteProductionOrder,
 } from '@/app/lib/ordersStore';
 import { updateInquiryStatus } from '@/app/lib/inquiriesStore';
@@ -92,19 +93,27 @@ export async function POST(request: Request) {
   }
 }
 
-// PATCH /api/orders -> Advance or update order stage (Admin required)
+// PATCH /api/orders -> Advance stage, edit details, or close/reopen order (Admin required)
 export async function PATCH(request: Request) {
   try {
     const authErr = await requireAdminAuth();
     if (authErr) return authErr;
 
     const body = await request.json();
-    const { orderId, stage } = body;
-    if (!orderId || !stage) {
-      return NextResponse.json({ error: 'orderId and stage are required' }, { status: 400 });
+    const { orderId, stage, action, updates } = body;
+    if (!orderId) {
+      return NextResponse.json({ error: 'orderId is required' }, { status: 400 });
     }
 
-    const updated = await updateProductionOrderStage(orderId, stage);
+    let updated = null;
+    if (action === 'close' || action === 'reopen' || (updates && typeof updates === 'object')) {
+      updated = await updateProductionOrderDetails(orderId, { ...(updates || {}), action });
+    } else if (stage) {
+      updated = await updateProductionOrderStage(orderId, stage);
+    } else {
+      return NextResponse.json({ error: 'Provide stage, updates, or action.' }, { status: 400 });
+    }
+
     if (!updated) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
     }

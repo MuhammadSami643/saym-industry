@@ -40,7 +40,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
       },
       {
         title: 'Multi-Head Production & Trimming',
-        body: 'Approved cut panels enter multi-head embroidery frames prior to garment assembly. Loose jump threads are clipped flush, backings trimmed cleanly, and finished pieces pass inline inspection.',
+        body: 'Approved cut panels enter multi-head embroidery frames prior to garment assembly. Loose jump threads are clipped flush, backings trimmed cleanly and finished pieces pass inline inspection.',
       },
     ],
     productsKicker: 'Best Fabric Matches',
@@ -136,7 +136,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
       },
       {
         question: 'How do I prevent itchy embroidery backing inside a kids or gym hoodie?',
-        answer: 'Tell us if next-to-skin comfort is a priority. We trim stabilizer close to the stitch line, pick softer tear-away backing for lighter logos, or cover dense crests with soft fused backing cloth upon request.',
+        answer: 'Tell us if next-to-skin comfort is a priority. We trim stabilizer close to the stitch line, pick softer tear-away backing for lighter logos or cover dense crests with soft fused backing cloth upon request.',
       },
       {
         question: 'Can I place an embroidered patch across a zippered hoodie front?',
@@ -174,7 +174,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
     ],
     overviewHeading: 'How all-over cut-and-sew sublimation differs from blank printing',
     overviewParagraphs: [
-      'When you print onto an already-sewn jersey, creases near collars, armpits and side seams create blank white voids. Cut-and-sew panel sublimation solves that completely. Every front torso, back panel, sleeve, collar insert and crotch gusset is laid flat over transfer paper while unsewn, heat-pressed edge to edge, and then assembled by our sewing lines. That lets clubs and fightwear labels run wraparound gradients, camouflage artwork, player numbers and sponsor locks right into seam allowances.',
+      'When you print onto an already-sewn jersey, creases near collars, armpits and side seams create blank white voids. Cut-and-sew panel sublimation solves that completely. Every front torso, back panel, sleeve, collar insert and crotch gusset is laid flat over transfer paper while unsewn, heat-pressed edge to edge and then assembled by our sewing lines. That lets clubs and fightwear labels run wraparound gradients, camouflage artwork, player numbers and sponsor locks right into seam allowances.',
       'Because the dye becomes part of the yarn itself, athletic micro-mesh and bird-eye double-knits keep every millimeter of their wicking pores open. Soccer midfielders, rugby forwards and no-gi grapplers do not feel a sweaty rubber rectangle glued to their chest during intense rounds. High-tension compression fabrics such as polyester-spandex rash guards also stretch aggressively without showing white stress cracks across artwork.',
       'Sialkot’s teamwear ecosystem makes multi-item uniform programs straightforward: a single club or academy can design one master color motif and deploy it across match jerseys, goalkeeper shirts, pre-match drill tops, shorts, scrimmage bibs, presentation tracksuits and grappling gear without juggling disconnected vendors or mismatched reds and blues.',
     ],
@@ -195,7 +195,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
       },
       {
         title: 'Laser/Hand Cutting & Flatlock or Overlock Sewing',
-        body: 'Printed panels are trimmed on pattern outlines, paired with matching woven neck labels and size tags, sewn with athletic flatlock or reinforced teamwear seams, and inspected piece by piece.',
+        body: 'Printed panels are trimmed on pattern outlines, paired with matching woven neck labels and size tags, sewn with athletic flatlock or reinforced teamwear seams and inspected piece by piece.',
       },
     ],
     productsKicker: 'Ideal Apparel Lines',
@@ -330,7 +330,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
     overviewHeading: 'Choosing the right ink system for your cotton blank and aesthetic',
     overviewParagraphs: [
       'Not every graphic demands the same ink feel. Bold streetwear back hits on 280 GSM cotton tees typically use high-opacity plastisol cured evenly through tunnel dryers so reds, creams and yellows pop brightly even atop jet-black or dark washed jersey. Brands aiming for a breathable, worn-in hand feel often pick water-based or discharge-style inks that sink into ringspun cotton fibers instead of sitting as a glossy layer on the chest.',
-      'Multi-color vintage band-style graphics and distressed typography require tight registration across separate color screens. Our prepress desk splits your vector artwork into clean spot channels, adds trap tolerances to prevent hairline gaps between adjacent colors, and checks halftone dot angles so tonal gradients remain crisp rather than muddy. When an order mixes acid-washed hoodies with crisp graphics, printing sequencing is chosen deliberately—either printing before heavy enzyme tumble for naturally aged cracks, or printing post-wash for razor-sharp modern contrast.',
+      'Multi-color vintage band-style graphics and distressed typography require tight registration across separate color screens. Our prepress desk splits your vector artwork into clean spot channels, adds trap tolerances to prevent hairline gaps between adjacent colors and checks halftone dot angles so tonal gradients remain crisp rather than muddy. When an order mixes acid-washed hoodies with crisp graphics, printing sequencing is chosen deliberately—either printing before heavy enzyme tumble for naturally aged cracks or printing post-wash for razor-sharp modern contrast.',
       'Because printing happens inside the same Sialkot workflow as cutting and sewing, we can print seamlessly across oversized back canvases, sleeve cuffs, jogger thighs and inside neck size labels without risking oversized blanks shifting inside cramped platens.',
     ],
     processKicker: 'Printing Sequence',
@@ -346,11 +346,11 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
       },
       {
         title: 'Sample Print & Wash Inspection',
-        body: 'We pull test prints onto scrap fabric of identical GSM, cure through the dryer belt, and inspect stretch, opacity and edge sharpness before approving the 7–10 day proto garment.',
+        body: 'We pull test prints onto scrap fabric of identical GSM, cure through the dryer belt and inspect stretch, opacity and edge sharpness before approving the 7–10 day proto garment.',
       },
       {
         title: 'Production Pulling, Curing & QC',
-        body: 'Bulk cut panels run across calibrated multi-station presses, pass full curing checks to prevent rub-off or under-cured cracking, and join the sewing line for assembly and packing.',
+        body: 'Bulk cut panels run across calibrated multi-station presses, pass full curing checks to prevent rub-off or under-cured cracking and join the sewing line for assembly and packing.',
       },
     ],
     productsKicker: 'Best Garment Matches',
@@ -450,7 +450,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
       },
       {
         question: 'Can you screen print neck size labels inside tees instead of sewing a neck tag?',
-        answer: 'Yes. Tagless printed neck labels with your logo, size letter and care icons are a popular option on boxy tees and gym tops, and can be paired with woven hem tabs.',
+        answer: 'Yes. Tagless printed neck labels with your logo, size letter and care icons are a popular option on boxy tees and gym tops and can be paired with woven hem tabs.',
       },
       {
         question: 'What happens if my artwork includes 8+ colors on a small 50-piece drop?',
@@ -597,11 +597,11 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
       },
       {
         question: 'Why do thin fine lines disappear when using puff ink?',
-        answer: 'Puff ink expands both upward and slightly outward under heat. Ultra-thin lines lack enough ink mass to loft evenly, or fuse with neighboring strokes—we convert tiny sub-text to flat screen ink.',
+        answer: 'Puff ink expands both upward and slightly outward under heat. Ultra-thin lines lack enough ink mass to loft evenly or fuse with neighboring strokes—we convert tiny sub-text to flat screen ink.',
       },
       {
         question: 'Does puff printing survive normal machine washing?',
-        answer: 'Properly cured puff ink bonds strongly to heavy cotton. Recommend inside-out cold washes and hang-drying—or low tumble—on your brand’s care label, and warn customers never to iron across the print.',
+        answer: 'Properly cured puff ink bonds strongly to heavy cotton. Recommend inside-out cold washes and hang-drying—or low tumble—on your brand’s care label and warn customers never to iron across the print.',
       },
       {
         question: 'Can puff ink be applied across a kangaroo pocket or side seam?',
@@ -639,7 +639,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
     ],
     overviewHeading: 'Why post-sew washing transforms ordinary blanks into vintage drops',
     overviewParagraphs: [
-      'Standard reactive piece-dyed fabric looks flat and uniform across every seam. Garment washing flips the order: raw unwashed fabric is cut with pre-calculated shrinkage allowance, sewn into a complete hoodie, tee or pair of jeans, and then tumbled inside industrial wash drums with mineral agents, enzymes or targeted bleach treatments. Pigment settles lightly along flat faces while releasing softly along raised collars, double-needle coverstitches, pocket corners and ribbed cuffs—producing organic highs and lows that no digital print can fake.',
+      'Standard reactive piece-dyed fabric looks flat and uniform across every seam. Garment washing flips the order: raw unwashed fabric is cut with pre-calculated shrinkage allowance, sewn into a complete hoodie, tee or pair of jeans and then tumbled inside industrial wash drums with mineral agents, enzymes or targeted bleach treatments. Pigment settles lightly along flat faces while releasing softly along raised collars, double-needle coverstitches, pocket corners and ribbed cuffs—producing organic highs and lows that no digital print can fake.',
       'Different wash recipes yield distinct identities. Enzyme washes soften rigid cotton jersey and rigid denim without drastic shade loss, giving an immediately broken-in boutique drape. Acid and mineral washes create marbled snow-fade gradients across heavy 450 GSM fleece and oversized boxy tees. On 12–14.5 oz denim jeans and trucker jackets, controlled abrasion and targeted fading build vintage skater and workwear patina while preserving chainstitched hems and copper rivet strength.',
       'Realistic expectation setting protects both brand and buyer: true garment-washed batches vary subtly from piece to piece—that organic uniqueness is part of the aesthetic. We approve a physical wash shade swatch inside a defined light-to-dark tolerance band before running full bulk drums so your e-commerce photos stay faithful to delivered cartons.',
     ],

@@ -329,9 +329,9 @@ export const CAPABILITY_FIGHT_GEAR: CapabilityPageConfig[] = [
     ],
     overviewHeading: 'Why multi-discipline academies consolidate uniforms and equipment together',
     overviewParagraphs: [
-      'A growing boxing, MMA or Brazilian Jiu-Jitsu gym runs on two revenue pillars beyond memberships: durable loaner/coach equipment on the mats, and branded student uniforms plus lifestyle apparel in the lobby shop. Ordering loaner gloves from one distributor, pearl-weave gis from a second vendor and front-desk hoodies from a third creates mismatched reds and navies, inconsistent crests and triple the international freight charges.',
+      'A growing boxing, MMA or Brazilian Jiu-Jitsu gym runs on two revenue pillars beyond memberships: durable loaner/coach equipment on the mats and branded student uniforms plus lifestyle apparel in the lobby shop. Ordering loaner gloves from one distributor, pearl-weave gis from a second vendor and front-desk hoodies from a third creates mismatched reds and navies, inconsistent crests and triple the international freight charges.',
       'From our Sialkot base, one merchandiser manages every piece together: cowhide 16 oz sparring gloves, 10 oz lace-up fight gloves, full-protection headguards, curved coach focus mitts, leather shin-instep guards, pearl-weave and gold-weave BJJ gis, cotton rank belts, sublimated no-gi rash guards, grappling spats, Muay Thai shorts, cotton hand wraps, corner towels and member hoodies or tracksuits.',
-      'Starting quantities stay realistic for independent gyms: 50 pcs per style and colour on knit apparel, rash guards, shorts and hoodies, and 30 pcs/pairs on leather gloves, pads and heavy denim/specialty items—allowing you to drop a new member uniform bundle or pro-shop capsule without tying up months of operating rent in excess stock.',
+      'Starting quantities stay realistic for independent gyms: 50 pcs per style and colour on knit apparel, rash guards, shorts and hoodies and 30 pcs/pairs on leather gloves, pads and heavy denim/specialty items—allowing you to drop a new member uniform bundle or pro-shop capsule without tying up months of operating rent in excess stock.',
     ],
     processKicker: 'Academy Rollout Plan',
     processHeading: 'Simple steps to outfit your gym pro shop and coaching staff',

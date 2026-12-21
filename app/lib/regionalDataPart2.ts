@@ -11,7 +11,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
     description: 'Tailored activewear, streetwear, team kits, BJJ & boxing gear and denim for Italian brands. Custom trims, 7–10 day samples & express courier.',
     heroIntro: 'Italian fitness studios, combat academies and fashion-forward streetwear buyers need contoured patterns, tactile finishes and sharp private-label trims. From Sialkot we manufacture all five apparel and fight-gear divisions starting at 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Sharp Silhouettes & Custom Hardware',
-    heroSummaryText: 'Custom metal aglets, tonal embroidery, care labels printed from your supplied text in any language, and tracked express courier delivery.',
+    heroSummaryText: 'Custom metal aglets, tonal embroidery, care labels printed from your supplied text in any language and tracked express courier delivery.',
     keywords: [
       'private label activewear manufacturer italy',
       'produttore abbigliamento sportivo pakistan',
@@ -161,7 +161,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
     description: 'Breathable activewear, court kits, hoodies, fightwear & denim for Spanish brands. Sublimation, 7–10 day samples & express courier shipping.',
     heroIntro: 'Spanish fitness communities, outdoor running crews and court-sport clubs need lightweight, sweat-wicking fabrics alongside strong seasonal hoodies and teamwear. Our Sialkot factory supplies all five product lines directly starting at 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Breathable Fabrics & Fast Reorders',
-    heroSummaryText: 'Lightweight micro-mesh and interlock knits, care labels printed from your supplied text in any language, and tracked express courier delivery.',
+    heroSummaryText: 'Lightweight micro-mesh and interlock knits, care labels printed from your supplied text in any language and tracked express courier delivery.',
     keywords: [
       'private label activewear manufacturer spain',
       'fabricante ropa deportiva pakistan',
@@ -186,7 +186,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
         },
         {
           title: 'Custom Care & Size Labels',
-          desc: 'Patterns are graded from your centimeter tech pack (XS–3XL or numeric ranges), and care and size labels are printed from the text the buyer supplies, in any language.',
+          desc: 'Patterns are graded from your centimeter tech pack (XS–3XL or numeric ranges) and care and size labels are printed from the text the buyer supplies, in any language.',
         },
         {
           title: 'Vibrant All-Over Sublimation',
@@ -611,7 +611,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
     description: 'Gym wear, rugby jerseys, hoodies, boxing gear & denim for South African brands. Custom sizing, 7–10 day samples & express courier shipping.',
     heroIntro: 'South African fitness brands, rugby clubs and combat gyms need dependable stitching, breathable warm-weather knits and straightforward export paperwork. Our Sialkot factory supplies all five product lines directly starting at 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Clear Export Paperwork & Low MOQs',
-    heroSummaryText: 'T/T or L/C payment terms, care labels printed from your supplied text in any language, and tracked express courier delivery.',
+    heroSummaryText: 'T/T or L/C payment terms, care labels printed from your supplied text in any language and tracked express courier delivery.',
     keywords: [
       'private label activewear manufacturer south africa',
       'rugby teamwear manufacturer south africa',
@@ -734,7 +734,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
     faqs: [
       {
         question: 'What export documents accompany bulk orders shipped to South Africa?',
-        answer: 'We issue formal commercial invoices with HS codes and fabric composition, carton-by-carton packing lists with weights and dimensions, and the courier airway bill or bill of lading.',
+        answer: 'We issue formal commercial invoices with HS codes and fabric composition, carton-by-carton packing lists with weights and dimensions and the courier airway bill or bill of lading.',
       },
       {
         question: 'What fabric weights work well for heavyweight South African rugby jerseys?',
@@ -777,7 +777,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
     marketFocus: {
       kicker: 'Idea to First Drop',
       heading: 'A step-by-step path from rough sketch to shippable inventory',
-      intro: 'Start with one or two core hero styles, verify a physical sample in your hands, and expand colorways once customer feedback rolls in.',
+      intro: 'Start with one or two core hero styles, verify a physical sample in your hands and expand colorways once customer feedback rolls in.',
       ctaLabel: 'Start Your First Drop',
       points: [
         {
@@ -892,7 +892,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
       },
       {
         question: 'What happens if I want to tweak the fit after receiving my proto sample?',
-        answer: 'Mark the adjustment on a photo or measurement table and send it back. We update the CAD pattern before starting bulk cutting, or sew a revised counter-sample if needed.',
+        answer: 'Mark the adjustment on a photo or measurement table and send it back. We update the CAD pattern before starting bulk cutting or sew a revised counter-sample if needed.',
       },
       {
         question: 'How do finished startup orders ship worldwide?',

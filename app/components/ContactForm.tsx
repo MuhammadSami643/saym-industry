@@ -353,7 +353,7 @@ ${notes}
               padding: '9px 38px 9px 13px',
               fontSize: '13.5px',
               color: '#0f172a',
-              background: '#ffffff',
+              backgroundColor: '#ffffff',
               border: '1.5px solid #cbd5e1',
               borderRadius: '8px',
               outline: 'none',
@@ -389,7 +389,7 @@ ${notes}
               padding: '9px 38px 9px 13px',
               fontSize: '13.5px',
               color: '#0f172a',
-              background: '#ffffff',
+              backgroundColor: '#ffffff',
               border: '1.5px solid #cbd5e1',
               borderRadius: '8px',
               outline: 'none',
@@ -445,7 +445,7 @@ ${notes}
           required
           defaultValue={defaultDetails}
           key={defaultDetails}
-          placeholder="Tell us what you want to manufacture, reference styles, target colors, or ask any questions (our team will guide you on fabric, GSM and sizing)."
+          placeholder="Tell us what you want to manufacture, reference styles, target colors or ask any questions (our team will guide you on fabric, GSM and sizing)."
           style={{
             width: '100%',
             padding: '9px 13px',
