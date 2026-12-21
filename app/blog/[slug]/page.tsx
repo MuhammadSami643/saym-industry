@@ -29,16 +29,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://binrasoolenterprises.com').replace(/\/+$/, '');
   const title = (post.seoTitle || post.title).trim();
+  const fullTitle = /\|\s*Bin Rasool/i.test(title) ? title : `${title} | Bin Rasool`;
   const description = (post.metaDescription || post.excerpt).trim();
   const canonical = (post.canonicalUrl || `${siteUrl}/blog/${post.slug}`).trim();
-  const ogTitle = (post.ogTitle || title).trim();
-  const ogDescription = (post.ogDescription || description).trim();
   const ogImage = (post.ogImage || post.image).trim();
   const twitterImage = (post.twitterImage || ogImage).trim();
   const isPublished = post.status === 'published';
 
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
     alternates: {
       canonical,
@@ -55,14 +54,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: 'article',
       url: canonical,
-      title: ogTitle,
-      description: ogDescription,
-      images: ogImage ? [{ url: ogImage, alt: post.featuredImageAlt || ogTitle }] : [],
+      title: fullTitle,
+      description,
+      images: ogImage ? [{ url: ogImage, alt: post.featuredImageAlt || fullTitle }] : [],
     },
     twitter: {
       card: 'summary_large_image',
-      title: ogTitle,
-      description: ogDescription,
+      title: fullTitle,
+      description,
       images: twitterImage ? [twitterImage] : [],
     },
   };

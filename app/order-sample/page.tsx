@@ -17,10 +17,16 @@ export const metadata: Metadata = {
     canonical: '/order-sample',
   },
   openGraph: {
-    title: "Order a Custom Activewear Sample Prototype | Bin Rasool Enterprises",
-    description: "Develop your physical garment sample with custom labels, tags and packaging in 7–10 days via DHL Priority.",
+    title: "Order Custom Sample Prototype (7-10 Days) | Bin Rasool",
+    description: "Order a custom sample prototype of your activewear, hoodie, or fight gear before bulk production. 7-10 business days delivery via DHL Express with tracking.",
     url: "/order-sample",
     images: [{ url: "/images/site/hero-slide-factory-craft-wide.webp", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Order Custom Sample Prototype (7-10 Days) | Bin Rasool",
+    description: "Order a custom sample prototype of your activewear, hoodie, or fight gear before bulk production. 7-10 business days delivery via DHL Express with tracking.",
+    images: ["/images/site/hero-slide-factory-craft-wide.webp"],
   },
 };
 

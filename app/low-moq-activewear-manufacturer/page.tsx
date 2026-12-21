@@ -13,10 +13,16 @@ export const metadata: Metadata = {
     canonical: '/low-moq-activewear-manufacturer',
   },
   openGraph: {
-    title: 'Low MOQ Activewear Manufacturer (50 Pcs) | Bin Rasool',
-    description: 'Accessible 50-piece opening MOQ for startup fitness brands: split sizes, custom branding & fast DHL delivery worldwide.',
-    url: '/low-moq-activewear-manufacturer',
+    title: "Low MOQ Activewear Manufacturer (50 Pcs) | Bin Rasool",
+    description: "Start your activewear brand with 50 pcs low MOQ per style in Sialkot. Split across sizes, custom woven labels, 7-10 day proto samples & DHL export.",
+    url: "/low-moq-activewear-manufacturer",
     images: [{ url: '/images/site/hero-slide-fitness-wear.webp', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Low MOQ Activewear Manufacturer (50 Pcs) | Bin Rasool",
+    description: "Start your activewear brand with 50 pcs low MOQ per style in Sialkot. Split across sizes, custom woven labels, 7-10 day proto samples & DHL export.",
+    images: ["/images/site/hero-slide-fitness-wear.webp"],
   },
 };
 

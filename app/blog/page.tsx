@@ -14,8 +14,14 @@ export const metadata = {
   openGraph: {
     title: "B2B Apparel Manufacturing Guides & Insights | Bin Rasool",
     description: "Expert manufacturing guides for fashion founders & gym brands: fabric GSM selection, cut & sew vs sublimation and Sialkot export logistics explained.",
-    url: '/blog',
+    url: "/blog",
     images: [{ url: '/images/site/hero-slide-factory-craft-wide.webp', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "B2B Apparel Manufacturing Guides & Insights | Bin Rasool",
+    description: "Expert manufacturing guides for fashion founders & gym brands: fabric GSM selection, cut & sew vs sublimation and Sialkot export logistics explained.",
+    images: ["/images/site/hero-slide-factory-craft-wide.webp"],
   },
 };
 

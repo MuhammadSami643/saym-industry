@@ -14,10 +14,16 @@ export const metadata: Metadata = {
     canonical: '/product-catalog',
   },
   openGraph: {
-    title: "Apparel Product Catalog | Bin Rasool Enterprises Sialkot",
-    description: "Browse factory-direct custom activewear, streetwear, combat gear and denim manufactured with private label branding.",
+    title: "B2B Apparel Product Catalog & Specs | Bin Rasool",
+    description: "Explore our wholesale OEM catalog: gym leggings, 500 GSM hoodies, sports jerseys, fight gloves & selvedge denim. 50 pcs low MOQ and fast DHL sampling.",
     url: "/product-catalog",
     images: [{ url: "/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "B2B Apparel Product Catalog & Specs | Bin Rasool",
+    description: "Explore our wholesale OEM catalog: gym leggings, 500 GSM hoodies, sports jerseys, fight gloves & selvedge denim. 50 pcs low MOQ and fast DHL sampling.",
+    images: ["/images/catalog/fitness-wear/charcoal-tapered-gym-joggers-flatlay.jpg"],
   },
 };
 

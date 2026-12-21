@@ -14,6 +14,12 @@ export const metadata: Metadata = {
     url: `/${config.slug}`,
     images: [{ url: config.heroImage, width: 1200, height: 630 }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${config.metaTitle} | Bin Rasool`,
+    description: config.metaDescription,
+    images: [config.heroImage],
+  },
 };
 
 export default function Page() {

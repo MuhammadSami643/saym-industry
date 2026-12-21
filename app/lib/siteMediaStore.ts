@@ -100,7 +100,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
       image_url: "/images/categories/custom-sportswear-craftsmanship.jpg",
       link: "/sportswear-manufacturer",
       alt: "Custom sportswear and sublimated teamwear manufacturer in Sialkot Pakistan",
-      tags: ["Italian Sublimation Inks", "Moisture-Wicking Poly", "Reinforced Seams"],
+      tags: ["non-fade sublimation inks", "Moisture-Wicking Poly", "Reinforced Seams"],
       action_text: "Explore Sports Wear"
     },
     {
@@ -219,7 +219,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
       id: "feat-teamwear",
       title: "Sublimated Soccer Match Kit Uniform",
       tag: "Sports & Teamwear",
-      description: "160 GSM moisture-wicking interlock polyester, Italian dye sublimation, micro-mesh side ventilation panels and reinforced seams.",
+      description: "160 GSM moisture-wicking interlock polyester, non-fade sublimation inks, micro-mesh side ventilation panels and reinforced seams.",
       image_url: "/images/catalog/teamwear/royal-blue-soccer-match-kit-flatlay.jpg",
       link: "/sportswear-manufacturer",
       alt: "Custom Sublimated Soccer Match Kit Teamwear Manufacturer Sialkot",

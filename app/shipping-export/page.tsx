@@ -14,10 +14,16 @@ export const metadata: Metadata = {
     canonical: '/shipping-export',
   },
   openGraph: {
-    title: 'Global Shipping & Export Logistics | Bin Rasool',
-    description: 'Door-to-door DHL Express Air, consolidated air cargo & sea freight from Sialkot to USA, UK, Europe, Australia & New Zealand.',
-    url: '/shipping-export',
+    title: "Global Shipping & Export Logistics | Bin Rasool",
+    description: "Worldwide apparel shipping from Sialkot, Pakistan by express courier (DHL, UPS or FedEx, 4–6 business days), air cargo (6–9 days) & ocean freight (18–25 days).",
+    url: "/shipping-export",
     images: [{ url: '/images/site/hero-slide-factory-craft-wide.webp', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Global Shipping & Export Logistics | Bin Rasool",
+    description: "Worldwide apparel shipping from Sialkot, Pakistan by express courier (DHL, UPS or FedEx, 4–6 business days), air cargo (6–9 days) & ocean freight (18–25 days).",
+    images: ["/images/site/hero-slide-factory-craft-wide.webp"],
   },
 };
 

@@ -18,10 +18,16 @@ export const metadata: Metadata = {
     canonical: '/contact-us',
   },
   openGraph: {
-    title: "Contact Us | Bin Rasool Enterprises Sialkot",
-    description: "Get in touch for custom sportswear, fitness wear, boxing gear and denim manufacturing inquiries.",
+    title: "Contact Factory & Request Apparel Quote | Bin Rasool",
+    description: "Connect directly with our Sialkot manufacturing plant. Send your tech packs for activewear, hoodies, sportswear & combat gear. Fast factory quotes in 24h.",
     url: "/contact-us",
     images: [{ url: "/images/site/site-og-cover.webp", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Factory & Request Apparel Quote | Bin Rasool",
+    description: "Connect directly with our Sialkot manufacturing plant. Send your tech packs for activewear, hoodies, sportswear & combat gear. Fast factory quotes in 24h.",
+    images: ["/images/site/site-og-cover.webp"],
   },
 };
 

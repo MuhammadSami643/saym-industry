@@ -15,7 +15,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Custom Soccer Uniform Manufacturer (Match-Day Kits)',
     intro: [
       'From Sunday-league clubs to regional academies, Bin Rasool Enterprises acts as a custom soccer uniform manufacturer delivering full dye-sublimated jerseys and matching shorts built with underarm micro-mesh ventilation panels.',
-      'Because Italian sublimation ink bonds directly into polyester fibers, every sublimated football kit stays breathable with zero heavy vinyl peeling or cracking across player numbers and sponsor chests. As a reliable soccer team kit supplier, we handle variable player names, roster numbering, and youth-to-adult grading in one clean batch.',
+      'Because non-fade sublimation inks ink bonds directly into polyester fibers, every sublimated football kit stays breathable with zero heavy vinyl peeling or cracking across player numbers and sponsor chests. As a reliable soccer team kit supplier, we handle variable player names, roster numbering, and youth-to-adult grading in one clean batch.',
     ],
     images: [
       {
@@ -25,7 +25,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 kits',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Jersey Fabric', value: '150–165 GSM moisture-wicking interlock dry-fit polyester' },
       { label: 'Vent Panels', value: '130 GSM aerated micro-mesh underarm & side gussets' },
@@ -102,7 +102,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Body Fabric', value: '170–185 GSM abrasion-resistant interlock polyester' },
       { label: 'Elbow Padding', value: '8–10 mm segmented perforated EVA foam quilted inside sleeves' },
@@ -179,7 +179,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 sets',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Jersey Fabric', value: '175–220 GSM bird-eye mesh or dazzle-rib polyester' },
       { label: 'Shorts Length', value: '7", 8", or 9" pro court inseams with side mobility vents' },
@@ -256,7 +256,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–25 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '220–260 GSM heavyweight double-knit polyester (or breathable mesh)' },
       { label: 'Closure', value: 'Full 6-button front placket with reinforced interlining & engraved buttons' },
@@ -333,7 +333,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–25 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '280 GSM tear-resistant 4-way stretch interlock / micro-spandex' },
       { label: 'Shoulder Yoke', value: 'Double-ply reinforced yoke absorbs tackle & scrum friction' },
@@ -410,7 +410,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 kits',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Jersey Fabric', value: '155–170 GSM breathable honeycomb dry-fit polyester' },
       { label: 'Collar Style', value: '3-button polo placket or mandarin athletic zip collar' },
@@ -487,7 +487,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '20–26 business days bulk (8–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Body Fabric', value: '280 GSM bird-eye double-knit air-knit polyester' },
       { label: 'Elbows', value: 'Double-layer reinforced elbow panels resist board & ice wear' },
@@ -564,12 +564,12 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 sets',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Jersey Fabric', value: '150–165 GSM 4-way stretch dry-fit interlock or pin-dot mesh' },
       { label: 'Cut Options', value: 'Sleeveless V-neck, cap sleeve, or fitted long-sleeve libero shirt' },
       { label: 'Shorts Options', value: 'Lightweight woven court shorts OR 4" spandex compression shorts' },
-      { label: 'Printing', value: 'All-over Italian dye sublimation (front/back numbers & crests)' },
+      { label: 'Printing', value: 'All-over non-fade sublimation inks (front/back numbers & crests)' },
       { label: 'Seaming', value: 'Flatlock anti-chafe inner seams for floor dives' },
       { label: 'MOQ', value: '50 matched sets' },
     ],
@@ -641,11 +641,11 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '16–22 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '160 GSM smooth moisture-wicking interlock polyester' },
       { label: 'Sleeves', value: 'Short or long-sleeve ergonomic raglan cut' },
-      { label: 'Graphic System', value: 'Edge-to-edge Italian all-over dye sublimation' },
+      { label: 'Graphic System', value: 'Edge-to-edge non-fade sublimation inks (all-over)' },
       { label: 'Collar', value: 'Self-fabric crew neck, ribbed V-neck, or quarter-zip' },
       { label: 'Stitching', value: 'Twin-needle hem & reinforced collar back-neck taping' },
       { label: 'MOQ', value: '50 pcs per colorway' },
@@ -718,7 +718,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '20–26 business days bulk (8–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Shoulder Cowl', value: 'Double-ply glossy dazzle polyester or 4-way stretch twill' },
       { label: 'Body Fabric', value: '250–280 GSM heavy air-mesh + lycra side stretch gussets' },
@@ -795,7 +795,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 sets',
-    leadTime: '16–22 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Singlet Fabric', value: '115–135 GSM micro-perforated aerated dry-fit mesh' },
       { label: 'Shorts Shell', value: '110–130 GSM ultralight woven split short + mesh brief liner' },
@@ -872,7 +872,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '12–16 business days bulk (5–7 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '110–130 GSM warp-knit ladder-resistant micro-mesh' },
       { label: 'Edge Binding', value: 'Double-folded 18 mm contrast Lycra/poly binding around all edges' },

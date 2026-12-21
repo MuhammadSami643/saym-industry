@@ -10,19 +10,26 @@ import { PRODUCTION_TIMELINES } from './lib/productionConfig';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Custom Sportswear & Apparel Manufacturer Sialkot | Bin Rasool',
+    absolute: 'Custom Clothing Manufacturer in Pakistan | Bin Rasool',
   },
   description:
-    'Direct OEM & private label apparel manufacturer in Sialkot, Pakistan for sportswear, activewear, streetwear hoodies & combat gear. Low 50-piece MOQ, global export.',
+    'Custom clothing manufacturer in Pakistan based in Sialkot making sportswear, activewear, hoodies and fight gear. 7–10 business days sampling, 50 pcs MOQ.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Custom Sportswear & Apparel Manufacturer Sialkot | Bin Rasool',
+    title: 'Custom Clothing Manufacturer in Pakistan | Bin Rasool',
     description:
-      'Direct OEM & private label apparel manufacturer in Sialkot, Pakistan for sportswear, activewear, streetwear hoodies & combat gear. Low 50-piece MOQ, global export.',
+      'Custom clothing manufacturer in Pakistan based in Sialkot making sportswear, activewear, hoodies and fight gear. 7–10 business days sampling, 50 pcs MOQ.',
     url: '/',
     images: [{ url: '/images/site/site-og-cover.webp', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Custom Clothing Manufacturer in Pakistan | Bin Rasool',
+    description:
+      'Custom clothing manufacturer in Pakistan based in Sialkot making sportswear, activewear, hoodies and fight gear. 7–10 business days sampling, 50 pcs MOQ.',
+    images: ['/images/site/site-og-cover.webp'],
   },
 };
 
@@ -93,7 +100,7 @@ export default async function Home() {
                 </article>
                 <article className="trust-card">
                     <h3>Structured Sampling</h3>
-                    <p className="muted">Samples typically take 1-2 weeks after specifications are confirmed, subject to product complexity, materials and branding.</p>
+                    <p className="muted">Samples typically take 7–10 business days after specifications are confirmed, subject to product complexity, materials and branding.</p>
                 </article>
                 <article className="trust-card">
                     <h3>Worldwide Export Support</h3>

@@ -41,7 +41,7 @@ export default function BrandLogo({ size = 42, className = '', style, variant = 
       {!imgFailed ? (
         <img
           src={src}
-          alt="Bin Rasool Enterprises Official Brand Emblem"
+          alt="Bin Rasool Enterprises Brand Emblem"
           width={size}
           height={size}
           onError={() => setImgFailed(true)}

@@ -9,7 +9,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: "Custom Hoodie Manufacturer in Pakistan",
-  description: "Custom hoodie manufacturer in Pakistan making 380–500 GSM French terry, fleece, puff print and zip hoodies. 7–10 day sampling and 50 pcs MOQ worldwide.",
+  description: "Custom hoodie manufacturer in Pakistan making 400–500 GSM French terry, fleece, puff print and zip hoodies. 7–10 business days sampling and 50 pcs MOQ.",
   keywords: [
     "hoodies manufacturer",
     "custom hoodie manufacturer",
@@ -37,10 +37,16 @@ export const metadata: Metadata = {
     canonical: '/hoodies-manufacturer',
   },
   openGraph: {
-    title: "Hoodies Manufacturer | Bin Rasool Enterprises",
-    description: "Custom oversized luxury French Terry 450 GSM & brushed fleece hoodies manufacturer. Custom puff printing, embroidery & acid wash.",
+    title: "Custom Hoodie Manufacturer in Pakistan | Bin Rasool",
+    description: "Custom hoodie manufacturer in Pakistan making 400–500 GSM French terry, fleece, puff print and zip hoodies. 7–10 business days sampling and 50 pcs MOQ.",
     url: "/hoodies-manufacturer",
     images: [{ url: "/images/categories/custom-hoodies-craftsmanship.jpg", width: 1024, height: 682 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Hoodie Manufacturer in Pakistan | Bin Rasool",
+    description: "Custom hoodie manufacturer in Pakistan making 400–500 GSM French terry, fleece, puff print and zip hoodies. 7–10 business days sampling and 50 pcs MOQ.",
+    images: ["/images/categories/custom-hoodies-craftsmanship.jpg"],
   },
 };
 
@@ -59,7 +65,7 @@ const HOODIES_CATEGORIES = [
   },
   {
     title: "Heavyweight Two-Way Full-Zip Hoodie",
-    description: "460 GSM brushed fleece featuring heavy-duty silver 2-way metal YKK zipper, split pouch pockets and reinforced seams.",
+    description: "460 GSM brushed fleece featuring heavy-duty silver 2-way YKK or equivalent metal zipper, split pouch pockets and reinforced seams.",
     image: "/images/catalog/hoodies/heavyweight-twoway-fullzip-hoodie-flatlay.jpg",
     link: "/contact-us?category=Heavyweight%20Hoodies%20%26%20Fleece&product=Heavyweight%20Two-Way%20Full-Zip%20Hoodie",
   },
@@ -151,7 +157,7 @@ export default async function HoodiesPage() {
               <span className="pl-kicker">CUSTOM HEAVYWEIGHT FLEECE &bull; SIALKOT, PAKISTAN</span>
               <h1>Custom Hoodie Manufacturer in Pakistan</h1>
               <p>
-                Specializing in 380 GSM to 500+ GSM luxury 100% cotton French Terry, double-layered structured hoods, custom laser-engraved metal aglets, vintage acid wash and pre-shrunk fleece engineered for high-end streetwear and premium fitness labels.
+                Specializing in 400–500 GSM 100% combed cotton French Terry and brushed fleece (optional CVC poly-cotton blends on request), double-layered structured hoods, custom laser-engraved metal aglets and vintage acid wash for streetwear and fitness labels.
               </p>
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '26px' }}>
                 <Link href="/contact-us" className="btn btn-primary">
@@ -164,8 +170,8 @@ export default async function HoodiesPage() {
             </div>
 
             <div className="pl-summary">
-              <strong>380–500+ GSM Luxury Fleece</strong>
-              <p>100% combed ringspun cotton, drop-shoulder boxy cuts, 3D puff print, custom woven neck labels and 50 pcs low MOQ with fast DHL sampling.</p>
+              <strong>400–500 GSM Heavyweight Fleece</strong>
+              <p>100% combed cotton (optional CVC blends), drop-shoulder boxy cuts, 3D puff print, woven neck labels and 50 pcs MOQ with 7–10 business days sampling.</p>
             </div>
           </div>
         </div>
@@ -178,13 +184,13 @@ export default async function HoodiesPage() {
             <div>
               <span className="pl-label">Custom Hoodies Craftsmanship</span>
               <h2 style={{ fontSize: 'clamp(1.8rem, 2.8vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '6px 0 16px' }}>
-                450–500 GSM Heavyweight Hoodies Manufacturer (50 Pcs Low MOQ)
+                400–500 GSM Heavyweight Hoodies Manufacturer (50 Pcs Low MOQ)
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
-                From oversized drop-shoulder pullovers to YKK metal two-way zip hoodies, we knit, cut, dye and sew premium hoodies with custom-dyed 2x2 ribbed cuffs, deep kangaroo pockets and high-density branding.
+                From oversized drop-shoulder pullovers to two-way zip hoodies with YKK or equivalent metal zippers, we knit, cut, dye and sew hoodies with custom-dyed 2x2 ribbed cuffs, deep kangaroo pockets and high-density branding.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
-                <li><strong>450 GSM 100% Combed Cotton French Terry</strong> – Heavy drape, zero synthetic pilling.</li>
+                <li><strong>400–500 GSM 100% Combed Cotton French Terry</strong> – Heavy drape, optional CVC poly-cotton blends on request.</li>
                 <li><strong>Heavyweight Brushed-Back Fleece</strong> – Maximum interior warmth and cloud-soft hand feel.</li>
                 <li><strong>Custom Laser-Engraved Metal Eyelets &amp; Aglets</strong> – Matte black, chrome and antique brass.</li>
                 <li><strong>Double-Layer 3-Panel Hood</strong> – Sits erect and structured without flopping flat.</li>

@@ -13,10 +13,16 @@ export const metadata: Metadata = {
     canonical: '/sampling-process',
   },
   openGraph: {
-    title: 'Custom Apparel Sampling Process (7-10 Days) | Bin Rasool',
-    description: 'Order a physical Golden Sample before bulk production: CAD pattern making, custom labels & 4-6 day DHL Express delivery.',
-    url: '/sampling-process',
+    title: "Custom Apparel Sampling Process (7-10 Days) | Bin Rasool",
+    description: "Step-by-step custom activewear & streetwear sampling process in Sialkot: tech pack review, fabric swatching, 7-10 day proto sample & DHL delivery.",
+    url: "/sampling-process",
     images: [{ url: '/images/site/hero-slide-factory-craft-wide.webp', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Apparel Sampling Process (7-10 Days) | Bin Rasool",
+    description: "Step-by-step custom activewear & streetwear sampling process in Sialkot: tech pack review, fabric swatching, 7-10 day proto sample & DHL delivery.",
+    images: ["/images/site/hero-slide-factory-craft-wide.webp"],
   },
 };
 

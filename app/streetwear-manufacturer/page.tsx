@@ -35,10 +35,16 @@ export const metadata: Metadata = {
     canonical: '/streetwear-manufacturer',
   },
   openGraph: {
-    title: "Streetwear Manufacturer | Bin Rasool Enterprises",
-    description: "Factory direct cut-and-sew heavyweight streetwear, acid wash tees, cargo pants and oversized hoodies.",
+    title: "Custom Streetwear Manufacturer in Pakistan | Bin Rasool",
+    description: "Streetwear manufacturer in Pakistan building boxy tees, cargos, varsity and puffer jackets in cut and sew runs. 7–10 day sampling and 30–50 pcs MOQ.",
     url: "/streetwear-manufacturer",
     images: [{ url: "/images/categories/custom-streetwear-craftsmanship.jpg", width: 1024, height: 682 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Streetwear Manufacturer in Pakistan | Bin Rasool",
+    description: "Streetwear manufacturer in Pakistan building boxy tees, cargos, varsity and puffer jackets in cut and sew runs. 7–10 day sampling and 30–50 pcs MOQ.",
+    images: ["/images/categories/custom-streetwear-craftsmanship.jpg"],
   },
 };
 

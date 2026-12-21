@@ -28,7 +28,7 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — USA B2B Apparel Sourcing & Export Specifications",
       moqBadge: "50 Pieces / Style",
       moqText: "Tailored for US DTC brands, fitness gyms, and sports clubs.",
-      leadBadge: "7–10d DHL Express to USA",
+      leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Door-to-door delivery with live tracking to New York, California, Texas, Florida and all 50 states.",
       techBadge: "US Sizing & Care Labels",
       techText: "Care and size labels printed from buyer-supplied text in any language, plus frosted polybags.",
@@ -44,7 +44,7 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — UK Clothing Brands Sourcing & Export Specifications",
       moqBadge: "50 Pieces / Style",
       moqText: "Accessible opening runs for UK streetwear labels, gymwear boutiques and independent brands.",
-      leadBadge: "7–10d DHL/FedEx to UK",
+      leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Direct air freight into London Heathrow and Manchester with 3-5 business days transit.",
       techBadge: "UK Sizing & Standards",
       techText: "Custom size grading to your measurements, reactive-dyed fabrics and 50D damask woven neck labels.",
@@ -60,7 +60,7 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — Australia Activewear Brands Sourcing & Export Specifications",
       moqBadge: "50 Pieces / Style",
       moqText: "Startup-friendly opening runs for Australian gymwear, surf lifestyle and streetwear labels.",
-      leadBadge: "8–10d DHL/FedEx to Australia",
+      leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Direct air cargo into Sydney, Melbourne, Brisbane and Perth with fast customs entry.",
       techBadge: "UPF 50+ & Breathable Knits",
       techText: "Lightweight moisture-wicking fabrics, flatlock seams and Southern Hemisphere seasonal drop planning.",
@@ -76,7 +76,7 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — New Zealand Activewear & Sportswear Sourcing Specifications",
       moqBadge: "50 Pieces / Style",
       moqText: "Accessible opening runs for Kiwi gymwear labels, athleisure boutiques and rugby/sports clubs.",
-      leadBadge: "7–10d DHL to New Zealand",
+      leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Express air transit into Auckland (AKL), Wellington (WLG) and Christchurch (CHC) with customs entry.",
       techBadge: "All-Weather Performance Knits",
       techText: "Thermal merino blends, UPF 50+ UV blocking and 4-needle flatlock seams for New Zealand's varied climates.",
@@ -92,7 +92,7 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — South Africa Activewear & Sportswear Manufacturing Specs",
       moqBadge: "50 Pieces / Style",
       moqText: "Accessible opening runs for South African fitness brands, gym chains and rugby clubs.",
-      leadBadge: "7–10d DHL to South Africa",
+      leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Express air transit into OR Tambo (JNB) & Cape Town (CPT) with live international tracking.",
       techBadge: "UPF 50+ & High-Tensile Seams",
       techText: "Breathable moisture-wicking knits, squat-proof interlock, 4-needle flatlock & rugby-strength plackets.",
@@ -108,7 +108,7 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — Germany B2B Sportbekleidung Manufacturing Specs",
       moqBadge: "50 Pieces / Style",
       moqText: "Präzisionsfertigung for German fitness brands, CrossFit boxes and European sports clubs.",
-      leadBadge: "7–10d DHL Express to Germany",
+      leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Fast customs clearance via Frankfurt Hub with 3-4 days DHL Express door delivery across Germany.",
       techBadge: "Custom Sizing & Reactive Dyes",
       techText: "Custom size grading to buyer measurements, reactive-dyed fabrics and consistent wash stability.",
@@ -124,7 +124,7 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — France Vêtements de Sport Manufacturing Specs",
       moqBadge: "50 Pieces / Style",
       moqText: "Tailored for French premium streetwear, fitness couture and combat martial arts gyms.",
-      leadBadge: "7–10d DHL Express to France",
+      leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Priority air freight into Paris Charles de Gaulle with door delivery across all French regions.",
       techBadge: "French Sizing & Luxury Trims",
       techText: "French anthropometric grading, 50D high-density woven damask labels and custom frosted packaging.",
@@ -140,7 +140,7 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — Netherlands Activewear Sourcing & Export Specs",
       moqBadge: "50 Pieces / Style",
       moqText: "Built for Dutch sportswear distributors, e-commerce sellers and combat fight gyms.",
-      leadBadge: "7–10d Express to Netherlands",
+      leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Direct courier via Amsterdam Schiphol or maritime container freight via Port of Rotterdam.",
       techBadge: "Custom Size Grading & Interlock",
       techText: "Graded to your own measurement charts in squat-proof 280 GSM interlock knits.",
@@ -156,10 +156,10 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — Italy Sportswear & Fight Gear Manufacturing Specs",
       moqBadge: "50 Pieces / Style",
       moqText: "Crafted for Italian fitness labels, fight gyms and motorsports teamwear collections.",
-      leadBadge: "7–10d DHL Express to Italy",
+      leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Direct priority shipping into Milan Malpensa & Rome Fiumicino airports with full tracking.",
-      techBadge: "Italian Sublimation Inks",
-      techText: "Vibrant fade-proof Italian sublimation inks, ergonomic tailoring and soft-hand feel performance fabrics.",
+      techBadge: "non-fade sublimation inks",
+      techText: "Vibrant fade-proof non-fade sublimation inks, ergonomic tailoring and soft-hand feel performance fabrics.",
       logisticsBadge: "EU Compliant Direct Freight",
       logisticsText: "Scheduled door-to-door delivery across Milan, Rome, Turin and Northern Italy industrial hubs.",
     };
@@ -172,7 +172,7 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — Spain Ropa Deportiva Manufacturing Specs",
       moqBadge: "50 Pieces / Style",
       moqText: "Designed for Spanish gym chains, padel/tennis clubs and coastal activewear brands.",
-      leadBadge: "7–10d DHL Express to Spain",
+      leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Express air transit into Madrid Barajas & Barcelona El Prat airports with fast customs handling.",
       techBadge: "Airflow Mesh & UPF Protection",
       techText: "High-airflow dry-fit polyesters, vibrant sublimated kits and durable 3D silicone heat transfer logos.",
@@ -188,7 +188,7 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — EU Apparel Brands Sourcing & Export Specifications",
       moqBadge: "50 Pieces / Style",
       moqText: "Built for EU fitness brands, multi-country distributors and private label retailers.",
-      leadBadge: "7–10d DHL Express to Europe",
+      leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Express courier to Germany, France, Netherlands, Italy, Spain, Sweden and all EU nations.",
       techBadge: "Custom Dyeing & Labels",
       techText: "Care and size labels printed from the text the buyer supplies, in any language.",
@@ -239,7 +239,7 @@ function getCategorySpecs(pathname: string): SpecData {
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Physical sample prototype with custom drawcords, branded zipper pulls and ribbed trim cards.",
       techBadge: "Poly-Tricot & Micro-Taslan",
-      techText: "Shiny poly-tricot, breathable micro-taslan nylon, cotton fleece lining, YKK zippers and custom piping.",
+      techText: "Shiny poly-tricot, breathable micro-taslan nylon, cotton fleece lining, YKK or equivalent metal zippers and custom piping.",
       logisticsBadge: "Teamwear & Club Export",
       logisticsText: "Direct export packing by set and size, shipped worldwide via DHL Express and priority air cargo.",
     };
@@ -284,10 +284,10 @@ function getCategorySpecs(pathname: string): SpecData {
       title: "Bin Rasool Enterprises — Custom Streetwear, Varsity & Outerwear Jackets Specs",
       moqBadge: "50 Pieces / Style",
       moqText: "Custom silhouette patterns, boxy drop-shoulder outerwear and luxury streetwear jackets.",
-      leadBadge: "10–12d Sample • 4–5w Bulk",
+      leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Complete proto sampling including custom hardware, branded snaps, lining and rib knits.",
       techBadge: "Melton Wool, Leather & Canvas",
-      techText: "Genuine leather sleeves, heavy wool bodies, chenille varsity patches, 3D embroidery & YKK metal hardware.",
+      techText: "Genuine leather sleeves, heavy wool bodies, chenille varsity patches, 3D embroidery & YKK or equivalent metal zippers.",
       logisticsBadge: "Global Fashion Export",
       logisticsText: "Individually bagged in luxury frosted EVA zipper packaging with retail barcoding.",
     };
@@ -330,7 +330,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Boxing & Combat Gear Workshop • Sialkot, Pakistan",
       title: "Bin Rasool Enterprises — Pro Boxing Gloves & Combat Equipment Specs",
-      moqBadge: "50 Pairs / Units",
+      moqBadge: "30 Pairs / Units",
       moqText: "Custom gym & fight brand branding. Sparring, pro fight and amateur competition specs.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Anatomical hand-molded prototypes tested for impact resistance and wrist support.",
@@ -350,7 +350,7 @@ function getCategorySpecs(pathname: string): SpecData {
       moqText: "Full team roster individual names, numbers and custom sponsor logo sublimation.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Pre-production strike-off samples via DHL Express to confirm exact PMS colors.",
-      techBadge: "Italian Sublimation & Mesh",
+      techBadge: "Non-Fade Sublimation Inks & Mesh",
       techText: "Fade-proof digital sublimation, birdseye breathable polyester mesh and reinforced seams.",
       logisticsBadge: "Club & League Export",
       logisticsText: "Export carton packing by team/size. Direct shipping to sports clubs and distributors worldwide.",
@@ -378,9 +378,9 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Custom Denim Plant • Sialkot, Pakistan",
       title: "Bin Rasool Enterprises — Custom Denim & Jeans Manufacturing Specs",
-      moqBadge: "100 Pcs / Style",
+      moqBadge: "30 Pcs / Style",
       moqText: "Fabric wash and indigo tint minimums. Tailored fit patterns from skinny to relaxed wide-leg.",
-      leadBadge: "10–12d Sample • 4–5w Bulk",
+      leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Wash master prototypes to approve distressing, tinting and shrinkage tolerance.",
       techBadge: "11–14oz Selvedge & Stretch",
       techText: "Ring-spun selvedge, raw indigo, enzyme stone wash, laser whiskers and leather back patches.",
@@ -693,14 +693,8 @@ export default function Footer() {
               Private label activewear, fitness wear, sportswear and gym apparel manufacturing from Sialkot, Pakistan for startup brands and established international buyers.
             </p>
             <div className="footer-social">
-              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="LinkedIn">
-                <LinkedInIcon size={24} />
-              </a>
               <a href="https://www.instagram.com/binrasoolenterprises" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Instagram">
                 <InstagramIcon size={24} />
-              </a>
-              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Facebook">
-                <FacebookIcon size={24} />
               </a>
               <a href="https://wa.me/923133599241" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="WhatsApp">
                 <WhatsAppIcon size={24} />

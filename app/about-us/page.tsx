@@ -16,8 +16,14 @@ export const metadata = {
   openGraph: {
     title: "Ethical OEM Apparel Factory in Sialkot | Bin Rasool",
     description: "Learn about Bin Rasool Enterprises: ethical OEM apparel & gear manufacturer in Sialkot, Pakistan. 15+ years craftsmanship, zero child labor & worldwide export.",
-    url: '/about-us',
+    url: "/about-us",
     images: [{ url: '/images/site/hero-slide-factory-craft-wide.webp', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ethical OEM Apparel Factory in Sialkot | Bin Rasool",
+    description: "Learn about Bin Rasool Enterprises: ethical OEM apparel & gear manufacturer in Sialkot, Pakistan. 15+ years craftsmanship, zero child labor & worldwide export.",
+    images: ["/images/site/hero-slide-factory-craft-wide.webp"],
   },
 };
 

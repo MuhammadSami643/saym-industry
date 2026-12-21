@@ -28,10 +28,16 @@ export const metadata: Metadata = {
     canonical: '/private-label-manufacturing',
   },
   openGraph: {
-    title: "Complete Private Label Clothing, Trims & Packaging Factory | Bin Rasool Enterprises",
-    description: "Turnkey apparel manufacturing: high density 50D damask woven labels, 600 gsm foil hangtags, frosted EVA zip polybags, engraved metal aglets and debossed leather patches.",
+    title: "Private Label Clothing Manufacturer in Pakistan | Bin Rasool",
+    description: "Private label clothing manufacturer in Pakistan offering woven labels, hang tags, EVA bags and custom hardware. 7–10 day sampling and 50 pcs MOQ.",
     url: "/private-label-manufacturing",
     images: [{ url: "/images/categories/custom-private-label-trims-craftsmanship.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Private Label Clothing Manufacturer in Pakistan | Bin Rasool",
+    description: "Private label clothing manufacturer in Pakistan offering woven labels, hang tags, EVA bags and custom hardware. 7–10 day sampling and 50 pcs MOQ.",
+    images: ["/images/categories/custom-private-label-trims-craftsmanship.jpg"],
   },
 };
 
@@ -56,7 +62,7 @@ const TRIMS_PACKAGING_COLLECTION = [
   },
   {
     title: "Custom Metal Aglets, Braided Drawcords & Hardware",
-    description: "Heavy cotton braided hoodie drawcords with laser-engraved metal aglet tips (matte black, gunmetal, brass), silicone-dipped ends, shank buttons and YKK zips.",
+    description: "Heavy cotton braided hoodie drawcords with laser-engraved metal aglet tips (matte black, gunmetal, brass), silicone-dipped ends, shank buttons and YKK or equivalent metal zippers.",
     image: "/images/catalog/private-label/custom-metal-hardware-aglets-drawcords-flatlay.jpg",
     link: "/contact-us?category=Private%20Label%20Trims%20%26%20Packaging&product=Custom%20Metal%20Aglets%2C%20Braided%20Drawcords%20%26%20Hardware",
   },
@@ -88,7 +94,7 @@ const MANUFACTURING_CATEGORIES = [
     description: "Sublimated soccer jerseys, basketball uniforms, moisture-wicking training wear and club kits with zero peeling or cracking.",
     image: "/images/categories/custom-sportswear-craftsmanship.jpg",
     link: "/sportswear-manufacturer",
-    specs: ["Italian Sublimation Inks", "Dry-Fit Micro Mesh", "Reinforced Seams"],
+    specs: ["non-fade sublimation inks", "Dry-Fit Micro Mesh", "Reinforced Seams"],
     cta: "Explore Sports Wear",
   },
   {
@@ -112,7 +118,7 @@ const MANUFACTURING_CATEGORIES = [
     description: "Poly-tricot warmup sets, micro-taslan windbreakers, tapered athletic pants and custom jacquard ribbed trims for clubs and brands.",
     image: "/images/categories/custom-tracksuits-craftsmanship.jpg",
     link: "/tracksuits-manufacturer",
-    specs: ["Poly-Tricot & Taslan", "YKK Zippers", "Custom Striping"],
+    specs: ["Poly-Tricot & Taslan", "YKK or equivalent metal zippers", "Custom Striping"],
     cta: "Explore Tracksuits",
   },
   {

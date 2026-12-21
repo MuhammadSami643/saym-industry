@@ -29,10 +29,16 @@ export const metadata: Metadata = {
     canonical: '/tracksuits-manufacturer',
   },
   openGraph: {
-    title: "Custom Tracksuits Manufacturer | Bin Rasool Enterprises",
-    description: "Export manufacturer for custom athletic tracksuits, poly-tricot warm-ups, French Terry sweat suits and nylon windbreakers from Sialkot.",
+    title: "Custom Tracksuit Manufacturer in Pakistan | Bin Rasool",
+    description: "Tracksuit manufacturer in Pakistan crafting poly-tricot, French terry, windbreaker and fleece warm-up sets. 7–10 day sampling and 50 sets MOQ.",
     url: "/tracksuits-manufacturer",
     images: [{ url: "/images/categories/custom-tracksuits-craftsmanship.jpg", width: 1024, height: 682 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Tracksuit Manufacturer in Pakistan | Bin Rasool",
+    description: "Tracksuit manufacturer in Pakistan crafting poly-tricot, French terry, windbreaker and fleece warm-up sets. 7–10 day sampling and 50 sets MOQ.",
+    images: ["/images/categories/custom-tracksuits-craftsmanship.jpg"],
   },
 };
 
@@ -74,8 +80,8 @@ const TRACKSUIT_CATEGORIES = [
     link: "/contact-us?category=Tracksuits%20%26%20Warmups&product=Luxury%20Velvet%20%2F%20Velour%20Casual%20Tracksuit",
   },
   {
-    title: "Reflective 3M Night-Runner Tracksuit",
-    description: "Matte black lightweight wind-resistant shell jacket with high-visibility silver 3M reflective chevron piping and matching runner pants.",
+    title: "High-Visibility Reflective Night-Runner Tracksuit",
+    description: "Matte black lightweight wind-resistant shell jacket with high-visibility silver high-visibility reflective trim chevron piping and matching runner pants.",
     image: "/images/catalog/tracksuits/reflective-3m-night-runner-tracksuit-flatlay.jpg",
     link: "/contact-us?category=Tracksuits%20%26%20Warmups&product=Reflective%203M%20Night-Runner%20Tracksuit",
   },
@@ -154,7 +160,7 @@ export default async function TracksuitsManufacturerPage() {
             </div>
             <div className="pl-summary">
               <strong>Team Uniforms &amp; Streetwear Sets</strong>
-              <p>High-density poly-tricot, 420+ GSM French Terry, custom yarn-dye ribbing, YKK ankle zippers and 50 sets MOQ with fast DHL worldwide sampling.</p>
+              <p>High-density poly-tricot, 420+ GSM French Terry, custom yarn-dye ribbing, YKK or equivalent metal zippers at ankles and 50 sets MOQ with fast DHL worldwide sampling.</p>
             </div>
           </div>
         </div>
@@ -170,13 +176,13 @@ export default async function TracksuitsManufacturerPage() {
                 Custom Athletic Tracksuits &amp; Warm-Ups Manufacturer (50 Sets MOQ)
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
-                Whether you need sideline presentation suits for professional sports clubs or high-end oversized French Terry tracksuits for a designer streetwear label, we manufacture matching two-piece sets with custom ribbing, YKK hardware and tailored fits.
+                Whether you need sideline presentation suits for professional sports clubs or high-end oversized French Terry tracksuits for a designer streetwear label, we manufacture matching two-piece sets with custom ribbing, YKK or equivalent metal zippers and tailored fits.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
                 <li><strong>High-Density Poly-Tricot &amp; Interlock</strong> – Smooth athletic sheen, snag-resistant weave with brushed inner comfort.</li>
                 <li><strong>380–450 GSM Heavy French Terry &amp; Fleece</strong> – 100% combed ringspun cotton for luxury streetwear silhouettes.</li>
                 <li><strong>Concealed Ankle Zippers &amp; Reverse-Coil Pockets</strong> – Engineered for rapid sideline changes and secure storage.</li>
-                <li><strong>Custom Trims, Aglets &amp; Multi-Color Piping</strong> – Laser-engraved metal aglets, jacquard elastics and 3M reflective accents.</li>
+                <li><strong>Custom Trims, Aglets &amp; Multi-Color Piping</strong> – Laser-engraved metal aglets, jacquard elastics and high-visibility reflective trim.</li>
                 <li><strong>Dye Sublimation &amp; 3D Embroidery</strong> – Sharp club badges, sponsor branding and durable silicone heat seals.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">

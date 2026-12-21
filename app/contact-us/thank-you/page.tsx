@@ -8,6 +8,15 @@ export const metadata: Metadata = {
     index: false,
     follow: false,
   },
+  openGraph: {
+    title: "Thank You | Inquiry Received | Bin Rasool",
+    description: "Your custom apparel manufacturing inquiry has been received by Bin Rasool Enterprises.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Thank You | Inquiry Received | Bin Rasool",
+    description: "Your custom apparel manufacturing inquiry has been received by Bin Rasool Enterprises.",
+  },
 };
 
 export default function ContactThankYouPage() {

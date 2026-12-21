@@ -25,7 +25,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–25 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric Weight', value: '500 GSM (14.7 oz/yd²) 3-end brushed fleece' },
       { label: 'Composition', value: '100% combed ringspun cotton (80/20 CVC option)' },
@@ -102,7 +102,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–25 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric Weight', value: '450 GSM (13.3 oz/yd²) unbrushed loopback French Terry' },
       { label: 'Yarn Specification', value: '100% combed cotton, compact outer face / diagonal loop back' },
@@ -165,24 +165,24 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     primaryKeyword: 'two-way zip hoodie manufacturer',
     secondaryKeywords: ['custom heavyweight full zip hoodie', 'double zipper hoodie wholesale'],
     metaTitle: 'Two-Way Zip Hoodie Manufacturer | 460 GSM | Bin Rasool',
-    metaDescription: 'Two-way zip hoodie manufacturer building 460 GSM brushed fleece full-zips with YKK metal double zippers and split pockets from 50 pcs low MOQ.',
-    h1: 'Two-Way Zip Hoodie Manufacturer with Metal YKK Hardware',
+    metaDescription: 'Two-way zip hoodie manufacturer building 460 GSM fleece full-zips with YKK or equivalent metal zippers and split pockets from 50 pcs MOQ.',
+    h1: 'Two-Way Zip Hoodie Manufacturer with Dual-Slider Hardware',
     intro: [
-      'Engineered for layering versatility, our factory serves as a two-way zip hoodie manufacturer producing 460 GSM brushed fleece jackets anchored by heavy-gauge silver dual-slider YKK metal zippers.',
+      'Engineered for layering versatility, our factory serves as a two-way zip hoodie manufacturer producing 460 GSM brushed fleece jackets anchored by heavy-gauge silver dual-slider YKK or equivalent metal zippers.',
       'Each custom heavyweight full zip hoodie is stabilized along the center-front tape so the zipper lies completely flat with zero waviness after drying. Buyers ordering double zipper hoodie wholesale programs can choose #5 or chunky #8 teeth in antique silver, brushed nickel, or matte black.',
     ],
     images: [
       {
         src: '/images/catalog/hoodies/heavyweight-twoway-fullzip-hoodie-flatlay.jpg',
         alt: 'two-way zip hoodie manufacturer 460 GSM brushed fleece flatlay',
-        caption: '460 GSM full-zip hoodie with dual-slider metal YKK zipper',
+        caption: '460 GSM full-zip hoodie with dual-slider YKK or equivalent metal zipper',
       },
     ],
     moq: '50 pcs',
-    leadTime: '20–26 business days bulk (8–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Body Fabric', value: '460 GSM brushed-back combed cotton fleece' },
-      { label: 'Zipper Hardware', value: 'Two-way open-end metal YKK zipper (#5 or #8 gauge)' },
+      { label: 'Zipper Hardware', value: 'two-way open-end YKK or equivalent metal zipper (#5 or #8 gauge)' },
       { label: 'Pockets', value: 'Split kangaroo pockets with bar-tacked entry corners' },
       { label: 'Placket Finish', value: 'Internal twill binding tape + top chin guard tab' },
       { label: 'Hem & Cuffs', value: 'Heavy 2x2 cotton-spandex rib, double-needle topstitched' },
@@ -196,7 +196,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Double Zipper Hoodie Wholesale Hardware & Branding',
     customizationOptions: [
-      { name: 'Custom-Cast Zip Pullers', detail: 'Replace standard YKK tabs with engraved matte metal rings, rectangular bars, or silicone-wrapped pulls.' },
+      { name: 'Custom-Cast Zip Pullers', detail: 'Replace standard zipper tabs (YKK or equivalent metal zippers) with engraved matte metal rings, rectangular bars, or silicone-wrapped pulls.' },
       { name: 'Split-Chest Printing & Patches', detail: 'Artwork aligned across the left/right front panels or oversized back graphic with zero seam jump.' },
       { name: 'Concealed Inside Pocket', detail: 'Optional interior passport/phone welt pocket sewn inside the left facing panel.' },
     ],
@@ -216,7 +216,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can we request chunky #8 metal teeth for a luxury outerwear look?',
-        answer: 'Yes. Standard orders use #5 metal YKK two-way zippers, while #8 chunky brushed nickel, antique brass, or matte black teeth can be sourced for premium drops with slightly longer hardware lead time.',
+        answer: 'Yes. Standard orders use #5 YKK or equivalent metal zippers, while #8 chunky brushed nickel, antique brass, or matte black teeth can be sourced for premium drops with slightly longer hardware lead time.',
       },
       {
         question: 'Is split-chest artwork aligned accurately across a center metal zipper?',
@@ -256,7 +256,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '22–28 business days bulk (10–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Base Fleece', value: '450 GSM 100% combed cotton brushed fleece or French Terry' },
       { label: 'Wash Technique', value: 'Potassium/mineral acid wash + neutralizer & enzyme soften bath' },
@@ -333,7 +333,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric Weight', value: '420 GSM brushed-back combed cotton fleece' },
       { label: 'Collar Style', value: 'Double-ply self-fabric cadet stand collar (7.5–9 cm tall)' },
@@ -410,7 +410,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '16–22 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric Weight', value: '400 GSM (11.8 oz/yd²) brushed-back cotton fleece' },
       { label: 'Collar Detail', value: '2.8 cm thick 2x2 rib neckline with stitched triangular V-gusset' },
@@ -487,13 +487,13 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric Weight', value: '450 GSM 100% combed cotton unbrushed French Terry' },
       { label: 'Waistband', value: '3-channel encased elastic + extended flat ecru drawcords' },
       { label: 'Pockets', value: '2 zippered front slash pockets + 1 patch rear pocket' },
       { label: 'Cuffs', value: 'High-recovery 2x2 ribbed ankle cuffs with elastane' },
-      { label: 'Hardware', value: 'Laser-engraved metal aglets & YKK coil pocket zips' },
+      { label: 'Hardware', value: 'Laser-engraved metal aglets & YKK or equivalent metal zippers' },
       { label: 'MOQ', value: '50 pcs per colorway' },
     ],
     fabricHeading: 'Loopback Weights for Custom Heavyweight Cuffed Sweatpants',
@@ -564,7 +564,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric Weight', value: '420 GSM soft-brushed combed cotton fleece' },
       { label: 'Leg Silhouette', value: 'Relaxed wide straight leg, 26–30 cm flat hem opening' },
@@ -641,7 +641,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '16–22 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric Weight', value: '400 GSM unbrushed loopback French Terry (100% cotton)' },
       { label: 'Armhole Finish', value: 'Raw-cut edge with hidden lockstitch curl-stop reinforcement' },
@@ -704,7 +704,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
     primaryKeyword: 'thermal lined hoodie manufacturer',
     secondaryKeywords: ['custom waffle lined zip hoodie', 'winter heavyweight hoodie supplier'],
     metaTitle: 'Thermal Lined Hoodie Manufacturer | 480 GSM | Bin Rasool',
-    metaDescription: 'Thermal lined hoodie manufacturer building 480 GSM heavy fleece zip jackets fully lined in 220 GSM waffle cotton with brass YKK zips. MOQ 50 pcs.',
+    metaDescription: 'Thermal lined hoodie manufacturer building 480 GSM fleece zip jackets lined in 220 GSM waffle cotton with YKK or equivalent metal zippers. MOQ 50 pcs.',
     h1: 'Thermal Lined Hoodie Manufacturer with Waffle Interior',
     intro: [
       'Built for sub-zero workwear and cold-weather street capsules, Bin Rasool Enterprises acts as a thermal lined hoodie manufacturer combining a 480 GSM heavy brushed fleece shell with a full 220 GSM waffle-knit thermal cotton lining (700 GSM combined warmth).',
@@ -718,12 +718,12 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '22–28 business days bulk (10–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Outer Shell', value: '480 GSM heavy brushed cotton fleece' },
       { label: 'Inner Lining', value: '220 GSM cotton waffle-knit thermal throughout body, hood & sleeves' },
       { label: 'Combined Weight', value: 'Approx. 700 GSM dual-layer thermal insulation' },
-      { label: 'Zipper', value: 'Antique brass #5 or #8 heavy metal YKK front zip' },
+      { label: 'Zipper', value: 'Antique brass #5/#8 YKK or equivalent metal zippers' },
       { label: 'Pockets', value: 'Bar-tacked split pouch pockets + inner welt pocket' },
       { label: 'MOQ', value: '50 pcs per colorway' },
     ],
@@ -795,7 +795,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–25 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Base Garment', value: '450 GSM jet-black 100% combed cotton fleece' },
       { label: 'Ink System', value: '3D matte silicone / plastisol high-density puff ink' },
@@ -872,7 +872,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '16–22 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric Weight', value: '400 GSM loopback combed cotton French Terry' },
       { label: 'Inseam Option', value: '6-inch standard (5" and 7" blocks available)' },

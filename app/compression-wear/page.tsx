@@ -41,10 +41,16 @@ export const metadata: Metadata = {
     canonical: '/compression-wear',
   },
   openGraph: {
-    title: "Compression Wear Manufacturer & Baselayers Factory | Bin Rasool Enterprises",
-    description: "Export manufacturer of graduated compression tights, thermal baselayers, padded football shirts and custom arm sleeves from Sialkot.",
+    title: "Compression Wear Manufacturer in Pakistan | Bin Rasool",
+    description: "Compression wear manufacturer in Pakistan sewing 4-way stretch tights, thermal baselayers and padded shirts. 7–10 day sampling and 50 pcs MOQ.",
     url: "/compression-wear",
     images: [{ url: "/images/categories/custom-compression-wear-craftsmanship.jpg", width: 1024, height: 682 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Compression Wear Manufacturer in Pakistan | Bin Rasool",
+    description: "Compression wear manufacturer in Pakistan sewing 4-way stretch tights, thermal baselayers and padded shirts. 7–10 day sampling and 50 pcs MOQ.",
+    images: ["/images/categories/custom-compression-wear-craftsmanship.jpg"],
   },
 };
 
@@ -93,7 +99,7 @@ const COMPRESSION_CATEGORIES = [
   },
   {
     title: "Women’s High-Waisted Compressive Sculpting Tights",
-    description: "270 GSM supportive interlock tights with double-layered high-rise waistband, booty-sculpting seams and silver 3M reflective calf chevrons.",
+    description: "270 GSM supportive interlock tights with double-layered high-rise waistband, booty-sculpting seams and silver high-visibility reflective trim calf chevrons.",
     image: "/images/catalog/compression/womens-high-waisted-compression-running-tights-flatlay.jpg",
     link: "/contact-us?category=Compression%20Wear%20%26%20Baselayers&product=Women%E2%80%99s%20High-Waisted%20Compressive%20Sculpting%20Tights",
   },

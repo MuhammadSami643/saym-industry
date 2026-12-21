@@ -53,8 +53,8 @@ export const metadata: Metadata = {
       : {}),
   },
   openGraph: {
-    title: "Bin Rasool Enterprises | Custom Apparel Manufacturer Sialkot",
-    description: "OEM & Private Label manufacturer for fitness apparel, heavyweight streetwear, fight gear and sportswear. Worldwide B2B export.",
+    title: "Custom Clothing Manufacturer in Pakistan | Bin Rasool",
+    description: "Custom clothing manufacturer in Pakistan based in Sialkot making sportswear, activewear, hoodies and fight gear. 7–10 business days sampling, 50 pcs MOQ.",
     url: siteUrl,
     siteName: "Bin Rasool Enterprises",
     images: [
@@ -70,6 +70,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    title: "Custom Clothing Manufacturer in Pakistan | Bin Rasool",
+    description: "Custom clothing manufacturer in Pakistan based in Sialkot making sportswear, activewear, hoodies and fight gear. 7–10 business days sampling, 50 pcs MOQ.",
+    images: ["/images/site/site-og-cover.webp"],
   },
 };
 

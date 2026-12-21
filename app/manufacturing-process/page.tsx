@@ -13,12 +13,18 @@ export const metadata: Metadata = {
     alternates: {
         canonical: '/manufacturing-process',
     },
-    openGraph: {
-        title: "Apparel Factory Capabilities Sialkot | Bin Rasool Enterprises",
-        description: "60,000+ pcs monthly apparel production, AQL 2.5 quality control, 4-needle flatlock stitching and custom private label packaging.",
-        url: "/manufacturing-process",
-        images: [{ url: "/images/site/site-og-cover.webp", width: 1200, height: 630 }],
-    },
+  openGraph: {
+    title: "Apparel Manufacturing Process & Facility | Bin Rasool",
+    description: "Explore our apparel manufacturing process in Sialkot: CAD pattern drafting, laser cutting, 4-needle flatlock stitching & AQL 2.5 audit. Direct factory tour.",
+    url: "/manufacturing-process",
+    images: [{ url: "/images/site/site-og-cover.webp", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Apparel Manufacturing Process & Facility | Bin Rasool",
+    description: "Explore our apparel manufacturing process in Sialkot: CAD pattern drafting, laser cutting, 4-needle flatlock stitching & AQL 2.5 audit. Direct factory tour.",
+    images: ["/images/site/site-og-cover.webp"],
+  },
 };
 
 const manufacturingSchema = {
@@ -94,7 +100,7 @@ const MANUFACTURED_CATEGORIES = [
         description: "Sublimated soccer jerseys, basketball uniforms, warm-up tracksuits, athletic jackets and custom club training kits.",
         image: "/images/categories/custom-sportswear-craftsmanship.jpg",
         link: "/sportswear-manufacturer",
-        specs: ["Italian Sublimation", "Micro-Mesh Poly", "Reinforced Seams"],
+        specs: ["Non-Fade Sublimation Inks", "Micro-Mesh Poly", "Reinforced Seams"],
         cta: "Explore Sports Manufacturing",
     },
     {
@@ -118,7 +124,7 @@ const MANUFACTURED_CATEGORIES = [
         description: "Poly-tricot warmup sets, micro-taslan windbreakers, tapered athletic pants and custom jacquard ribbed trims for clubs and brands.",
         image: "/images/categories/custom-tracksuits-craftsmanship.jpg",
         link: "/tracksuits-manufacturer",
-        specs: ["Poly-Tricot & Taslan", "YKK Zippers", "Custom Striping"],
+        specs: ["Poly-Tricot & Taslan", "YKK or equivalent metal zippers", "Custom Striping"],
         cta: "Explore Tracksuits Manufacturing",
     },
     {

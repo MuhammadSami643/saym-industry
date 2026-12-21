@@ -25,7 +25,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric Blend', value: '75% Nylon / 25% Spandex double-knit interlock' },
       { label: 'Weight', value: '240–260 GSM tested for stretch-opacity coverage' },
@@ -102,7 +102,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Knit Method', value: 'Circular tubular seamless knitting (zero outer side seams)' },
       { label: 'Yarn Blend', value: '90% Nylon / 10% Spandex (or 54/34/12 nylon-poly-spandex marl)' },
@@ -179,7 +179,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '250 GSM 78/22 or 75/25 Nylon-Spandex matte interlock' },
       { label: 'Scrunch Style', value: 'Hidden encased stretch elastic gather (subtle or deep ruche)' },
@@ -256,7 +256,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Outer Shell', value: '240–260 GSM 75/25 Nylon-Spandex interlock' },
       { label: 'Inner Support', value: 'Power-mesh stabilization lining + breathable jersey liner' },
@@ -333,7 +333,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '230–245 GSM brushed buttery matte 75/25 Nylon-Spandex' },
       { label: 'Neckline', value: 'Self-lined clean-finish architectural square neckline' },
@@ -410,7 +410,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '240–255 GSM brushed matte 75/25 Nylon-Spandex interlock' },
       { label: 'Waistband', value: 'Overlapping double-layer crossover V-front (no inner elastic dig)' },
@@ -487,7 +487,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '245–260 GSM 75/25 Nylon-Spandex matte interlock' },
       { label: 'Inseam Length', value: '7-inch standard (5", 6" & 8" options)' },
@@ -506,7 +506,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     customizationOptions: [
       { name: 'Internal Silicone Hem Grip Strip', detail: 'Thin matte clear wave dots inside thigh cuffs keep legs anchored without squeezing.' },
       { name: 'Laser-Cut Bonded Hems', detail: 'Eliminate bulky lower leg hem stitching completely for smooth zero-indent lines.' },
-      { name: 'Pocket Flap or Reflective Piping', detail: 'Add subtle 3M reflective tabs along outer pocket tops for dawn/dusk runners.' },
+      { name: 'Pocket Flap or Reflective Piping', detail: 'Add subtle high-visibility reflective trim tabs along outer pocket tops for dawn/dusk runners.' },
     ],
     sizing: {
       heading: '7-Inch Compression Biker Short Sizing',
@@ -564,7 +564,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Knit Structure', value: 'Circular seamless knit with raglan shoulder articulation' },
       { label: 'Yarn Blend', value: '90% Nylon / 10% Spandex breathable stretch' },
@@ -641,7 +641,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '320 GSM cotton-polyester performance fleece (65/35 or 80/20)' },
       { label: 'Fit Profile', value: 'Athletic quad room tapering cleanly to snug ankle cuffs' },
@@ -718,7 +718,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '16–22 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '260 GSM 100% combed ringspun cotton single jersey' },
       { label: 'Wash Finish', value: 'Enzyme washed black / mineral fade (solid options available)' },
@@ -795,7 +795,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Outer Shell', value: '125–145 GSM 4-way stretch woven poly-spandex (DWR finish)' },
       { label: 'Inner Liner', value: '190–210 GSM moisture-wicking compression spandex knit' },
@@ -814,7 +814,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     customizationOptions: [
       { name: 'Rear Shirt/Towel Loop', detail: 'Add an elastic tunnel loop centered below the rear waistband for hanging gym towels or tees.' },
       { name: 'Concealed Zip Back Key Pocket', detail: 'Sweat-lined horizontal rear zip pocket secures car keys and gels on long runs.' },
-      { name: 'Reflective Heat-Transfer Trim', detail: '3M silver chevrons along side splits enhance low-light road visibility.' },
+      { name: 'Reflective Heat-Transfer Trim', detail: 'silver high-visibility reflective trim chevrons along side splits enhance low-light road visibility.' },
     ],
     sizing: {
       heading: '2-in-1 Running Short Sizing Chart',
@@ -872,7 +872,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '14–20 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '180–200 GSM 95% Combed Cotton / 5% Spandex jersey' },
       { label: 'Cut Style', value: 'Deep scoop front neckline with narrow Y-back racer taper' },
@@ -949,7 +949,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 sets',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '220–240 GSM 82% Polyester / 18% Spandex (or 75/25 Nylon-Spandex)' },
       { label: 'Set Contents', value: 'Long-sleeve raglan compression top + full-length tights' },
@@ -1026,7 +1026,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '220–240 GSM 4-way stretch poly-spandex interlock' },
       { label: 'Zipper', value: 'Reverse-coil auto-lock 1/4 zipper with top chin guard garage' },
@@ -1043,7 +1043,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
     ],
     customizationHeading: 'Running Pullover Private Label Options',
     customizationOptions: [
-      { name: '3M Reflective Spine & Zip Tape', detail: 'High-visibility hairline silver piping improves early-morning road safety.' },
+      { name: 'high-visibility reflective trim spine & Zip Tape', detail: 'High-visibility hairline silver piping improves early-morning road safety.' },
       { name: 'Laser-Cut Underarm Perforations', detail: 'Precision micro-hole ventilation panels replace chunky stitched mesh inserts.' },
       { name: 'Custom Semi-Auto Lock Puller', detail: 'Matte rubberized zip tab locks downward flat so pullers never bounce against the jaw mid-run.' },
     ],
@@ -1103,7 +1103,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 sets',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Set Pairing', value: 'Racerback seamless ribbed sports bra + high-waist ribbed leggings' },
       { label: 'Yarn Blend', value: '90% Nylon / 10% Spandex tubular seamless knit' },

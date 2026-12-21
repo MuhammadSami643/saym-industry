@@ -25,7 +25,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 sets',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Jacket Fabric', value: '450 GSM pre-shrunk 100% cotton Pearl Weave (single piece back)' },
       { label: 'Lapel Core', value: 'Vulcanized EVA rubber foam core wrapped in heavy ripstop/twill' },
@@ -102,7 +102,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 sets',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Jacket Fabric', value: '550 GSM true Gold Weave 100% cotton (450–550 GSM options)' },
       { label: 'Stitching', value: 'Triple-needle gold/contrast topstitch across stress points' },
@@ -186,10 +186,10 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '240–260 GSM 82% Polyester / 18% Spandex (or 80/20 high-compression)' },
-      { label: 'Printing', value: 'All-over Italian non-fade dye sublimation (zero cracking)' },
+      { label: 'Printing', value: 'All-over non-fade sublimation inks (zero cracking)' },
       { label: 'Seaming', value: '4-needle 6-thread ergonomic flatlock anti-chafing seams' },
       { label: 'Waist Grip', value: 'Internal clear rubber silicone anti-ride hem strip' },
       { label: 'Neckline', value: 'Reinforced double-layer crew collar resists collar-tie stretching' },
@@ -263,7 +263,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Body Fabric', value: '240 GSM 82/18 Poly-Spandex opaque matte compression' },
       { label: 'Ventilation', value: 'Breathable stretch micro-mesh underarm side gussets' },
@@ -340,7 +340,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '250–265 GSM non-sheer 82/18 Poly-Spandex (or Nylon-Spandex)' },
       { label: 'Waistband', value: '45 mm wide plush-back jacquard woven logo elastic' },
@@ -351,7 +351,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     ],
     fabricHeading: 'Abrasion-Tested Knits for Custom BJJ Spats',
     fabricOptions: [
-      { name: '255 GSM Heavy Poly-Spandex Interlock', detail: 'Best canvas for intricate dark-ground Italian dye sublimation graphics with zero transparency.' },
+      { name: '255 GSM Heavy Poly-Spandex Interlock', detail: 'Best canvas for intricate dark-ground non-fade sublimation inks graphics with zero transparency.' },
       { name: '260 GSM Nylon-Spandex Matte Armor', detail: 'Smooth high-durability surface ideal for minimal black-on-black academy tights.' },
       { name: 'Double-Ply Knee Panel Build', detail: 'Optional second inner fabric layer over knees extends mat-burn lifespan dramatically.' },
     ],
@@ -424,7 +424,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Main Shell', value: '165–185 GSM tear-resistant 4-way stretch microfibre polyester' },
       { label: 'Flex Gusset', value: '240 GSM high-stretch Lycra crotch & inner-thigh gusset panel' },
@@ -465,7 +465,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can clubs add sponsor logos cleanly right on the outer thigh slit corners?',
-        answer: 'Yes. Printing via Italian dye sublimation puts unlimited sponsors, national flags, and gradient flashes across front, back, and waistband flaps at zero peeling risk.',
+        answer: 'Yes. Printing via non-fade sublimation inks puts unlimited sponsors, national flags, and gradient flashes across front, back, and waistband flaps at zero peeling risk.',
       },
       {
         question: 'Can we add laser-perforated side vent holes above the 6-inch mobility splits?',
@@ -501,7 +501,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '280 GSM heavyweight double-layer poly-spandex (opaque matte)' },
       { label: 'Protection', value: 'Integrated interior front envelope pocket for athletic cup' },
@@ -585,7 +585,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '200–220 GSM heavyweight poly-satin (sublimated microfiber option)' },
       { label: 'Waistband', value: 'Authentic 8-strip ruched wide elastic + internal flat cord' },
@@ -662,7 +662,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '155–175 GSM 4-way stretch micro-ripstop poly-spandex' },
       { label: 'Waistband', value: 'Multi-stitched soft elastic waist + internal silicone drawcord' },
@@ -739,7 +739,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pairs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Outer Shell', value: '1.0–1.2 mm matte cowhide leather (vegan microfiber option)' },
       { label: 'Padding', value: 'Pre-curved thick segmented dual-layer IMF/EVA knuckle dome' },
@@ -793,7 +793,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     ],
   },
   {
-    name: 'Pro MMA Competition Fight Gloves (Official 4 oz)',
+    name: 'Pro MMA Competition Fight Gloves (4 oz)',
     aliases: ['Pro MMA Competition Fight Gloves (4 oz)'],
     category: 'MMA, BJJ Gis & Rashguards',
     categorySlug: 'mma-gear',
@@ -803,24 +803,24 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
     primaryKeyword: 'custom MMA gloves manufacturer',
     secondaryKeywords: ['4 oz MMA fight gloves', 'leather MMA gloves private label'],
     metaTitle: 'Custom MMA Gloves Manufacturer | 4 oz Fight | Bin Rasool',
-    metaDescription: 'Custom MMA gloves manufacturer handcrafting official 4 oz leather open-palm competition gloves with contoured knuckle padding. MOQ 30 pairs.',
-    h1: 'Custom MMA Gloves Manufacturer (Official 4 oz Fight)',
+    metaDescription: 'Custom MMA gloves manufacturer handcrafting competition-weight 4 oz leather open-palm fight gloves with contoured knuckle padding. MOQ 30 pairs.',
+    h1: 'Custom MMA Gloves Manufacturer (Competition-Weight 4 oz)',
     intro: [
-      'Official championship MMA bouts leave zero room for stiff clumsy gloves that stop fighters opening their hands. Bin Rasool Enterprises acts as a custom MMA gloves manufacturer handcrafting sleek 4 oz crimson cowhide fight gloves engineered with ergonomic open-palm cavities and individual contoured finger loops.',
+      'Competition-weight 4 oz MMA bouts leave zero room for stiff clumsy gloves that stop fighters opening their hands. Bin Rasool Enterprises acts as a custom MMA gloves manufacturer handcrafting sleek 4 oz crimson cowhide fight gloves engineered with ergonomic open-palm cavities and individual contoured finger loops.',
       'Whether equipping regional cages with commission-ready 4 oz MMA fight gloves or developing leather MMA gloves private label lines for fight retail, every pair finishes sharp wrist support straps and crisp debossed back-hand logo zones.',
     ],
     images: [
       {
         src: '/images/catalog/mma-bjj/pro-mma-competition-fight-gloves-flatlay.jpg',
-        alt: 'custom MMA gloves manufacturer official 4 oz crimson fight gloves flatlay',
-        caption: 'Official 4 oz crimson cowhide MMA competition fight gloves',
+        alt: 'custom MMA gloves manufacturer competition-weight 4 oz fight gloves flatlay',
+        caption: 'Competition-weight 4 oz crimson cowhide MMA fight gloves',
       },
     ],
     moq: '30 pairs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Leather', value: '0.9–1.1 mm supple A-grade full-grain cowhide leather' },
-      { label: 'Weight Spec', value: 'Official 4 oz pro competition calibration (M–XL)' },
+      { label: 'Weight Spec', value: 'Competition-weight 4 oz calibration (M–XL)' },
       { label: 'Padding', value: 'Compact contoured multi-layer latex/EVA knuckle profile' },
       { label: 'Mobility', value: 'Open-palm ergonomic design + rounded smooth finger loops' },
       { label: 'Wrist Support', value: 'Extra-long wraparound hook-and-loop strap built over tape' },
@@ -839,7 +839,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { name: 'Individual Fight-Night Poly Packaging', detail: 'Pack pairs neatly by S/M/L/XL size with tamper-evident hang cards for athletic commissions.' },
     ],
     sizing: {
-      heading: 'Official 4 oz Competition Glove Sizing',
+      heading: 'Competition-Weight 4 oz Glove Sizing',
       fitNotes: 'Tighter professional fit sized to hug taped hands smoothly without excess finger slack.',
       rows: [
         { size: 'S / M', details: 'Lightweight–Featherweight bout divisions (under ~70 kg)' },
@@ -894,7 +894,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '16–22 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Belt Material', value: '100% thick brushed cotton core (pearl weave upgrade option)' },
       { label: 'Stitch Rows', value: '8 parallel heavy lockstitch rows (10-row pro option)' },

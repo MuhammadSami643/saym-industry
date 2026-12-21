@@ -40,10 +40,16 @@ export const metadata: Metadata = {
     canonical: '/fitness-wear-manufacturer',
   },
   openGraph: {
-    title: "Fitness Wear & Activewear Manufacturer | Bin Rasool Enterprises",
-    description: "Factory-direct custom seamless gym leggings, sports bras, pump covers, compression wear and gym joggers.",
+    title: "Custom Gym Wear Manufacturer in Pakistan | Bin Rasool",
+    description: "Gym wear manufacturer in Pakistan producing squat-proof leggings, sports bras, seamless sets and joggers. 7–10 day sampling and 50 pcs MOQ from Sialkot.",
     url: "/fitness-wear-manufacturer",
     images: [{ url: "/images/categories/custom-fitness-wear-craftsmanship.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Gym Wear Manufacturer in Pakistan | Bin Rasool",
+    description: "Gym wear manufacturer in Pakistan producing squat-proof leggings, sports bras, seamless sets and joggers. 7–10 day sampling and 50 pcs MOQ from Sialkot.",
+    images: ["/images/categories/custom-fitness-wear-craftsmanship.jpg"],
   },
 };
 

@@ -8,11 +8,16 @@ export const metadata: Metadata = {
     canonical: '/privacy-policy',
   },
   openGraph: {
-    title: 'Privacy Policy | Bin Rasool Enterprises',
-    description:
-      'Privacy policy for Bin Rasool Enterprises regarding B2B apparel manufacturing inquiries, tech-pack files, analytics, and data retention.',
-    url: '/privacy-policy',
+    title: "Privacy Policy | Bin Rasool",
+    description: "Privacy policy for Bin Rasool Enterprises regarding B2B apparel manufacturing inquiries, tech-pack files, analytics, and data retention.",
+    url: "/privacy-policy",
     images: [{ url: '/images/site/site-og-cover.webp', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | Bin Rasool",
+    description: "Privacy policy for Bin Rasool Enterprises regarding B2B apparel manufacturing inquiries, tech-pack files, analytics, and data retention.",
+    images: ["/images/site/site-og-cover.webp"],
   },
 };
 

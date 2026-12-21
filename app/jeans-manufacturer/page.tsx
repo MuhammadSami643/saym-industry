@@ -33,10 +33,16 @@ export const metadata: Metadata = {
     canonical: '/jeans-manufacturer',
   },
   openGraph: {
-    title: "Custom Jeans & Selvedge Denim Manufacturer | Bin Rasool Enterprises",
-    description: "Export denim manufacturer for raw selvedge, stone-washed baggy jeans, cargo denim and custom trucker jackets.",
+    title: "Custom Denim Jeans Manufacturer in Pakistan | Bin Rasool",
+    description: "Denim jeans manufacturer in Pakistan crafting raw selvedge, baggy, cargo jeans and washed trucker jackets. 7–10 day sampling and 30 pcs MOQ.",
     url: "/jeans-manufacturer",
     images: [{ url: "/images/categories/custom-denim-jeans-craftsmanship.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Denim Jeans Manufacturer in Pakistan | Bin Rasool",
+    description: "Denim jeans manufacturer in Pakistan crafting raw selvedge, baggy, cargo jeans and washed trucker jackets. 7–10 day sampling and 30 pcs MOQ.",
+    images: ["/images/categories/custom-denim-jeans-craftsmanship.jpg"],
   },
 };
 
@@ -79,7 +85,7 @@ const JEANS_CATEGORIES = [
   },
   {
     title: "Vintage Enzyme Washed Denim Jorts",
-    description: "90s baggy knee-length denim shorts featuring raw frayed hems, subtle whisker abrasions, YKK zip fly and 5-pocket styling.",
+    description: "90s baggy knee-length denim shorts featuring raw frayed hems, subtle whisker abrasions, YKK or equivalent metal zippers and 5-pocket styling.",
     image: "/images/catalog/denim-jeans/vintage-washed-denim-jorts-flatlay.jpg",
     link: "/contact-us?category=Custom%20Denim%20%26%20Jeans&product=Vintage%20Enzyme%20Washed%20Denim%20Jorts",
   },
@@ -184,7 +190,7 @@ export default async function JeansPage() {
                 <li><strong>12 oz to 16 oz Rigid &amp; Stretch Denim</strong> – 100% cotton ring-spun yarn or 98/2 elastane flexible comfort denim.</li>
                 <li><strong>Classic Redline &amp; Custom Colored Selvedge ID</strong> – Authentic shuttle-loom woven outseams with clean selvage edges.</li>
                 <li><strong>Industrial Laundry Washes</strong> – Acid wash, stone wash, enzyme wash, bleach splatters and silicone softener baths.</li>
-                <li><strong>Custom Cast Metal Hardware</strong> – Embossed donut shank buttons, pocket rivets and heavy-duty YKK denim zippers.</li>
+                <li><strong>Custom Cast Metal Hardware</strong> – Embossed donut shank buttons, pocket rivets and heavy-duty YKK or equivalent metal zippers.</li>
                 <li><strong>Genuine Leather &amp; Jacron Back Patches</strong> – Hot stamped, debossed, foiled, or laser-etched custom brand patches.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
@@ -289,7 +295,7 @@ export default async function JeansPage() {
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 16px', fontWeight: 600, color: '#0f172a' }}>Hardware &amp; Trims</td>
-                    <td style={{ padding: '14px 16px' }}>Cast zinc donut shank buttons, pocket burr rivets, heavy-duty YKK #5 brass zipper fly</td>
+                    <td style={{ padding: '14px 16px' }}>Cast zinc donut shank buttons, pocket burr rivets, heavy-duty YKK or equivalent metal zippers (#5 brass fly)</td>
                     <td style={{ padding: '14px 16px' }}>Custom logo debossing in antique brass, gunmetal, matte black, or polished silver</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>

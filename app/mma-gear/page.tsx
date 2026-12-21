@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     "all over sublimation rashguard manufacturer",
     "custom fight shorts sublimation",
     "crack resistant sublimation printing manufacturer",
-    "Italian ink sublimation manufacturer",
+    "non-fade sublimation ink manufacturer",
     "MMA apparel manufacturer for brands",
     "custom grappling spats manufacturer",
     "BJJ rashguard private label",
@@ -51,10 +51,16 @@ export const metadata: Metadata = {
     canonical: '/mma-gear',
   },
   openGraph: {
-    title: "Custom MMA Gear & BJJ Gi Manufacturer Pakistan | Bin Rasool Enterprises",
-    description: "Export combat apparel: Pearl weave BJJ gis, custom rashguards with Italian sublimation ink, MMA flex crotch shorts, grappling spats and Muay Thai shorts.",
+    title: "BJJ Gi and MMA Gear Manufacturer in Pakistan | Bin Rasool",
+    description: "BJJ gi and MMA gear manufacturer in Pakistan supplying pearl and gold weave gis, rash guards and fight shorts. 7–10 day sampling and 30–50 pcs MOQ.",
     url: "/mma-gear",
     images: [{ url: "/images/categories/custom-mma-gear-craftsmanship.jpg", width: 1024, height: 682 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BJJ Gi and MMA Gear Manufacturer in Pakistan | Bin Rasool",
+    description: "BJJ gi and MMA gear manufacturer in Pakistan supplying pearl and gold weave gis, rash guards and fight shorts. 7–10 day sampling and 30–50 pcs MOQ.",
+    images: ["/images/categories/custom-mma-gear-craftsmanship.jpg"],
   },
 };
 
@@ -73,7 +79,7 @@ const MMA_CATEGORIES = [
   },
   {
     title: "Long-Sleeve Sublimated BJJ Compression Rashguard",
-    description: "250 GSM 4-way stretch poly-spandex with Italian non-fade all-over digital sublimation, 4-needle 6-thread flatlock seams and silicone hem grip.",
+    description: "250 GSM 4-way stretch poly-spandex with non-fade sublimation inks (all-over digital), 4-needle 6-thread flatlock seams and silicone hem grip.",
     image: "/images/catalog/mma-bjj/sublimated-bjj-mma-rash-guard-flatlay.jpg",
     link: "/contact-us?category=MMA%2C%20BJJ%20Gis%20%26%20Rashguards&product=Long-Sleeve%20Sublimated%20BJJ%20Compression%20Rashguard",
   },
@@ -120,10 +126,10 @@ const MMA_CATEGORIES = [
     link: "/contact-us?category=MMA%2C%20BJJ%20Gis%20%26%20Rashguards&product=Pro%20MMA%20Grappling%20%26%20Sparring%20Gloves%20(7%20oz)",
   },
   {
-    title: "Pro MMA Competition Fight Gloves (Official 4 oz)",
-    description: "Official 4 oz championship fight gloves in rich crimson red leather with open-palm design, individual finger loops and contoured knuckle padding.",
+    title: "Pro MMA Competition Fight Gloves (4 oz)",
+    description: "Competition-weight 4 oz fight gloves in rich crimson red leather with open-palm design, individual finger loops and contoured knuckle padding.",
     image: "/images/catalog/mma-bjj/pro-mma-competition-fight-gloves-flatlay.jpg",
-    link: "/contact-us?category=MMA%2C%20BJJ%20Gis%20%26%20Rashguards&product=Pro%20MMA%20Competition%20Fight%20Gloves%20(Official%204%20oz)",
+    link: "/contact-us?category=MMA%2C%20BJJ%20Gis%20%26%20Rashguards&product=Pro%20MMA%20Competition%20Fight%20Gloves%20(4%20oz)",
   },
   {
     title: "BJJ Cotton Rank Belts & Heavy Gi Gear Duffle Bag",
@@ -164,7 +170,7 @@ export default async function MmaGearPage() {
               <span className="pl-kicker">BJJ &amp; COMBAT APPAREL FACTORY &bull; SIALKOT, PAKISTAN</span>
               <h1>BJJ Gi and MMA Gear Manufacturer in Pakistan</h1>
               <p>
-                Custom MMA gear manufacturer and grappling apparel exporter in Sialkot, Pakistan. We specialize in pearl weave and gold weave BJJ Gis, crack-resistant Italian ink sublimated rashguards, flex-crotch MMA shorts with triple lock stitching, grappling spats and custom Muay Thai fight shorts with low MOQs.
+                Custom MMA gear manufacturer and grappling apparel exporter in Sialkot, Pakistan. We specialize in pearl weave and gold weave BJJ Gis, crack-resistant rashguards printed with non-fade sublimation inks, flex-crotch MMA shorts with triple lock stitching, grappling spats and custom Muay Thai fight shorts with low MOQs.
               </p>
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '26px' }}>
                 <Link href="/contact-us" className="btn btn-primary">
@@ -193,14 +199,14 @@ export default async function MmaGearPage() {
                 Custom MMA Gear, BJJ Gis &amp; Rashguards Manufacturer (30–50 Pcs/Sets MOQ)
               </h2>
               <p className="muted" style={{ fontSize: '15.5px', lineHeight: '1.75', marginBottom: '20px', color: '#475569' }}>
-                Combat athletes put gear through extreme friction and stress. As an OEM MMA gear manufacturer, we utilize heavy-duty 4-way stretch crotch gussets, reinforced waistband closures and indestructible triple-needle lock stitching. For rashguards, our high-density Italian sublimation ink guarantees zero cracking or fading even after hundreds of wash and roll sessions.
+                Combat athletes put gear through extreme friction and stress. As an OEM MMA gear manufacturer, we utilize heavy-duty 4-way stretch crotch gussets, reinforced waistband closures and indestructible triple-needle lock stitching. For rashguards, our high-density non-fade sublimation inks ink guarantees zero cracking or fading even after hundreds of wash and roll sessions.
               </p>
               <ul className="list" style={{ color: 'var(--text-main)', lineHeight: '1.9', marginBottom: '26px' }}>
                 <li><strong>Custom BJJ Gis (Pearl &amp; Gold Weave)</strong> – 350–550 GSM preshrunk cotton jackets with ripstop pants, EVA foam collar and custom brand patches.</li>
                 <li><strong>Sublimated Compression Rashguards</strong> – 220–250 GSM poly-spandex with anti-microbial finish, flatlock stitching and all-over sublimated graphics.</li>
                 <li><strong>MMA Board Shorts &amp; Fight Shorts</strong> – 4-way stretch microfibre with high side slits, Lycra flex crotch panel and secure double Velcro fly.</li>
                 <li><strong>Grappling Spats &amp; Vale Tudo Shorts</strong> – Multi-panel construction with reinforced knee zones and non-slip silicone inner waistband.</li>
-                <li><strong>Muay Thai Shorts &amp; MMA Gloves</strong> – Traditional satin kick shorts, 7 oz sparring gloves and official 4 oz competition fight gloves.</li>
+                <li><strong>Muay Thai Shorts &amp; MMA Gloves</strong> – Traditional satin kick shorts, 7 oz sparring gloves and competition-weight 4 oz fight gloves.</li>
               </ul>
               <Link href="/contact-us" className="btn btn-primary">
                 Start Private Label Combat Order
@@ -293,7 +299,7 @@ export default async function MmaGearPage() {
                     <td style={{ padding: '14px 12px', fontWeight: '700', color: '#0f172a' }}>Compression Rashguard</td>
                     <td style={{ padding: '14px 12px' }}>220–260 GSM Polyester/Spandex or Nylon/Spandex</td>
                     <td style={{ padding: '14px 12px' }}>4-needle 6-thread flatlock anti-chafing seams</td>
-                    <td style={{ padding: '14px 12px' }}>All-over digital sublimation (Italian ink, zero cracking), silicone hem grip</td>
+                    <td style={{ padding: '14px 12px' }}>All-over digital sublimation (non-fade sublimation inks, zero cracking), silicone hem grip</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '14px 12px', fontWeight: '700', color: '#0f172a' }}>MMA Fight Shorts</td>

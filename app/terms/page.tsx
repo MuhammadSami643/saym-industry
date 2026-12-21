@@ -8,11 +8,16 @@ export const metadata: Metadata = {
     canonical: '/terms',
   },
   openGraph: {
-    title: 'Terms & Conditions | Bin Rasool Enterprises',
-    description:
-      'B2B manufacturing terms and conditions for custom apparel quotations, sample development, bulk production, and export shipping.',
-    url: '/terms',
+    title: "Terms & Conditions | Bin Rasool",
+    description: "B2B manufacturing terms and conditions for custom apparel quotations, sample development, bulk production, and export shipping.",
+    url: "/terms",
     images: [{ url: '/images/site/site-og-cover.webp', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms & Conditions | Bin Rasool",
+    description: "B2B manufacturing terms and conditions for custom apparel quotations, sample development, bulk production, and export shipping.",
+    images: ["/images/site/site-og-cover.webp"],
   },
 };
 

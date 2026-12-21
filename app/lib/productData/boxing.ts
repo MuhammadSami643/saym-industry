@@ -25,7 +25,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pairs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Outer Shell', value: '1.0–1.2 mm genuine A-grade cowhide leather (microfiber option)' },
       { label: 'Padding Core', value: 'Multi-layer IMF + EVA/latex shock-absorbing ergonomic foam' },
@@ -102,7 +102,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pairs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Leather', value: '0.9–1.1 mm supple A-grade full-grain cowhide leather' },
       { label: 'Padding', value: 'Layered latex foam + synthetic/horsehair competition blend' },
@@ -179,7 +179,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '220 GSM heavyweight luster poly-satin (matte nylon option)' },
       { label: 'Waistband', value: '4-inch (10 cm) multi-channel encased elastic + internal drawcord' },
@@ -256,7 +256,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pcs',
-    leadTime: '18–25 business days bulk (8–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '220 GSM heavyweight silk-satin (velour or waffle-terry option)' },
       { label: 'Hood', value: 'Oversized draped boxing hood lined in contrast or tonal satin' },
@@ -333,7 +333,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '200–220 GSM stain-resistant poly-satin (mesh-lined option)' },
       { label: 'Closure', value: 'Contrast enamel snap buttons along reinforced front placket' },
@@ -410,7 +410,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pcs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Outer Shell', value: '1.0–1.2 mm genuine A-grade cowhide leather' },
       { label: 'Padding Core', value: 'Multi-density EVA + soft impact-dispersing latex foam' },
@@ -487,7 +487,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pairs',
-    leadTime: '20–26 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Outer Shell', value: '1.0–1.2 mm genuine A-grade cowhide leather' },
       { label: 'Foam Core', value: 'Multi-layer high-density EVA + gel/latex shock core (5 cm)' },
@@ -564,7 +564,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pairs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Outer Shell', value: '1.0–1.2 mm genuine A-grade cowhide (microfiber vegan option)' },
       { label: 'Padding Core', value: 'High-density contoured EVA + raised double-layer shin ridge' },
@@ -641,7 +641,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 sets',
-    leadTime: '14–20 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Handwrap Fabric', value: '50 mm wide semi-elastic cotton-poly-spandex Mexican weave' },
       { label: 'Wrap Lengths', value: '180" (4.5 m) pro standard; 108" / 120" youth option' },

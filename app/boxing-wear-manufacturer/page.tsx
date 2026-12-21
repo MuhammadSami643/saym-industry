@@ -29,10 +29,16 @@ export const metadata: Metadata = {
     canonical: '/boxing-wear-manufacturer',
   },
   openGraph: {
-    title: "Boxing Wear & Fight Gear Manufacturer | Bin Rasool Enterprises",
-    description: "Export manufacturer for custom satin boxing trunks, walkout robes, corner jackets and sublimated rash guards from Sialkot.",
+    title: "Custom Boxing Trunks & Fightwear Factory | Bin Rasool",
+    description: "Custom boxing trunks & fight apparel manufacturer in Sialkot. Satin boxing shorts, walkout robes, corner jackets & 50 pcs MOQ. Fast worldwide DHL courier.",
     url: "/boxing-wear-manufacturer",
     images: [{ url: "/images/categories/custom-boxing-gear-craftsmanship.jpg", width: 1024, height: 682 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Boxing Trunks & Fightwear Factory | Bin Rasool",
+    description: "Custom boxing trunks & fight apparel manufacturer in Sialkot. Satin boxing shorts, walkout robes, corner jackets & 50 pcs MOQ. Fast worldwide DHL courier.",
+    images: ["/images/categories/custom-boxing-gear-craftsmanship.jpg"],
   },
 };
 

@@ -10,11 +10,16 @@ export const metadata: Metadata = {
     canonical: '/markets',
   },
   openGraph: {
-    title: 'Global Export Markets | Bin Rasool Enterprises',
-    description:
-      'Direct OEM & private label apparel manufacturing export programs from Sialkot, Pakistan for USA, UK, Europe, Australia, Canada, and UAE brands.',
-    url: '/markets',
+    title: "Global Export Markets | Bin Rasool",
+    description: "Direct OEM & private label apparel manufacturing export programs from Sialkot, Pakistan for USA, UK, Europe, Australia, Canada, and UAE brands.",
+    url: "/markets",
     images: [{ url: '/images/site/site-og-cover.webp', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Global Export Markets | Bin Rasool",
+    description: "Direct OEM & private label apparel manufacturing export programs from Sialkot, Pakistan for USA, UK, Europe, Australia, Canada, and UAE brands.",
+    images: ["/images/site/site-og-cover.webp"],
   },
 };
 

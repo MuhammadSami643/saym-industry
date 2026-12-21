@@ -52,10 +52,16 @@ export const metadata: Metadata = {
     canonical: '/boxing-gear-manufacturer',
   },
   openGraph: {
-    title: "OEM Boxing Gloves & Fight Gear Manufacturer Sialkot | Bin Rasool Enterprises",
-    description: "Export quality genuine leather boxing gloves, pro sparring gloves, satin fight robes, custom corner jackets and shin guards wholesale.",
+    title: "Boxing Gloves Manufacturer in Pakistan | Bin Rasool",
+    description: "Boxing gloves manufacturer in Pakistan making leather sparring and fight gloves, trunks, mitts and robes. 7–10 day sampling and 30 pairs MOQ.",
     url: "/boxing-gear-manufacturer",
     images: [{ url: "/images/categories/custom-boxing-gear-craftsmanship.jpg", width: 1024, height: 682 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Boxing Gloves Manufacturer in Pakistan | Bin Rasool",
+    description: "Boxing gloves manufacturer in Pakistan making leather sparring and fight gloves, trunks, mitts and robes. 7–10 day sampling and 30 pairs MOQ.",
+    images: ["/images/categories/custom-boxing-gear-craftsmanship.jpg"],
   },
 };
 

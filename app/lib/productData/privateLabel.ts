@@ -25,7 +25,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs with garments (500 pcs trim-only)',
-    leadTime: '7–10 business days proof & weave',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Yarn Density', value: '50D high-density damask polyester (100D option for matte feel)' },
       { label: 'Fold Formats', value: 'Straight cut, end fold, center fold, loop fold, Manhattan fold' },
@@ -102,7 +102,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs with garments (500 pcs print-only)',
-    leadTime: '7–10 business days print & die-cut',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Cardstock Weight', value: '600 GSM duplex laminated velvet soft-touch board' },
       { label: 'Embellishments', value: 'Hot-foil stamping, blind debossing, spot UV gloss' },
@@ -179,7 +179,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs with garments (500 pcs bag-only)',
-    leadTime: '7–12 business days print & weld',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Material', value: '0.16 mm–0.20 mm frosted matte EVA / CPE biodegradable option' },
       { label: 'Closure', value: 'Smooth reinforced slide-zipper track (matte white, black or clear)' },
@@ -242,11 +242,11 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
     primaryKeyword: 'drawcords manufacturer',
     secondaryKeywords: ['custom metal aglets for hoodies', 'hoodie hardware supplier'],
     metaTitle: 'Drawcords Manufacturer | Metal Aglets | Bin Rasool',
-    metaDescription: 'Drawcords manufacturer supplying braided cotton hoodie cords, laser-engraved metal aglets, eyelets and YKK trims. MOQ 50 pcs bundled with garments.',
+    metaDescription: 'Drawcords manufacturer supplying braided hoodie cords, metal aglets, eyelets and YKK or equivalent metal zippers. MOQ 50 pcs with garments.',
     h1: 'Drawcords Manufacturer with Engraved Metal Aglets',
     intro: [
       'Hardware signals garment quality instantly in a buyer’s hand. As a drawcords manufacturer serving streetwear and activewear brands, we produce dense round and flat braided cotton cords tipped with laser-engraved metal aglets, silicone-dipped ends, and custom-stamped eyelets.',
-      'Whether you need custom metal aglets for hoodies in brushed gunmetal, matte black, or antique brass, our sourcing desk acts as a single hoodie hardware supplier coordinating shank buttons, rivets, cord locks, and YKK zippers across your entire collection.',
+      'Whether you need custom metal aglets for hoodies in brushed gunmetal, matte black, or antique brass, our sourcing desk acts as a single hoodie hardware supplier coordinating shank buttons, rivets, cord locks, and YKK or equivalent metal zippers across your entire collection.',
     ],
     images: [
       {
@@ -256,7 +256,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs with garments (500 pcs hardware-only)',
-    leadTime: '10–14 business days plating & engraving',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Cord Material', value: '100% combed cotton, waxed cotton or recycled poly braid' },
       { label: 'Cord Profiles', value: '6–10 mm round tubular, 10–15 mm flat woven or chunky rope' },
@@ -333,7 +333,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs with garments (300 pcs patch-only)',
-    leadTime: '10–14 business days brass die & press',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Materials', value: 'Full-grain cowhide (2.0–3.0 mm) or washable vegan Jacron paper' },
       { label: 'Stamping', value: 'Heated brass-die blind debossing, burnished brown or foil stamp' },
@@ -410,7 +410,7 @@ export const PRIVATE_LABEL_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs with garments (500 m roll trim-only)',
-    leadTime: '12–16 business days loom sample & weave',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Band Widths', value: '25 mm, 32 mm, 38 mm, 40 mm, 45 mm, 50 mm (custom up to 100 mm)' },
       { label: 'Yarn Blend', value: 'High-tenacity nylon/polyester microfiber + spandex/rubber core' },

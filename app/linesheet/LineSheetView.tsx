@@ -33,7 +33,7 @@ const PRODUCT_MATRIX = [
     moq: '35 sets / style',
     basePriceFOB: '$18.50 - $24.00',
     leadTime: '20-25 days',
-    popularCustomization: 'Sublimated Side Panels, YKK Waterproof Zippers, Custom Piping'
+    popularCustomization: 'Sublimated Side Panels, YKK or equivalent metal zippers, Custom Piping'
   },
   {
     category: 'Combat & MMA',
@@ -71,7 +71,7 @@ const BRANDING_CAPABILITIES = [
   { name: '3D Puff Screen Printing', tech: 'High-density foam additive cured at 165°C for sharp dimensional relief.', bestFor: 'Streetwear Hoodies & T-Shirts' },
   { name: 'Raised Matte Silicone Heat Seal', tech: '0.8mm - 1.2mm precision molded silicone with industrial adhesive.', bestFor: 'Leggings, Sports Bras, Techwear' },
   { name: 'High-Density 3D Embroidery', tech: 'Tajima multi-head computerized embroidery with foam underlay.', bestFor: 'Caps, Chest Logos, Tracksuit Jackets' },
-  { name: 'Sublimation All-Over Print', tech: 'Italian dye-sublimation ink on poly-blends; 100% fade & crack resistant.', bestFor: 'MMA Rashguards, Jerseys, Teamwear' },
+  { name: 'Sublimation All-Over Print', tech: 'non-fade sublimation inks on poly-blends; 100% fade & crack resistant.', bestFor: 'MMA Rashguards, Jerseys, Teamwear' },
   { name: 'Custom Woven Labels & Hangtags', tech: 'Damask woven neck & care tags with embossed 450 GSM cardstock hangtags.', bestFor: 'Complete Private Label Retail Pack' },
   { name: 'Frosted Biodegradable Polybags', tech: 'Zipper sealed frosted polybags with custom printed logo and SKU barcode.', bestFor: 'Amazon FBA / E-Commerce Fulfillment' }
 ];

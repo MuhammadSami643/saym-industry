@@ -7,6 +7,15 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/linesheet',
   },
+  openGraph: {
+    title: "Official 2026 B2B Apparel Line Sheet (PDF) | Bin Rasool",
+    description: "Download the official 2026 B2B apparel line sheet: fabric GSM specs, MOQ tiers, private labeling options & export pricing from Sialkot factory direct.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Official 2026 B2B Apparel Line Sheet (PDF) | Bin Rasool",
+    description: "Download the official 2026 B2B apparel line sheet: fabric GSM specs, MOQ tiers, private labeling options & export pricing from Sialkot factory direct.",
+  },
 };
 
 export default async function LineSheetPage({

@@ -35,10 +35,16 @@ export const metadata: Metadata = {
     canonical: '/sportswear-manufacturer',
   },
   openGraph: {
-    title: "Sportswear Manufacturer | Custom Teamwear & Uniforms | Bin Rasool Enterprises",
-    description: "Export manufacturer for custom teamwear, soccer jerseys, basketball uniforms, tracksuits, training wear and sublimation sports apparel from Sialkot.",
+    title: "Custom Sportswear Manufacturer in Sialkot | Bin Rasool",
+    description: "Sportswear manufacturer in Sialkot crafting sublimated soccer, basketball, rugby, cricket and club kits. 7–10 day sampling and 50 pcs MOQ export.",
     url: "/sportswear-manufacturer",
     images: [{ url: "/images/categories/custom-sportswear-craftsmanship.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Sportswear Manufacturer in Sialkot | Bin Rasool",
+    description: "Sportswear manufacturer in Sialkot crafting sublimated soccer, basketball, rugby, cricket and club kits. 7–10 day sampling and 50 pcs MOQ export.",
+    images: ["/images/categories/custom-sportswear-craftsmanship.jpg"],
   },
 };
 
@@ -160,7 +166,7 @@ const SPEC_CARDS = [
   },
   {
     title: "Minimums, sampling and production expectations",
-    content: "These are planning guidelines for straightforward sportswear products: Minimum Order Quantity (MOQ) starts at 50 pieces per style. A straightforward sample takes 2 to 3 weeks after specifications, materials, artwork and payment confirmation. Bulk production takes 4 to 5 weeks after final pre-production sample sign-off and deposit. Worldwide shipping via DHL, FedEx or air/sea cargo.",
+    content: "These are planning guidelines for straightforward sportswear products: Minimum Order Quantity (MOQ) starts at 50 pieces per style. Sampling takes 7–10 business days after specifications, materials, artwork and payment confirmation. Bulk production takes 3–4 weeks after final sample approval and deposit. Orders ship worldwide by express courier (DHL, UPS or FedEx, 4–6 business days) with tracking, or air/ocean cargo.",
   },
 ];
 

@@ -13,10 +13,16 @@ export const metadata: Metadata = {
     canonical: '/quality-control',
   },
   openGraph: {
-    title: 'Apparel Quality Control & AQL 2.5 Inspection | Bin Rasool',
-    description: 'How Bin Rasool Enterprises inspects fabric GSM, 4-needle flatlock seams, sizing tolerances & AQL 2.5 finishing before export.',
-    url: '/quality-control',
+    title: "Apparel Quality Control & AQL 2.5 Inspection | Bin Rasool",
+    description: "4-stage in-house apparel quality control in Sialkot: fabric GSM & opacity check, inline flatlock audit, ±0.5cm grading & AQL 2.5 pre-shipment inspection.",
+    url: "/quality-control",
     images: [{ url: '/images/site/hero-slide-factory-craft-wide.webp', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Apparel Quality Control & AQL 2.5 Inspection | Bin Rasool",
+    description: "4-stage in-house apparel quality control in Sialkot: fabric GSM & opacity check, inline flatlock audit, ±0.5cm grading & AQL 2.5 pre-shipment inspection.",
+    images: ["/images/site/hero-slide-factory-craft-wide.webp"],
   },
 };
 
@@ -54,7 +60,7 @@ const QC_CHECKS = [
   },
   {
     title: 'Print, Embroidery & Trim Adhesion',
-    desc: '3D puff prints, silicone heat transfers, Italian sublimation and woven labels are checked for alignment, crispness and wash durability.',
+    desc: '3D puff prints, silicone heat transfers, non-fade sublimation inks and woven labels are checked for alignment, crispness and wash durability.',
   },
   {
     title: 'Photo & Video Pre-Dispatch Proof',

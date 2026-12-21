@@ -26,7 +26,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '280 GSM high-modulus nylon-spandex warp/interlock knit' },
       { label: 'Seaming', value: '4-needle 6-thread flatlock ergonomic quad & calf mapping' },
@@ -103,7 +103,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '220–240 GSM brushed micro-fleece poly-spandex (4-way stretch)' },
       { label: 'Neckline', value: 'Low contoured mock-neck collar (or crew/quarter-zip)' },
@@ -180,7 +180,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '250 GSM opaque matte poly-spandex or nylon-spandex' },
       { label: 'Inseam', value: '7-inch anti-chafe standard (5" and 9" blocks available)' },
@@ -257,7 +257,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Body Fabric', value: '240 GSM high-stretch breathable poly-spandex + mesh back' },
       { label: 'Padding System', value: '9 mm closed-cell hexagonal molded EVA impact foam' },
@@ -334,7 +334,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pairs',
-    leadTime: '14–20 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '240 GSM high-elasticity nylon/poly-spandex (UV 50+ option)' },
       { label: 'Top Grip', value: 'Internal medical-grade silicone wave anti-slip bicep band' },
@@ -411,7 +411,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '260 GSM opaque matte 82% Polyester / 18% Spandex' },
       { label: 'Print System', value: 'High-penetration dye sublimation (zero white bleed)' },
@@ -488,7 +488,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '16–22 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '220 GSM high-recovery poly-spandex (or nylon-spandex matte)' },
       { label: 'Ventilation', value: 'Laser-perforated micro-vented underarm / side panels' },
@@ -565,7 +565,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pairs',
-    leadTime: '16–22 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Knit', value: '260 GSM high-elasticity circular seamless knit (nylon-spandex)' },
       { label: 'Support Zone', value: 'Targeted diamond-weave Achilles & shin-splint mapping' },
@@ -583,7 +583,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     customizationHeading: 'Calf Sleeve Wholesale Branding',
     customizationOptions: [
       { name: 'Knit-In Jacquard Brand Wordmarks', detail: 'Weave crisp vertical logos seamlessly straight into the calf tube with zero cracking.' },
-      { name: '3M Reflective Rear Heel Stripes', detail: 'Boost visibility directly behind runners’ ankles during dark morning road miles.' },
+      { name: 'high-visibility reflective trim rear heel stripes', detail: 'Boost visibility directly behind runners’ ankles during dark morning road miles.' },
       { name: 'Left/Right Anatomical Knit Markers', detail: 'Small woven L / R pips simplify retail fitting and pairing.' },
     ],
     sizing: {
@@ -629,10 +629,10 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
     primaryKeyword: "women's compression leggings manufacturer",
     secondaryKeywords: ['custom sculpting tights', 'high waist compression tights private label'],
     metaTitle: "Women's Compression Leggings Manufacturer | Bin Rasool",
-    metaDescription: "Women's compression leggings manufacturer sewing 270 GSM sculpting interlock tights with high-rise waists and 3M reflective calves. MOQ 50 pcs.",
+    metaDescription: "Women's compression leggings manufacturer sewing 270 GSM sculpting interlock tights with high-visibility reflective trim calves. MOQ 50 pcs.",
     h1: "Women's Compression Leggings Manufacturer (270 GSM)",
     intro: [
-      'True technical sculpting tights deliver firmer muscular bounce control than soft lounge leggings. Bin Rasool Enterprises acts as a women\'s compression leggings manufacturer cutting 270 GSM high-density interlock tights crowned by double-layered high-rise waistbands and silver 3M reflective calf chevrons.',
+      'True technical sculpting tights deliver firmer muscular bounce control than soft lounge leggings. Bin Rasool Enterprises acts as a women\'s compression leggings manufacturer cutting 270 GSM high-density interlock tights crowned by double-layered high-rise waistbands and silver high-visibility reflective trim calf chevrons.',
       'Each pair of custom sculpting tights hugs glutes, quads, and calves uniformly without turning transparent in full daylight. Buyers building high waist compression tights private label collections can specify zero front-rise seams, zip waist pockets, and matte earth colorways.',
     ],
     images: [
@@ -643,11 +643,11 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '270 GSM high-compression 72/28 or 75/25 Nylon-Spandex interlock' },
       { label: 'Waistband', value: '12 cm double-layer high-rise sculpting core band' },
-      { label: 'Visibility', value: 'Silver 3M reflective calf chevron heat-transfers' },
+      { label: 'Visibility', value: 'Silver high-visibility reflective trim calf chevron heat-transfers' },
       { label: 'Seaming', value: '4-needle flatlock contoured thigh & rear sculpting seams' },
       { label: 'Storage', value: 'Hidden back zip waist pocket + optional side phone drop-in' },
       { label: 'MOQ', value: '50 pcs per colorway' },
@@ -679,7 +679,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
         answer: 'Running compression tights use higher-density 270 GSM interlock with extra elastane recovery, firmer waistband anchoring (often with hidden drawcords), and reflective road-safety detailing.',
       },
       {
-        question: 'Do silver 3M reflective calf chevrons crack after repeated leg stretches?',
+        question: 'Do silver high-visibility reflective trim calf chevrons crack after repeated leg stretches?',
         answer: 'No. We press elastic segmented stretch-grade reflective heat transfers so markings expand cleanly alongside the nylon knit without peeling.',
       },
       {
@@ -721,7 +721,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '250 GSM high-density circular seamless nylon-spandex' },
       { label: 'Underband', value: 'Wide 6 cm high-tension ribbed waist stabilizer band' },
@@ -798,7 +798,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 sets',
-    leadTime: '20–26 business days bulk (10–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Set Contents', value: 'Long-sleeve crewneck compression top + full-length recovery tights' },
       { label: 'Fabric', value: '280 GSM high-pressure nylon-spandex (calibrated firm hold)' },
@@ -875,7 +875,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '20–26 business days bulk (10–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Body Fabric', value: '240 GSM breathable poly-spandex 4-way stretch' },
       { label: 'Padding', value: '8 mm contoured high-density EVA hip & outer-thigh pads' },

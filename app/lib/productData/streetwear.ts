@@ -25,7 +25,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '14–20 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '280 GSM (8.3 oz/yd²) 100% combed ringspun single jersey' },
       { label: 'Collar', value: '2.5 cm (1-inch) dense 1x1 cotton-elastane bound neck rib' },
@@ -102,7 +102,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (8–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '260 GSM 100% combed cotton single jersey' },
       { label: 'Wash Finish', value: 'Artisanal enzyme mineral acid-wash mottled charcoal fade' },
@@ -179,7 +179,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '16–22 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '290 GSM compact combed cotton heavy jersey (100% cotton)' },
       { label: 'Collar', value: '3.8 cm (1.5-inch) tall high-recovery 2x2/1x1 ribbed mock neck' },
@@ -256,7 +256,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '20–26 business days bulk (8–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '450 GSM 100% combed cotton loopback French Terry' },
       { label: 'Cargo Pockets', value: 'Dual 3D bellowed thigh pockets + concealed metal snap flaps' },
@@ -323,7 +323,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     h1: 'Puffer Jacket Manufacturer (Matte Nylon Baffle)',
     intro: [
       'A high-end cropped winter puffer sells strictly on loft fullness, crisp matte shell texture, and leak-proof baffle quilting. Bin Rasool Enterprises acts as a puffer jacket manufacturer building matte black water-resistant micro-ripstop jackets insulated with lofty down-alternative or genuine duck-down fills.',
-      'Each custom down jacket tops out with an insulated high storm collar, concealed snap storm flap, and hidden hem cinch bungees for that signature puffy cropped drape. Brands launching a nylon puffer private label line can tailor baffle widths, two-way YKK zippers, and interior fleece-lined handwarmers.',
+      'Each custom down jacket tops out with an insulated high storm collar, concealed snap storm flap, and hidden hem cinch bungees for that signature puffy cropped drape. Brands launching a nylon puffer private label line can tailor baffle widths, two-way YKK or equivalent metal zippers, and interior fleece-lined handwarmers.',
     ],
     images: [
       {
@@ -333,7 +333,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pcs',
-    leadTime: '26–35 business days bulk (12–16 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Outer Shell', value: 'Matte high-density micro-ripstop nylon (DWR water-resistant)' },
       { label: 'Insulation', value: 'High-loft cruelty-free down alternative OR RDS down blend' },
@@ -410,7 +410,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (8–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '140–170 GSM diamond ripstop nylon-cotton blend (crinkle option)' },
       { label: 'Knee Shape', value: '4-pleat articulated curved knee builds signature balloon profile' },
@@ -487,7 +487,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pcs',
-    leadTime: '26–34 business days bulk (12–16 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Body Fabric', value: '24–26 oz heavy Melton wool-blend (deep navy, black, forest)' },
       { label: 'Sleeves', value: '1.1–1.2 mm genuine full-grain cowhide leather (vegan option)' },
@@ -564,7 +564,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (7–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '420 GSM washed faded black 100% cotton loopback Terry' },
       { label: 'Inseam', value: '7-inch relaxed streetwear drop (6" & 9" options)' },
@@ -641,7 +641,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Outer Shell', value: '125–145 GSM water-repellent diamond micro-ripstop nylon/poly' },
       { label: 'Zipper', value: 'Waterproof PU-taped quarter-zip + concealed side entry zip' },
@@ -659,7 +659,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
     customizationHeading: 'Ripstop Anorak Supplier Details',
     customizationOptions: [
       { name: 'Side-Seam Easy Pull-On Zipper', detail: 'Install a 25 cm hip zipper so pullovers slip off effortlessly over heavy fleece hoodies.' },
-      { name: 'Reflective Flap Typography', detail: 'Print sharp 3M silver logos across the center kangaroo storm flap for dusk visibility.' },
+      { name: 'Reflective Flap Typography', detail: 'Print sharp silver high-visibility reflective trim logos across the center kangaroo storm flap for dusk visibility.' },
       { name: 'Rear Cape Mesh Vent', detail: 'Hide breathable airflow slots directly beneath an overlapping back yoke seam.' },
     ],
     sizing: {
@@ -718,7 +718,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pcs',
-    leadTime: '20–26 business days bulk (8–12 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Outer Fabric', value: '280–340 GSM heavy 100% cotton twill / canvas' },
       { label: 'Closure', value: 'Tonal matte enamel heavy metal snap buttons' },
@@ -795,7 +795,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '30 pcs',
-    leadTime: '22–28 business days bulk (10–14 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Body Fabric', value: '360 GSM high-loft textured deep-pile sherpa fleece' },
       { label: 'Chest Pocket', value: 'Contrast crinkle taslan nylon vertical zippered patch pocket' },
@@ -872,7 +872,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       },
     ],
     moq: '50 pcs',
-    leadTime: '18–24 business days bulk (8–10 days sample)',
+    leadTime: '3–4 weeks bulk after sample approval (7–10 business days sample)',
     specs: [
       { label: 'Fabric', value: '320 GSM heavyweight honeycomb waffle-knit (100% cotton)' },
       { label: 'Wash Finish', value: 'Enzyme stone-washed vintage matte slate grey' },
