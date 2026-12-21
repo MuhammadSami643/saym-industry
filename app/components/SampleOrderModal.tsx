@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useCurrency } from '@/app/lib/currency';
 
 export interface SampleProductInfo {
   id?: string;
@@ -56,7 +55,8 @@ const COUNTRIES = [
 ];
 
 export default function SampleOrderModal({ isOpen, onClose, product }: SampleOrderModalProps) {
-  const { currency, formatPrice } = useCurrency();
+  const formatPrice = (usdAmount: number) =>
+    `$${usdAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   // Step 1: Specs
   const [sampleType, setSampleType] = useState<'fit' | 'branded'>('branded');
@@ -137,7 +137,7 @@ Email: ${email}
 WhatsApp/Phone: ${whatsapp}
 Delivery Address: ${address}, ${city}, ${postalCode}, ${country}
 Courier: DHL Express Air (3-5 Days)
-Total Sample & Courier Estimate: $${totalUsd} USD (${currency.code})
+Total Sample & Courier Estimate: $${totalUsd} USD
 *Guaranteed 100% Refundable on Bulk Production (50+ pcs)*
 `;
 
@@ -188,8 +188,8 @@ Total Sample & Courier Estimate: $${totalUsd} USD (${currency.code})
         garment: `Physical Pre-Production Sample: ${garmentName} (${sampleType === 'fit' ? 'Fit & Fabric Sample' : 'Fully Branded Prototype'})`,
         quantity: '1',
         unitCost: totalUsd.toString(),
-        currency: currency.code,
-        symbol: currency.symbol,
+        currency: 'USD',
+        symbol: '$',
         notes: `Sample Order Fee (including DHL Express Air Delivery to ${country}). 100% Refundable upon first bulk order of 50+ units.`,
       });
 

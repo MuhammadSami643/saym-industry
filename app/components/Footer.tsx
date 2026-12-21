@@ -693,8 +693,14 @@ export default function Footer() {
               Private label activewear, fitness wear, sportswear and gym apparel manufacturing from Sialkot, Pakistan for startup brands and established international buyers.
             </p>
             <div className="footer-social">
-              <a href="https://www.instagram.com/binrasoolenterprises" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Instagram">
+              <a href="https://www.linkedin.com/in/bin-rasool-enterprises-760881457" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="LinkedIn">
+                <LinkedInIcon size={24} />
+              </a>
+              <a href="https://www.instagram.com/binrasoolenterprises/" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Instagram">
                 <InstagramIcon size={24} />
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=61568113000777" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Facebook">
+                <FacebookIcon size={24} />
               </a>
               <a href="https://wa.me/923133599241" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="WhatsApp">
                 <WhatsAppIcon size={24} />

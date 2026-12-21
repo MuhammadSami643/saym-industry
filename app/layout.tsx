@@ -110,11 +110,11 @@ const organizationSchema = {
     },
   ],
   sameAs: [
-    "https://www.linkedin.com/company/bin-rasool-enterprises",
-    "https://www.instagram.com/binrasoolenterprises",
+    "https://www.linkedin.com/in/bin-rasool-enterprises-760881457",
+    "https://www.instagram.com/binrasoolenterprises/",
+    "https://www.facebook.com/profile.php?id=61568113000777",
   ],
   priceRange: "$$",
-  currenciesAccepted: "USD, GBP, EUR, AUD, ZAR, AED, CAD",
   paymentAccepted: "Bank Wire (T/T), Letter of Credit (L/C)",
   knowsAbout: [
     "Private Label Sportswear Manufacturing",

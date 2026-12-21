@@ -4,7 +4,6 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import SampleOrderModal, { SampleProductInfo } from '@/app/components/SampleOrderModal';
 import DownloadCatalogModal from '@/app/components/DownloadCatalogModal';
-import { useCurrency } from '@/app/lib/currency';
 import { getProductDetailHref } from '@/app/lib/productLookup';
 import type { Product } from '@/app/actions';
 import { ArrowRightIcon } from '@/app/components/AdminIcons';
@@ -14,7 +13,6 @@ interface ProductsCatalogClientProps {
 }
 
 export default function ProductsCatalogClient({ initialProducts }: ProductsCatalogClientProps) {
-  const { formatPrice } = useCurrency();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 

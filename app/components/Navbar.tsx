@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
-import CurrencySelector from './CurrencySelector';
 import { ArrowRightIcon } from './AdminIcons';
 import BrandLogo from './BrandLogo';
 
@@ -308,10 +307,6 @@ export default function Navbar() {
                 Contact Us
               </Link>
 
-              <div style={{ padding: '8px 12px' }} className="nav-mobile-currency">
-                <CurrencySelector />
-              </div>
-
               <Link className="btn btn-primary nav-mobile-cta" href="/contact-us" onClick={handleLinkClick}>
                 Request a Quote
               </Link>
@@ -320,7 +315,6 @@ export default function Navbar() {
 
           {/* Right Action */}
           <div className="nav-right">
-            <CurrencySelector compact />
             <Link href="/contact-us" className="btn btn-primary" style={{ padding: '8px 16px', fontSize: '13px', minHeight: '38px', whiteSpace: 'nowrap' }}>
               Request a Quote
             </Link>

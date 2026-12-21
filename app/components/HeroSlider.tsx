@@ -138,7 +138,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
       <div className="container" style={{ position: 'relative', zIndex: 3 }}>
         <div className="home-hero-content">
           <span className="home-kicker">Private label manufacturing in Sialkot, Pakistan</span>
-          <h1 style={{ fontSize: 'clamp(2.75rem, 4.6vw, 4.1rem)', lineHeight: 1.12 }}>Custom Clothing Manufacturer in Pakistan</h1>
+          <h1 style={{ fontSize: 'clamp(2.75rem, 4.6vw, 4.1rem)', lineHeight: 1.12 }}>Private Label Activewear Manufacturer for Custom Fitness and Gym Wear</h1>
           <div className="home-hero-actions" style={{ marginTop: '24px' }}>
             <Link href="/contact-us" className="btn btn-primary" style={{ minHeight: '42px', padding: '10px 20px', fontSize: '14px' }}>
               Request a Manufacturing Quote
