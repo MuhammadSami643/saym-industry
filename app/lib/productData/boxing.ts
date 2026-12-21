@@ -32,7 +32,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       { label: 'Weight Options', value: '16 oz sparring standard (12 oz & 14 oz grading available)' },
       { label: 'Closure', value: 'Wide 3.5" hook-and-loop Velcro cuff with padded wrist splint' },
       { label: 'Inner Lining', value: 'Sweat-wicking anti-microbial satin-nylon interior + grip bar' },
-      { label: 'MOQ', value: '30 pairs per colorway' },
+      { label: 'MOQ', value: '30 pairs per style and colour' },
     ],
     fabricHeading: 'Leather & Padding for Custom 16 oz Boxing Gloves',
     fabricOptions: [
@@ -109,7 +109,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       { label: 'Weight Options', value: '8 oz & 10 oz fight weights (12–16 oz training lace-up option)' },
       { label: 'Closure', value: '12-eyelet full lace-up cuff with flat braided white laces' },
       { label: 'Inner Lining', value: 'Smooth moisture-repellent taffeta/satin fight liner' },
-      { label: 'MOQ', value: '30 pairs per colorway' },
+      { label: 'MOQ', value: '30 pairs per style and colour' },
     ],
     fabricHeading: 'Leather & Padding for Custom 10 oz Fight Gloves',
     fabricOptions: [
@@ -186,7 +186,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       { label: 'Cut & Mobility', value: 'Wide mid-thigh leg opening + 12 cm reinforced curved side slits' },
       { label: 'Trim', value: 'Contrast gold/silver side stripes & satin piping borders' },
       { label: 'Branding', value: 'Layered tackle-twill embroidery, sublimation, or woven patches' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Ring Fabrics for Custom Satin Boxing Shorts',
     fabricOptions: [
@@ -263,7 +263,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       { label: 'Lapels', value: 'Wide 7 cm contrast shawl lapel extending down full front' },
       { label: 'Closure', value: 'Wide matching satin tie sash with dual reinforced belt loops' },
       { label: 'Length', value: 'Classic mid-calf full length (or short 3/4 knee cut)' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Luxury Fabrics for Custom Fighter Walkout Robes',
     fabricOptions: [
@@ -340,7 +340,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       { label: 'Collar', value: 'Contrast folded camp collar or structured stand collar' },
       { label: 'Pockets', value: 'Dual button-flap chest pockets (swab/vaseline ready) + hand pockets' },
       { label: 'Trim', value: 'Contrast piped seams across shoulders, pocket flaps & cuffs' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Fabrics for a Custom Boxing Corner Jacket',
     fabricOptions: [
@@ -417,7 +417,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       { label: 'Inner Lining', value: 'Anti-slip brushed suede / microfiber keeps guard steady' },
       { label: 'Adjustment', value: 'Top crown lace, rear dual Velcro straps & padded chin buckle' },
       { label: 'Ear Protection', value: 'Deep doughnut ear rings + protective leather crossbar' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Leather & Lining for Custom Leather Sparring Headgear',
     fabricOptions: [
@@ -494,7 +494,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       { label: 'Ergonomics', value: 'Contoured curve + internal coach palm grip ball & wrist cushion' },
       { label: 'Hand Pocket', value: 'Breathable padded mesh finger hood keeps coach hands cool' },
       { label: 'Target Zone', value: 'Contrasting screen-printed or sewn center bullseye ring' },
-      { label: 'MOQ', value: '30 pairs per colorway' },
+      { label: 'MOQ', value: '30 pairs per style and colour' },
     ],
     fabricHeading: 'Shell & Cushioning for Custom Leather Punch Mitts',
     fabricOptions: [
@@ -571,7 +571,7 @@ export const BOXING_PRODUCTS: ProductDetailPage[] = [
       { label: 'Straps', value: 'Dual wide metal-loop hook-and-loop calf straps (anti-twist)' },
       { label: 'Foot Lock', value: 'Wide elastic sole band + heel strap secures instep pad' },
       { label: 'Inner Lining', value: 'Quick-dry anti-slip tricot/neoprene calf interior' },
-      { label: 'MOQ', value: '30 pairs per colorway' },
+      { label: 'MOQ', value: '30 pairs per style and colour' },
     ],
     fabricHeading: 'Shell & Foam Specs for Custom Leather Shin Instep Guards',
     fabricOptions: [

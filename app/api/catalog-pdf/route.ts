@@ -171,7 +171,7 @@ export async function GET() {
 
     // 4 Factory Stat Boxes
     const stats = [
-      { label: 'MINIMUM ORDER', value: '50 Pieces / Style' },
+      { label: 'MINIMUM ORDER', value: '50 Pieces / Style & Colour' },
       { label: 'SAMPLE LEAD TIME', value: '7-10 Business Days' },
       { label: 'PRIVATE LABEL', value: '100% Custom OEM' },
       { label: 'GLOBAL EXPORT', value: 'DHL / Air / Sea' },

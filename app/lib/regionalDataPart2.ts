@@ -9,7 +9,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
     metaTitle: 'Activewear & Sportswear Factory for Italy',
     title: 'Custom Activewear & Sportswear Factory for Italy',
     description: 'Tailored activewear, streetwear, team kits, BJJ & boxing gear and denim for Italian brands. Custom trims, 7–10 day samples & express courier.',
-    heroIntro: 'Italian fitness studios, combat academies and fashion-forward streetwear buyers need contoured patterns, tactile finishes and sharp private-label trims. From Sialkot we manufacture all five apparel and fight-gear divisions starting at 30–50 pieces per style.',
+    heroIntro: 'Italian fitness studios, combat academies and fashion-forward streetwear buyers need contoured patterns, tactile finishes and sharp private-label trims. From Sialkot we manufacture all five apparel and fight-gear divisions starting at 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Sharp Silhouettes & Custom Hardware',
     heroSummaryText: 'Custom metal aglets, tonal embroidery, care labels printed from your supplied text in any language, and tracked express courier delivery.',
     keywords: [
@@ -55,7 +55,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Minimums',
-          detail: '50 pcs per style/color for knit apparel and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select jackets.',
+          detail: '50 pcs per style and colour for knit apparel and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select jackets.',
           note: 'Test boutique drops without committing to huge warehouse stock.',
         },
         {
@@ -159,7 +159,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
     metaTitle: 'Sportswear & Activewear Manufacturer Spain',
     title: 'Sportswear & Activewear Manufacturer for Spain',
     description: 'Breathable activewear, court kits, hoodies, fightwear & denim for Spanish brands. Sublimation, 7–10 day samples & express courier shipping.',
-    heroIntro: 'Spanish fitness communities, outdoor running crews and court-sport clubs need lightweight, sweat-wicking fabrics alongside strong seasonal hoodies and teamwear. Our Sialkot factory supplies all five product lines directly starting at 30–50 pieces per style.',
+    heroIntro: 'Spanish fitness communities, outdoor running crews and court-sport clubs need lightweight, sweat-wicking fabrics alongside strong seasonal hoodies and teamwear. Our Sialkot factory supplies all five product lines directly starting at 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Breathable Fabrics & Fast Reorders',
     heroSummaryText: 'Lightweight micro-mesh and interlock knits, care labels printed from your supplied text in any language, and tracked express courier delivery.',
     keywords: [
@@ -205,7 +205,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Opening MOQ',
-          detail: '50 pcs per style/color for knit garments and teamwear; 30 pcs/pairs for boxing gear, denim and select outerwear.',
+          detail: '50 pcs per style and colour for knit garments and teamwear; 30 pcs/pairs for boxing gear, denim and select outerwear.',
           note: 'Launch seasonal club or gym drops without heavy upfront volume.',
         },
         {
@@ -309,7 +309,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
     metaTitle: 'Private Label Activewear Manufacturer Australia',
     title: 'Private Label Activewear Manufacturer for Australia',
     description: 'Gym wear, hoodies, rugby kits, fight gear & denim for Australian labels. 7–10 day proto samples, express courier tracking & 30–50 pcs MOQ.',
-    heroIntro: 'Australian activewear founders and combat gyms run on the Southern Hemisphere retail calendar—releasing tanks and shorts as Northern Hemisphere brands switch to winter fleece. We schedule cutting in Sialkot around your launch window starting from 30–50 pieces per style.',
+    heroIntro: 'Australian activewear founders and combat gyms run on the Southern Hemisphere retail calendar—releasing tanks and shorts as Northern Hemisphere brands switch to winter fleece. We schedule cutting in Sialkot around your launch window starting from 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Synced to Aussie Seasons',
     heroSummaryText: 'Custom size grading, care labels printed from your supplied text in any language, T/T or L/C payment terms and tracked express courier delivery.',
     keywords: [
@@ -336,7 +336,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
         },
         {
           title: 'Southern Hemisphere Production Calendar',
-          desc: 'Book summer activewear, running shorts and rash guards ahead of Q4 launches, then shift smoothly to 450–500 GSM fleece and tracksuits for Q2 winter drops.',
+          desc: 'Book summer activewear, running shorts and rash guards ahead of Q4 launches, then shift smoothly to 400–500 GSM fleece and tracksuits for Q2 winter drops.',
         },
         {
           title: 'Buyer-Supplied Care & Size Labels',
@@ -355,7 +355,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Minimum Order Qty',
-          detail: '50 pcs per style/color for knit garments and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select outerwear.',
+          detail: '50 pcs per style and colour for knit garments and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select outerwear.',
           note: 'Split across approved sizes to keep launch inventory lean.',
         },
         {
@@ -459,7 +459,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
     metaTitle: 'Activewear & Rugby Apparel Manufacturer NZ',
     title: 'Activewear & Rugby Apparel Manufacturer for NZ',
     description: 'Outdoor activewear, rugby teamwear, fleece hoodies, fight gear & denim for Kiwi brands. 7–10 day samples, express courier & 30–50 pcs MOQ.',
-    heroIntro: 'New Zealand brands and sports clubs need durable construction across shifting coastal weather—from moisture-wicking gym gear and rugged rugby jerseys to heavyweight fleece and combat apparel. We sew all five lines in Sialkot from 30–50 pieces per style.',
+    heroIntro: 'New Zealand brands and sports clubs need durable construction across shifting coastal weather—from moisture-wicking gym gear and rugged rugby jerseys to heavyweight fleece and combat apparel. We sew all five lines in Sialkot from 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Built for Kiwi Clubs & Indie Labels',
     heroSummaryText: 'Reinforced club stitching, care labels printed from your supplied text in any language, mixed-line consolidation and tracked express courier dispatch.',
     keywords: [
@@ -505,7 +505,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Minimum Order',
-          detail: '50 pcs per style/color for knit garments and teamwear; 30 pcs/pairs for boxing gear, denim and select jackets.',
+          detail: '50 pcs per style and colour for knit garments and teamwear; 30 pcs/pairs for boxing gear, denim and select jackets.',
           note: 'Accessible for boutique Kiwi studios and grassroots rugby clubs.',
         },
         {
@@ -609,7 +609,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
     metaTitle: 'Activewear & Sportswear Manufacturer SA',
     title: 'Activewear & Sportswear Manufacturer for South Africa',
     description: 'Gym wear, rugby jerseys, hoodies, boxing gear & denim for South African brands. Custom sizing, 7–10 day samples & express courier shipping.',
-    heroIntro: 'South African fitness brands, rugby clubs and combat gyms need dependable stitching, breathable warm-weather knits and straightforward export paperwork. Our Sialkot factory supplies all five product lines directly starting at 30–50 pieces per style.',
+    heroIntro: 'South African fitness brands, rugby clubs and combat gyms need dependable stitching, breathable warm-weather knits and straightforward export paperwork. Our Sialkot factory supplies all five product lines directly starting at 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Clear Export Paperwork & Low MOQs',
     heroSummaryText: 'T/T or L/C payment terms, care labels printed from your supplied text in any language, and tracked express courier delivery.',
     keywords: [
@@ -655,7 +655,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Minimum Order',
-          detail: '50 pcs per style/color for knit apparel and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select outerwear.',
+          detail: '50 pcs per style and colour for knit apparel and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select outerwear.',
           note: 'Lower stock risk when testing new drops across retail or online channels.',
         },
         {
@@ -759,7 +759,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
     metaTitle: 'Low MOQ Activewear Manufacturer for Startups',
     title: 'Low MOQ Activewear Manufacturer for Startups',
     description: 'Launch gym wear, hoodies, teamwear, fight gear or denim from 30–50 pcs MOQ. Reference-photo tech pack help, 7–10 day samples & custom labels.',
-    heroIntro: 'First-time apparel founders rarely start with polished CAD tech packs or container-sized budgets. Our Sialkot launchpad lets you turn reference photos and sketches into retail-ready activewear, hoodies, team kits, fight gear or denim starting at 30–50 pieces per style.',
+    heroIntro: 'First-time apparel founders rarely start with polished CAD tech packs or container-sized budgets. Our Sialkot launchpad lets you turn reference photos and sketches into retail-ready activewear, hoodies, team kits, fight gear or denim starting at 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Built for First Collections',
     heroSummaryText: 'Tech-pack guidance from photos, physical counter-samples in 7–10 business days, custom labels from day one and tracked express courier shipping.',
     keywords: [
@@ -805,7 +805,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Minimum Order',
-          detail: '50 pcs per style/color for knit garments and teamwear; 30 pcs/pairs for boxing gear, denim and select outerwear.',
+          detail: '50 pcs per style and colour for knit garments and teamwear; 30 pcs/pairs for boxing gear, denim and select outerwear.',
           note: 'Validate product-market fit without tying capital in excess stock.',
         },
         {
@@ -845,7 +845,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
           label: 'Hoodies & Streetwear',
           href: '/hoodies-manufacturer',
           heading: 'Heavyweight Hoodies & Acid-Wash Tees',
-          summary: 'Build a capsule around 450–500 GSM French terry hoodies, puff-print pullovers, wide-leg sweatpants and 280 GSM boxy cotton tees.',
+          summary: 'Build a capsule around 400–500 GSM French terry hoodies, puff-print pullovers, wide-leg sweatpants and 280 GSM boxy cotton tees.',
           ctaLabel: 'View hoodies',
         },
         {
@@ -888,7 +888,7 @@ export const REGIONAL_MARKETS_PART_2: Record<string, RegionalMarketConfig> = {
       },
       {
         question: 'Can the opening minimum be mixed across multiple completely different designs?',
-        answer: 'No—MOQ applies per style and colorway (50 pcs for knit apparel/hoodies, 30 pcs/pairs for boxing gear, denim and select outerwear). You may split those pieces across approved sizes.',
+        answer: 'No—MOQ applies per style and colour (50 pcs for knit apparel/hoodies, 30 pcs/pairs for boxing gear, denim and select outerwear). You may split those pieces across approved sizes.',
       },
       {
         question: 'What happens if I want to tweak the fit after receiving my proto sample?',

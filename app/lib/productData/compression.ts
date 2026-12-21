@@ -33,7 +33,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       { label: 'Waistband', value: '45 mm plush-back jacquard elastic + internal flat cord' },
       { label: 'Ankle Hem', value: 'Snug laser-cut or flatlock cuff (optional 16 cm ankle zip)' },
       { label: 'Opacity', value: '100% non-sheer matte coverage under deep squat tension' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: "Fabrics for Custom Men's Recovery Tights",
     fabricOptions: [
@@ -110,7 +110,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       { label: 'Cuffs', value: 'Extended wrist sleeve cuffs with reinforced thumbhole slots' },
       { label: 'Hem', value: 'Curved drop tail + internal silicone anti-ride grip strip' },
       { label: 'Seaming', value: '4-needle flatlock seams prevent layering friction under shells' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Warmth Knits for a Custom Fleece Lined Base Layer',
     fabricOptions: [
@@ -187,7 +187,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       { label: 'Phone Pocket', value: 'Ergonomic right/dual outer-thigh snug drop-in sleeve' },
       { label: 'Ventilation', value: 'Aerated micro-mesh contoured front/crotch gusset panel' },
       { label: 'Seaming', value: 'Flatlock 4-needle 6-thread seams minimize inner-thigh rubbing' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Knits for Custom Compression Shorts with Pocket',
     fabricOptions: [
@@ -264,7 +264,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       { label: 'Coverage Zones', value: 'Ribs, sternum/chest, shoulders (optional lower spine pad)' },
       { label: 'Pad Pockets', value: 'Individual segmented stitched pockets prevent pad migration' },
       { label: 'Seaming', value: 'Flatlock 4-needle seams reduce abrasion under outer shells' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Body & Foam Options for a Custom Protective Football Shirt',
     fabricOptions: [
@@ -341,7 +341,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       { label: 'Construction', value: 'Circular seamless tube OR single-seam flatlock sublimated' },
       { label: 'Articulation', value: 'Ergonomic elbow flex panel reduces bunching in inner crease' },
       { label: 'Packaging', value: 'Sold & bagged in matched pairs (custom header card optional)' },
-      { label: 'MOQ', value: '50 pairs per colorway' },
+      { label: 'MOQ', value: '50 pairs per style and colour' },
     ],
     fabricHeading: 'Knits for Custom Sublimated Arm Sleeves',
     fabricOptions: [
@@ -495,7 +495,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       { label: 'Cut', value: 'Ergonomic raglan shoulder + sculpted V-taper waist seam' },
       { label: 'Hem', value: 'Internal silicone dot strip stops rolling up during presses' },
       { label: 'Collar', value: 'Low flat crew neck with clean twin-needle finish' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabrics for a Custom Short Sleeve Compression Top',
     fabricOptions: [
@@ -529,7 +529,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       },
       {
         question: 'Can buyers launch core black, white, and charcoal inside one initial capsule?',
-        answer: 'Yes—50 pcs per colorway across mixed S–2XL sizes lets fitness brands stock staple monochrome muscle-fit tees right away.',
+        answer: 'Yes—50 pcs per style and colour across mixed S–2XL sizes lets fitness brands stock staple monochrome muscle-fit tees right away.',
       },
       {
         question: 'Can we swap raglan sleeves for classic set-in seams on muscle-fit shirts?',
@@ -572,7 +572,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       { label: 'Cuffs', value: 'Double-layer wide ribbed upper & lower non-slip bands' },
       { label: 'Breathability', value: 'Knit-in micro-ventilation strip down front tibial crest' },
       { label: 'Packaging', value: 'Paired inside frosted zip pouches or peg-ready cards' },
-      { label: 'MOQ', value: '50 pairs per colorway' },
+      { label: 'MOQ', value: '50 pairs per style and colour' },
     ],
     fabricHeading: 'Yarns for Custom Running Calf Sleeves',
     fabricOptions: [
@@ -650,7 +650,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       { label: 'Visibility', value: 'Silver high-visibility reflective trim calf chevron heat-transfers' },
       { label: 'Seaming', value: '4-needle flatlock contoured thigh & rear sculpting seams' },
       { label: 'Storage', value: 'Hidden back zip waist pocket + optional side phone drop-in' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'High-Density Knits for Custom Sculpting Tights',
     fabricOptions: [
@@ -728,7 +728,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       { label: 'Sleeves', value: 'Raglan long sleeves with reinforced thumbhole wrist cuffs' },
       { label: 'Venting', value: 'Mapped micro-mesh breathing panels along ribs & upper spine' },
       { label: 'Neckline', value: 'Snug athletic crew neck or subtle zip mock-neck option' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Seamless Knits for a Custom Baselayer Crop Top',
     fabricOptions: [
@@ -805,7 +805,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       { label: 'Stitching', value: 'Contrast silver (or tonal) 4-needle 6-thread flatlock mapping' },
       { label: 'Waist Grip', value: '45 mm plush-back jacquard elastic + silicone top hem grip' },
       { label: 'Packaging', value: 'Bundled as 1 matched retail set inside frosted EVA pouch' },
-      { label: 'MOQ', value: '50 matched sets per colorway' },
+      { label: 'MOQ', value: '50 matched sets per style and colour' },
     ],
     fabricHeading: 'Fabrics for a Custom Recovery Compression Set',
     fabricOptions: [
@@ -882,7 +882,7 @@ export const COMPRESSION_PRODUCTS: ProductDetailPage[] = [
       { label: 'Cup Pocket', value: 'Front double-layer mesh pocket fits standard protective cups' },
       { label: 'Waistband', value: 'Wide 45 mm soft-brushed jacquard elastic waistband' },
       { label: 'Seaming', value: '4-needle flatlock seams prevent under-uniform rubbing' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Protective Materials for Custom Padded Compression Shorts',
     fabricOptions: [

@@ -168,8 +168,8 @@ const FITNESS_SPECS = [
     content: "We match any custom Pantone color code for your seasonal collections, providing physical lab dip swatches for your sign-off before commencing bulk fabric knitting.",
   },
   {
-    title: "Low MOQ Starting at 50 Pieces per Style",
-    content: "We support emerging fitness brands, boutique gym studios and fitness creators with an accessible 50 pcs MOQ per style/colorway across standard size runs (XS to 3XL).",
+    title: "Low MOQ Starting at 50 Pieces per style and colour",
+    content: "We support emerging fitness brands, boutique gym studios and fitness creators with an accessible 50 pcs MOQ per style and colour across standard size runs (XS to 3XL).",
   },
 ];
 

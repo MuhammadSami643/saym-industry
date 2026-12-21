@@ -239,7 +239,7 @@ export default function ContactPage() {
                 <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid #f1f5f9', display: 'grid', gap: '8px', fontSize: '12.5px', color: '#475569' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span style={{ color: '#22c55e', fontWeight: 900 }}>✓</span>
-                    <span><strong>Low MOQ:</strong> Starting from 50 pcs per style</span>
+                    <span><strong>Low MOQ:</strong> Starting from 50 pcs per style and colour</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span style={{ color: '#22c55e', fontWeight: 900 }}>✓</span>

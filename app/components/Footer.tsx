@@ -26,7 +26,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "USA Export Division • Sialkot to United States",
       title: "Bin Rasool Enterprises — USA B2B Apparel Sourcing & Export Specifications",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Tailored for US DTC brands, fitness gyms, and sports clubs.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Door-to-door delivery with live tracking to New York, California, Texas, Florida and all 50 states.",
@@ -42,7 +42,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "UK Export Division • Sialkot to United Kingdom",
       title: "Bin Rasool Enterprises — UK Clothing Brands Sourcing & Export Specifications",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Accessible opening runs for UK streetwear labels, gymwear boutiques and independent brands.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Direct air freight into London Heathrow and Manchester with 3-5 business days transit.",
@@ -58,7 +58,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Australia Export Division • Sialkot to Sydney & Melbourne",
       title: "Bin Rasool Enterprises — Australia Activewear Brands Sourcing & Export Specifications",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Startup-friendly opening runs for Australian gymwear, surf lifestyle and streetwear labels.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Direct air cargo into Sydney, Melbourne, Brisbane and Perth with fast customs entry.",
@@ -74,7 +74,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "New Zealand Export Division • Sialkot to Auckland & Wellington",
       title: "Bin Rasool Enterprises — New Zealand Activewear & Sportswear Sourcing Specifications",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Accessible opening runs for Kiwi gymwear labels, athleisure boutiques and rugby/sports clubs.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Express air transit into Auckland (AKL), Wellington (WLG) and Christchurch (CHC) with customs entry.",
@@ -90,7 +90,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "South Africa Export Division • Sialkot to Johannesburg & Cape Town",
       title: "Bin Rasool Enterprises — South Africa Activewear & Sportswear Manufacturing Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Accessible opening runs for South African fitness brands, gym chains and rugby clubs.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Express air transit into OR Tambo (JNB) & Cape Town (CPT) with live international tracking.",
@@ -106,7 +106,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Germany Export Division • Sialkot to Frankfurt & Hamburg",
       title: "Bin Rasool Enterprises — Germany B2B Sportbekleidung Manufacturing Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Präzisionsfertigung for German fitness brands, CrossFit boxes and European sports clubs.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Fast customs clearance via Frankfurt Hub with 3-4 days DHL Express door delivery across Germany.",
@@ -122,7 +122,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "France Export Division • Sialkot to Paris & Lyon",
       title: "Bin Rasool Enterprises — France Vêtements de Sport Manufacturing Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Tailored for French premium streetwear, fitness couture and combat martial arts gyms.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Priority air freight into Paris Charles de Gaulle with door delivery across all French regions.",
@@ -138,7 +138,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Netherlands Export Division • Sialkot to Amsterdam & Rotterdam",
       title: "Bin Rasool Enterprises — Netherlands Activewear Sourcing & Export Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Built for Dutch sportswear distributors, e-commerce sellers and combat fight gyms.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Direct courier via Amsterdam Schiphol or maritime container freight via Port of Rotterdam.",
@@ -154,7 +154,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Italy Export Division • Sialkot to Milan & Rome",
       title: "Bin Rasool Enterprises — Italy Sportswear & Fight Gear Manufacturing Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Crafted for Italian fitness labels, fight gyms and motorsports teamwear collections.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Direct priority shipping into Milan Malpensa & Rome Fiumicino airports with full tracking.",
@@ -170,7 +170,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Spain Export Division • Sialkot to Madrid & Barcelona",
       title: "Bin Rasool Enterprises — Spain Ropa Deportiva Manufacturing Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Designed for Spanish gym chains, padel/tennis clubs and coastal activewear brands.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Express air transit into Madrid Barajas & Barcelona El Prat airports with fast customs handling.",
@@ -186,7 +186,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "European Union Export Division • Sialkot to Europe",
       title: "Bin Rasool Enterprises — EU Apparel Brands Sourcing & Export Specifications",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Built for EU fitness brands, multi-country distributors and private label retailers.",
       leadBadge: "4–6d Express Courier • 7–10d Sample",
       leadText: "Express courier to Germany, France, Netherlands, Italy, Spain, Sweden and all EU nations.",
@@ -202,7 +202,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Startup Launch Program • Sialkot Factory",
       title: "Bin Rasool Enterprises — Startup Apparel Brand Manufacturing Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Low opening capital commitment. Split across standard sizes (XS–3XL) with zero startup penalty.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Step-by-step sample fitting and pre-production tech pack review before bulk cutting begins.",
@@ -234,7 +234,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Custom Tracksuits & Warmups Plant • Sialkot, Pakistan",
       title: "Bin Rasool Enterprises — Custom Tracksuits & Athletic Warmup Suits Specs",
-      moqBadge: "50 Sets / Style",
+      moqBadge: "50 Sets / Style & Colour",
       moqText: "Matching 2-piece jacket and pants sets across standard sizes (XS–3XL). Startup & sports club friendly.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Physical sample prototype with custom drawcords, branded zipper pulls and ribbed trim cards.",
@@ -250,7 +250,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Performance Compression Plant • Sialkot, Pakistan",
       title: "Bin Rasool Enterprises — Athletic Compression Wear & Baselayer Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Graduated compression tights, long-sleeve baselayer tops and muscular recovery garments.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Prototypes tested for elastic modulus, dimensional stretch recovery and pressure grading.",
@@ -266,7 +266,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Boxing Apparel Workshop • Sialkot, Pakistan",
       title: "Bin Rasool Enterprises — Custom Boxing Shorts, Robes & Fighter Apparel Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Custom satin fight shorts, ring entrance robes, corner vests and walkout tracksuits.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Custom ring-ready samples with embroidered waistband patches and custom metallic trims.",
@@ -282,7 +282,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Streetwear & Outerwear Division • Sialkot, Pakistan",
       title: "Bin Rasool Enterprises — Custom Streetwear, Varsity & Outerwear Jackets Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Custom silhouette patterns, boxy drop-shoulder outerwear and luxury streetwear jackets.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Complete proto sampling including custom hardware, branded snaps, lining and rib knits.",
@@ -298,7 +298,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Private Label & Brand Packaging Unit • Sialkot, Pakistan",
       title: "Bin Rasool Enterprises — Private Label Custom Trims, Tags & Packaging Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Turnkey brand development: custom woven neck labels, hang tags, polybags and carton marks.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Complete trim approval cards dispatched with physical fabric swatches before bulk production.",
@@ -313,12 +313,12 @@ function getCategorySpecs(pathname: string): SpecData {
   if (p.includes('hoodie') || p.includes('streetwear') || p.includes('fleece')) {
     return {
       badge: "Heavyweight Streetwear Division • Sialkot, Pakistan",
-      title: "Bin Rasool Enterprises — 450+ GSM Heavyweight Hoodie & Streetwear Specs",
-      moqBadge: "50 Pieces / Colorway",
+      title: "Bin Rasool Enterprises — 400–500 GSM Heavyweight Hoodie & Streetwear Specs",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Drop-ready opening orders for streetwear startups. Custom size charts and boxy oversized cuts.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Pre-shrunk fit prototypes with custom drawcords and branded metal aglets.",
-      techBadge: "450–500 GSM French Terry",
+      techBadge: "400–500 GSM French Terry",
       techText: "Heavyweight fleece, puff screen printing, vintage acid wash and 50D damask neck labels.",
       logisticsBadge: "Global Streetwear Export",
       logisticsText: "Custom frosted zipper polybags and worldwide express courier shipping.",
@@ -330,7 +330,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Boxing & Combat Gear Workshop • Sialkot, Pakistan",
       title: "Bin Rasool Enterprises — Pro Boxing Gloves & Combat Equipment Specs",
-      moqBadge: "30 Pairs / Units",
+      moqBadge: "30 Pairs / Style & Colour",
       moqText: "Custom gym & fight brand branding. Sparring, pro fight and amateur competition specs.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Anatomical hand-molded prototypes tested for impact resistance and wrist support.",
@@ -362,7 +362,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Activewear & Fitness Plant • Sialkot, Pakistan",
       title: "Bin Rasool Enterprises — Custom Activewear & Fitness Apparel Manufacturing Specs",
-      moqBadge: "50 Pieces / Style",
+      moqBadge: "50 Pieces / Style & Colour",
       moqText: "Startup-friendly flexible runs across sizes XS–3XL. Tagless silicone transfers and flatlock seams.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Prototypes dispatched via DHL Express in 7–10 days. Repeatable bulk manufacturing.",
@@ -378,7 +378,7 @@ function getCategorySpecs(pathname: string): SpecData {
     return {
       badge: "Custom Denim Plant • Sialkot, Pakistan",
       title: "Bin Rasool Enterprises — Custom Denim & Jeans Manufacturing Specs",
-      moqBadge: "30 Pcs / Style",
+      moqBadge: "30 Pcs / Style & Colour",
       moqText: "Fabric wash and indigo tint minimums. Tailored fit patterns from skinny to relaxed wide-leg.",
       leadBadge: "7–10d Sample • 3–4w Bulk",
       leadText: "Wash master prototypes to approve distressing, tinting and shrinkage tolerance.",
@@ -393,14 +393,14 @@ function getCategorySpecs(pathname: string): SpecData {
   return {
     badge: "Factory at a Glance • Sialkot, Pakistan",
     title: "Bin Rasool Enterprises — OEM & Private Label Manufacturing Specifications",
-    moqBadge: "50 Pieces / Style",
+    moqBadge: "50 Pieces / Style & Colour",
     moqText: "Startup-friendly opening tiers across standard size ranges (XS–3XL). Scale-ready for established brands.",
     leadBadge: "7–10d Sample • 3–4w Bulk",
-    leadText: "Prototypes dispatched via DHL Express in 7–10 business days. Standard bulk production in 3–4 weeks.",
+    leadText: "7–10 business days sampling, then 4–6 business days by express courier. Standard bulk production in 3–4 weeks.",
     techBadge: "Sublimation, Screen & Trims",
     techText: "Sublimation, silk screen, 3D silicone heat transfer, puff embroidery, 50D damask neck labels & custom frosted polybags.",
     logisticsBadge: "Sialkot • Worldwide Air/Sea",
-    logisticsText: "Pakki Kotli, Daska Road, Sialkot, Pakistan. Direct factory-floor export to USA, UK, Europe, Australia & UAE.",
+    logisticsText: "Pakki Kotli, Daska Road, Sialkot, Pakistan. Direct factory-floor export to USA, UK, Europe, Australia, Canada and UAE.",
   };
 }
 

@@ -169,7 +169,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
     heroImage: '/images/categories/custom-sportswear-craftsmanship.jpg',
     heroImageAlt: 'Full-panel printed sports kits from a sublimation apparel manufacturer in Sialkot',
     intro: [
-      'Bin Rasool Enterprises operates as a sublimation apparel manufacturer in Sialkot producing all-over dye-sublimated match jerseys, club tracksuits, BJJ rash guards, grappling spats and custom team uniforms from 50 pieces per style.',
+      'Bin Rasool Enterprises operates as a sublimation apparel manufacturer in Sialkot producing all-over dye-sublimated match jerseys, club tracksuits, BJJ rash guards, grappling spats and custom team uniforms from 50 pieces per style and colour.',
       'Unlike surface inks that sit on top of cloth, dye sublimation turns specialty ink into gas under heat and pressure so pigment bonds directly inside polyester fibers—leaving prints breathable, soft to the touch and immune to peeling.',
     ],
     overviewHeading: 'How all-over cut-and-sew sublimation differs from blank printing',
@@ -250,7 +250,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
       },
       {
         factor: 'Opening Minimum',
-        specification: '50 pcs per style/design (mixed sizes and player names/numbers allowed).',
+        specification: '50 pcs per style and colour/design (mixed sizes and player names/numbers allowed).',
         guidance: 'Verify exact roster surcharge rules when submitting large individual-name lists.',
       },
       {
@@ -324,7 +324,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
     heroImage: '/images/categories/custom-streetwear-craftsmanship.jpg',
     heroImageAlt: 'Heavyweight cotton streetwear produced by a screen print clothing manufacturer in Sialkot',
     intro: [
-      'Bin Rasool Enterprises serves streetwear labels, gym brands and merchandise programs as a screen print clothing manufacturer in Sialkot—pairing heavyweight cotton cutting with multi-color spot silk-screen printing from 50 pieces per style.',
+      'Bin Rasool Enterprises serves streetwear labels, gym brands and merchandise programs as a screen print clothing manufacturer in Sialkot—pairing heavyweight cotton cutting with multi-color spot silk-screen printing from 50 pieces per style and colour.',
       'By pulling pigment through stretched mesh stencils directly onto cut garment panels before final assembly, we hit opaque whites on dark tees, vintage soft-hand finishes and consistent placement across XS through 3XL runs.',
     ],
     overviewHeading: 'Choosing the right ink system for your cotton blank and aesthetic',
@@ -400,7 +400,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
     limitsRows: [
       {
         factor: 'Opening Minimum',
-        specification: '50 pcs per style/colorway with identical graphic dimensions.',
+        specification: '50 pcs per style and colour with identical graphic dimensions.',
         guidance: 'Keep one art width across S–XXL so screen setup remains affordable.',
       },
       {
@@ -479,7 +479,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
     heroImage: '/images/catalog/hoodies/3d-puff-print-heavyweight-hoodie-flatlay.jpg',
     heroImageAlt: 'Heavyweight hoodie crafted by a puff print clothing manufacturer with raised 3D lettering',
     intro: [
-      'Working with an experienced puff print clothing manufacturer keeps raised 3D streetwear graphics soft, uniform and firmly bonded through laundry cycles. From Sialkot, Bin Rasool Enterprises pairs foaming puff additives with 380–500 GSM cotton fleece and heavyweight tees starting at 50 pieces per style.',
+      'Working with an experienced puff print clothing manufacturer keeps raised 3D streetwear graphics soft, uniform and firmly bonded through laundry cycles. From Sialkot, Bin Rasool Enterprises pairs foaming puff additives with 400–500 GSM cotton fleece and heavyweight tees starting at 50 pieces per style and colour.',
       'Unlike flat plastisol prints, puff ink expands vertically inside calibrated heat tunnels—producing rounded matte-velvet edges that catch studio shadows and deliver instant tactile shelf appeal.',
     ],
     overviewHeading: 'Why heavy fleece structure matters for clean 3D puff expansion',
@@ -555,7 +555,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
     limitsRows: [
       {
         factor: 'Opening MOQ',
-        specification: '50 pcs per style/color sharing the same puff graphic.',
+        specification: '50 pcs per style and colour sharing the same puff graphic.',
         guidance: 'Keeps specialized screen and tunnel calibration practical.',
       },
       {
@@ -789,7 +789,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
     heroImage: '/images/site/hero-slide-factory-craft-wide.webp',
     heroImageAlt: 'Production floor of a cut and sew clothing manufacturer in Sialkot, Pakistan',
     intro: [
-      'As a full-package cut and sew clothing manufacturer in Sialkot, Bin Rasool Enterprises builds garments from raw fabric rolls instead of relabeling wholesale blanks—controlling pattern silhouette, GSM weight, paneling, stitch types and private-label trims from 50 pieces per style.',
+      'As a full-package cut and sew clothing manufacturer in Sialkot, Bin Rasool Enterprises builds garments from raw fabric rolls instead of relabeling wholesale blanks—controlling pattern silhouette, GSM weight, paneling, stitch types and private-label trims from 50 pieces per style and colour.',
       'Whether you arrive with an illustrated Illustrator tech pack, a physical benchmark garment or annotated reference photos, our pattern masters draft custom CAD blocks ready for repeatable scaling.',
     ],
     overviewHeading: 'Blank relabeling vs. true cut-and-sew apparel production',
@@ -869,7 +869,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
     limitsRows: [
       {
         factor: 'Opening Minimum',
-        specification: '50 pcs per style/colorway (30 pcs/pairs for heavy jackets, denim and leather gear).',
+        specification: '50 pcs per style and colour (30 pcs/pairs for heavy jackets, denim and leather gear).',
         guidance: 'One pattern may split across approved sizes inside the same style MOQ.',
       },
       {
@@ -915,7 +915,7 @@ export const CAPABILITY_TECHNIQUES: CapabilityPageConfig[] = [
       },
       {
         question: 'How many colors can I divide inside a 50-piece opening style?',
-        answer: 'MOQ applies per style and colorway (50 pcs for knit apparel/hoodies, 30 pcs/pairs for denim/leather gear) so cutting tables and fabric rolls remain efficient. You may divide those pieces across sizes.',
+        answer: 'MOQ applies per style and colour (50 pcs for knit apparel/hoodies, 30 pcs/pairs for denim/leather gear) so cutting tables and fabric rolls remain efficient. You may divide those pieces across sizes.',
       },
       {
         question: 'Can you replicate the fit of a favorite hoodie I mail to Sialkot?',

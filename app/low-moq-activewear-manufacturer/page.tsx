@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 const MOQ_BENEFITS = [
   {
-    badge: '50 Pcs / Style',
+    badge: '50 Pcs / Style & Colour',
     title: 'Split Across Standard Sizes',
     description: 'You do not need 50 pieces per size. Split your 50-piece minimum across XS, S, M, L and XL (e.g. 10 S, 15 M, 15 L, 10 XL) to match your audience.',
     specs: ['XS to 2XL Size Split', 'Colorway Flexibility', 'Zero Deadstock Risk'],
@@ -61,7 +61,7 @@ export default async function LowMoqActivewearPage() {
             ]}
             style={{ marginBottom: '20px' }}
           />
-          <span className="pl-kicker">STARTUP-FRIENDLY OEM &bull; 50 PIECES PER STYLE</span>
+          <span className="pl-kicker">STARTUP-FRIENDLY OEM &bull; 50 PIECES per style and colour</span>
           <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3.2rem)', margin: '12px 0 16px' }}>
             Low MOQ Activewear Manufacturer (From 50 Pcs)
           </h1>

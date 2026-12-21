@@ -32,7 +32,7 @@ export const TRACKSUITS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Pants', value: 'Tapered athletic cut + 20 cm concealed ankle zippers' },
       { label: 'Pockets', value: 'Zippered front slash pockets on jacket & pants' },
       { label: 'Hardware', value: 'YKK or equivalent metal zippers (or coil zippers)' },
-      { label: 'MOQ', value: '50 matched sets per colorway' },
+      { label: 'MOQ', value: '50 matched sets per style and colour' },
     ],
     fabricHeading: 'Weights for a Custom Team Presentation Tracksuit',
     fabricOptions: [
@@ -109,7 +109,7 @@ export const TRACKSUITS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Top Cut', value: 'Boxy drop-shoulder pullover hoodie, double-layer hood' },
       { label: 'Bottom Cut', value: 'Relaxed cuffed sweatpants, triple-channel elastic waist' },
       { label: 'Color Match', value: 'Cut & washed from synchronized dye lots for zero tone shift' },
-      { label: 'MOQ', value: '50 matched sets per colorway' },
+      { label: 'MOQ', value: '50 matched sets per style and colour' },
     ],
     fabricHeading: 'Fleece Options for a Custom Streetwear Sweatsuit',
     fabricOptions: [
@@ -263,7 +263,7 @@ export const TRACKSUITS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Pants Fit', value: 'Slim tapered athletic training cut + zippered pockets' },
       { label: 'Ankles', value: '18 cm concealed ankle zippers for cleat clearance' },
       { label: 'Branding', value: 'Silicone heat-seal crests, embroidered badges or sublimation' },
-      { label: 'MOQ', value: '50 sets per colorway' },
+      { label: 'MOQ', value: '50 sets per style and colour' },
     ],
     fabricHeading: 'Stretch Knits for a Custom Quarter Zip Training Tracksuit',
     fabricOptions: [
@@ -340,7 +340,7 @@ export const TRACKSUITS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Pants', value: 'Relaxed straight-leg open hem or tapered rib ankle option' },
       { label: 'Pockets', value: 'Deep side slash pockets + optional back flap snap pockets' },
       { label: 'Nap Control', value: 'Single-direction marker cutting guarantees uniform sheen' },
-      { label: 'MOQ', value: '50 sets per colorway' },
+      { label: 'MOQ', value: '50 sets per style and colour' },
     ],
     fabricHeading: 'Plush Pile Options for a Custom Velvet Tracksuit',
     fabricOptions: [
@@ -418,7 +418,7 @@ export const TRACKSUITS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Lining', value: 'Breathable soft micro-mesh venting panel across upper back' },
       { label: 'Storage', value: 'Zippered storm pockets + reflective phone sleeve' },
       { label: 'Ankles', value: 'Tapered runner calves with reflective ankle zippers' },
-      { label: 'MOQ', value: '50 sets per colorway' },
+      { label: 'MOQ', value: '50 sets per style and colour' },
     ],
     fabricHeading: 'Technical Shells for a Custom Reflective Running Suit',
     fabricOptions: [
@@ -495,7 +495,7 @@ export const TRACKSUITS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Zippers', value: 'PU-taped waterproof front, pocket & ankle zippers' },
       { label: 'Seam Shield', value: 'Optional internal heat-taped critical shoulder & hood seams' },
       { label: 'Lining', value: 'Breathable airy mesh inner lining + taffeta sleeve glides' },
-      { label: 'MOQ', value: '50 sets per colorway' },
+      { label: 'MOQ', value: '50 sets per style and colour' },
     ],
     fabricHeading: 'Weather Shells for a Custom Ripstop Rain Suit',
     fabricOptions: [
@@ -649,7 +649,7 @@ export const TRACKSUITS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Sleeves', value: 'Set-in or raglan with dual sewn woven sleeve stripes' },
       { label: 'Hardware', value: 'Polished metal center zip + zippered front welt pockets' },
       { label: 'Trims', value: 'Snug yarn-dyed 2x2 ribbed cuffs & waistband' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabrics for a Custom Tricot Track Top',
     fabricOptions: [
@@ -726,7 +726,7 @@ export const TRACKSUITS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Side Stripes', value: 'Dual sewn woven twill stripes (custom colors/widths)' },
       { label: 'Pockets', value: 'Zippered front slash pockets + optional back welt zip' },
       { label: 'Waist', value: 'Flat wide multi-stitched elastic + internal drawcord' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Double-Knit Options for Custom Tapered Track Pants',
     fabricOptions: [
@@ -803,7 +803,7 @@ export const TRACKSUITS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Hardware', value: 'Heavy YKK or equivalent metal zipper + engraved eyelets & metal aglets' },
       { label: 'Pants', value: 'Matching heavyweight joggers (cuffed or open-hem options)' },
       { label: 'Shrinkage', value: 'Pre-shrunk enzyme softened (+/- 3% wash tolerance)' },
-      { label: 'MOQ', value: '50 matched sets per colorway' },
+      { label: 'MOQ', value: '50 matched sets per style and colour' },
     ],
     fabricHeading: 'Warm Fleece Blends for a Custom Winter Tracksuit',
     fabricOptions: [
@@ -880,7 +880,7 @@ export const TRACKSUITS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Shorts Cut', value: '6-inch inseam relaxed sweat shorts + deep welt pockets' },
       { label: 'Color Match', value: 'Identical reactive dye lot for top and bottom unity' },
       { label: 'Hems', value: 'Neat twin-needle coverstitch OR curl-stopped raw hem' },
-      { label: 'MOQ', value: '50 matched sets per colorway' },
+      { label: 'MOQ', value: '50 matched sets per style and colour' },
     ],
     fabricHeading: 'Summer Weights for a Custom Summer Shorts Tracksuit',
     fabricOptions: [

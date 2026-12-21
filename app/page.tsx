@@ -78,7 +78,7 @@ export default async function Home() {
                         <span>Low MOQ Production</span>
                         <ArrowRightIcon size={14} style={{ color: 'var(--brand-orange)' }} />
                     </h3>
-                    <p className="muted" style={{ color: '#cbd5e1' }}>Typical orders can begin around 50 pieces per style, depending on fabric, construction, colors and branding.</p>
+                    <p className="muted" style={{ color: '#cbd5e1' }}>Typical orders can begin around 50 pieces per style and colour, depending on fabric, construction, colors and branding.</p>
                 </Link>
                 <Link href="/activewear-manufacturer-for-startups" className="trust-card" style={{ textDecoration: 'none', display: 'block', color: '#0f172a' }}>
                     <h3 style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#0f172a' }}>

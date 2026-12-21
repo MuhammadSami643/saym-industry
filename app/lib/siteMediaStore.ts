@@ -56,7 +56,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
     {
       id: "slide-3",
       title: "Heavyweight Hoodies & Streetwear",
-      subtitle: "450–500 GSM luxury French terry, custom oversized cuts and streetwear drops",
+      subtitle: "400–500 GSM luxury French terry, custom oversized cuts and streetwear drops",
       image_url: "/images/categories/custom-hoodies-craftsmanship.jpg",
       alt: "Custom streetwear and heavyweight fleece hoodies manufacturer"
     },
@@ -116,11 +116,11 @@ export const DEFAULT_SITE_MEDIA: SiteMediaData = {
     {
       id: "cat-hoodies",
       title: "Heavyweight Hoodies & Fleece",
-      description: "380–500 GSM luxury French terry hoodies, oversized streetwear fits, custom dyed fleece and high-density puff printing.",
+      description: "400–500 GSM luxury French terry hoodies, oversized streetwear fits, custom dyed fleece and high-density puff printing.",
       image_url: "/images/categories/custom-hoodies-craftsmanship.jpg",
       link: "/hoodies-manufacturer",
       alt: "Custom heavyweight hoodies and fleece manufacturer in Sialkot Pakistan",
-      tags: ["450–500 GSM French Terry", "Double-Layered Hood", "Chenille & 3D Puff"],
+      tags: ["400–500 GSM French Terry", "Double-Layered Hood", "Chenille & 3D Puff"],
       action_text: "Explore Hoodies & Fleece"
     },
     {

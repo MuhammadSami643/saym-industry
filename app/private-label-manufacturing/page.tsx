@@ -485,7 +485,7 @@ export default async function PrivateLabelPage() {
           </div>
 
           <p className="muted" style={{ maxWidth: '850px', marginTop: '20px' }}>
-            Many brands launch with white label or private label, learn from customer response, then move proven styles into deeper customization. MOQ: 50 pieces per style; custom mill-dyed fabrics, custom metal trims, or specialty packaging carry their own supplier minimums.
+            Many brands launch with white label or private label, learn from customer response, then move proven styles into deeper customization. MOQ: 50 pieces per style and colour; custom mill-dyed fabrics, custom metal trims, or specialty packaging carry their own supplier minimums.
           </p>
         </div>
       </section>

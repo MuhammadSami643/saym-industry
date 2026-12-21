@@ -14,7 +14,7 @@ export const CAPABILITY_FIGHT_GEAR: CapabilityPageConfig[] = [
     heroImage: '/images/catalog/mma-bjj/sublimated-bjj-mma-rash-guard-flatlay.jpg',
     heroImageAlt: 'Sublimated rash guard built by a no-gi apparel manufacturer in Sialkot',
     intro: [
-      'Bin Rasool Enterprises operates as a no-gi apparel manufacturer in Sialkot supplying grappling brands, fight teams and BJJ academies with all-over sublimated rash guards, full-length compression spats, vale tudo trunks and flex-crotch MMA shorts starting at 50 pieces per style.',
+      'Bin Rasool Enterprises operates as a no-gi apparel manufacturer in Sialkot supplying grappling brands, fight teams and BJJ academies with all-over sublimated rash guards, full-length compression spats, vale tudo trunks and flex-crotch MMA shorts starting at 50 pieces per style and colour.',
       'No-gi gear endures constant torque from collars, knees, hooks and rough mat surfaces—so fabric weight, 4-needle flatlock stitch tension, anti-ride silicone hems and deeply dyed sublimation prints matter far more than ordinary gym tees.',
     ],
     overviewHeading: 'Construction details that keep grappling gear intact through hard rounds',
@@ -90,7 +90,7 @@ export const CAPABILITY_FIGHT_GEAR: CapabilityPageConfig[] = [
     limitsRows: [
       {
         factor: 'Opening Minimum',
-        specification: '50 pcs per style and design (split across sizes XS–3XL as needed).',
+        specification: '50 pcs per style and colour and design (split across sizes XS–3XL as needed).',
         guidance: 'Separate ranked belt colorways normally count as distinct color designs—confirm tier rules when quoting.',
       },
       {
@@ -245,7 +245,7 @@ export const CAPABILITY_FIGHT_GEAR: CapabilityPageConfig[] = [
     limitsRows: [
       {
         factor: 'Opening Minimum',
-        specification: '50 pcs per style/color for garments/shorts; 30 pcs for heavy leather/specialized items.',
+        specification: '50 pcs per style and colour for garments/shorts; 30 pcs for heavy leather/specialized items.',
         guidance: 'Confirm gi-set color minimums when combining white, blue and black in one launch.',
       },
       {
@@ -331,7 +331,7 @@ export const CAPABILITY_FIGHT_GEAR: CapabilityPageConfig[] = [
     overviewParagraphs: [
       'A growing boxing, MMA or Brazilian Jiu-Jitsu gym runs on two revenue pillars beyond memberships: durable loaner/coach equipment on the mats, and branded student uniforms plus lifestyle apparel in the lobby shop. Ordering loaner gloves from one distributor, pearl-weave gis from a second vendor and front-desk hoodies from a third creates mismatched reds and navies, inconsistent crests and triple the international freight charges.',
       'From our Sialkot base, one merchandiser manages every piece together: cowhide 16 oz sparring gloves, 10 oz lace-up fight gloves, full-protection headguards, curved coach focus mitts, leather shin-instep guards, pearl-weave and gold-weave BJJ gis, cotton rank belts, sublimated no-gi rash guards, grappling spats, Muay Thai shorts, cotton hand wraps, corner towels and member hoodies or tracksuits.',
-      'Starting quantities stay realistic for independent gyms: 50 pcs per style/color on knit apparel, rash guards, shorts and hoodies, and 30 pcs/pairs on leather gloves, pads and heavy denim/specialty items—allowing you to drop a new member uniform bundle or pro-shop capsule without tying up months of operating rent in excess stock.',
+      'Starting quantities stay realistic for independent gyms: 50 pcs per style and colour on knit apparel, rash guards, shorts and hoodies, and 30 pcs/pairs on leather gloves, pads and heavy denim/specialty items—allowing you to drop a new member uniform bundle or pro-shop capsule without tying up months of operating rent in excess stock.',
     ],
     processKicker: 'Academy Rollout Plan',
     processHeading: 'Simple steps to outfit your gym pro shop and coaching staff',
@@ -400,12 +400,12 @@ export const CAPABILITY_FIGHT_GEAR: CapabilityPageConfig[] = [
     limitsRows: [
       {
         factor: 'Leather Equipment MOQ',
-        specification: '30 pairs/pcs per style and colorway on gloves, mitts, headguards and shin guards.',
+        specification: '30 pairs/pcs per style and colour on gloves, mitts, headguards and shin guards.',
         guidance: 'Ideal for outfitting class loaner racks and first pro-shop drops.',
       },
       {
         factor: 'Apparel & Rashguard MOQ',
-        specification: '50 pcs per style/design (split across adult or youth sizes).',
+        specification: '50 pcs per style and colour/design (split across adult or youth sizes).',
         guidance: 'Keep popular student sizes stocked without guessing rare extremes.',
       },
       {

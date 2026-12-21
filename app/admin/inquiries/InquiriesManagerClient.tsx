@@ -162,7 +162,7 @@ Thank you for reaching out to Bin Rasool Enterprises regarding "${subject}".
 Our factory merchandising team in Sialkot, Pakistan has reviewed your specifications. We can produce your garments under AQL 2.5 export compliance.
 
 Our Standard Production Terms:
-- Minimum Order Quantity (MOQ): 50 pieces per style / colorway
+- Minimum Order Quantity (MOQ): 50 pieces per style and colour
 - Proto Sampling Turnaround: 7–10 business days with DHL express tracking
 - Bulk Production: 3–4 weeks after pre-production sample sign-off
 - Custom Branding: Custom woven neck tags, care labels, high-density print or 3D embroidery included

@@ -34,7 +34,7 @@ export default function TermsPage() {
           <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a' }}>1. Quotations &amp; MOQ</h2>
           <p style={{ color: '#475569', lineHeight: 1.7 }}>
             All factory quotations are based on confirmed tech packs, fabric GSM, branding methods, and order quantities.
-            Standard MOQs start from 50 pieces per style on stock fabrics; custom-dyed or special-GSM orders are confirmed per mill.
+            Standard MOQs start from 50 pieces per style and colour on stock fabrics; custom-dyed or special-GSM orders are confirmed per mill.
           </p>
 
           <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginTop: '24px' }}>2. Sample Development &amp; Bulk Lead Times</h2>

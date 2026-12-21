@@ -122,7 +122,7 @@ export default async function Products() {
             }}
           >
             {[
-              { label: 'Minimum Order (MOQ)', value: '50 Pieces / Style' },
+              { label: 'Minimum Order (MOQ)', value: '50 Pieces / Style & Colour' },
               { label: 'Sample Turnaround', value: '7–10 Business Days' },
               { label: 'Branding & Packaging', value: '100% Custom OEM' },
               { label: 'Global Export', value: 'DHL / Air / Sea Freight' },

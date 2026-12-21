@@ -106,7 +106,7 @@ export default async function ProductDetailPageRoute({ params }: PageProps) {
     },
     {
       title: 'Low MOQ Production',
-      description: 'Launch new drops safely starting from 30–50 pieces per style/colorway with split XS–2XL size curves.',
+      description: 'Launch new drops safely starting from 30–50 pieces per style and colour with split XS–2XL size curves.',
       href: '/low-moq-activewear-manufacturer',
       badge: 'From 30–50 pcs',
     },

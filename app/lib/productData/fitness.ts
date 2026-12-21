@@ -32,7 +32,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Waistband', value: '10–12 cm double-layer high-rise, no-dig bonded or folded edge' },
       { label: 'Seam Construction', value: '4-needle 6-thread flatlock seams + triangular crotch gusset' },
       { label: 'Pocket Option', value: 'Concealed back waistband key pocket or side phone drop-in' },
-      { label: 'MOQ', value: '50 pcs per colorway (XS–2XL size curve)' },
+      { label: 'MOQ', value: '50 pcs per style and colour (XS–2XL size curve)' },
     ],
     fabricHeading: 'Opaque Knits for Custom High Waist Leggings',
     fabricOptions: [
@@ -109,7 +109,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Texture', value: 'Body-mapped vertical micro-rib + smooth glute contour panels' },
       { label: 'Waistband', value: 'Double-layer ribbed compression tubular waist (11 cm)' },
       { label: 'Gusset', value: 'Diamond knitted crotch gusset for tear resistance' },
-      { label: 'MOQ', value: '50 pcs per colorway (stock shades; custom yarn-dye higher)' },
+      { label: 'MOQ', value: '50 pcs per style and colour (stock shades; custom yarn-dye higher)' },
     ],
     fabricHeading: 'Yarn & Texture Options for Custom Ribbed Seamless Leggings',
     fabricOptions: [
@@ -186,7 +186,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Contour Feature', value: 'Curved under-glute shading seam or tonal knit panel' },
       { label: 'Reinforcement', value: 'Overlocked + bar-tacked rear seam prevents mid-squat splitting' },
       { label: 'Waistband', value: 'V-dip or straight high-rise tapered sculpting waist' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Best Knits for Custom Scrunch Butt Leggings',
     fabricOptions: [
@@ -263,7 +263,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Padding', value: 'Removable contoured molded foam cups (side-entry pocket)' },
       { label: 'Underband', value: '38–45 mm plush-brushed high-tension encased or exposed elastic' },
       { label: 'Back Options', value: 'Racerback, keyhole cutout, or 3-row hook-and-eye clasp' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Support Layers for Custom High Impact Sports Bras',
     fabricOptions: [
@@ -340,7 +340,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Back Design', value: 'Dual slim spaghetti crisscross strappy back' },
       { label: 'Torso Length', value: 'Extended longline hem sitting 8–11 cm below bust line' },
       { label: 'Support', value: 'Light-to-medium support with internal shelf bra & removable pads' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Soft Knits for Custom Square Neck Yoga Bras',
     fabricOptions: [
@@ -417,7 +417,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Leg Cut', value: 'Fitted through knee, widening smoothly to 25–28 cm flare hem' },
       { label: 'Inseams', value: 'Short 29", Regular 31.5", Tall 34" grading available' },
       { label: 'Seams', value: '4-needle flatlock inner leg + clean coverstitched bell hem' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Brushed Knits for Custom Crossover Waist Flare Leggings',
     fabricOptions: [
@@ -494,7 +494,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Storage', value: 'Dual reinforced outer-thigh drop-in phone pockets' },
       { label: 'Waistband', value: 'No-dig double-layer seamless-edge high-rise waist' },
       { label: 'Leg Hem', value: 'Wide flatlock cuff or laser-cut bonded anti-ride band' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabric Specs for Custom High Waist Gym Shorts Women',
     fabricOptions: [
@@ -571,7 +571,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Sleeve Feature', value: 'Extended ribbed cuffs with integrated reinforced thumbholes' },
       { label: 'Ventilation', value: 'Body-mapped micro-mesh eyelet zones under arms & spine' },
       { label: 'Hem', value: 'Snug 5 cm tubular ribbed underband prevents riding up' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Yarns for a Custom Long Sleeve Gym Crop Top',
     fabricOptions: [
@@ -648,7 +648,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Pockets', value: 'Bonded waterproof matte zip front pockets + rear welt pocket' },
       { label: 'Waistband', value: 'Flat wide encased elastic with silicone-dipped drawcord' },
       { label: 'Gusset', value: 'Diamond stretch crotch gusset reduces seam blowouts on squats' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Performance Blends for Custom Tapered Joggers',
     fabricOptions: [
@@ -725,7 +725,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Collar Rib', value: '2.5 cm heavy 1x1 high-recovery Lycra-blend neck rib' },
       { label: 'Silhouette', value: 'Boxy wide chest, dropped shoulder, elbow-length sleeves' },
       { label: 'Hems', value: 'Wide 2.5 cm twin-needle blind coverstitch sleeve & body hems' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Jersey Options for a Custom Oversized Gym Tee',
     fabricOptions: [
@@ -802,7 +802,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Phone Storage', value: 'Snug bounce-free pocket built onto inner liner right thigh' },
       { label: 'Waistband', value: 'Soft ribbed elastic with dual-side internal/external drawcord' },
       { label: 'Mobility', value: 'Curved scalloped outer split hems + laser-perforated side vents' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Shell & Liner Fabrics for Custom Lined Gym Shorts Men',
     fabricOptions: [
@@ -879,7 +879,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Binding', value: 'Double-needle bound 1.2–1.5 cm armhole & neck straps' },
       { label: 'Hem', value: 'Athletic curved scoop/scallop tail hem' },
       { label: 'Stitching', value: 'Bar-tacked Y-back junction prevents strap snap under stretch' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabric Choices for a Custom Bodybuilding Stringer',
     fabricOptions: [
@@ -956,7 +956,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Seaming', value: 'Contrast or tonal 4-needle 6-thread flatlock ergonomic seams' },
       { label: 'Moisture Control', value: 'Hydrophilic quick-dry wicking finish + breathable mesh gussets' },
       { label: 'Waistband', value: '40 mm plush-back jacquard woven elastic band option' },
-      { label: 'MOQ', value: '50 matched sets per colorway' },
+      { label: 'MOQ', value: '50 matched sets per style and colour' },
     ],
     fabricHeading: 'Fabrics for Custom Training Baselayer Top and Tights',
     fabricOptions: [
@@ -1033,7 +1033,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Collar', value: 'Contoured stand collar (6–7 cm tall) with internal binding tape' },
       { label: 'Sleeves', value: 'Ergonomic raglan sleeves + optional cuff thumbholes' },
       { label: 'Pockets', value: 'Optional hidden laser-cut/bonded zip chest or sleeve pocket' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Technical Knits for a Custom Athletic 1/4 Zip',
     fabricOptions: [
@@ -1110,7 +1110,7 @@ export const FITNESS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Dye Consistency', value: 'Top & bottom knitted & dyed in one synchronized mill batch' },
       { label: 'Contouring', value: 'High-hold ribbed waistband + sculpted under-glute panel' },
       { label: 'Bra Pads', value: 'Removable contoured foam cups via side-entry slot' },
-      { label: 'MOQ', value: '50 matched sets per colorway' },
+      { label: 'MOQ', value: '50 matched sets per style and colour' },
     ],
     fabricHeading: 'Seamless Knit Sets for Custom Matching Workout Sets',
     fabricOptions: [

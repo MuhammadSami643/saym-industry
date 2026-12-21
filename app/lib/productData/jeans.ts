@@ -263,7 +263,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Utility Details', value: 'Left-leg heavy hammer loop + dual right-leg tool/ruler slots' },
       { label: 'Seaming', value: 'Triple-needle contrast flat-felled outseams & inseams' },
       { label: 'Hardware', value: 'Antique brass rivets, tack button & YKK or equivalent metal zippers (brass fly)' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Workwear Textiles for Custom Utility Denim Pants',
     fabricOptions: [
@@ -340,7 +340,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Pockets', value: '2 pointed snap/button chest flaps + 2 side welt pockets' },
       { label: 'Hardware', value: 'Antique brass engraved metal shank buttons & waist tabs' },
       { label: 'Stitching', value: 'Tobacco/copper heavy double-needle flat-felled seams' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Denim Options for a Custom Trucker Jacket',
     fabricOptions: [
@@ -417,7 +417,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Cut', value: 'Slim-tapered upper thigh widening subtly down lower calf' },
       { label: 'Hardware', value: 'Matte black painted metal shank button, rivets & YKK or equivalent metal zippers' },
       { label: 'Waist', value: 'Contoured mid-rise yoke + tonal matte black leather patch' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Stretch Denim Options for Custom Black Stacked Denim',
     fabricOptions: [
@@ -648,7 +648,7 @@ export const JEANS_PRODUCTS: ProductDetailPage[] = [
       { label: 'Knees', value: 'Articulated double-darted knee panels prevent flat pulling' },
       { label: 'Cuffs', value: 'Internal elastic bungee shock-cords + matte cord-locks' },
       { label: 'Hardware', value: 'Concealed matte snaps + YKK or equivalent metal zippers (zip fly) + bar-tacks' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Denim Weights for Custom Denim Cargo Pants',
     fabricOptions: [

@@ -648,7 +648,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Graphic System', value: 'Edge-to-edge non-fade sublimation inks (all-over)' },
       { label: 'Collar', value: 'Self-fabric crew neck, ribbed V-neck, or quarter-zip' },
       { label: 'Stitching', value: 'Twin-needle hem & reinforced collar back-neck taping' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabrics for a Custom Pre-Match Training Top',
     fabricOptions: [
@@ -802,7 +802,7 @@ export const SPORTSWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Inseam', value: '2.5"–3" high-split racing leg (5" half-tight option)' },
       { label: 'Seam Finish', value: 'Ultrasoft flatlock / heat-bonded armhole & neck trim' },
       { label: 'Printing', value: 'Zero-weight dye sublimation (zero heavy chest decals)' },
-      { label: 'MOQ', value: '50 sets per colorway' },
+      { label: 'MOQ', value: '50 sets per style and colour' },
     ],
     fabricHeading: 'Ultralight Knits for Custom Running Singlet and Shorts',
     fabricOptions: [

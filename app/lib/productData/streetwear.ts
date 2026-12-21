@@ -32,7 +32,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Cut', value: 'Architectural boxy torso, dropped shoulder, half-length sleeve' },
       { label: 'Stitching', value: 'Wide 2.5 cm twin-needle coverstitch hems + shoulder tape' },
       { label: 'Pre-Shrink', value: 'Enzyme washed & compacted (+/- 3% shrink tolerance)' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Jersey Weights for a Custom Boxy Tee 280 GSM',
     fabricOptions: [
@@ -186,7 +186,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Cuffs', value: 'Snug ribbed sleeve cuffs prevent sloppy forearm sliding' },
       { label: 'Fit', value: 'Structured wide boxy torso, dropped shoulder seam' },
       { label: 'Hem', value: 'Twin-needle wide bottom coverstitch (split-vent option)' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Heavy Jerseys for a Custom Heavyweight Long Sleeve Tee',
     fabricOptions: [
@@ -263,7 +263,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Waistband', value: '3-channel flat elastic + extended ecru cords & metal aglets' },
       { label: 'Lower Hem', value: 'Open-hem toggle cinch OR heavy 2x2 ribbed jogger cuff' },
       { label: 'Reinforcement', value: 'Bar-tacked pocket corners + firm twill interior flap lining' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fleece Options for Custom Fleece Cargo Pants',
     fabricOptions: [
@@ -340,7 +340,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Baffles', value: 'Wide 14–18 cm horizontal leak-proof quilted chambers' },
       { label: 'Collar & Closure', value: 'High insulated storm collar + concealed snap/zip placket' },
       { label: 'Hem & Cuffs', value: 'Interior shock-cord cinch toggles + recessed storm rib cuffs' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Shells & Fills for a Custom Down Jacket',
     fabricOptions: [
@@ -417,7 +417,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Pockets', value: 'Deep gusseted cargo pockets + hidden snap flaps' },
       { label: 'Waist & Ankles', value: 'Elastic drawstring/toggle waist + bungee cinch ankle locks' },
       { label: 'Seaming', value: 'Bar-tacked stress corners + twin-needle durable outseams' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Ripstop Options for Custom Ripstop Cargo Pants',
     fabricOptions: [
@@ -494,7 +494,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Lining', value: 'Diamond-quilted smooth satin lining + light polyfill' },
       { label: 'Trims', value: 'Heavy yarn-dyed striped acrylic/wool-blend knit collar/cuffs' },
       { label: 'Pockets', value: 'Leather-welted front slash pockets + inner chest welt pocket' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Wool & Sleeve Pairings for a Custom Letterman Jacket',
     fabricOptions: [
@@ -571,7 +571,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Pockets', value: 'Pleated 3D side cargo pockets + rear flap/patch pocket' },
       { label: 'Waist', value: 'Multi-stitched wide elastic + chunky flat ecru drawcord' },
       { label: 'Reinforcement', value: 'Double bar-tacked flap corners + twill inner flap lining' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Heavy Fabrics for Custom French Terry Cargo Shorts',
     fabricOptions: [
@@ -648,7 +648,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Front Storage', value: 'Oversized storm-flap kangaroo pouch + zippered side tunnel' },
       { label: 'Hood & Hem', value: '3-panel storm hood & hem with elastic bungee cord-locks' },
       { label: 'Lining', value: 'Breathable soft poly micro-mesh torso + smooth taffeta arms' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Technical Shells for a Custom Windbreaker Pullover',
     fabricOptions: [
@@ -725,7 +725,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Collar', value: 'Structured fold-down pointed classic shirt collar' },
       { label: 'Hem', value: 'Adjustable flat drawcord tunnel + elastic snap cuffs' },
       { label: 'Lining', value: 'Unlined bound seams OR brushed flannel/quilted satin option' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Heavy Shells for a Custom Coaches Jacket',
     fabricOptions: [
@@ -802,7 +802,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Lining', value: 'Breathable soft micro-mesh lining (wind-block upgrade option)' },
       { label: 'Binding', value: '20 mm stretch Lycra edge binding around cuffs, zip & hem' },
       { label: 'Collar', value: 'High stand wind-blocking collar + chin guard' },
-      { label: 'MOQ', value: '30 pcs per colorway' },
+      { label: 'MOQ', value: '30 pcs per style and colour' },
     ],
     fabricHeading: 'Pile & Overlay Fabrics for a Custom Sherpa Zip Jacket',
     fabricOptions: [
@@ -879,7 +879,7 @@ export const STREETWEAR_PRODUCTS: ProductDetailPage[] = [
       { label: 'Edge Detail', value: 'Subtle micro-distressed neck/cuff/hem hand grinding' },
       { label: 'Fit', value: 'Boxy relaxed dropped shoulder + fitted 2x2 ribbed cuffs' },
       { label: 'Stitching', value: 'Flatlock exposed reverse-seam detailing option' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Waffle Weights for a Custom Waffle Knit Long Sleeve',
     fabricOptions: [

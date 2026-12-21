@@ -29,7 +29,7 @@ const DEFAULT_SLIDES: SlideItem[] = [
   {
     id: "slide-3",
     title: "Heavyweight Hoodies & Streetwear",
-    subtitle: "450–500 GSM luxury French terry, custom oversized silhouettes and streetwear drops",
+    subtitle: "400–500 GSM luxury French terry, custom oversized silhouettes and streetwear drops",
     image_url: '/images/categories/custom-hoodies-craftsmanship.jpg',
     alt: 'Custom streetwear and heavyweight fleece hoodies manufacturer'
   },

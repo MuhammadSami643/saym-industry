@@ -357,7 +357,7 @@ export default async function ManufacturingPage() {
                                     </svg>
                                 </div>
                                 <h3>Low &amp; Flexible MOQs</h3>
-                                <p>Accessible minimum order quantities starting from 50 pieces per colorway, designed to help emerging fitness labels and gyms launch without inventory bloat.</p>
+                                <p>Accessible minimum order quantities starting from 50 pieces per style and colour, designed to help emerging fitness labels and gyms launch without inventory bloat.</p>
                             </article>
                             <article className="capability-card">
                                 <div className="capability-card-icon" aria-hidden="true">

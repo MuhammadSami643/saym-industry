@@ -32,7 +32,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       { label: 'Hood Construction', value: 'Self-fabric double-layer crossover hood, cord-free' },
       { label: 'Pocket & Trims', value: 'Seamless bar-tacked kangaroo pocket, 2x2 ribbed cuffs & hem' },
       { label: 'Shrinkage Control', value: 'Enzyme pre-shrunk, +/- 3% wash tolerance' },
-      { label: 'MOQ', value: '50 pcs per colorway (mixed XS–2XL)' },
+      { label: 'MOQ', value: '50 pcs per style and colour (mixed XS–2XL)' },
     ],
     fabricHeading: 'Fleece Options for Your Custom Boxy Hoodie',
     fabricOptions: [
@@ -109,7 +109,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       { label: 'Drawcords & Tips', value: '8 mm round braided cotton cord, laser-engraved gunmetal aglets' },
       { label: 'Ribbing', value: 'Heavy 520 GSM matching 2x2 tubular rib with 5% spandex recovery' },
       { label: 'Stitching', value: 'Flatlock shoulder & armhole options, twin-needle coverstitch hem' },
-      { label: 'MOQ', value: '50 pcs per style/colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: '450 GSM Hoodie Supplier Fabric Library',
     fabricOptions: [
@@ -186,7 +186,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       { label: 'Pockets', value: 'Split kangaroo pockets with bar-tacked entry corners' },
       { label: 'Placket Finish', value: 'Internal twill binding tape + top chin guard tab' },
       { label: 'Hem & Cuffs', value: 'Heavy 2x2 cotton-spandex rib, double-needle topstitched' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Custom Heavyweight Full Zip Hoodie Fabrics',
     fabricOptions: [
@@ -340,7 +340,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       { label: 'Zipper Spec', value: 'Antique silver metal 1/4 zip with top garage & chin guard' },
       { label: 'Pockets', value: 'Concealed in-seam side welt pockets (mesh or jersey bags)' },
       { label: 'Trim', value: 'Matching 2x2 ribbed cuffs & hem with spandex recovery' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fleece Choices for Your Custom Stand Collar Sweatshirt',
     fabricOptions: [
@@ -417,7 +417,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       { label: 'Seams', value: 'Twin-needle coverstitch along collar, armholes, cuffs & hem' },
       { label: 'Side Panels', value: 'Optional reverse-weave ribbed side gussets for mobility' },
       { label: 'Colorfastness', value: 'Reactive piece-dyed, Grade 4+ wash fastness' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabric Choices for Your Custom 400 GSM Crewneck',
     fabricOptions: [
@@ -494,7 +494,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       { label: 'Pockets', value: '2 zippered front slash pockets + 1 patch rear pocket' },
       { label: 'Cuffs', value: 'High-recovery 2x2 ribbed ankle cuffs with elastane' },
       { label: 'Hardware', value: 'Laser-engraved metal aglets & YKK or equivalent metal zippers' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Loopback Weights for Custom Heavyweight Cuffed Sweatpants',
     fabricOptions: [
@@ -571,7 +571,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       { label: 'Hem Finish', value: 'Clean twin-needle folded open hem (optional bungee or raw edge)' },
       { label: 'Waist', value: 'Multi-stitched encased elastic with tonal flat cotton drawcord' },
       { label: 'Pockets', value: 'Deep side-seam slash pockets + single back patch pocket' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fleece Options for Custom Open Hem Sweatpants',
     fabricOptions: [
@@ -648,7 +648,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       { label: 'Hood Style', value: '3-panel double-layer crossover hood' },
       { label: 'Hem & Pocket', value: 'Wide 2x2 ribbed waistband + kangaroo front pouch' },
       { label: 'Breathability', value: 'Loopback interior wicks warm-up sweat faster than brushed fleece' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabrics for Your Custom Cut-Off Gym Hoodie',
     fabricOptions: [
@@ -725,7 +725,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       { label: 'Combined Weight', value: 'Approx. 700 GSM dual-layer thermal insulation' },
       { label: 'Zipper', value: 'Antique brass #5/#8 YKK or equivalent metal zippers' },
       { label: 'Pockets', value: 'Bar-tacked split pouch pockets + inner welt pocket' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Shell & Lining Combinations for Custom Waffle Lined Zip Hoodies',
     fabricOptions: [
@@ -879,7 +879,7 @@ export const HOODIES_PRODUCTS: ProductDetailPage[] = [
       { label: 'Waistband', value: 'Multi-stitched elastic waistband with thick knotted drawcord' },
       { label: 'Pockets', value: 'Deep bar-tacked side welt pockets + 1 rear patch pocket' },
       { label: 'Hem Finish', value: 'Double-needle turned hem or raw-edge curl-stopped cut' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabric Choices for Custom French Terry Shorts',
     fabricOptions: [

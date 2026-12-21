@@ -139,7 +139,7 @@ const BOXING_SPECS = [
     content: "For rash guards and modern fight shorts, all-over graphics, camouflage, sponsor logos and rank colors are sublimated deep into the fabric fibers, ensuring zero cracking or peeling.",
   },
   {
-    title: "Low MOQ Starting at 50 Pieces per Style",
+    title: "Low MOQ Starting at 50 Pieces per style and colour",
     content: "We support combat academies, boxing promotions, gyms and fight brands with accessible 50 pcs MOQ per design, allowing custom size breakdowns from Youth to 4XL.",
   },
 ];

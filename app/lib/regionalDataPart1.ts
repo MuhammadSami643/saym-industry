@@ -9,7 +9,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
     metaTitle: 'Private Label Activewear Manufacturer USA',
     title: 'Private Label Activewear Manufacturer USA',
     description: 'Custom activewear, hoodies, teamwear, fight gear & denim made in Sialkot for US labels. 7–10 day samples, DHL/UPS/FedEx shipping & 30–50 pcs MOQ.',
-    heroIntro: 'American gym labels, boutique streetwear founders and independent sports clubs source directly from our Sialkot factory floors. We cut and sew activewear, heavyweight fleece, club uniforms, leather boxing gear and denim to your submitted measurement charts starting at 30–50 pieces per style.',
+    heroIntro: 'American gym labels, boutique streetwear founders and independent sports clubs source directly from our Sialkot factory floors. We cut and sew activewear, heavyweight fleece, club uniforms, leather boxing gear and denim to your submitted measurement charts starting at 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Direct From Sialkot to US Brands',
     heroSummaryText: 'Custom size grading from your inch or centimeter spec sheet, woven neck tags, 7–10 business day proto sampling and tracked express courier delivery.',
     keywords: [
@@ -41,7 +41,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
         },
         {
           title: 'Fabric Weights & Seam Engineering',
-          desc: 'Leggings and sports bras use 4-way stretch nylon-spandex interlock with 4-needle 6-thread flatlock stitching. Hoodies and sweatpants run from 380 to 500 GSM French terry or brushed fleece with double-layer hoods and heavy 2x2 ribbing.',
+          desc: 'Leggings and sports bras use 4-way stretch nylon-spandex interlock with 4-needle 6-thread flatlock stitching. Hoodies and sweatpants run from 400–500 GSM French terry or brushed fleece with double-layer hoods and heavy 2x2 ribbing.',
         },
         {
           title: 'Tracked Express Courier Delivery',
@@ -56,7 +56,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Minimum Quantity',
-          detail: '50 pcs per style/color for knit apparel, hoodies and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select outerwear.',
+          detail: '50 pcs per style and colour for knit apparel, hoodies and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select outerwear.',
           note: 'Split across approved sizes inside one style and color run.',
         },
         {
@@ -96,7 +96,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
           label: 'Hoodies & Streetwear',
           href: '/hoodies-manufacturer',
           heading: 'Heavy Fleece, Boxy Tees & Outerwear',
-          summary: '380–500 GSM French terry and brushed fleece hoodies, puff-print pullovers, acid-wash oversized tees, varsity jackets and parachute cargos.',
+          summary: '400–500 GSM French terry and brushed fleece hoodies, puff-print pullovers, acid-wash oversized tees, varsity jackets and parachute cargos.',
           ctaLabel: 'Explore hoodies',
         },
         {
@@ -159,8 +159,8 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
     badge: 'British Brand Manufacturing Desk',
     metaTitle: 'Private Label Activewear Manufacturer UK',
     title: 'Private Label Activewear Manufacturer UK',
-    description: 'UK gym wear, 450–500 GSM hoodies, football kits, boxing gear & denim made in Sialkot. 7–10 day proto samples, T/T or L/C & 30–50 pcs MOQ.',
-    heroIntro: 'Independent British gym labels, London streetwear houses and regional sports clubs work with us directly—no trading agents in between. We manufacture hoodies, activewear, teamwear, leather combat gear and selvedge denim with low opening minimums starting from 30–50 pieces per style.',
+    description: 'UK gym wear, 400–500 GSM hoodies, football kits, boxing gear & denim made in Sialkot. 7–10 day proto samples, T/T or L/C & 30–50 pcs MOQ.',
+    heroIntro: 'Independent British gym labels, London streetwear houses and regional sports clubs work with us directly—no trading agents in between. We manufacture hoodies, activewear, teamwear, leather combat gear and selvedge denim with low opening minimums starting from 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Tailored for UK Importers',
     heroSummaryText: 'Heavyweight loopback cotton, custom satin labels printed from your supplied wording, 7–10 day sampling and tracked express courier delivery.',
     keywords: [
@@ -192,7 +192,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
         },
         {
           title: 'Heavy Fleece & Tracksuit Craftsmanship',
-          desc: 'British capsule drops lean heavily on 450–500 GSM loopback French terry, two-way full-zip hoodies, cuffed joggers and poly-tricot tracksuits—all cut, printed, embroidered and finished in Sialkot.',
+          desc: 'British capsule drops lean heavily on 400–500 GSM loopback French terry, two-way full-zip hoodies, cuffed joggers and poly-tricot tracksuits—all cut, printed, embroidered and finished in Sialkot.',
         },
         {
           title: 'Worldwide Express Courier Dispatch',
@@ -207,7 +207,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Opening Minimum',
-          detail: '50 pieces per style and color for knit apparel, hoodies and teamwear; 30 pieces/pairs for boxing gear, denim and heavy jackets.',
+          detail: '50 pieces per style and colour for knit apparel, hoodies and teamwear; 30 pieces/pairs for boxing gear, denim and heavy jackets.',
           note: 'Keeps initial stock commitment manageable for indie UK drops.',
         },
         {
@@ -311,7 +311,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
     metaTitle: 'Private Label Activewear Manufacturer Europe',
     title: 'Private Label Activewear Manufacturer Europe',
     description: 'Custom activewear, hoodies, teamwear, BJJ gear & denim for EU brands from Sialkot. 7–10 day samples, buyer-supplied labels & 30–50 pcs MOQ.',
-    heroIntro: 'Distributors and multi-market brands selling across the European Union rely on a single factory partner for custom grading, unified trim packages and consolidated carton shipping. We sew five full product divisions in Sialkot starting from 30–50 pieces per style.',
+    heroIntro: 'Distributors and multi-market brands selling across the European Union rely on a single factory partner for custom grading, unified trim packages and consolidated carton shipping. We sew five full product divisions in Sialkot starting from 30–50 pieces per style and colour.',
     heroSummaryTitle: 'One Partner for Multi-Country EU Launches',
     heroSummaryText: 'Consistent sizing across repeat drops, care labels printed from your supplied text in any language, and tracked express courier dispatch.',
     keywords: [
@@ -358,7 +358,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Minimum Order',
-          detail: '50 pcs per style/color for knit apparel, hoodies and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select jackets.',
+          detail: '50 pcs per style and colour for knit apparel, hoodies and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select jackets.',
           note: 'Supports multi-country test runs before scaling bulk volume.',
         },
         {
@@ -508,7 +508,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Minimum Order Qty',
-          detail: '50 pcs per style/colorway for apparel and teamwear; 30 pcs/pairs for boxing gear, selvedge denim and select outerwear.',
+          detail: '50 pcs per style and colour for apparel and teamwear; 30 pcs/pairs for boxing gear, selvedge denim and select outerwear.',
           note: 'Suitable for German DTC launches and club capsule drops.',
         },
         {
@@ -612,7 +612,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
     metaTitle: 'Athleisure & Activewear Manufacturer France',
     title: 'Luxury Athleisure & Activewear Factory for France',
     description: 'Boutique activewear, brushed fleece, club kits, fightwear & denim for French labels. Custom trims, 7–10 day samples & express courier dispatch.',
-    heroIntro: 'French fitness labels, studio boutiques and street-fashion founders prioritize hand-feel, clean stitching and discreet private-label finishing. From our Sialkot workshop we craft all five core lines starting at 30–50 pieces per style with full design confidentiality.',
+    heroIntro: 'French fitness labels, studio boutiques and street-fashion founders prioritize hand-feel, clean stitching and discreet private-label finishing. From our Sialkot workshop we craft all five core lines starting at 30–50 pieces per style and colour with full design confidentiality.',
     heroSummaryTitle: 'Refined Finishing at Low Minimums',
     heroSummaryText: 'Tonal embroidery, custom matte swing tags, care labels printed from your supplied wording in any language, and tracked courier delivery.',
     keywords: [
@@ -658,7 +658,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Minimum Quantities',
-          detail: '50 pcs per style/color for knit garments and teamwear; 30 pcs/pairs for leather boxing items, heavy denim and select outerwear.',
+          detail: '50 pcs per style and colour for knit garments and teamwear; 30 pcs/pairs for leather boxing items, heavy denim and select outerwear.',
           note: 'Ideal for limited seasonal editions without overstock.',
         },
         {
@@ -762,7 +762,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
     metaTitle: 'Activewear Manufacturer Netherlands (Low MOQ)',
     title: 'Activewear & Apparel Manufacturer for Netherlands',
     description: 'Custom activewear, hoodies, tracksuits, fight gear & denim for Dutch brands. Custom size charts, 7–10 day samples & express courier from Sialkot.',
-    heroIntro: 'Dutch activewear labels, fitness creators and Benelux importers rely on flexible custom patterning, durable stitchwork and unified trims across seasonal drops. We supply all five manufacturing categories from Sialkot starting at 30–50 pieces per style.',
+    heroIntro: 'Dutch activewear labels, fitness creators and Benelux importers rely on flexible custom patterning, durable stitchwork and unified trims across seasonal drops. We supply all five manufacturing categories from Sialkot starting at 30–50 pieces per style and colour.',
     heroSummaryTitle: 'Custom Grading & Mixed-Line Sourcing',
     heroSummaryText: 'Custom size charts made to the buyer’s own measurements, care labels printed from your supplied text, and tracked express courier dispatch.',
     keywords: [
@@ -808,7 +808,7 @@ export const REGIONAL_MARKETS_PART_1: Record<string, RegionalMarketConfig> = {
       rows: [
         {
           topic: 'Minimum Order',
-          detail: '50 pcs per style/color for knit apparel, hoodies and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select outerwear.',
+          detail: '50 pcs per style and colour for knit apparel, hoodies and teamwear; 30 pcs/pairs for boxing gear, heavy denim and select outerwear.',
           note: 'Split across approved sizes inside each style and colorway.',
         },
         {

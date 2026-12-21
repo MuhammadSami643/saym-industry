@@ -32,7 +32,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Pants Fabric', value: '10 oz cotton ripstop with double-layer reinforced knee panels' },
       { label: 'Drawstring', value: '6-loop waist system with stretchy tubular cotton rope cord' },
       { label: 'Cut Style', value: 'Cut to IBJJF uniform guidelines' },
-      { label: 'MOQ', value: '30 sets per colorway' },
+      { label: 'MOQ', value: '30 sets per style and colour' },
     ],
     fabricHeading: 'Weave Options for Custom BJJ Gi Private Label Runs',
     fabricOptions: [
@@ -109,7 +109,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Pants', value: '12 oz cotton drill OR 10 oz heavy ripstop reinforced trousers' },
       { label: 'Collar', value: 'Thick ripstop-wrapped vulcanized EVA anti-grip lapel' },
       { label: 'Vents', value: 'Curved skirt side slits locked with woven tape triangles' },
-      { label: 'MOQ', value: '30 sets per colorway' },
+      { label: 'MOQ', value: '30 sets per style and colour' },
     ],
     fabricHeading: 'Weaves for a Custom Heavyweight Jiu Jitsu Kimono',
     fabricOptions: [
@@ -270,7 +270,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Sleeve Cut', value: 'Ergonomic contrast raglan short sleeves (bicep-hug finish)' },
       { label: 'Seams', value: '4-needle 6-thread flatlock seams resist mat-pull snapping' },
       { label: 'Waist Grip', value: 'Internal clear silicone anti-ride hem band' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabrics for a Custom Short Sleeve Grappling Rashguard',
     fabricOptions: [
@@ -347,7 +347,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Knee Zones', value: 'Articulated curved multi-panel mat-burn reinforcement' },
       { label: 'Seaming', value: 'Industrial 4-needle 6-thread flatlock anti-burst seams' },
       { label: 'Cup Pocket', value: 'Optional double-layer front envelope for protective cup' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Abrasion-Tested Knits for Custom BJJ Spats',
     fabricOptions: [
@@ -431,7 +431,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Closure', value: 'No-snag dual Velcro T-lock fly + internal flat lace drawcord' },
       { label: 'Mobility', value: '6-inch (15 cm) reinforced bar-tacked side leg slits' },
       { label: 'Stitching', value: 'Triple-needle flat-felled seams across seat & hips' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabrics for MMA Fight Shorts Private Label Runs',
     fabricOptions: [
@@ -508,7 +508,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Leg Grip', value: 'Clear silicone anti-ride wave strip inside both leg hems' },
       { label: 'Waistband', value: 'Wide plush jacquard elastic + hidden internal flat drawcord' },
       { label: 'Seaming', value: '4-needle 6-thread ergonomic contour flatlock seams' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Heavy Knits for Custom Compression Fight Shorts',
     fabricOptions: [
@@ -592,7 +592,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Cut Style', value: 'Classic short retro wide leg with high curved side mobility slits' },
       { label: 'Trim', value: 'Metallic gold/silver satin edge binding & contrast side stripes' },
       { label: 'Branding', value: 'Cut-and-sew appliqué, Thai script embroidery, or full sublimation' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Fabrics for Custom Satin Kickboxing Shorts',
     fabricOptions: [
@@ -669,7 +669,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Mobility', value: '4-way Lycra inner-leg gusset + 5" bar-tacked side splits' },
       { label: 'Safety Spec', value: 'Pocket-free exterior cut to IBJJF uniform guidelines' },
       { label: 'Branding', value: 'Matte silicone heat transfer, sublimation, or woven thigh patch' },
-      { label: 'MOQ', value: '50 pcs per colorway' },
+      { label: 'MOQ', value: '50 pcs per style and colour' },
     ],
     fabricHeading: 'Technical Shells for Custom Grappling Shorts Elastic Waist',
     fabricOptions: [
@@ -746,7 +746,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Weight', value: '7 oz sparring standard (6 oz & 8 oz calibration available)' },
       { label: 'Palm Design', value: 'Wide open-palm & reinforced finger loops for clinch/grappling' },
       { label: 'Wrist Lock', value: 'Double-wrap hook-and-loop stabilizer strap resists sprains' },
-      { label: 'MOQ', value: '30 pairs per colorway' },
+      { label: 'MOQ', value: '30 pairs per style and colour' },
     ],
     fabricHeading: 'Shell & Foam Options for Custom 7 oz MMA Gloves',
     fabricOptions: [
@@ -824,7 +824,7 @@ export const MMA_PRODUCTS: ProductDetailPage[] = [
       { label: 'Padding', value: 'Compact contoured multi-layer latex/EVA knuckle profile' },
       { label: 'Mobility', value: 'Open-palm ergonomic design + rounded smooth finger loops' },
       { label: 'Wrist Support', value: 'Extra-long wraparound hook-and-loop strap built over tape' },
-      { label: 'MOQ', value: '30 pairs per colorway' },
+      { label: 'MOQ', value: '30 pairs per style and colour' },
     ],
     fabricHeading: 'Materials for 4 oz MMA Fight Gloves',
     fabricOptions: [
