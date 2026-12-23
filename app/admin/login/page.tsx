@@ -7,8 +7,8 @@ import BrandLogo from '@/app/components/BrandLogo';
 
 export default function AdminLogin() {
   const router = useRouter();
-  const [email, setEmail] = useState('admin@binrasoolenterprises.com');
-  const [password, setPassword] = useState('admin123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -251,7 +251,7 @@ export default function AdminLogin() {
                 disabled={loading}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@binrasoolenterprises.com"
+                placeholder="Enter admin email"
                 style={{
                   width: '100%',
                   background: '#090d0f',
