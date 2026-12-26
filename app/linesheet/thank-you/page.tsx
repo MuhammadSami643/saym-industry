@@ -39,9 +39,12 @@ export default function LineSheetThankYouPage() {
             Thank you! We have logged your request. You can view or print/save the full 2026 B2B Apparel Line Sheet below.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/linesheet?unlocked=1" className="btn btn-primary">
+            <Link href="/linesheet/view" className="btn btn-primary">
               Open 2026 Line Sheet (PDF)
             </Link>
+            <a href="/api/catalog-pdf" className="btn btn-outline">
+              Download Full Catalog PDF
+            </a>
             <Link href="/contact-us" className="btn btn-outline">
               Request Custom Quote
             </Link>

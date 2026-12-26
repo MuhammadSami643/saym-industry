@@ -197,7 +197,7 @@ ${notes || 'Standard brand sizing and fit.'}
             <ul style={{ margin: 0, paddingLeft: '20px', color: '#475569', fontSize: '13.5px', lineHeight: 1.8 }}>
               <li><strong>Step 1:</strong> Spec review &amp; measurement tolerance check (12 hrs)</li>
               <li><strong>Step 2:</strong> Fabric swatch selection &amp; digital pattern CAD grading</li>
-              <li><strong>Step 3:</strong> Cut-and-sew prototype with your custom labels &amp; tags (5–7 days)</li>
+              <li><strong>Step 3:</strong> Cut-and-sew prototype with your custom labels &amp; tags (7–10 business days)</li>
               <li><strong>Step 4:</strong> High-res photo approval + DHL Priority air express dispatch</li>
             </ul>
           </div>

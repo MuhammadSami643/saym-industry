@@ -9,10 +9,10 @@ const PRODUCT_MATRIX = [
     category: 'Heavyweight Streetwear',
     style: 'Boxy Oversized Drop-Shoulder Hoodie',
     fabric: '100% Combed Cotton French Terry / Fleece',
-    gsm: '420 - 480 GSM',
-    moq: '50 pcs / color',
+    gsm: '400 - 500 GSM',
+    moq: '50 pcs / style & colour',
     basePriceFOB: '$14.50 - $18.20',
-    leadTime: '18-22 days',
+    leadTime: '3-4 weeks',
     popularCustomization: '3D Puff Screen Print, Distressed Seams, Double-layer Hood'
   },
   {
@@ -20,9 +20,9 @@ const PRODUCT_MATRIX = [
     style: 'High-Waist Scrunch Leggings & Bra Set',
     fabric: '75% Micro-Nylon / 25% Spandex (4-Way Stretch)',
     gsm: '240 - 280 GSM',
-    moq: '50 sets / color',
+    moq: '50 sets / style & colour',
     basePriceFOB: '$12.80 - $16.50',
-    leadTime: '15-20 days',
+    leadTime: '3-4 weeks',
     popularCustomization: 'Raised Silicone Logo, Flatlock Anti-Chafe Seams, Gusseted Crotch'
   },
   {
@@ -30,9 +30,9 @@ const PRODUCT_MATRIX = [
     style: 'Full-Zip Technical Warmup Tracksuit',
     fabric: '100% Micro-Poly Tricot / Brushed Fleece Interlock',
     gsm: '280 - 320 GSM',
-    moq: '35 sets / style',
+    moq: '50 sets / style & colour',
     basePriceFOB: '$18.50 - $24.00',
-    leadTime: '20-25 days',
+    leadTime: '3-4 weeks',
     popularCustomization: 'Sublimated Side Panels, YKK or equivalent metal zippers, Custom Piping'
   },
   {
@@ -40,9 +40,9 @@ const PRODUCT_MATRIX = [
     style: 'Pro Fight Board Shorts & Compression Rashguard',
     fabric: 'Sublimated Polyester Microfiber + 220 GSM Spandex',
     gsm: '160 GSM / 220 GSM',
-    moq: '30 pcs / design',
+    moq: '30 pcs / style & colour',
     basePriceFOB: '$11.50 - $15.00',
-    leadTime: '14-18 days',
+    leadTime: '3-4 weeks',
     popularCustomization: 'Full Wrap Sublimation, Lycra Flex Crotch, Triple Seam Lock'
   },
   {
@@ -50,9 +50,9 @@ const PRODUCT_MATRIX = [
     style: 'Lace-Up & Velcro Pro Boxing Gloves',
     fabric: '100% Cowhide Leather / High-Grade Matte Microfiber',
     gsm: '10 oz, 12 oz, 14 oz, 16 oz',
-    moq: '25 pairs / color',
+    moq: '30 pairs / style & colour',
     basePriceFOB: '$19.00 - $27.50',
-    leadTime: '20-25 days',
+    leadTime: '3-4 weeks',
     popularCustomization: 'Multi-layer Latex & Eva Foam, Embossed Leather Wrist Patch'
   },
   {
@@ -60,9 +60,9 @@ const PRODUCT_MATRIX = [
     style: 'Tapered Ankle Slim Gym Joggers',
     fabric: '95% Ringspun Cotton / 5% Elastane Terry',
     gsm: '300 - 340 GSM',
-    moq: '50 pcs / color',
+    moq: '50 pcs / style & colour',
     basePriceFOB: '$11.80 - $14.50',
-    leadTime: '16-20 days',
+    leadTime: '3-4 weeks',
     popularCustomization: 'Deep Zipper Pockets, Metal Aglet Drawcords, Embroidered Thigh Badge'
   }
 ];
@@ -245,7 +245,7 @@ export default function LineSheetView() {
               OEM &amp; ODM Private Label Garment Manufacturer &bull; Sialkot, Pakistan
             </div>
             <div style={{ fontSize: '12px', color: '#64748b', marginTop: '6px' }}>
-              Global Export Hub &bull; Sialkot, Punjab, Pakistan &bull; AQL 2.5 Quality Standards &bull; SCCI Registered
+              Global Export Hub &bull; Sialkot, Punjab, Pakistan &bull; AQL 2.5 Quality Standards
             </div>
           </div>
 
@@ -269,22 +269,22 @@ export default function LineSheetView() {
           <div>
             <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Production MOQ</div>
             <div style={{ fontSize: '16px', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>30 - 50 Pcs</div>
-            <div style={{ fontSize: '10px', color: '#16a34a', fontWeight: 600 }}>Low Startup Barrier</div>
+            <div style={{ fontSize: '10px', color: '#16a34a', fontWeight: 600 }}>Per style &amp; colour</div>
           </div>
           <div>
             <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Sample Turnaround</div>
-            <div style={{ fontSize: '16px', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>5 - 7 Days</div>
-            <div style={{ fontSize: '10px', color: '#64748b' }}>DHL / FedEx Air Courier</div>
+            <div style={{ fontSize: '16px', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>7 - 10 Business Days</div>
+            <div style={{ fontSize: '10px', color: '#64748b' }}>Then 4 - 6 business days courier</div>
           </div>
           <div>
             <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Bulk Lead Time</div>
-            <div style={{ fontSize: '16px', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>18 - 25 Days</div>
-            <div style={{ fontSize: '10px', color: '#64748b' }}>AQL 2.5 QA Guaranteed</div>
+            <div style={{ fontSize: '16px', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>3 - 4 Weeks</div>
+            <div style={{ fontSize: '10px', color: '#64748b' }}>After sample approval</div>
           </div>
           <div>
-            <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Export Terms</div>
-            <div style={{ fontSize: '16px', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>FOB Sialkot</div>
-            <div style={{ fontSize: '10px', color: '#64748b' }}>Air Cargo &amp; Sea Freight</div>
+            <div style={{ fontSize: '10px', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>Worldwide Shipping</div>
+            <div style={{ fontSize: '16px', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>Express Courier</div>
+            <div style={{ fontSize: '10px', color: '#64748b' }}>DHL, UPS or FedEx door delivery</div>
           </div>
         </div>
 
@@ -354,20 +354,8 @@ export default function LineSheetView() {
           </div>
         </div>
 
-        {/* SECTION 3: VOLUME DISCOUNT TIERS & TERMS */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '36px' }}>
-          <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', background: '#f8fafc' }}>
-            <h3 style={{ fontSize: '13px', fontWeight: 900, margin: '0 0 10px', textTransform: 'uppercase', color: '#0f172a' }}>
-              Volume Scale Discounts
-            </h3>
-            <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '11px', color: '#475569', lineHeight: 1.8 }}>
-              <li><strong>100 – 249 pcs:</strong> Base FOB Factory Direct Rate</li>
-              <li><strong>250 – 499 pcs:</strong> <strong>5% – 8%</strong> Volume Deduction</li>
-              <li><strong>500 – 999 pcs:</strong> <strong>12% – 15%</strong> Scale Deduction</li>
-              <li><strong>1,000+ pcs:</strong> <strong>18% – 25%</strong> Container Bulk Rate</li>
-            </ul>
-          </div>
-
+        {/* SECTION 3: STANDARD EXPORT PAYMENT & LOGISTICS */}
+        <div style={{ marginBottom: '36px' }}>
           <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '16px', background: '#f8fafc' }}>
             <h3 style={{ fontSize: '13px', fontWeight: 900, margin: '0 0 10px', textTransform: 'uppercase', color: '#0f172a' }}>
               Standard Export Payment &amp; Logistics
@@ -375,7 +363,7 @@ export default function LineSheetView() {
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '11px', color: '#475569', lineHeight: 1.8 }}>
               <li><strong>Sampling Protocol:</strong> 100% upfront sample development fee (credited against bulk).</li>
               <li><strong>Bulk Payment Terms:</strong> 50% advance deposit to commence production; 50% upon QA video signoff prior to courier dispatch.</li>
-              <li><strong>Carriers:</strong> Official DHL Express Worldwide, FedEx Priority and Sialkot Airport Air Cargo.</li>
+              <li><strong>Carriers:</strong> Express door delivery via DHL, UPS or FedEx with tracking.</li>
             </ul>
           </div>
         </div>
@@ -391,7 +379,7 @@ export default function LineSheetView() {
             <div style={{ fontSize: '10px', fontWeight: 800, color: '#16a34a', textTransform: 'uppercase' }}>
               ✓ Verified Sialkot Export Facility
             </div>
-            <div>AQL 2.5 Military-Standard Quality Control</div>
+            <div>AQL 2.5 Multi-Stage Quality Control</div>
           </div>
         </div>
       </div>

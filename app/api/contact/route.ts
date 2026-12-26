@@ -25,6 +25,7 @@ export async function POST(request: Request) {
     let referrer = '';
     let sessionId = '';
     let website = '';
+    let redirectTo = '';
 
     const contentType = request.headers.get('content-type') || '';
     const isJson = contentType.includes('application/json');
@@ -49,6 +50,7 @@ export async function POST(request: Request) {
       referrer = body.referrer || '';
       sessionId = body.sessionId || '';
       website = body.website || '';
+      redirectTo = body.redirectTo || '';
     } else if (
       contentType.includes('multipart/form-data') ||
       contentType.includes('application/x-www-form-urlencoded')
@@ -72,12 +74,29 @@ export async function POST(request: Request) {
       referrer = (formData.get('referrer') as string) || '';
       sessionId = (formData.get('sessionId') as string) || '';
       website = (formData.get('website') as string) || '';
+      redirectTo = (formData.get('redirectTo') as string) || '';
     }
+
+    // Allow only safe internal relative redirect targets
+    const safeRedirectPath =
+      redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//')
+        ? redirectTo
+        : '/contact-us/thank-you';
+
+    const buildRedirectUrl = (path: string) => {
+      const forwardedHost = request.headers.get('x-forwarded-host') || request.headers.get('host');
+      const forwardedProto = request.headers.get('x-forwarded-proto') || 'https';
+      if (forwardedHost && !forwardedHost.includes('0.0.0.0')) {
+        const proto = forwardedHost.startsWith('localhost') || forwardedHost.startsWith('127.0.0.1') ? 'http' : forwardedProto;
+        return new URL(path, `${proto}://${forwardedHost}`);
+      }
+      return new URL(path, request.url);
+    };
 
     // Honeypot check: silently accept bot submissions without processing
     if (website.trim() !== '') {
       if (!isJson) {
-        return NextResponse.redirect(new URL('/contact-us/thank-you', request.url), 303);
+        return NextResponse.redirect(buildRedirectUrl(safeRedirectPath), 303);
       }
       return NextResponse.json({ success: true });
     }
@@ -199,7 +218,7 @@ export async function POST(request: Request) {
     const whatsAppDirectUrl = generateWhatsAppDirectLink(waPayload);
 
     if (!isJson) {
-      return NextResponse.redirect(new URL('/contact-us/thank-you', request.url), 303);
+      return NextResponse.redirect(buildRedirectUrl(safeRedirectPath), 303);
     }
 
     return NextResponse.json({

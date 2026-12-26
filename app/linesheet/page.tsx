@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import LineSheetView from './LineSheetView';
 
 export const metadata: Metadata = {
   title: "Official 2026 B2B Apparel Line Sheet (PDF)",
@@ -18,16 +17,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function LineSheetPage({
-  searchParams,
-}: {
-  searchParams?: Promise<{ unlocked?: string }>;
-}) {
-  const params = searchParams ? await searchParams : {};
-  if (params.unlocked === '1') {
-    return <LineSheetView />;
-  }
-
+export default function LineSheetPage() {
   return (
     <section className="section" style={{ background: '#f8fafc', padding: '64px 0' }}>
       <div className="container" style={{ maxWidth: '580px' }}>
@@ -49,6 +39,7 @@ export default async function LineSheetPage({
           <form method="post" action="/api/contact" style={{ display: 'grid', gap: '12px' }}>
             <input type="hidden" name="subject" value="2026 Line Sheet PDF Request" />
             <input type="hidden" name="details" value="Requested access to the 2026 B2B Apparel Line Sheet PDF." />
+            <input type="hidden" name="redirectTo" value="/linesheet/view" />
             <input
               type="text"
               name="name"
@@ -78,4 +69,3 @@ export default async function LineSheetPage({
     </section>
   );
 }
-
