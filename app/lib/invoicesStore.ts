@@ -87,7 +87,7 @@ export async function createInvoice(input: Partial<InvoiceRecord>): Promise<Invo
     country: (input.country || '').trim(),
     address: (input.address || '').trim(),
 
-    incoterm: input.incoterm || 'EXW Sialkot / Express Courier',
+    incoterm: input.incoterm || 'Express Courier Door Delivery',
     shipmentMode: input.shipmentMode || 'DHL / UPS / FedEx Express Air',
     paymentTerms: input.paymentTerms || 'Custom Deposit T/T, Balance Before Dispatch',
     leadTime: input.leadTime || '3–4 Weeks after sample approval',

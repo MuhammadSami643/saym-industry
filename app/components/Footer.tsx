@@ -784,7 +784,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Bin Rasool Enterprises. All rights reserved.</span>
+          <span suppressHydrationWarning>&copy; {new Date().getFullYear()} Bin Rasool Enterprises. All rights reserved.</span>
           <span style={{ display: 'inline-flex', gap: '16px', flexWrap: 'wrap' }}>
             <Link href="/privacy-policy">Privacy Policy</Link>
             <Link href="/terms">Terms &amp; Conditions</Link>

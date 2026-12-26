@@ -293,7 +293,7 @@ export default function LineSheetView() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
             <span style={{ background: '#f3a626', color: '#000', width: '22px', height: '22px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 900 }}>1</span>
             <h2 style={{ fontSize: '16px', fontWeight: 900, margin: 0, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#0f172a' }}>
-              Flagship Garment Production Matrix &bull; Wholesale FOB Reference
+              Flagship Garment Production Matrix &bull; Wholesale Reference
             </h2>
           </div>
 

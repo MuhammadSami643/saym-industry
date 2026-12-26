@@ -54,7 +54,7 @@ function buildBlankDraft(overrides?: Partial<InvoiceRecord>): InvoiceRecord {
     phone: '',
     country: '',
     address: '',
-    incoterm: 'EXW Sialkot / Express Courier',
+    incoterm: 'Express Courier Door Delivery',
     shipmentMode: 'DHL / UPS / FedEx Express Air',
     paymentTerms: 'Custom Deposit T/T, Balance Before Dispatch',
     leadTime: '3–4 Weeks after sample approval',

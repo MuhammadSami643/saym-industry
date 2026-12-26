@@ -69,8 +69,8 @@ export default function AnimatedCounter({
   }, [isInView, value, duration, delay]);
 
   const formatted = decimals > 0
-    ? displayValue.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
-    : Math.floor(displayValue).toLocaleString();
+    ? displayValue.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+    : Math.floor(displayValue).toLocaleString('en-US');
 
   return (
     <span

@@ -203,14 +203,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Core Web Vitals LCP Preload for Hero Banner */}
-        <link
-          rel="preload"
-          as="image"
-          href="/images/site/hero-slide-factory-craft-wide.webp"
-          type="image/webp"
-          fetchPriority="high"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

@@ -104,7 +104,7 @@ function InvoiceContent() {
     email: searchParams.get('email') || 'buyer@brand.com',
     phone: searchParams.get('phone') || '+1 555 0192',
     country: searchParams.get('country') || 'United States',
-    incoterm: 'EXW Sialkot / Express Courier',
+    incoterm: 'Express Courier Door Delivery',
     shipmentMode: 'DHL / UPS / FedEx Express Air',
     paymentTerms: 'Custom Deposit T/T, Balance Before Dispatch',
     leadTime: '3–4 Weeks after sample approval',

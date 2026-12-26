@@ -146,11 +146,11 @@ export async function sendInquiryNotificationEmails(payload: InquiryEmailPayload
               </div>
               <div class="step-item">
                 <span class="step-num">2</span>
-                <div><strong>Proforma Quotation:</strong> We provide transparent FOB/CIF pricing with volume tier discounts.</div>
+                <div><strong>Proforma Quotation:</strong> We provide custom factory-direct pricing based on your specs and order quantity.</div>
               </div>
               <div class="step-item" style="margin-bottom: 0;">
                 <span class="step-num">3</span>
-                <div><strong>Sample Prototype Dispatch:</strong> 5-7 business days custom sample turnaround with DHL courier tracking.</div>
+                <div><strong>Sample Prototype Dispatch:</strong> 7-10 business days custom sample turnaround, then 4-6 business days express courier tracking.</div>
               </div>
             </div>
 

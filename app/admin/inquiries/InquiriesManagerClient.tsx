@@ -70,7 +70,7 @@ export default function InquiriesManagerClient({ initialInquiries }: { initialIn
   const [prodVolume, setProdVolume] = useState('100 pcs per style');
   const [prodFabric, setProdFabric] = useState('Factory Sourced Certified Mill Fabric');
   const [prodDays, setProdDays] = useState('18');
-  const [prodCarrier, setProdCarrier] = useState('DHL Express Worldwide Air Cargo');
+  const [prodCarrier, setProdCarrier] = useState('DHL / UPS / FedEx Express Courier');
   const [creatingOrder, setCreatingOrder] = useState(false);
   const [orderCreatedResult, setOrderCreatedResult] = useState<{ orderId: string; trackingUrl: string } | null>(null);
 
@@ -167,7 +167,7 @@ Our Standard Production Terms:
 - Bulk Production: 3–4 weeks after pre-production sample sign-off
 - Custom Branding: Custom woven neck tags, care labels, high-density print or 3D embroidery included
 
-Please let us know your required size breakdown and target FOB price so our merchandising team can prepare your formal Proforma Invoice.
+Please let us know your required size breakdown and target unit price so our merchandising team can prepare your formal Proforma Invoice.
 
 Best regards,
 Export Sales & Merchandising Team
@@ -184,10 +184,10 @@ WhatsApp: +92 313 3599241 | sales@binrasoolenterprises.com`
 
 Great news! Your custom sample prototype for "${subject}" has been successfully completed, steam pressed and dispatched from our Sialkot factory floor.
 
-📦 Courier Partner: DHL Express Worldwide Air Cargo
+📦 Courier Partner: DHL / UPS / FedEx Express Courier
 🔢 AWB Tracking Number: [Your AWB Tracking #]
 🔗 Live Factory Production & Tracking: https://binrasoolenterprises.com/track-order
-⏱️ Estimated Transit Time: 3–4 business days directly to your doorstep.
+⏱️ Estimated Transit Time: 4–6 business days directly to your doorstep.
 
 Please inspect the seam strength, fabric drape, stitch density and custom branding when the package arrives. We look forward to your review and feedback for initiating bulk production!
 
@@ -206,7 +206,7 @@ WhatsApp: +92 313 3599241 | sales@binrasoolenterprises.com`
 
 Thank you for reaching out to Bin Rasool Enterprises regarding "${subject}".
 
-To ensure 100% precision before cutting fabric on our CNC Eastman tables, our pattern master needs a few technical clarifications:
+To ensure 100% precision before pattern cutting, our pattern master needs a few technical clarifications:
 1. Size Grading Chart: Do you have a spec sheet with chest, length and sleeve measurements (US / UK / EU sizing)?
 2. Vector Artwork: Please provide vector logos in AI, EPS or high-res PDF format for print/embroidery placement.
 3. Fabric Target GSM & Color: Pantone color code (TCX/TPX) or target GSM weight.
@@ -232,7 +232,7 @@ Production Schedule & Next Milestones:
 - Payment Terms: 50% deposit to commence fabric knitting & cutting, 50% upon final AQL 2.5 inspection video sign-off before dispatch.
 - Bank Wire (HBL Pakistan) / Commercial Invoice ready.
 
-Please review the attached/linked Proforma Invoice and confirm your deposit slip so we can initiate Eastman CNC cutting immediately.
+Please review the attached/linked Proforma Invoice and confirm your deposit slip so we can initiate pattern cutting and production immediately.
 
 Best regards,
 Accounts & Export Operations
@@ -254,7 +254,7 @@ Production Floor Updates:
 - Finishing & Steam Tunnel Ironing: Completed
 - Master Export Carton Packaging: In Progress
 
-Your shipment is scheduled for Dry Port handover and air cargo departure within 24–48 hours. We will email your formal Air Waybill (AWB) as soon as courier scanning is complete.
+Your shipment is scheduled for express courier dispatch (DHL, UPS or FedEx) within 24–48 hours. We will email your tracking number as soon as courier scanning is complete.
 
 Best regards,
 Quality Assurance & Factory Floor Operations
@@ -325,7 +325,7 @@ WhatsApp: +92 313 3599241`
     setProdVolume('100 pcs per style');
     setProdFabric('Factory Sourced Certified Mill Fabric');
     setProdDays('18');
-    setProdCarrier('DHL Express Worldwide Air Cargo');
+    setProdCarrier('DHL / UPS / FedEx Express Courier');
     setOrderCreatedResult(null);
   };
 
@@ -789,7 +789,7 @@ WhatsApp: +92 313 3599241`
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <span style={{ fontSize: '11.5px', color: '#64748b' }}>
+                    <span suppressHydrationWarning style={{ fontSize: '11.5px', color: '#64748b' }}>
                       {inq.date ? new Date(inq.date).toLocaleString('en-GB') : 'Recent'}
                     </span>
                     {inq.id && (
