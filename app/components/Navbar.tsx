@@ -204,94 +204,100 @@ export default function Navbar() {
                   Factory Units <ChevronDownIcon />
                 </button>
                 <div className="dropdown-menu dropdown-menu-wide">
-                  <div style={{ padding: '6px 16px 4px', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--brand-orange-dark, #c2410c)' }}>
-                    Specialized Manufacturing Plants
+                  <div className="dropdown-columns-grid">
+                    {/* Column 1: Specialized Plants + Production Lines + Catalog at bottom */}
+                    <div className="dropdown-col">
+                      <div className="dropdown-section-label dropdown-section-label-accent">
+                        Specialized Manufacturing Plants
+                      </div>
+                      <Link href="/fitness-wear-manufacturer" className={pathname === '/fitness-wear-manufacturer' || pathname === '/fitness-wear-manufacturer-sialkot' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Activewear &amp; Fitness Plant
+                      </Link>
+                      <Link href="/sportswear-manufacturer" className={pathname === '/sportswear-manufacturer' || pathname === '/sportswear-manufacturer-pakistan' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Sportswear &amp; Teamwear Division
+                      </Link>
+                      <Link href="/boxing-gear-manufacturer" className={pathname === '/boxing-gear-manufacturer' || pathname === '/boxing-wear-manufacturer-pakistan' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Boxing &amp; Fight Gear Workshop
+                      </Link>
+
+                      <div className="dropdown-divider dropdown-divider-tight" />
+
+                      <div className="dropdown-section-label">
+                        Production Lines &amp; Capabilities
+                      </div>
+                      <Link href="/hoodies-manufacturer" className={pathname === '/hoodies-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Heavyweight Hoodies &amp; Fleece
+                      </Link>
+                      <Link href="/streetwear-manufacturer" className={pathname === '/streetwear-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Streetwear &amp; Outerwear
+                      </Link>
+                      <Link href="/fitness-wear-manufacturer" className={pathname === '/fitness-wear-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Gym &amp; Activewear
+                      </Link>
+                      <Link href="/boxing-gear-manufacturer" className={pathname === '/boxing-gear-manufacturer' || pathname === '/boxing-gear' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Boxing Gloves &amp; Fight Gear
+                      </Link>
+                      <Link href="/mma-gear" className={pathname === '/mma-gear' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        MMA, BJJ Gis &amp; Rashguards
+                      </Link>
+                      <Link href="/tracksuits-manufacturer" className={pathname === '/tracksuits-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Tracksuits &amp; Warmups
+                      </Link>
+                      <Link href="/sportswear-manufacturer" className={pathname === '/sportswear-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Sublimated Teamwear &amp; Kits
+                      </Link>
+                      <Link href="/compression-wear" className={pathname === '/compression-wear' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Compression &amp; Baselayers
+                      </Link>
+                      <Link href="/jeans-manufacturer" className={pathname === '/jeans-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Custom Denim &amp; Jeans
+                      </Link>
+                      <Link href="/private-label-manufacturing" className={pathname === '/private-label-manufacturing' || pathname === '/private-label' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Private Label Trims &amp; Packaging
+                      </Link>
+
+                      <div className="dropdown-divider dropdown-divider-tight" />
+
+                      <Link href="/product-catalog" className={`dropdown-catalog-link ${pathname?.startsWith('/product-catalog') ? 'is-active' : ''}`} onClick={handleLinkClick}>
+                        <span>Explore All Products Catalog</span>
+                        <ArrowRightIcon size={13} />
+                      </Link>
+                    </div>
+
+                    {/* Column 2: Techniques & Fight-Gear Programs */}
+                    <div className="dropdown-col">
+                      <div className="dropdown-section-label">
+                        Techniques &amp; Fight-Gear Programs
+                      </div>
+                      <Link href="/cut-and-sew-manufacturer" className={pathname === '/cut-and-sew-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Cut &amp; Sew Manufacturing
+                      </Link>
+                      <Link href="/custom-embroidery-manufacturer" className={pathname === '/custom-embroidery-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Custom Embroidery
+                      </Link>
+                      <Link href="/sublimation-printing-manufacturer" className={pathname === '/sublimation-printing-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Sublimation Printing
+                      </Link>
+                      <Link href="/screen-printing-manufacturer" className={pathname === '/screen-printing-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Screen Printing
+                      </Link>
+                      <Link href="/puff-printing-manufacturer" className={pathname === '/puff-printing-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        3D Puff Printing
+                      </Link>
+                      <Link href="/garment-washing-dyeing" className={pathname === '/garment-washing-dyeing' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Garment Washing &amp; Dyeing
+                      </Link>
+                      <Link href="/no-gi-apparel-manufacturer" className={pathname === '/no-gi-apparel-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        No-Gi Apparel
+                      </Link>
+                      <Link href="/martial-arts-uniform-manufacturer" className={pathname === '/martial-arts-uniform-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Martial Arts Uniforms
+                      </Link>
+                      <Link href="/fight-gear-for-gyms-and-academies" className={pathname === '/fight-gear-for-gyms-and-academies' ? 'is-active' : ''} onClick={handleLinkClick}>
+                        Gym &amp; Academy Wholesale
+                      </Link>
+                    </div>
                   </div>
-                  <Link href="/fitness-wear-manufacturer" className={pathname === '/fitness-wear-manufacturer' || pathname === '/fitness-wear-manufacturer-sialkot' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Activewear &amp; Fitness Plant
-                  </Link>
-                  <Link href="/sportswear-manufacturer" className={pathname === '/sportswear-manufacturer' || pathname === '/sportswear-manufacturer-pakistan' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Sportswear &amp; Teamwear Division
-                  </Link>
-                  <Link href="/boxing-gear-manufacturer" className={pathname === '/boxing-gear-manufacturer' || pathname === '/boxing-wear-manufacturer-pakistan' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Boxing &amp; Fight Gear Workshop
-                  </Link>
-
-                  <div style={{ margin: '8px 12px', borderTop: '1px solid #e2e8f0' }}></div>
-
-                  <div style={{ padding: '6px 16px 4px', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#64748b' }}>
-                    Production Lines &amp; Capabilities
-                  </div>
-                  <Link href="/hoodies-manufacturer" className={pathname === '/hoodies-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Heavyweight Hoodies &amp; Fleece
-                  </Link>
-                  <Link href="/streetwear-manufacturer" className={pathname === '/streetwear-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Streetwear &amp; Outerwear
-                  </Link>
-                  <Link href="/fitness-wear-manufacturer" className={pathname === '/fitness-wear-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Gym &amp; Activewear
-                  </Link>
-                  <Link href="/boxing-gear-manufacturer" className={pathname === '/boxing-gear-manufacturer' || pathname === '/boxing-gear' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Boxing Gloves &amp; Fight Gear
-                  </Link>
-                  <Link href="/mma-gear" className={pathname === '/mma-gear' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    MMA, BJJ Gis &amp; Rashguards
-                  </Link>
-                  <Link href="/tracksuits-manufacturer" className={pathname === '/tracksuits-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Tracksuits &amp; Warmups
-                  </Link>
-                  <Link href="/sportswear-manufacturer" className={pathname === '/sportswear-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Sublimated Teamwear &amp; Kits
-                  </Link>
-                  <Link href="/compression-wear" className={pathname === '/compression-wear' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Compression &amp; Baselayers
-                  </Link>
-                  <Link href="/jeans-manufacturer" className={pathname === '/jeans-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Custom Denim &amp; Jeans
-                  </Link>
-                  <Link href="/private-label-manufacturing" className={pathname === '/private-label-manufacturing' || pathname === '/private-label' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Private Label Trims &amp; Packaging
-                  </Link>
-
-                  <div style={{ margin: '8px 12px', borderTop: '1px solid #e2e8f0' }}></div>
-
-                  <div style={{ padding: '6px 16px 4px', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#64748b' }}>
-                    Techniques &amp; Fight-Gear Programs
-                  </div>
-                  <Link href="/cut-and-sew-manufacturer" className={pathname === '/cut-and-sew-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Cut &amp; Sew Manufacturing
-                  </Link>
-                  <Link href="/custom-embroidery-manufacturer" className={pathname === '/custom-embroidery-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Custom Embroidery
-                  </Link>
-                  <Link href="/sublimation-printing-manufacturer" className={pathname === '/sublimation-printing-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Sublimation Printing
-                  </Link>
-                  <Link href="/screen-printing-manufacturer" className={pathname === '/screen-printing-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Screen Printing
-                  </Link>
-                  <Link href="/puff-printing-manufacturer" className={pathname === '/puff-printing-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    3D Puff Printing
-                  </Link>
-                  <Link href="/garment-washing-dyeing" className={pathname === '/garment-washing-dyeing' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Garment Washing &amp; Dyeing
-                  </Link>
-                  <Link href="/no-gi-apparel-manufacturer" className={pathname === '/no-gi-apparel-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    No-Gi Apparel
-                  </Link>
-                  <Link href="/martial-arts-uniform-manufacturer" className={pathname === '/martial-arts-uniform-manufacturer' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Martial Arts Uniforms
-                  </Link>
-                  <Link href="/fight-gear-for-gyms-and-academies" className={pathname === '/fight-gear-for-gyms-and-academies' ? 'is-active' : ''} onClick={handleLinkClick}>
-                    Gym &amp; Academy Wholesale
-                  </Link>
-
-                  <div style={{ margin: '8px 12px', borderTop: '1px solid #e2e8f0' }}></div>
-
-                  <Link href="/product-catalog" className={pathname?.startsWith('/product-catalog') ? 'is-active' : ''} onClick={handleLinkClick} style={{ fontWeight: 800, color: '#0f172a', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                    <span>Explore All Products Catalog</span>
-                    <ArrowRightIcon size={13} />
-                  </Link>
                 </div>
               </div>
 
