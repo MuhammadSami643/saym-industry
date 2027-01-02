@@ -23,16 +23,27 @@ export async function PATCH(request: Request) {
     if (authErr) return authErr;
 
     const body = await request.json();
-    const settings = await updateEmailSettings({
-      autoReplyEnabled: Boolean(body.autoReplyEnabled),
-    });
+    const patch: Record<string, any> = {};
+    if (typeof body.autoReplyEnabled === 'boolean') {
+      patch.autoReplyEnabled = body.autoReplyEnabled;
+    }
+    if (
+      body.defaultSenderAccount === 'sales' ||
+      body.defaultSenderAccount === 'info' ||
+      body.defaultSenderAccount === 'noreply'
+    ) {
+      patch.defaultSenderAccount = body.defaultSenderAccount;
+    }
+    if (typeof body.defaultReplyTo === 'string' && body.defaultReplyTo.trim()) {
+      patch.defaultReplyTo = body.defaultReplyTo.trim();
+    }
+
+    const settings = await updateEmailSettings(patch);
 
     return NextResponse.json({
       success: true,
       settings,
-      message: settings.autoReplyEnabled
-        ? 'Auto-reply email is now ON.'
-        : 'Auto-reply email is now OFF.',
+      message: 'Email settings saved.',
     });
   } catch (err: any) {
     return NextResponse.json(

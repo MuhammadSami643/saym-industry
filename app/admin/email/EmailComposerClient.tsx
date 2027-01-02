@@ -140,8 +140,8 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
 
   const [buyers] = useState<BuyerContact[]>(() => initialBuyers || []);
 
-  // Sender & Reply-To selection
-  const [senderAccount, setSenderAccount] = useState<'sales' | 'info' | 'noreply'>('sales');
+  // Sender & Reply-To selection (default: send from noreply@, replies go to sales@)
+  const [senderAccount, setSenderAccount] = useState<'sales' | 'info' | 'noreply'>('noreply');
   const [replyToEmail, setReplyToEmail] = useState<string>('sales@binrasoolenterprises.com');
   const [replyToCustom, setReplyToCustom] = useState(false);
 
@@ -183,20 +183,61 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
   const [loading, setLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
-  // Auto-reply email toggle state
+  // Auto-reply email toggle & saved sender defaults state
   const [autoReplyEnabled, setAutoReplyEnabled] = useState<boolean>(true);
   const [autoReplyBusy, setAutoReplyBusy] = useState(false);
+  const [savingSenderDefaults, setSavingSenderDefaults] = useState(false);
 
   useEffect(() => {
     fetch('/api/admin/email-settings', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data?.settings && typeof data.settings.autoReplyEnabled === 'boolean') {
-          setAutoReplyEnabled(data.settings.autoReplyEnabled);
+        if (data?.settings) {
+          if (typeof data.settings.autoReplyEnabled === 'boolean') {
+            setAutoReplyEnabled(data.settings.autoReplyEnabled);
+          }
+          if (
+            data.settings.defaultSenderAccount === 'sales' ||
+            data.settings.defaultSenderAccount === 'info' ||
+            data.settings.defaultSenderAccount === 'noreply'
+          ) {
+            setSenderAccount(data.settings.defaultSenderAccount);
+          }
+          if (typeof data.settings.defaultReplyTo === 'string' && data.settings.defaultReplyTo.trim()) {
+            setReplyToEmail(data.settings.defaultReplyTo.trim());
+            setReplyToCustom(true);
+          }
         }
       })
       .catch(() => {});
   }, []);
+
+  const handleSaveSenderDefaults = async () => {
+    setSavingSenderDefaults(true);
+    try {
+      const res = await fetch('/api/admin/email-settings', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          defaultSenderAccount: senderAccount,
+          defaultReplyTo: replyToEmail.trim() || activeSenderEmail,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMessage({ type: 'error', text: data.error || 'Could not save default sender settings.' });
+        return;
+      }
+      setStatusMessage({
+        type: 'success',
+        text: `✓ Saved defaults: Send from ${activeSenderEmail}, Reply-To ${replyToEmail.trim() || activeSenderEmail}.`,
+      });
+    } catch {
+      setStatusMessage({ type: 'error', text: 'Network error saving default sender settings.' });
+    } finally {
+      setSavingSenderDefaults(false);
+    }
+  };
 
   const handleToggleAutoReply = async () => {
     const next = !autoReplyEnabled;
@@ -271,7 +312,7 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
   const handleSenderChange = (next: 'sales' | 'info' | 'noreply') => {
     setSenderAccount(next);
     if (!replyToCustom) {
-      setReplyToEmail(next === 'sales' ? 'sales@binrasoolenterprises.com' : 'info@binrasoolenterprises.com');
+      setReplyToEmail(next === 'info' ? 'info@binrasoolenterprises.com' : 'sales@binrasoolenterprises.com');
     }
   };
 
@@ -514,7 +555,7 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
             Export Client Email Dispatch Studio
           </h1>
           <p style={{ margin: '4px 0 0', color: '#64748b', fontSize: '13px' }}>
-            Send from sales@ or info@, add custom emails manually, or broadcast directly to saved buyer groups.
+            Send from noreply@, sales@ or info@, add custom emails manually, or broadcast directly to saved buyer groups.
           </p>
         </div>
 
@@ -729,32 +770,53 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
 
           <form onSubmit={handleSend} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {/* Sender & Reply-To Selector */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '12px' }}>
-              <div>
-                <label style={labelStyle}>Send From Account</label>
-                <select
-                  value={senderAccount}
-                  onChange={(e) => handleSenderChange(e.target.value as 'sales' | 'info' | 'noreply')}
-                  style={inputStyle}
-                >
-                  {SENDER_OPTIONS.map((opt) => (
-                    <option key={opt.id} value={opt.id}>{opt.label}</option>
-                  ))}
-                </select>
-              </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '12px' }}>
+                <div>
+                  <label style={labelStyle}>Send From Account</label>
+                  <select
+                    value={senderAccount}
+                    onChange={(e) => handleSenderChange(e.target.value as 'sales' | 'info' | 'noreply')}
+                    style={inputStyle}
+                  >
+                    {SENDER_OPTIONS.map((opt) => (
+                      <option key={opt.id} value={opt.id}>{opt.label}</option>
+                    ))}
+                  </select>
+                </div>
 
-              <div>
-                <label style={labelStyle}>Reply-To Email</label>
-                <input
-                  type="email"
-                  value={replyToEmail}
-                  onChange={(e) => {
-                    setReplyToCustom(true);
-                    setReplyToEmail(e.target.value);
+                <div>
+                  <label style={labelStyle}>Reply-To Email</label>
+                  <input
+                    type="email"
+                    value={replyToEmail}
+                    onChange={(e) => {
+                      setReplyToCustom(true);
+                      setReplyToEmail(e.target.value);
+                    }}
+                    placeholder="sales@binrasoolenterprises.com"
+                    style={inputStyle}
+                  />
+                </div>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                <button
+                  type="button"
+                  disabled={savingSenderDefaults}
+                  onClick={handleSaveSenderDefaults}
+                  style={{
+                    padding: '6px 14px',
+                    borderRadius: '8px',
+                    background: 'rgba(0, 229, 153, 0.14)',
+                    color: '#00e599',
+                    border: '1px solid rgba(0, 229, 153, 0.35)',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    cursor: savingSenderDefaults ? 'wait' : 'pointer',
                   }}
-                  placeholder="sales@binrasoolenterprises.com"
-                  style={inputStyle}
-                />
+                >
+                  {savingSenderDefaults ? 'Saving...' : 'Save Sender & Reply-To Default'}
+                </button>
               </div>
             </div>
 

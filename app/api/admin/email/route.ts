@@ -14,7 +14,7 @@ export async function POST(request: Request) {
       content,
       buttonText,
       buttonUrl,
-      senderAccount = 'sales',
+      senderAccount = 'noreply',
       replyTo: requestedReplyTo,
     } = body;
 
@@ -75,9 +75,7 @@ export async function POST(request: Request) {
       String(requestedReplyTo || '').trim() ||
       (senderAccount === 'info'
         ? 'info@binrasoolenterprises.com'
-        : senderAccount === 'noreply'
-          ? (process.env.REPLY_TO_EMAIL || 'info@binrasoolenterprises.com')
-          : (process.env.REPLY_TO_EMAIL || senderAddress));
+        : 'sales@binrasoolenterprises.com');
 
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://binrasoolenterprises.com';
     const resolvedButtonUrl = buttonUrl

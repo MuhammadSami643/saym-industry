@@ -2,6 +2,8 @@ import { getSupabaseAdmin } from './supabase';
 
 export interface EmailSettings {
   autoReplyEnabled: boolean;
+  defaultSenderAccount?: 'sales' | 'info' | 'noreply';
+  defaultReplyTo?: string;
   updatedAt?: string;
 }
 
@@ -17,16 +19,31 @@ export async function getEmailSettings(): Promise<EmailSettings> {
       .maybeSingle();
 
     if (error || !data?.data || typeof data.data !== 'object') {
-      return { autoReplyEnabled: true };
+      return {
+        autoReplyEnabled: true,
+        defaultSenderAccount: 'noreply',
+        defaultReplyTo: 'sales@binrasoolenterprises.com',
+      };
     }
 
     const raw = data.data as Partial<EmailSettings>;
     return {
       autoReplyEnabled: raw.autoReplyEnabled !== false,
+      defaultSenderAccount:
+        raw.defaultSenderAccount === 'sales' ||
+        raw.defaultSenderAccount === 'info' ||
+        raw.defaultSenderAccount === 'noreply'
+          ? raw.defaultSenderAccount
+          : 'noreply',
+      defaultReplyTo: raw.defaultReplyTo || 'sales@binrasoolenterprises.com',
       updatedAt: raw.updatedAt,
     };
   } catch {
-    return { autoReplyEnabled: true };
+    return {
+      autoReplyEnabled: true,
+      defaultSenderAccount: 'noreply',
+      defaultReplyTo: 'sales@binrasoolenterprises.com',
+    };
   }
 }
 
@@ -38,6 +55,16 @@ export async function updateEmailSettings(patch: Partial<EmailSettings>): Promis
       typeof patch.autoReplyEnabled === 'boolean'
         ? patch.autoReplyEnabled
         : current.autoReplyEnabled,
+    defaultSenderAccount:
+      patch.defaultSenderAccount === 'sales' ||
+      patch.defaultSenderAccount === 'info' ||
+      patch.defaultSenderAccount === 'noreply'
+        ? patch.defaultSenderAccount
+        : current.defaultSenderAccount || 'noreply',
+    defaultReplyTo:
+      typeof patch.defaultReplyTo === 'string' && patch.defaultReplyTo.trim()
+        ? patch.defaultReplyTo.trim()
+        : current.defaultReplyTo || 'sales@binrasoolenterprises.com',
     updatedAt: now,
   };
 
