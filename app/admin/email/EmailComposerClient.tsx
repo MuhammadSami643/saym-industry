@@ -183,6 +183,49 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
   const [loading, setLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
+  // Auto-reply email toggle state
+  const [autoReplyEnabled, setAutoReplyEnabled] = useState<boolean>(true);
+  const [autoReplyBusy, setAutoReplyBusy] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/admin/email-settings', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.settings && typeof data.settings.autoReplyEnabled === 'boolean') {
+          setAutoReplyEnabled(data.settings.autoReplyEnabled);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleToggleAutoReply = async () => {
+    const next = !autoReplyEnabled;
+    setAutoReplyBusy(true);
+    try {
+      const res = await fetch('/api/admin/email-settings', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ autoReplyEnabled: next }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMessage({ type: 'error', text: data.error || 'Could not update auto-reply setting.' });
+        return;
+      }
+      setAutoReplyEnabled(data.settings.autoReplyEnabled);
+      setStatusMessage({
+        type: 'success',
+        text: data.settings.autoReplyEnabled
+          ? '✓ Auto-reply confirmation email is now ON (buyers will get automatic emails on inquiry).'
+          : '✓ Auto-reply confirmation email is now OFF (only you receive admin notifications).',
+      });
+    } catch {
+      setStatusMessage({ type: 'error', text: 'Network error updating auto-reply setting.' });
+    } finally {
+      setAutoReplyBusy(false);
+    }
+  };
+
   const activeSenderEmail = useMemo(
     () => SENDER_OPTIONS.find((s) => s.id === senderAccount)?.email || 'sales@binrasoolenterprises.com',
     [senderAccount]
@@ -475,27 +518,76 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={openCreateGroup}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '7px',
-            padding: '10px 16px',
-            borderRadius: '10px',
-            fontSize: '13px',
-            fontWeight: 800,
-            color: '#05140d',
-            background: '#00e599',
-            border: 'none',
-            cursor: 'pointer',
-            boxShadow: '0 4px 14px rgba(0, 229, 153, 0.25)',
-          }}
-        >
-          <PlusIcon size={14} />
-          <span>Manage Email Groups ({groups.length})</span>
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            disabled={autoReplyBusy}
+            onClick={handleToggleAutoReply}
+            title="Turn automatic buyer confirmation email ON or OFF"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '9px',
+              padding: '9px 14px',
+              borderRadius: '10px',
+              fontSize: '12.5px',
+              fontWeight: 700,
+              cursor: autoReplyBusy ? 'wait' : 'pointer',
+              background: autoReplyEnabled ? 'rgba(0, 229, 153, 0.12)' : 'rgba(248, 113, 113, 0.1)',
+              color: autoReplyEnabled ? '#34d399' : '#f87171',
+              border: autoReplyEnabled ? '1px solid rgba(52, 211, 153, 0.35)' : '1px solid rgba(248, 113, 113, 0.3)',
+              transition: 'all 0.18s ease',
+            }}
+          >
+            <span
+              style={{
+                width: '30px',
+                height: '16px',
+                borderRadius: '999px',
+                background: autoReplyEnabled ? '#00e599' : 'rgba(148, 163, 184, 0.3)',
+                position: 'relative',
+                display: 'inline-block',
+                transition: 'background 0.18s ease',
+              }}
+            >
+              <span
+                style={{
+                  position: 'absolute',
+                  top: '2px',
+                  left: autoReplyEnabled ? '16px' : '2px',
+                  width: '12px',
+                  height: '12px',
+                  borderRadius: '50%',
+                  background: autoReplyEnabled ? '#05140d' : '#cbd5e1',
+                  transition: 'left 0.18s ease',
+                }}
+              />
+            </span>
+            <span>Auto-Reply: {autoReplyEnabled ? 'ON' : 'OFF'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={openCreateGroup}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '7px',
+              padding: '10px 16px',
+              borderRadius: '10px',
+              fontSize: '13px',
+              fontWeight: 800,
+              color: '#05140d',
+              background: '#00e599',
+              border: 'none',
+              cursor: 'pointer',
+              boxShadow: '0 4px 14px rgba(0, 229, 153, 0.25)',
+            }}
+          >
+            <PlusIcon size={14} />
+            <span>Manage Email Groups ({groups.length})</span>
+          </button>
+        </div>
       </motion.div>
 
       {/* Missing Table Warning */}

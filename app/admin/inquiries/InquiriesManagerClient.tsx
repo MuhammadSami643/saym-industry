@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Inquiry } from '../../actions';
 import AnimatedCounter from '../../components/AnimatedCounter';
-import { ExternalLinkIcon, MailIcon, PhoneIcon, FileTextIcon, WhatsAppIcon, VideoIcon, FolderIcon, DownloadIcon, TrashIcon, SearchIcon } from '../../components/AdminIcons';
+import { ArrowRightIcon, ExternalLinkIcon, MailIcon, PhoneIcon, FileTextIcon, WhatsAppIcon, VideoIcon, FolderIcon, DownloadIcon, TrashIcon, SearchIcon } from '../../components/AdminIcons';
 
 function parseInquiryAttachments(details: string) {
   let cleanDetails = details || '';
@@ -1289,9 +1289,13 @@ WhatsApp: +92 313 3599241`
                   fontWeight: 800,
                   cursor: sendingReply ? 'not-allowed' : 'pointer',
                   opacity: sendingReply ? 0.7 : 1,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px',
                 }}
               >
-                {sendingReply ? 'Sending via SMTP...' : 'Send Reply Now ➔'}
+                <span>{sendingReply ? 'Sending via SMTP...' : 'Send Reply Now'}</span>
+                {!sendingReply && <ArrowRightIcon size={14} />}
               </button>
             </div>
           </div>
@@ -1436,9 +1440,10 @@ WhatsApp: +92 313 3599241`
                     type="button"
                     disabled={creatingOrder}
                     onClick={handleCreateProductionOrder}
-                    style={{ background: 'var(--brand-orange, #f3a626)', color: '#0b0b0d', border: 'none', padding: '8px 22px', borderRadius: '999px', fontSize: '13.5px', fontWeight: 800, cursor: creatingOrder ? 'not-allowed' : 'pointer' }}
+                    style={{ background: 'var(--brand-orange, #f3a626)', color: '#0b0b0d', border: 'none', padding: '8px 22px', borderRadius: '999px', fontSize: '13.5px', fontWeight: 800, cursor: creatingOrder ? 'not-allowed' : 'pointer', display: 'inline-flex', alignItems: 'center', gap: '7px' }}
                   >
-                    {creatingOrder ? 'Launching on Floor...' : 'Start Production on Floor ➔'}
+                    <span>{creatingOrder ? 'Launching on Floor...' : 'Start Production on Floor'}</span>
+                    {!creatingOrder && <ArrowRightIcon size={14} />}
                   </button>
                 </div>
               </div>

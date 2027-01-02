@@ -3,6 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useState, useEffect } from 'react';
 import Link from 'next/link';
+import { ArrowLeftIcon } from '@/app/components/AdminIcons';
 import {
   DEFAULT_BANK_DETAILS,
   INVOICE_STATUS_META,
@@ -84,8 +85,9 @@ function InvoiceContent() {
       <div style={{ padding: '60px 20px', textAlign: 'center', maxWidth: '520px', margin: '0 auto' }}>
         <h2 style={{ color: '#0f172a', marginBottom: '8px' }}>Invoice Not Found</h2>
         <p style={{ color: '#64748b', marginBottom: '20px' }}>{loadError}</p>
-        <Link href="/contact-us" style={{ color: '#d97706', fontWeight: 700 }}>
-          &larr; Back to Contact Us
+        <Link href="/contact-us" style={{ color: '#d97706', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <ArrowLeftIcon size={14} />
+          <span>Back to Contact Us</span>
         </Link>
       </div>
     );
@@ -156,7 +158,8 @@ function InvoiceContent() {
             textDecoration: 'none',
           }}
         >
-          &larr; {savedInvoice ? 'Back to Invoices Manager' : 'Back to RFQ Estimator'}
+          <ArrowLeftIcon size={14} />
+          <span>{savedInvoice ? 'Back to Invoices Manager' : 'Back to RFQ Estimator'}</span>
         </Link>
 
         <button

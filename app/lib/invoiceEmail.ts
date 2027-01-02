@@ -154,7 +154,7 @@ export async function sendInvoiceEmail(params: {
 
               <div style="text-align:center;margin:24px 0 8px;">
                 <a href="${invoiceUrl}" style="display:inline-block;background:#0b0b0d;color:#ffffff;font-weight:800;font-size:14px;text-decoration:none;padding:13px 26px;border-radius:8px;border:1px solid #f3a626;">
-                  View / Print Invoice &rarr;
+                  View / Print Invoice
                 </a>
               </div>
               <p style="margin:12px 0 0;font-size:12px;color:#94a3b8;text-align:center;">If you have any questions, reply directly to this email or contact ${replyTo}.</p>

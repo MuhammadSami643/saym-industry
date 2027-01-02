@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { getEmailSettings } from './emailSettingsStore';
 
 export interface InquiryEmailPayload {
   name: string;
@@ -87,7 +88,7 @@ export async function sendInquiryNotificationEmails(payload: InquiryEmailPayload
             <div class="message-box">${payload.details}</div>
 
             <div class="cta-strip">
-              <a href="${siteUrl}/admin/inquiries" class="btn">Open in Admin Portal ➔</a>
+              <a href="${siteUrl}/admin/inquiries" class="btn">Open in Admin Portal</a>
             </div>
           </div>
           <div class="footer">
@@ -156,7 +157,7 @@ export async function sendInquiryNotificationEmails(payload: InquiryEmailPayload
 
             <div class="contact-bar">
               <div style="font-size: 12px; color: #166534; margin-bottom: 4px;">Need immediate consultation or swatch photos?</div>
-              <a href="https://wa.me/923133599241" class="contact-link">Chat Directly with Export Manager on WhatsApp ➔</a>
+              <a href="https://wa.me/923133599241" class="contact-link">Chat Directly with Export Manager on WhatsApp</a>
             </div>
           </div>
           <div class="footer">
@@ -168,6 +169,9 @@ export async function sendInquiryNotificationEmails(payload: InquiryEmailPayload
       </body>
     </html>
   `;
+
+  const emailSettings = await getEmailSettings();
+  const shouldSendAutoReply = emailSettings.autoReplyEnabled !== false;
 
   // Option A: Resend API
   if (process.env.RESEND_API_KEY) {
@@ -190,23 +194,25 @@ export async function sendInquiryNotificationEmails(payload: InquiryEmailPayload
         })
       });
 
-      // Buyer confirmation
-      await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: payload.email,
-          reply_to: adminEmail,
-          subject: `Inquiry Confirmation - Bin Rasool Enterprises`,
-          html: buyerHtml,
-        })
-      });
+      // Buyer confirmation (only when auto-reply is ON)
+      if (shouldSendAutoReply) {
+        await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            from: fromEmail,
+            to: payload.email,
+            reply_to: adminEmail,
+            subject: `Inquiry Confirmation - Bin Rasool Enterprises`,
+            html: buyerHtml,
+          })
+        });
+      }
 
-      return { adminSent: true, buyerSent: true, provider: 'resend' };
+      return { adminSent: true, buyerSent: shouldSendAutoReply, provider: 'resend' };
     } catch (err: any) {
       console.error('[Mailer] Resend error:', err);
     }
@@ -236,16 +242,18 @@ export async function sendInquiryNotificationEmails(payload: InquiryEmailPayload
         html: adminHtml
       });
 
-      // 2. Notify Buyer
-      await transporter.sendMail({
-        from: fromAddress,
-        to: payload.email,
-        replyTo: process.env.REPLY_TO_EMAIL || 'info@binrasoolenterprises.com',
-        subject: `Inquiry Confirmation - Bin Rasool Enterprises`,
-        html: buyerHtml
-      });
+      // 2. Notify Buyer (only when auto-reply is ON)
+      if (shouldSendAutoReply) {
+        await transporter.sendMail({
+          from: fromAddress,
+          to: payload.email,
+          replyTo: process.env.REPLY_TO_EMAIL || 'info@binrasoolenterprises.com',
+          subject: `Inquiry Confirmation - Bin Rasool Enterprises`,
+          html: buyerHtml
+        });
+      }
 
-      return { adminSent: true, buyerSent: true, provider: 'smtp' };
+      return { adminSent: true, buyerSent: shouldSendAutoReply, provider: 'smtp' };
     } catch (err: any) {
       console.error('[Mailer] SMTP dispatch error:', err);
       // Don't crash caller, fall through to simulation
@@ -256,10 +264,10 @@ export async function sendInquiryNotificationEmails(payload: InquiryEmailPayload
   console.log('---------------------------------------------------------');
   console.log('[MAILER SIMULATION] No external SMTP/Resend keys configured.');
   console.log(`[MAILER] Admin Notification queued for: ${adminEmail}`);
-  console.log(`[MAILER] Buyer Confirmation queued for: ${payload.email}`);
+  console.log(`[MAILER] Buyer Auto-Reply: ${shouldSendAutoReply ? `queued for ${payload.email}` : 'SKIPPED (disabled in admin)'}`);
   console.log(`[MAILER] Subject: ${payload.subject}`);
   console.log('---------------------------------------------------------');
 
-  return { adminSent: true, buyerSent: true, provider: 'simulated' };
+  return { adminSent: true, buyerSent: shouldSendAutoReply, provider: 'simulated' };
 }
 

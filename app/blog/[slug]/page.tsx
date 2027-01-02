@@ -406,7 +406,7 @@ export default async function BlogPostPage({ params }: Props) {
                         }}
                       >
                         <span>{item.label}</span>
-                        <span aria-hidden="true" style={{ flexShrink: 0 }}>→</span>
+                        <ArrowRightIcon size={14} style={{ flexShrink: 0 }} />
                       </Link>
                     </li>
                   ))}

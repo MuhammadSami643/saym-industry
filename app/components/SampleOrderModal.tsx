@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { ArrowLeftIcon, ArrowRightIcon } from './AdminIcons';
 
 export interface SampleProductInfo {
   id?: string;
@@ -666,9 +667,10 @@ Total Sample & Courier Estimate: $${totalUsd} USD
                       type="button"
                       onClick={() => setStep(2)}
                       className="btn btn-primary"
-                      style={{ padding: '10px 24px', fontSize: '14px', fontWeight: 700 }}
+                      style={{ padding: '10px 24px', fontSize: '14px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                     >
-                      Next: Shipping Address →
+                      <span>Next: Shipping Address</span>
+                      <ArrowRightIcon size={15} />
                     </button>
                   </div>
                 </div>
@@ -864,7 +866,7 @@ Total Sample & Courier Estimate: $${totalUsd} USD
                       <span style={{ fontWeight: 700, color: '#0f172a' }}>{formatPrice(sampleBaseUsd)}</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '10px' }}>
-                      <span style={{ color: '#64748b' }}>DHL Express Air (Sialkot &rarr; {country}):</span>
+                      <span style={{ color: '#64748b' }}>DHL Express Air (Sialkot to {country}):</span>
                       <span style={{ fontWeight: 700, color: '#0f172a' }}>{formatPrice(courierFeeUsd)}</span>
                     </div>
                     <div
@@ -894,9 +896,13 @@ Total Sample & Courier Estimate: $${totalUsd} USD
                         fontWeight: 600,
                         cursor: 'pointer',
                         fontSize: '13px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
                       }}
                     >
-                      &larr; Back to Specs
+                      <ArrowLeftIcon size={14} />
+                      <span>Back to Specs</span>
                     </button>
 
                     <button

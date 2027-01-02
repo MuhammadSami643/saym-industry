@@ -121,7 +121,7 @@ export async function POST(request: Request) {
                 ${formattedParagraphs}
                 <div style="text-align: center; margin: 28px 0 16px;">
                   <a href="${resolvedButtonUrl}" class="btn-action">
-                    ${buttonText || 'VISIT FACTORY PORTAL &rarr;'}
+                    ${(buttonText || 'VISIT FACTORY PORTAL').replace(/\s*(→|➔|&rarr;)\s*$/g, '')}
                   </a>
                 </div>
               </div>
