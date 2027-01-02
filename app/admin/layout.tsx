@@ -36,13 +36,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   });
 
   const fetchLiveMetrics = () => {
-    // 1. Fetch live new inquiries count (status = 'new')
-    import('../actions')
-      .then(({ getInquiries }) => getInquiries())
-      .then(list => {
-        if (Array.isArray(list)) {
-          const unread = list.filter((i: any) => (i.status || 'new').toLowerCase() === 'new').length;
-          setNewInquiriesCount(unread);
+    // 1. Fetch exact live new inquiries count via lightweight HEAD count endpoint
+    fetch('/api/admin/metrics', { cache: 'no-store' })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (data && typeof data.newInquiries === 'number') {
+          setNewInquiriesCount(data.newInquiries);
         }
       })
       .catch(() => { });
@@ -83,6 +82,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   useEffect(() => {
+    if (pathname === '/admin/login') return;
     fetchLiveMetrics();
     const onUpdate = () => fetchLiveMetrics();
     window.addEventListener('inquiries-updated', onUpdate);
@@ -94,6 +94,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }, [pathname]);
 
   useEffect(() => {
+    if (pathname === '/admin/login') return;
     const updateTime = () => {
       const now = new Date();
       const options: Intl.DateTimeFormatOptions = {
@@ -111,7 +112,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     updateTime();
     const interval = setInterval(updateTime, 30000);
     return () => clearInterval(interval);
-  }, []);
+  }, [pathname]);
 
   // 1. If on /admin/login, render ONLY the standalone login page (NO sidebar, NO topbar)
   if (pathname === '/admin/login') {

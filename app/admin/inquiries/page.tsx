@@ -1,4 +1,5 @@
 import { getInquiries } from '../../actions';
+import { getInquiriesCounts } from '../../lib/inquiriesStore';
 import InquiriesManagerClient from './InquiriesManagerClient';
 
 export const dynamic = 'force-dynamic';
@@ -8,7 +9,16 @@ export const metadata = {
 };
 
 export default async function AdminInquiries() {
-  const inquiries = await getInquiries();
+  const [inquiries, counts] = await Promise.all([
+    getInquiries(),
+    getInquiriesCounts(),
+  ]);
 
-  return <InquiriesManagerClient initialInquiries={inquiries} />;
+  return (
+    <InquiriesManagerClient
+      initialInquiries={inquiries}
+      totalCountOverride={counts.total}
+      newCountOverride={counts.newCount}
+    />
+  );
 }

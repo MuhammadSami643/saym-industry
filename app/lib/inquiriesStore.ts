@@ -54,35 +54,41 @@ function mapRowToInquiry(row: any): StoredInquiry {
   };
 }
 
-export async function getAllInquiries(): Promise<StoredInquiry[]> {
+export async function getAllInquiries(limit = 500): Promise<StoredInquiry[]> {
   const db = getSupabaseAdmin();
-  const PAGE_SIZE = 1000;
-  const allRows: any[] = [];
-  let from = 0;
+  const safeLimit = Math.min(Math.max(1, limit), 1000);
+  const { data, error } = await db
+    .from('inquiries')
+    .select('id, name, email, company, country, whatsapp, category, quantity, message, status, created_at')
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
+    .limit(safeLimit);
 
-  while (true) {
-    const { data, error } = await db
-      .from('inquiries')
-      .select('id, name, email, company, country, whatsapp, category, quantity, message, status, created_at')
-      .order('created_at', { ascending: false })
-      .order('id', { ascending: false })
-      .range(from, from + PAGE_SIZE - 1);
-
-    if (error) {
-      throw new Error(`[InquiriesStore] Failed to fetch inquiries from Supabase: ${error.message}`);
-    }
-
-    const batch = data || [];
-    allRows.push(...batch);
-
-    if (batch.length < PAGE_SIZE) {
-      break;
-    }
-
-    from += PAGE_SIZE;
+  if (error) {
+    throw new Error(`[InquiriesStore] Failed to fetch inquiries from Supabase: ${error.message}`);
   }
 
-  return allRows.map(mapRowToInquiry);
+  return (data || []).map(mapRowToInquiry);
+}
+
+export async function getInquiriesCounts(): Promise<{ total: number; newCount: number }> {
+  const db = getSupabaseAdmin();
+  const [totalRes, newRes] = await Promise.all([
+    db.from('inquiries').select('id', { count: 'exact', head: true }),
+    db.from('inquiries').select('id', { count: 'exact', head: true }).eq('status', 'new'),
+  ]);
+
+  if (totalRes.error) {
+    throw new Error(`[InquiriesStore] Failed to count inquiries: ${totalRes.error.message}`);
+  }
+  if (newRes.error) {
+    throw new Error(`[InquiriesStore] Failed to count new inquiries: ${newRes.error.message}`);
+  }
+
+  return {
+    total: totalRes.count ?? 0,
+    newCount: newRes.count ?? 0,
+  };
 }
 
 export async function getInquiryById(id: string): Promise<StoredInquiry | null> {

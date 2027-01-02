@@ -40,8 +40,22 @@ function parseInquiryAttachments(details: string) {
   return { cleanDetails, techpackUrl, videoUrl };
 }
 
-export default function InquiriesManagerClient({ initialInquiries }: { initialInquiries: Inquiry[] }) {
+export default function InquiriesManagerClient({
+  initialInquiries,
+  totalCountOverride,
+  newCountOverride,
+}: {
+  initialInquiries: Inquiry[];
+  totalCountOverride?: number;
+  newCountOverride?: number;
+}) {
   const [inquiries, setInquiries] = useState<Inquiry[]>(initialInquiries);
+  const displayTotalCount =
+    typeof totalCountOverride === 'number' ? Math.max(totalCountOverride, inquiries.length) : inquiries.length;
+  const displayNewCount =
+    typeof newCountOverride === 'number'
+      ? Math.max(newCountOverride, inquiries.filter(i => (i.status || 'new').toLowerCase() === 'new').length)
+      : inquiries.filter(i => (i.status || 'new').toLowerCase() === 'new').length;
   const [filter, setFilter] = useState<string>('all');
   const [search, setSearch] = useState<string>('');
 
@@ -610,7 +624,7 @@ WhatsApp: +92 313 3599241`
             TOTAL INQUIRIES
           </span>
           <div style={{ fontSize: '28px', fontWeight: 800, color: '#ffffff', margin: '4px 0 2px' }}>
-            <AnimatedCounter value={inquiries.length} duration={1.2} delay={0.2} />
+            <AnimatedCounter value={displayTotalCount} duration={1.2} delay={0.2} />
           </div>
           <span style={{ fontSize: '11.5px', color: '#cbd5e1' }}>All time submissions</span>
         </div>
@@ -623,7 +637,7 @@ WhatsApp: +92 313 3599241`
             <span className="tag-pill tag-rose">Action Needed</span>
           </div>
           <div style={{ fontSize: '28px', fontWeight: 800, color: '#f87171', margin: '4px 0 2px' }}>
-            <AnimatedCounter value={newCount} duration={1.2} delay={0.25} />
+            <AnimatedCounter value={displayNewCount} duration={1.2} delay={0.25} />
           </div>
           <span style={{ fontSize: '11.5px', color: '#cbd5e1' }}>Awaiting factory reply</span>
         </div>
@@ -658,8 +672,8 @@ WhatsApp: +92 313 3599241`
       {/* Filter Tabs */}
       <div style={{ display: 'flex', gap: '8px', marginBottom: '20px', flexWrap: 'wrap' }}>
         {[
-          { key: 'all', label: 'All Inquiries', count: inquiries.length },
-          { key: 'new', label: 'New & Untouched', count: newCount },
+          { key: 'all', label: 'All Inquiries', count: displayTotalCount },
+          { key: 'new', label: 'New & Untouched', count: displayNewCount },
           { key: 'contacted', label: 'In Contact', count: contactedCount },
           { key: 'completed', label: 'Completed', count: completedCount },
         ].map((tab) => (

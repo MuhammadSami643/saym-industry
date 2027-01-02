@@ -4,6 +4,50 @@ import { addInquiry } from '@/app/lib/inquiriesStore';
 import { sendInquiryNotificationEmails } from '@/app/lib/mailer';
 import { dispatchWhatsAppAlert, generateWhatsAppDirectLink } from '@/app/lib/whatsapp';
 
+// Lightweight in-memory per-IP rate limiter (5 submissions / 10 min)
+const rateLimitMap = new Map<string, number[]>();
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const prev = (rateLimitMap.get(ip) || []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+  if (prev.length >= RATE_LIMIT_MAX) {
+    rateLimitMap.set(ip, prev);
+    return true;
+  }
+  prev.push(now);
+  rateLimitMap.set(ip, prev);
+  return false;
+}
+
+function isLikelySpam(name: string, details: string, email: string): boolean {
+  const lowerName = name.toLowerCase();
+  const combined = `${name} ${details}`.toLowerCase();
+
+  // Bots stuffing URLs or huge promotional messages inside the Name field
+  if (name.length > 100) return true;
+  if (/https?:\/\/|www\.|share\.google|t\.me\/|bit\.ly\//i.test(lowerName)) return true;
+
+  // Known scam / spam phrases (Russian OZON / remote-job blast)
+  if (
+    /ozon|удаленную работу|удаленную\s+работу|вознаграждением|денежном розыгрыше|ссылка-приглашение|специальной акции|получить доступ к задачам/i.test(
+      combined
+    )
+  ) {
+    return true;
+  }
+
+  // Cyrillic text + any URL inside name/details
+  if (/[\u0400-\u04FF]/.test(combined) && /https?:\/\/|www\.|share\.google/i.test(combined)) {
+    return true;
+  }
+
+  if (!email.includes('@') || !email.includes('.')) return true;
+
+  return false;
+}
+
 // POST /api/contact -> Public contact form & RFQ submission endpoint
 export async function POST(request: Request) {
   try {
@@ -104,6 +148,17 @@ export async function POST(request: Request) {
     name = name.trim();
     email = email.trim().toLowerCase();
     details = details.trim();
+
+    // Anti-spam & rate-limit check: silently drop bot floods without polluting DB or triggering emails
+    const clientIp = (request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown')
+      .split(',')[0]
+      .trim();
+    if (isRateLimited(clientIp) || isLikelySpam(name, details, email)) {
+      if (!isJson) {
+        return NextResponse.redirect(buildRedirectUrl(safeRedirectPath), 303);
+      }
+      return NextResponse.json({ success: true });
+    }
     const resolvedPhone = (whatsapp || phone).trim();
     const resolvedCategory = (category || subject).trim() || 'Website Inquiry';
 
