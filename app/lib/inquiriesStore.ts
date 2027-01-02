@@ -56,17 +56,33 @@ function mapRowToInquiry(row: any): StoredInquiry {
 
 export async function getAllInquiries(): Promise<StoredInquiry[]> {
   const db = getSupabaseAdmin();
-  const { data, error } = await db
-    .from('inquiries')
-    .select('id, name, email, company, country, whatsapp, category, quantity, message, status, created_at')
-    .order('created_at', { ascending: false })
-    .order('id', { ascending: false });
+  const PAGE_SIZE = 1000;
+  const allRows: any[] = [];
+  let from = 0;
 
-  if (error) {
-    throw new Error(`[InquiriesStore] Failed to fetch inquiries from Supabase: ${error.message}`);
+  while (true) {
+    const { data, error } = await db
+      .from('inquiries')
+      .select('id, name, email, company, country, whatsapp, category, quantity, message, status, created_at')
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
+      .range(from, from + PAGE_SIZE - 1);
+
+    if (error) {
+      throw new Error(`[InquiriesStore] Failed to fetch inquiries from Supabase: ${error.message}`);
+    }
+
+    const batch = data || [];
+    allRows.push(...batch);
+
+    if (batch.length < PAGE_SIZE) {
+      break;
+    }
+
+    from += PAGE_SIZE;
   }
 
-  return (data || []).map(mapRowToInquiry);
+  return allRows.map(mapRowToInquiry);
 }
 
 export async function getInquiryById(id: string): Promise<StoredInquiry | null> {
