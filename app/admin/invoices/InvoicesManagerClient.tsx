@@ -133,7 +133,8 @@ export default function InvoicesManagerClient() {
 
   // Quick Send Email modal state
   const [emailModalInvoice, setEmailModalInvoice] = useState<InvoiceRecord | null>(null);
-  const [quickSenderAccount, setQuickSenderAccount] = useState<'sales' | 'info' | 'noreply'>('sales');
+  const [quickSenderAccount, setQuickSenderAccount] = useState<'sales' | 'info' | 'noreply'>('noreply');
+  const [quickReplyTo, setQuickReplyTo] = useState('sales@binrasoolenterprises.com');
   const [quickSubject, setQuickSubject] = useState('');
   const [quickMessage, setQuickMessage] = useState('');
   const [sendingQuickEmail, setSendingQuickEmail] = useState(false);
@@ -469,7 +470,8 @@ export default function InvoicesManagerClient() {
 
   function openQuickEmailModal(inv: InvoiceRecord) {
     setEmailModalInvoice(inv);
-    setQuickSenderAccount('sales');
+    setQuickSenderAccount('noreply');
+    setQuickReplyTo('sales@binrasoolenterprises.com');
     setQuickSubject(
       inv.status === 'closed'
         ? `Invoice Closed / Paid in Full: ${inv.id} - Bin Rasool Enterprises`
@@ -490,6 +492,7 @@ export default function InvoicesManagerClient() {
           action: 'sendEmailOnly',
           sendEmail: true,
           senderAccount: quickSenderAccount,
+          replyToEmail: quickReplyTo.trim() || 'sales@binrasoolenterprises.com',
           customSubject: quickSubject,
           customEmailMessage: quickMessage,
         }),
@@ -1519,7 +1522,7 @@ export default function InvoicesManagerClient() {
               width: '100%',
               maxWidth: '520px',
               background: '#0f172a',
-              border: '1px solid rgba(168, 85, 247, 0.35)',
+              border: '1px solid rgba(0, 229, 153, 0.35)',
               borderRadius: '16px',
               padding: '24px',
               color: '#fff',
@@ -1545,17 +1548,33 @@ export default function InvoicesManagerClient() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '16px' }}>
-              <div>
-                <label style={labelStyle}>Send &amp; Reply From Email</label>
-                <select
-                  value={quickSenderAccount}
-                  onChange={(e) => setQuickSenderAccount(e.target.value as 'sales' | 'info' | 'noreply')}
-                  style={inputStyle}
-                >
-                  <option value="sales">sales@binrasoolenterprises.com (Sales)</option>
-                  <option value="info">info@binrasoolenterprises.com (General / Info)</option>
-                  <option value="noreply">noreply@binrasoolenterprises.com (No-Reply)</option>
-                </select>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '10px' }}>
+                <div>
+                  <label style={labelStyle}>Send From Email</label>
+                  <select
+                    value={quickSenderAccount}
+                    onChange={(e) => {
+                      const val = e.target.value as 'sales' | 'info' | 'noreply';
+                      setQuickSenderAccount(val);
+                      setQuickReplyTo(val === 'info' ? 'info@binrasoolenterprises.com' : 'sales@binrasoolenterprises.com');
+                    }}
+                    style={inputStyle}
+                  >
+                    <option value="noreply">noreply@binrasoolenterprises.com (No-Reply)</option>
+                    <option value="sales">sales@binrasoolenterprises.com (Sales)</option>
+                    <option value="info">info@binrasoolenterprises.com (General / Info)</option>
+                  </select>
+                </div>
+                <div>
+                  <label style={labelStyle}>Reply-To Email</label>
+                  <input
+                    type="email"
+                    value={quickReplyTo}
+                    onChange={(e) => setQuickReplyTo(e.target.value)}
+                    placeholder="sales@binrasoolenterprises.com"
+                    style={inputStyle}
+                  />
+                </div>
               </div>
 
               <div>
@@ -1593,7 +1612,7 @@ export default function InvoicesManagerClient() {
               <button
                 type="submit"
                 disabled={sendingQuickEmail || !emailModalInvoice.email}
-                style={{ padding: '9px 20px', borderRadius: '8px', background: '#a855f7', color: '#fff', border: 'none', fontWeight: 800, cursor: sendingQuickEmail || !emailModalInvoice.email ? 'not-allowed' : 'pointer', opacity: !emailModalInvoice.email ? 0.5 : 1 }}
+                style={{ padding: '9px 20px', borderRadius: '8px', background: '#00e599', color: '#05140d', border: 'none', fontWeight: 800, cursor: sendingQuickEmail || !emailModalInvoice.email ? 'not-allowed' : 'pointer', opacity: !emailModalInvoice.email ? 0.5 : 1 }}
               >
                 {sendingQuickEmail ? 'Sending...' : 'Send Email Now'}
               </button>
