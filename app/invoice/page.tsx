@@ -76,6 +76,13 @@ function InvoiceContent() {
     };
   }, [invoiceIdParam]);
 
+  useEffect(() => {
+    if (!savedInvoice) return;
+    const label =
+      savedInvoice.invoiceType === 'COMMERCIAL INVOICE' ? 'Commercial Invoice' : 'Proforma Invoice';
+    document.title = `${label} | Bin Rasool Enterprises`;
+  }, [savedInvoice]);
+
   if (loading) {
     return <div style={{ padding: '60px', textAlign: 'center', color: '#475569' }}>Loading invoice...</div>;
   }
