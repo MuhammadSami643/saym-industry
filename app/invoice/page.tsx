@@ -159,7 +159,7 @@ function InvoiceContent() {
           }}
         >
           <ArrowLeftIcon size={14} />
-          <span>{savedInvoice ? 'Back to Invoices Manager' : 'Back to RFQ Estimator'}</span>
+          <span>{savedInvoice ? 'Back to Invoices Manager' : 'Back to Contact Us'}</span>
         </Link>
 
         <button

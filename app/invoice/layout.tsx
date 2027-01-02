@@ -2,21 +2,21 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Proforma Invoice & RFQ Estimator | Bin Rasool',
+    absolute: 'Invoice | Bin Rasool Enterprises',
   },
-  description: 'Internal printable proforma invoice and wholesale quotation estimator generated for Bin Rasool Enterprises B2B apparel inquiries.',
+  description: 'Official invoice from Bin Rasool Enterprises, Sialkot, Pakistan.',
   robots: {
     index: false,
     follow: false,
   },
   openGraph: {
-    title: "Proforma Invoice & RFQ Estimator | Bin Rasool",
-    description: "Internal printable proforma invoice and wholesale quotation estimator generated for Bin Rasool Enterprises B2B apparel inquiries.",
+    title: "Invoice | Bin Rasool Enterprises",
+    description: "Official invoice from Bin Rasool Enterprises, Sialkot, Pakistan.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Proforma Invoice & RFQ Estimator | Bin Rasool",
-    description: "Internal printable proforma invoice and wholesale quotation estimator generated for Bin Rasool Enterprises B2B apparel inquiries.",
+    title: "Invoice | Bin Rasool Enterprises",
+    description: "Official invoice from Bin Rasool Enterprises, Sialkot, Pakistan.",
   },
 };
 
