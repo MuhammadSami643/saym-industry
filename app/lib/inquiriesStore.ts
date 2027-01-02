@@ -54,13 +54,12 @@ function mapRowToInquiry(row: any): StoredInquiry {
   };
 }
 
-export async function getAllInquiries(limit = 500): Promise<StoredInquiry[]> {
+export async function getAllInquiries(limit = 200): Promise<StoredInquiry[]> {
   const db = getSupabaseAdmin();
   const safeLimit = Math.min(Math.max(1, limit), 1000);
   const { data, error } = await db
     .from('inquiries')
     .select('id, name, email, company, country, whatsapp, category, quantity, message, status, created_at')
-    .order('created_at', { ascending: false })
     .order('id', { ascending: false })
     .limit(safeLimit);
 

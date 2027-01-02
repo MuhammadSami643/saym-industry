@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import TechPackUploader from './TechPackUploader';
+import MathCaptchaField from './MathCaptchaField';
 import { ArrowRightIcon, WhatsAppIcon } from './AdminIcons';
 
 interface ContactFormProps {
@@ -41,6 +42,9 @@ export default function ContactForm({
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaAnswer, setCaptchaAnswer] = useState('');
+  const [captchaRefresh, setCaptchaRefresh] = useState(0);
   const [whatsAppLink, setWhatsAppLink] = useState<string | null>(null);
   const [techpackUrl, setTechpackUrl] = useState<string | null>(null);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
@@ -108,6 +112,8 @@ ${notes}
           details: fullDetails,
           techpackUrl: techpackUrl,
           videoUrl: videoUrl,
+          captchaToken,
+          captchaAnswer,
           ...trackingInfo,
         })
       });
@@ -117,15 +123,14 @@ ${notes}
 
       if (!res.ok || data.error) {
         setError(data.error || 'Failed to submit inquiry. Please try again or reach out on WhatsApp.');
+        setCaptchaRefresh((n) => n + 1);
       } else {
         setSuccess(true);
         if (data.whatsAppDirectUrl) {
           setWhatsAppLink(data.whatsAppDirectUrl);
-          // Instant direct open WhatsApp for buyer
-          try {
-            window.open(data.whatsAppDirectUrl, '_blank');
-          } catch (e) { }
         }
+        setCaptchaAnswer('');
+        setCaptchaRefresh((n) => n + 1);
         form.reset();
       }
     } catch (err: any) {
@@ -468,6 +473,15 @@ ${notes}
         label="Attach Tech Pack (PDF, AI, ZIP) or Reference Photos"
         onUploaded={(url) => setTechpackUrl(url)}
         onVideoUploaded={(url) => setVideoUrl(url)}
+      />
+
+      {/* Human Verification CAPTCHA */}
+      <MathCaptchaField
+        refreshSignal={captchaRefresh}
+        onChange={(tok, ans) => {
+          setCaptchaToken(tok);
+          setCaptchaAnswer(ans);
+        }}
       />
 
       {/* Submit Button */}

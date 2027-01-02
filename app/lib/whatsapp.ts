@@ -14,17 +14,17 @@ export function generateWhatsAppDirectLink(payload: WhatsAppAlertPayload): strin
   const cleanNumber = factoryNumber.replace(/[^0-9]/g, '');
 
   const text = `*NEW INQUIRY / RFQ - BIN RASOOL ENTERPRISES*
-━━━━━━━━━━━━━━━━━━━━
-👤 *Buyer Name:* ${payload.name}
-🏢 *Company/Brand:* ${payload.company || 'Direct Buyer'}
-📧 *Email:* ${payload.email}
-📱 *WhatsApp/Phone:* ${payload.phone || 'Not provided'}
-🌍 *Destination:* ${payload.country || 'International'}
-📌 *Subject:* ${payload.subject}
+--------------------
+*Buyer Name:* ${payload.name}
+*Company/Brand:* ${payload.company || 'Direct Buyer'}
+*Email:* ${payload.email}
+*WhatsApp/Phone:* ${payload.phone || 'Not provided'}
+*Destination:* ${payload.country || 'International'}
+*Subject:* ${payload.subject}
 
-📝 *Requirements & Specs:*
+*Requirements & Specs:*
 ${payload.details.slice(0, 450)}${payload.details.length > 450 ? '...' : ''}
-━━━━━━━━━━━━━━━━━━━━
+--------------------
 _Submitted via binrasoolenterprises.com_`;
 
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;

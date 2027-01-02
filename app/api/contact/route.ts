@@ -3,6 +3,7 @@ import { getSupabaseAdmin } from '@/app/lib/supabase';
 import { addInquiry } from '@/app/lib/inquiriesStore';
 import { sendInquiryNotificationEmails } from '@/app/lib/mailer';
 import { dispatchWhatsAppAlert, generateWhatsAppDirectLink } from '@/app/lib/whatsapp';
+import { verifyCaptcha } from '@/app/lib/captcha';
 
 // Lightweight in-memory per-IP rate limiter (5 submissions / 10 min)
 const rateLimitMap = new Map<string, number[]>();
@@ -70,6 +71,8 @@ export async function POST(request: Request) {
     let sessionId = '';
     let website = '';
     let redirectTo = '';
+    let captchaToken = '';
+    let captchaAnswer = '';
 
     const contentType = request.headers.get('content-type') || '';
     const isJson = contentType.includes('application/json');
@@ -95,6 +98,8 @@ export async function POST(request: Request) {
       sessionId = body.sessionId || '';
       website = body.website || '';
       redirectTo = body.redirectTo || '';
+      captchaToken = String(body.captchaToken || '');
+      captchaAnswer = String(body.captchaAnswer || '');
     } else if (
       contentType.includes('multipart/form-data') ||
       contentType.includes('application/x-www-form-urlencoded')
@@ -119,6 +124,8 @@ export async function POST(request: Request) {
       sessionId = (formData.get('sessionId') as string) || '';
       website = (formData.get('website') as string) || '';
       redirectTo = (formData.get('redirectTo') as string) || '';
+      captchaToken = String(formData.get('captchaToken') || '');
+      captchaAnswer = String(formData.get('captchaAnswer') || '');
     }
 
     // Allow only safe internal relative redirect targets
@@ -158,6 +165,17 @@ export async function POST(request: Request) {
         return NextResponse.redirect(buildRedirectUrl(safeRedirectPath), 303);
       }
       return NextResponse.json({ success: true });
+    }
+
+    // Require valid human verification CAPTCHA
+    if (!verifyCaptcha(captchaToken, captchaAnswer)) {
+      if (!isJson) {
+        return NextResponse.redirect(buildRedirectUrl('/contact-us?error=captcha'), 303);
+      }
+      return NextResponse.json(
+        { error: 'Please complete the human verification math question correctly.' },
+        { status: 400 }
+      );
     }
     const resolvedPhone = (whatsapp || phone).trim();
     const resolvedCategory = (category || subject).trim() || 'Website Inquiry';

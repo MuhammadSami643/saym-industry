@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import MathCaptchaField from '../components/MathCaptchaField';
 
 export const metadata: Metadata = {
   title: "Official 2026 B2B Apparel Line Sheet (PDF)",
@@ -60,6 +61,7 @@ export default function LineSheetPage() {
               placeholder="Brand / Company Name (Optional)"
               style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '14px' }}
             />
+            <MathCaptchaField />
             <button type="submit" className="btn btn-primary" style={{ marginTop: '4px' }}>
               Unlock 2026 Line Sheet
             </button>
