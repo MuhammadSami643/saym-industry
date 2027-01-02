@@ -100,11 +100,11 @@ export default function AdminLogin() {
               boxShadow: '0 14px 36px rgba(0, 0, 0, 0.55)',
             }}
           >
-            <div style={{ padding: '13px 16px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: 700 }}>
+            <div style={{ padding: '8px 14px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', lineHeight: 1.35, fontWeight: 700 }}>
               <span style={{ color: accent, fontSize: '15px' }}>✓</span>
               <span>{toastMessage}</span>
             </div>
-            <div style={{ height: '3px', width: '100%', background: 'rgba(255, 255, 255, 0.06)' }}>
+            <div style={{ height: '2.5px', width: '100%', background: 'rgba(255, 255, 255, 0.06)' }}>
               <div
                 style={{
                   height: '100%',

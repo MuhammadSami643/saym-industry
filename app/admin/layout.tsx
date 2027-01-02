@@ -276,6 +276,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           appearance: textfield;
         }
 
+        @keyframes toastProgressShrink {
+          from { width: 100%; }
+          to { width: 0%; }
+        }
+
         /* Glass pills and badges */
         .tag-pill {
           backdrop-filter: blur(8px) !important;

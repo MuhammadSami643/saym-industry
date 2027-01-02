@@ -304,20 +304,43 @@ export default function AdminMediaManager() {
       </div>
 
       {/* Toast Notification Bar */}
-      {statusMsg && (
-        <div
-          style={{
-            padding: '12px 28px',
-            fontSize: '13px',
-            fontWeight: 700,
-            background: statusMsg.type === 'success' ? 'rgba(16, 185, 129, 0.18)' : 'rgba(239, 68, 68, 0.18)',
-            color: statusMsg.type === 'success' ? '#34d399' : '#f87171',
-            borderBottom: statusMsg.type === 'success' ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(239, 68, 68, 0.3)',
-          }}
-        >
-          {statusMsg.text}
-        </div>
-      )}
+      {statusMsg && (() => {
+        const accent = statusMsg.type === 'success' ? '#00e599' : '#f87171';
+        return (
+          <div
+            key={statusMsg.text}
+            style={{
+              position: 'fixed',
+              top: '80px',
+              right: '24px',
+              zIndex: 100000,
+              minWidth: '280px',
+              maxWidth: '400px',
+              background: 'rgba(17, 23, 26, 0.96)',
+              backdropFilter: 'blur(12px)',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              color: '#fff',
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 14px 36px rgba(0,0,0,0.55)',
+            }}
+          >
+            <div style={{ padding: '8px 14px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', lineHeight: 1.35, fontWeight: 700 }}>
+              <span style={{ color: accent, fontSize: '15px' }}>{statusMsg.type === 'success' ? '✓' : '✕'}</span>
+              <span>{statusMsg.text}</span>
+            </div>
+            <div style={{ height: '2.5px', width: '100%', background: 'rgba(255, 255, 255, 0.08)' }}>
+              <div
+                style={{
+                  height: '100%',
+                  background: accent,
+                  animation: 'toastProgressShrink 4.5s linear forwards',
+                }}
+              />
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Section Tabs */}
       <div

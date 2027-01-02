@@ -382,11 +382,53 @@ function InvoiceContent() {
             </div>
           </div>
 
-          <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center' }}>
-            <div style={{ width: '130px', height: '56px', border: '2px dashed #94a3b8', borderRadius: '8px', display: 'grid', placeItems: 'center', color: '#94a3b8', fontSize: '10px', fontWeight: 700, marginBottom: '6px' }}>
-              FACTORY STAMP
+          <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', position: 'relative' }}>
+            <div style={{ marginBottom: '-14px', transform: 'rotate(-8deg)', pointerEvents: 'none', userSelect: 'none' }}>
+              <svg
+                width="132"
+                height="132"
+                viewBox="0 0 180 180"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Bin Rasool Enterprises Stamp"
+                style={{ opacity: 0.84, mixBlendMode: 'multiply' }}
+              >
+                <defs>
+                  <path id="stampTopArc" d="M 32,90 A 58,58 0 1,1 148,90" />
+                  <path id="stampBottomArc" d="M 148,90 A 58,58 0 1,1 32,90" />
+                </defs>
+                {/* Outer & inner ink rings */}
+                <circle cx="90" cy="90" r="82" fill="none" stroke="#1e3a8a" strokeWidth="3.2" />
+                <circle cx="90" cy="90" r="76" fill="none" stroke="#1e3a8a" strokeWidth="1.2" />
+                <circle cx="90" cy="90" r="46" fill="none" stroke="#1e3a8a" strokeWidth="1.6" />
+
+                {/* Curved top & bottom text */}
+                <text fill="#1e3a8a" fontSize="11.5" fontWeight="800" letterSpacing="1.6">
+                  <textPath href="#stampTopArc" startOffset="50%" textAnchor="middle">
+                    BIN RASOOL ENTERPRISES
+                  </textPath>
+                </text>
+                <text fill="#1e3a8a" fontSize="10.2" fontWeight="800" letterSpacing="1.5">
+                  <textPath href="#stampBottomArc" startOffset="50%" textAnchor="middle">
+                    SIALKOT • PAKISTAN
+                  </textPath>
+                </text>
+
+                {/* Side stars */}
+                <text x="27" y="94" fill="#1e3a8a" fontSize="11" fontWeight="800" textAnchor="middle">★</text>
+                <text x="153" y="94" fill="#1e3a8a" fontSize="11" fontWeight="800" textAnchor="middle">★</text>
+
+                {/* Center stamp mark */}
+                <line x1="56" y1="74" x2="124" y2="74" stroke="#1e3a8a" strokeWidth="1" />
+                <text x="90" y="88" fill="#1e3a8a" fontSize="13.5" fontWeight="900" textAnchor="middle" letterSpacing="1.2">
+                  BR
+                </text>
+                <text x="90" y="101" fill="#1e3a8a" fontSize="8.2" fontWeight="800" textAnchor="middle" letterSpacing="0.9">
+                  EXPORT DESK
+                </text>
+                <line x1="56" y1="108" x2="124" y2="108" stroke="#1e3a8a" strokeWidth="1" />
+              </svg>
             </div>
-            <div style={{ borderTop: '1px solid #334155', width: '180px', paddingTop: '6px', fontWeight: 800, color: '#0f172a', fontSize: '12px' }}>
+            <div style={{ borderTop: '1px solid #334155', width: '190px', paddingTop: '6px', fontWeight: 800, color: '#0f172a', fontSize: '12px', position: 'relative', zIndex: 1 }}>
               Authorized Merchandiser
             </div>
             <div style={{ fontSize: '11px', color: '#64748b' }}>Bin Rasool Enterprises</div>
@@ -396,7 +438,7 @@ function InvoiceContent() {
 
       <style jsx global>{`
         @media print {
-          body { background: #ffffff !important; padding: 0 !important; }
+          body { background: #ffffff !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
           .site-header, .site-footer, .no-print, .whatsapp-fab, .back-to-top-fab { display: none !important; }
           .invoice-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
         }

@@ -183,6 +183,12 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
   const [loading, setLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
+  useEffect(() => {
+    if (!statusMessage) return;
+    const t = setTimeout(() => setStatusMessage(null), 4500);
+    return () => clearTimeout(t);
+  }, [statusMessage]);
+
   // Auto-reply email toggle & saved sender defaults state
   const [autoReplyEnabled, setAutoReplyEnabled] = useState<boolean>(true);
   const [autoReplyBusy, setAutoReplyBusy] = useState(false);
@@ -710,25 +716,46 @@ export default function EmailComposerClient({ initialBuyers }: EmailComposerClie
         </div>
       </motion.div>
 
-      {/* Alert Status */}
-      {statusMessage && (
-        <motion.div
-          initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          style={{
-            background: statusMessage.type === 'success' ? 'rgba(0, 229, 153, 0.12)' : 'rgba(248, 113, 113, 0.12)',
-            border: `1px solid ${statusMessage.type === 'success' ? 'rgba(0, 229, 153, 0.3)' : 'rgba(248, 113, 113, 0.3)'}`,
-            color: statusMessage.type === 'success' ? '#00e599' : '#f87171',
-            padding: '12px 18px',
-            borderRadius: '10px',
-            marginBottom: '20px',
-            fontSize: '13px',
-            fontWeight: 700,
-          }}
-        >
-          {statusMessage.text}
-        </motion.div>
-      )}
+      {/* Alert Status Toast */}
+      {statusMessage && (() => {
+        const accent = statusMessage.type === 'success' ? '#00e599' : '#f87171';
+        return (
+          <motion.div
+            key={statusMessage.text}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            style={{
+              position: 'fixed',
+              top: '80px',
+              right: '24px',
+              zIndex: 100000,
+              minWidth: '280px',
+              maxWidth: '420px',
+              background: 'rgba(17, 23, 26, 0.96)',
+              backdropFilter: 'blur(12px)',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              color: '#ffffff',
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 14px 36px rgba(0, 0, 0, 0.55)',
+            }}
+          >
+            <div style={{ padding: '8px 14px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', lineHeight: 1.35, fontWeight: 700 }}>
+              <span style={{ color: accent, fontSize: '15px' }}>{statusMessage.type === 'success' ? '✓' : '✕'}</span>
+              <span>{statusMessage.text}</span>
+            </div>
+            <div style={{ height: '2.5px', width: '100%', background: 'rgba(255, 255, 255, 0.08)' }}>
+              <div
+                style={{
+                  height: '100%',
+                  background: accent,
+                  animation: 'toastProgressShrink 4.5s linear forwards',
+                }}
+              />
+            </div>
+          </motion.div>
+        );
+      })()}
 
       {/* Main Dual Column Layout */}
       <motion.div

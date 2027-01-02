@@ -529,26 +529,43 @@ export default function InvoicesManagerClient() {
   return (
     <div style={{ maxWidth: '1320px', margin: '0 auto', paddingBottom: '60px' }}>
       {/* Toast */}
-      {toast && (
-        <div
-          style={{
-            position: 'fixed',
-            top: '80px',
-            right: '24px',
-            zIndex: 100000,
-            background: toast.type === 'ok' ? 'rgba(6, 78, 59, 0.96)' : 'rgba(127, 29, 29, 0.96)',
-            border: toast.type === 'ok' ? '1px solid #34d399' : '1px solid #f87171',
-            color: '#fff',
-            padding: '12px 18px',
-            borderRadius: '10px',
-            fontSize: '13px',
-            fontWeight: 700,
-            boxShadow: '0 12px 30px rgba(0,0,0,0.45)',
-          }}
-        >
-          {toast.msg}
-        </div>
-      )}
+      {toast && (() => {
+        const accent = toast.type === 'ok' ? '#00e599' : '#f87171';
+        return (
+          <div
+            key={toast.msg}
+            style={{
+              position: 'fixed',
+              top: '80px',
+              right: '24px',
+              zIndex: 100000,
+              minWidth: '280px',
+              maxWidth: '400px',
+              background: 'rgba(17, 23, 26, 0.96)',
+              backdropFilter: 'blur(12px)',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              color: '#fff',
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 14px 36px rgba(0,0,0,0.55)',
+            }}
+          >
+            <div style={{ padding: '8px 14px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', lineHeight: 1.35, fontWeight: 700 }}>
+              <span style={{ color: accent, fontSize: '15px' }}>{toast.type === 'ok' ? '✓' : '✕'}</span>
+              <span>{toast.msg}</span>
+            </div>
+            <div style={{ height: '2.5px', width: '100%', background: 'rgba(255, 255, 255, 0.08)' }}>
+              <div
+                style={{
+                  height: '100%',
+                  background: accent,
+                  animation: 'toastProgressShrink 4s linear forwards',
+                }}
+              />
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Header */}
       <div
