@@ -21,7 +21,7 @@ export async function sendInvoiceEmail(params: {
   payment?: InvoicePayment;
   customMessage?: string;
   customSubject?: string;
-  senderAccount?: 'sales' | 'info';
+  senderAccount?: 'sales' | 'info' | 'noreply';
   replyToEmail?: string;
 }): Promise<SendInvoiceEmailResult> {
   const { invoice, event, payment, customMessage, customSubject, senderAccount = 'sales', replyToEmail } = params;
@@ -32,18 +32,25 @@ export async function sendInvoiceEmail(params: {
   const invoiceUrl = `${siteUrl}/invoice?id=${encodeURIComponent(invoice.id)}`;
   const brandName = 'Bin Rasool Enterprises';
 
-  const useInfoAccount = senderAccount === 'info';
-  const smtpUser = useInfoAccount && process.env.INFO_EMAIL_USER
-    ? process.env.INFO_EMAIL_USER
-    : process.env.SMTP_USER;
-  const smtpPass = useInfoAccount && process.env.INFO_EMAIL_PASS
-    ? process.env.INFO_EMAIL_PASS
-    : process.env.SMTP_PASS;
+  let smtpUser = process.env.SMTP_USER;
+  let smtpPass = process.env.SMTP_PASS;
+  let senderAddress = process.env.SENDER_EMAIL || process.env.SMTP_FROM || process.env.SMTP_USER || 'sales@binrasoolenterprises.com';
 
-  const senderAddress = useInfoAccount
-    ? (process.env.INFO_EMAIL_USER || 'info@binrasoolenterprises.com')
-    : (process.env.SENDER_EMAIL || process.env.SMTP_FROM || process.env.SMTP_USER || 'sales@binrasoolenterprises.com');
-  const replyTo = replyToEmail?.trim() || senderAddress;
+  if (senderAccount === 'info') {
+    if (process.env.INFO_EMAIL_USER && process.env.INFO_EMAIL_PASS) {
+      smtpUser = process.env.INFO_EMAIL_USER;
+      smtpPass = process.env.INFO_EMAIL_PASS;
+    }
+    senderAddress = process.env.INFO_EMAIL_USER || 'info@binrasoolenterprises.com';
+  } else if (senderAccount === 'noreply') {
+    if (process.env.NOREPLY_EMAIL_USER && process.env.NOREPLY_EMAIL_PASS) {
+      smtpUser = process.env.NOREPLY_EMAIL_USER;
+      smtpPass = process.env.NOREPLY_EMAIL_PASS;
+    }
+    senderAddress = process.env.NOREPLY_EMAIL_USER || 'noreply@binrasoolenterprises.com';
+  }
+
+  const replyTo = replyToEmail?.trim() || (senderAccount === 'noreply' ? (process.env.REPLY_TO_EMAIL || 'info@binrasoolenterprises.com') : senderAddress);
 
   let subject = '';
   let headline = '';

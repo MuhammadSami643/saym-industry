@@ -115,7 +115,7 @@ export default function InvoicesManagerClient() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState<InvoiceRecord>(() => buildBlankDraft());
   const [sendEmailOnSave, setSendEmailOnSave] = useState(false);
-  const [editorSenderAccount, setEditorSenderAccount] = useState<'sales' | 'info'>('sales');
+  const [editorSenderAccount, setEditorSenderAccount] = useState<'sales' | 'info' | 'noreply'>('sales');
   const [customEmailNote, setCustomEmailNote] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -127,13 +127,13 @@ export default function InvoicesManagerClient() {
   const [payRef, setPayRef] = useState('');
   const [payNote, setPayNote] = useState('');
   const [paySendEmail, setPaySendEmail] = useState(false);
-  const [paySenderAccount, setPaySenderAccount] = useState<'sales' | 'info'>('sales');
+  const [paySenderAccount, setPaySenderAccount] = useState<'sales' | 'info' | 'noreply'>('sales');
   const [payEmailNote, setPayEmailNote] = useState('');
   const [payBusy, setPayBusy] = useState(false);
 
   // Quick Send Email modal state
   const [emailModalInvoice, setEmailModalInvoice] = useState<InvoiceRecord | null>(null);
-  const [quickSenderAccount, setQuickSenderAccount] = useState<'sales' | 'info'>('sales');
+  const [quickSenderAccount, setQuickSenderAccount] = useState<'sales' | 'info' | 'noreply'>('sales');
   const [quickSubject, setQuickSubject] = useState('');
   const [quickMessage, setQuickMessage] = useState('');
   const [sendingQuickEmail, setSendingQuickEmail] = useState(false);
@@ -501,7 +501,13 @@ export default function InvoicesManagerClient() {
       }
       showToast(
         data.emailResult?.sent
-          ? `Email sent to ${emailModalInvoice.email} from ${quickSenderAccount === 'info' ? 'info@binrasoolenterprises.com' : 'sales@binrasoolenterprises.com'}.`
+          ? `Email sent to ${emailModalInvoice.email} from ${
+              quickSenderAccount === 'info'
+                ? 'info@binrasoolenterprises.com'
+                : quickSenderAccount === 'noreply'
+                  ? 'noreply@binrasoolenterprises.com'
+                  : 'sales@binrasoolenterprises.com'
+            }.`
           : `Email failed: ${data.emailResult?.error || 'Unknown error'}`,
         data.emailResult?.sent ? 'ok' : 'err'
       );
@@ -1201,11 +1207,12 @@ export default function InvoicesManagerClient() {
                     <label style={labelStyle}>Send &amp; Reply From</label>
                     <select
                       value={editorSenderAccount}
-                      onChange={(e) => setEditorSenderAccount(e.target.value as 'sales' | 'info')}
+                      onChange={(e) => setEditorSenderAccount(e.target.value as 'sales' | 'info' | 'noreply')}
                       style={inputStyle}
                     >
                       <option value="sales">sales@binrasoolenterprises.com (Sales)</option>
                       <option value="info">info@binrasoolenterprises.com (General / Info)</option>
+                      <option value="noreply">noreply@binrasoolenterprises.com (No-Reply)</option>
                     </select>
                   </div>
                   <textarea
@@ -1409,11 +1416,12 @@ export default function InvoicesManagerClient() {
                         <label style={labelStyle}>Send &amp; Reply From</label>
                         <select
                           value={paySenderAccount}
-                          onChange={(e) => setPaySenderAccount(e.target.value as 'sales' | 'info')}
+                          onChange={(e) => setPaySenderAccount(e.target.value as 'sales' | 'info' | 'noreply')}
                           style={inputStyle}
                         >
                           <option value="sales">sales@binrasoolenterprises.com (Sales)</option>
                           <option value="info">info@binrasoolenterprises.com (General / Info)</option>
+                          <option value="noreply">noreply@binrasoolenterprises.com (No-Reply)</option>
                         </select>
                       </div>
                       <input
@@ -1514,11 +1522,12 @@ export default function InvoicesManagerClient() {
                 <label style={labelStyle}>Send &amp; Reply From Email</label>
                 <select
                   value={quickSenderAccount}
-                  onChange={(e) => setQuickSenderAccount(e.target.value as 'sales' | 'info')}
+                  onChange={(e) => setQuickSenderAccount(e.target.value as 'sales' | 'info' | 'noreply')}
                   style={inputStyle}
                 >
                   <option value="sales">sales@binrasoolenterprises.com (Sales)</option>
                   <option value="info">info@binrasoolenterprises.com (General / Info)</option>
+                  <option value="noreply">noreply@binrasoolenterprises.com (No-Reply)</option>
                 </select>
               </div>
 
