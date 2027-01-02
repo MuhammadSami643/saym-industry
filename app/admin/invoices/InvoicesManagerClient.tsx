@@ -1158,6 +1158,16 @@ export default function InvoicesManagerClient() {
                 <input type="text" value={draft.leadTime} onChange={(e) => setDraft({ ...draft, leadTime: e.target.value })} style={inputStyle} />
               </div>
               <div>
+                <label style={labelStyle}>Beneficiary Name</label>
+                <input
+                  type="text"
+                  value={draft.bankAccountName}
+                  onChange={(e) => setDraft({ ...draft, bankAccountName: e.target.value })}
+                  placeholder="Bin Rasool Enterprises"
+                  style={inputStyle}
+                />
+              </div>
+              <div>
                 <label style={labelStyle}>Bank Name</label>
                 <input type="text" value={draft.bankName} onChange={(e) => setDraft({ ...draft, bankName: e.target.value })} style={inputStyle} />
               </div>
